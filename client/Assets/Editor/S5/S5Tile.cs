@@ -210,7 +210,7 @@ public static partial class S5
         static readonly Dictionary<(SerializedFile, long), Material> materiais = new Dictionary<(SerializedFile, long), Material>();
         static readonly Dictionary<(SerializedFile, long), Texture2D> texturas = new Dictionary<(SerializedFile, long), Texture2D>();
         public static readonly Dictionary<UnityEngine.Object, string> Origem = new Dictionary<UnityEngine.Object, string>();
-        public static void LimpaCaches() { malhas.Clear(); materiais.Clear(); texturas.Clear(); Origem.Clear(); assetsExtras.Clear(); }
+        public static void LimpaCaches() { malhasComPele.Clear(); clipes.Clear(); malhas.Clear(); materiais.Clear(); texturas.Clear(); Origem.Clear(); assetsExtras.Clear(); }
         readonly Dictionary<long, Transform> transforms = new Dictionary<long, Transform>();
         readonly List<Terrain> terrenos = new List<Terrain>();
         public readonly StringBuilder Relatorio = new StringBuilder();
@@ -290,6 +290,8 @@ public static partial class S5
                     case 33: malha = MalhaDe(csf, d["m_Mesh"]); break;
                     case 23: temRenderer = true; mats = A(d["m_Materials"]).Select(m => MaterialDe(csf, m)).ToArray(); break;
                     case 114: { var comp = Script(csf, obj, d); if (comp != null) criados[(csf, co.PathId)] = comp; } break;
+                    case 137: { var comp = Pele(csf, obj, d); if (comp != null) criados[(csf, co.PathId)] = comp; } break;
+                    case 111: { var comp = Animacao(csf, obj, d); if (comp != null) criados[(csf, co.PathId)] = comp; } break;
                     default: { var comp = Nativo(classe, csf, obj, d); if (comp != null) criados[(csf, co.PathId)] = comp; } break;
                 }
             }
@@ -307,6 +309,78 @@ public static partial class S5
                 }
                 Soma("malhas renderizadas");
             }
+        }
+
+        // SkinnedMeshRenderer (classe 137): malha com pesos e bind poses; ossos da mesma hierarquia.
+        // Mesmo método do esqueleto provado no S5 (S5.Cena), agora no conversor geral (Fase 1, passo 4a).
+        static readonly Dictionary<(SerializedFile, long), Mesh> malhasComPele = new Dictionary<(SerializedFile, long), Mesh>();
+        Component Pele(SerializedFile sf, GameObject obj, Dict d)
+        {
+            var (msf, mo) = loja.Resolve(sf, d["m_Mesh"]);
+            if (mo == null) { Soma("pele sem malha"); return null; }
+            if (!malhasComPele.TryGetValue((msf, mo.PathId), out Mesh m))
+            {
+                Mesh25 m25 = Mesh25.From(loja.Le(msf, mo));
+                m = ParaUnity(m25);
+                int n = m25.Positions.Length / 3;
+                if (m25.BoneIdx != null && m25.BoneIdx.Length == n * 4)
+                {
+                    var pesos = new BoneWeight[n];
+                    for (int i = 0; i < n; i++)
+                        pesos[i] = new BoneWeight
+                        {
+                            boneIndex0 = m25.BoneIdx[4 * i], boneIndex1 = m25.BoneIdx[4 * i + 1], boneIndex2 = m25.BoneIdx[4 * i + 2], boneIndex3 = m25.BoneIdx[4 * i + 3],
+                            weight0 = m25.BoneW[4 * i], weight1 = m25.BoneW[4 * i + 1], weight2 = m25.BoneW[4 * i + 2], weight3 = m25.BoneW[4 * i + 3],
+                        };
+                    m.boneWeights = pesos;
+                }
+                m.bindposes = m25.BindPose.Select(f => { var mx = new Matrix4x4(); for (int k = 0; k < 16; k++) mx[k / 4, k % 4] = f[k]; return mx; }).ToArray();
+                malhasComPele[(msf, mo.PathId)] = m;
+                Origem[m] = loja.NomeDe(msf);
+            }
+            var smr = obj.AddComponent<SkinnedMeshRenderer>();
+            smr.sharedMesh = m;
+            smr.sharedMaterials = A(d["m_Materials"]).Select(x => MaterialDe(sf, x)).ToArray();
+            smr.bones = A(d["m_Bones"]).Select(b => { var (bsf, bo) = loja.Resolve(sf, b); return bo != null && criados.TryGetValue((bsf, bo.PathId), out var t) ? t as Transform : null; }).ToArray();
+            smr.updateWhenOffscreen = true;
+            smr.enabled = !d.TryGetValue("m_Enabled", out object e) || Convert.ToBoolean(e);
+            Soma("peles com ossos");
+            return smr;
+        }
+
+        // Animation legada (classe 111) com os clipes salvos; curvas pelo ClipCurves do leitor.
+        static readonly Dictionary<(SerializedFile, long), AnimationClip> clipes = new Dictionary<(SerializedFile, long), AnimationClip>();
+        AnimationClip ClipeDe(SerializedFile sf, object pptr)
+        {
+            var (csf, co) = loja.Resolve(sf, pptr);
+            if (co == null) return null;
+            if (clipes.TryGetValue((csf, co.PathId), out AnimationClip c)) return c;
+            Clip25 c25 = Clip25.From(loja.Le(csf, co));
+            c = new AnimationClip { legacy = true, name = c25.Name };
+            foreach (ScalarCurve sc in ClipCurves.Build(c25, true))
+            {
+                var keys = new Keyframe[sc.T.Length];
+                for (int k = 0; k < keys.Length; k++) keys[k] = new Keyframe(sc.T[k], sc.V[k], sc.In != null ? sc.In[k] : 0f, sc.Out != null ? sc.Out[k] : 0f);
+                c.SetCurve(sc.Path, typeof(Transform), sc.Property, new AnimationCurve(keys));
+            }
+            c.EnsureQuaternionContinuity();
+            clipes[(csf, co.PathId)] = c;
+            Origem[c] = loja.NomeDe(csf);
+            Soma("clipes de animação");
+            return c;
+        }
+
+        Component Animacao(SerializedFile sf, GameObject obj, Dict d)
+        {
+            var an = obj.AddComponent<Animation>();
+            AnimationClip padrao = d.TryGetValue("m_Animation", out object pa) ? ClipeDe(sf, pa) : null;
+            if (d.TryGetValue("m_Animations", out object lista))
+                foreach (object x in A(lista)) { var c = ClipeDe(sf, x); if (c != null && an.GetClip(c.name) == null) an.AddClip(c, c.name); }
+            if (padrao != null) { if (an.GetClip(padrao.name) == null) an.AddClip(padrao, padrao.name); an.clip = padrao; }
+            if (d.TryGetValue("m_PlayAutomatically", out object pl)) an.playAutomatically = Convert.ToBoolean(pl);
+            if (d.TryGetValue("m_WrapMode", out object wm)) an.wrapMode = (WrapMode)Convert.ToInt32(wm);
+            an.cullingType = AnimationCullingType.AlwaysAnimate;
+            return an;
         }
 
         // Componentes nativos do motor usados pela cena inicial e pelos prefabs do jogo.

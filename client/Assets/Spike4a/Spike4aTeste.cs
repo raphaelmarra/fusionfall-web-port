@@ -20,8 +20,9 @@ public class Spike4aTeste : MonoBehaviour
     {
         Application.logMessageReceived += (msg, pilha, tipo) => { if (tipo == LogType.Exception || tipo == LogType.Error) excecoes++; };
         float t0 = Time.realtimeSinceStartup;
+        var relogio = System.Diagnostics.Stopwatch.StartNew();
         Thread.Sleep(1000);
-        Log($"c9 Thread.Sleep(1000) levou {Time.realtimeSinceStartup - t0:0.000} s");
+        Log($"c9 Thread.Sleep(1000) levou {Time.realtimeSinceStartup - t0:0.000} s (Stopwatch {relogio.ElapsedMilliseconds} ms)");
     }
 
     IEnumerator Start()
@@ -46,11 +47,12 @@ public class Spike4aTeste : MonoBehaviour
         Log($"c6 som: {(som ? $"{som.length:0.000} s, {som.loadState}" : "nulo")} (original 1,200 s)");
         if (som) gameObject.AddComponent<AudioSource>().PlayOneShot(som);
 
-        var modelo = b.Load(CaminhoModelo, typeof(GameObject)) as GameObject;
+        // como o original (cnDexterShipEventScene.cs:1216): pede Transform e instancia sem ativar nada
+        var modelo = b.Load(CaminhoModelo, typeof(Transform)) as Transform;
+        Log($"c7 Load(\"{CaminhoModelo}\", typeof(Transform)): {(modelo ? "Transform da raiz '" + modelo.name + "'" : "nulo")}");
         if (modelo)
         {
-            GameObject go = Instantiate(modelo);
-            go.SetActive(true);
+            GameObject go = ((Transform)Instantiate((Object)modelo)).gameObject;
             int rs = 0, comTextura = 0;
             Bounds caixa = default; bool primeira = true;
             foreach (Renderer r in go.GetComponentsInChildren<Renderer>(true))
@@ -61,7 +63,12 @@ public class Spike4aTeste : MonoBehaviour
                 Material mt = r.sharedMaterial;
                 Log($"c8 diag: {r.GetType().Name} '{r.name}' ativo {r.gameObject.activeInHierarchy} ligado {r.enabled} limites {r.bounds.center} {r.bounds.size} shader '{(mt ? mt.shader.name : "-")}' suportado {(mt ? mt.shader.isSupported : false)} textura {(mt && mt.mainTexture ? mt.mainTexture.width + "x" + mt.mainTexture.height : "-")}");
             }
-            Log($"c7 modelo: {rs} renderizadores, {comTextura} com material e textura");
+            Log($"c7 modelo: {rs} renderizadores, {comTextura} com material e textura; {go.GetComponentsInChildren<SkinnedMeshRenderer>(true).Length} com ossos");
+            foreach (Animation an in go.GetComponentsInChildren<Animation>(true))
+            {
+                Log($"c8 animação: {an.GetClipCount()} clipes, padrão '{(an.clip ? an.clip.name : "-")}'");
+                if (an.clip) an.Play();
+            }
             Camera cam = Camera.main;
             cam.rect = new Rect(0.5f, 0f, 0.5f, 1f);
             float raio = Mathf.Max(caixa.extents.magnitude, 0.5f);

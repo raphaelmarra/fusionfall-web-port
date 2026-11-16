@@ -92,6 +92,9 @@ public static class Spike4a
         mundo.ResolvePendentes();
         while (go.transform.parent != null && go.transform.parent.name != "Prefabs (originais desativados)") go = go.transform.parent.gameObject;
         go.transform.SetParent(null, false);
+        // Unity 2.5 grava todo GameObject de bundle de recursos como inativo (88.765 de 88.765 medidos)
+        // e o Instantiate ativa a cópia. No Unity 6 o asset é gravado ativo para ter o mesmo resultado.
+        foreach (Transform t in go.GetComponentsInChildren<Transform>(true)) t.gameObject.SetActive(true);
         string pRec = $"{Pasta}/rec_charactercreation.asset";
         AssetDatabase.CreateAsset(ScriptableObject.CreateInstance<ConteinerDeTile>(), pRec);
         int salvos = 0;
