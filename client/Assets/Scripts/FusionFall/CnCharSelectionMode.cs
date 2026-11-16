@@ -777,7 +777,7 @@ public class CnCharSelectionMode : MonoBehaviour
 			string text = "myAvatar" + i;
 			arrMyAvatars[i] = new GameObject(text);
 			arrMyAvatars[i].transform.parent = base.transform;
-			arrMyAvatars[i].AddComponent("cnAvatarStatus");
+			arrMyAvatars[i].AddComponent<cnAvatarStatus>();
 			Transform transform = arrMyAvatars[i].transform;
 			Vector3 position = new Vector3(0f, i * 5, 0f);
 			transform.position = position;
@@ -869,27 +869,27 @@ public class CnCharSelectionMode : MonoBehaviour
 				cnAvatarStatus2.SetLook(sCharacterInfo2.sStyle);
 				if (cnAvatarStatus2.iAniStyle == 0)
 				{
-					((Component)cnAvatarStatus2.Model).animation.Play("stand1");
+					((Component)cnAvatarStatus2.Model).GetComponent<Animation>().Play("stand1");
 				}
 				else if (cnAvatarStatus2.iAniStyle == 1)
 				{
-					((Component)cnAvatarStatus2.Model).animation.Play("stand1");
+					((Component)cnAvatarStatus2.Model).GetComponent<Animation>().Play("stand1");
 				}
 				else if (cnAvatarStatus2.iAniStyle == 2)
 				{
-					((Component)cnAvatarStatus2.Model).animation.Play("pistolstand1");
+					((Component)cnAvatarStatus2.Model).GetComponent<Animation>().Play("pistolstand1");
 				}
 				else if (cnAvatarStatus2.iAniStyle == 3)
 				{
-					((Component)cnAvatarStatus2.Model).animation.Play("riflestand1");
+					((Component)cnAvatarStatus2.Model).GetComponent<Animation>().Play("riflestand1");
 				}
 				else if (cnAvatarStatus2.iAniStyle == 4)
 				{
-					((Component)cnAvatarStatus2.Model).animation.Play("rocketstand1");
+					((Component)cnAvatarStatus2.Model).GetComponent<Animation>().Play("rocketstand1");
 				}
 				else
 				{
-					((Component)cnAvatarStatus2.Model).animation.Play("stand1");
+					((Component)cnAvatarStatus2.Model).GetComponent<Animation>().Play("stand1");
 				}
 				cnSimpleCharRenderCamera cnSimpleCharRenderCamera2 = guiSelection.camMyAvatars[l].GetComponent(typeof(cnSimpleCharRenderCamera)) as cnSimpleCharRenderCamera;
 				Transform avatar = AvatarUtil.FindObjectByName(arrMyAvatars[l].transform, "Bip01 Head");

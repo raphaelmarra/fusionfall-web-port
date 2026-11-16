@@ -194,7 +194,6 @@ public class Panel_Cashmall : MonoBehaviour
 		reference9 = new Vector2(262f, 50f);
 		vecItemPrice = vecItemPrice;
 		mNpcName = "";
-		base._002Ector();
 	}
 
 	private void Start()

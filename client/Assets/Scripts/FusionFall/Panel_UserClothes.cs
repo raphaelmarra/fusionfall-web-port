@@ -462,7 +462,6 @@ public class Panel_UserClothes : MonoBehaviour
 		ClassName = new string[4] { "", "", "", "" };
 		cmNanoMachine = new Camera();
 		cmNanoTuningAnimation = new Camera();
-		base._002Ector();
 	}
 
 	private void Start()

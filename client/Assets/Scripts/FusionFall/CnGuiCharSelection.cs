@@ -121,7 +121,6 @@ public class CnGuiCharSelection : MonoBehaviour
 		camMyAvatars = new Camera[4];
 		bMusic = true;
 		fSpeed = 100f;
-		base._002Ector();
 	}
 
 	private void Awake()

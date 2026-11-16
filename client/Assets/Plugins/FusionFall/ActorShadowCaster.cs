@@ -339,7 +339,7 @@ public class ActorShadowCaster : MonoBehaviour
 				}
 				mf.sharedMesh = mesh;
 				terrainData.GetSubMesh(num5, num6, num7 - num5 + 1, num8 - num6 + 1, mesh);
-				Texture2D lightmap = terrainData.lightmap;
+				Texture2D lightmap = Compat25.GetTerrainLightmap(terrainData);
 				if ((bool)lightmap)
 				{
 					float u = num3 / terrainData.size.x;
@@ -443,7 +443,7 @@ public class ActorShadowCaster : MonoBehaviour
 				{
 					num8 = terrainData.heightmapResolution - 1;
 				}
-				Texture2D lightmap = terrainData.lightmap;
+				Texture2D lightmap = Compat25.GetTerrainLightmap(terrainData);
 				if ((bool)lightmap)
 				{
 					float u = num3 / terrainData.size.x;

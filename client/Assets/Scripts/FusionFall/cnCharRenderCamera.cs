@@ -21,7 +21,6 @@ public class cnCharRenderCamera : MonoBehaviour
 		vAngle = vAngle;
 		Distance = 0.5f;
 		fHeight = 0.2f;
-		base._002Ector();
 	}
 
 	public void SetAvatar(Transform tr)
@@ -37,7 +36,7 @@ public class cnCharRenderCamera : MonoBehaviour
 
 	private void OnEnable()
 	{
-		((Component)this).camera.enabled = false;
+		((Component)this).GetComponent<Camera>().enabled = false;
 	}
 
 	private void Awake()

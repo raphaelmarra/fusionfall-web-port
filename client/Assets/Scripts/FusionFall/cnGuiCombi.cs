@@ -97,7 +97,6 @@ public class cnGuiCombi : MonoBehaviour
 		strStatTrade = "Non-tradable";
 		strChance = "";
 		clrChance = Color.white;
-		base._002Ector();
 	}
 
 	private void Awake()

@@ -311,7 +311,6 @@ public class Panel_EmailList : MonoBehaviour
 		vSubScrollPos2 = Vector2.zero;
 		buddyList = new List<sBuddyBaseInfo>();
 		GuideNpcNum = new int[5] { 707, 728, 731, 732, 1171 };
-		base._002Ector();
 	}
 
 	private void Start()

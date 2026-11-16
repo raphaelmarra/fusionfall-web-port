@@ -80,7 +80,6 @@ public class CnGuiSkillBuffIcon : MonoBehaviour
 		ref Rect renderRect = ref RenderRect;
 		renderRect = new Rect(0f, 0f, 26f, 26f);
 		RenderRect = RenderRect;
-		base._002Ector();
 	}
 
 	private void Start()

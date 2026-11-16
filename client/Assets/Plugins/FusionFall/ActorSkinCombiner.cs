@@ -68,7 +68,6 @@ public class ActorSkinCombiner : MonoBehaviour
 		Mains = new Texture[6];
 		Subs = new Texture[6];
 		Objcontain = new GameObject[6];
-		base._002Ector();
 	}
 
 	private void SetChildLayer(Transform tr, int layer)

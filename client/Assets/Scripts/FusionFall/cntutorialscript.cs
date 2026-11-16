@@ -566,12 +566,12 @@ public class cntutorialscript : MonoBehaviour
 					_ = 461;
 					_003C125_003Ascope475_003E = new _003C_003Ec__CompilerGenerated594();
 					_003C125_003Ascope475_003E._003C475_003Aambient_003E = new GameObject();
-					_003C125_003A_003C_003ETHIS_003E.AmbientAudio = _003C125_003Ascope475_003E._003C475_003Aambient_003E.AddComponent("AudioSource") as AudioSource;
+					_003C125_003A_003C_003ETHIS_003E.AmbientAudio = _003C125_003Ascope475_003E._003C475_003Aambient_003E.AddComponent<AudioSource>() as AudioSource;
 					_003C125_003A_003C_003ETHIS_003E.AmbientAudio.loop = true;
 					_ = 462;
 					_003C125_003Ascope476_003E = new _003C_003Ec__CompilerGenerated595();
 					_003C125_003Ascope476_003E._003C476_003Amusic_003E = new GameObject();
-					_003C125_003A_003C_003ETHIS_003E.MusicAudio = _003C125_003Ascope476_003E._003C476_003Amusic_003E.AddComponent("AudioSource") as AudioSource;
+					_003C125_003A_003C_003ETHIS_003E.MusicAudio = _003C125_003Ascope476_003E._003C476_003Amusic_003E.AddComponent<AudioSource>() as AudioSource;
 					_003C125_003A_003C_003ETHIS_003E.MusicAudio.loop = true;
 					_003C125_003A_003C_003ETHIS_003E.ClearFlag();
 					_003C125_003A_003C_003ETHIS_003E.ClearVar();
@@ -6100,7 +6100,6 @@ public class cntutorialscript : MonoBehaviour
 		PanTexture = new Texture[8];
 		arrayFunc = new ScriptFunc[6];
 		fDelta = 1f;
-		base._002Ector();
 	}
 
 	public static bool IsLock(eLock elock)
@@ -6210,15 +6209,15 @@ public class cntutorialscript : MonoBehaviour
 		arrayFunc[5] = Chapter_07;
 		scriptmain = arrayFunc[0];
 		pSoundObject = new GameObject();
-		pSoundObject.AddComponent("AudioSource");
+		pSoundObject.AddComponent<AudioSource>();
 		pSoundObject.transform.parent = Camera.main.transform;
 	}
 
 	private void Update()
 	{
-		if ((bool)pSoundObject && (bool)pSoundObject.audio && (bool)pSoundObject.audio.clip && !pSoundObject.audio.isPlaying)
+		if ((bool)pSoundObject && (bool)pSoundObject.GetComponent<AudioSource>() && (bool)pSoundObject.GetComponent<AudioSource>().clip && !pSoundObject.GetComponent<AudioSource>().isPlaying)
 		{
-			pSoundObject.audio.clip = null;
+			pSoundObject.GetComponent<AudioSource>().clip = null;
 			SoundUtil.DecSndCount(pSoundObject);
 		}
 		enabled = bTutorial;
@@ -6993,10 +6992,10 @@ public class cntutorialscript : MonoBehaviour
 
 	private void VoiceOff()
 	{
-		if (pSoundObject.audio.isPlaying)
+		if (pSoundObject.GetComponent<AudioSource>().isPlaying)
 		{
-			pSoundObject.audio.Stop();
-			pSoundObject.audio.clip = null;
+			pSoundObject.GetComponent<AudioSource>().Stop();
+			pSoundObject.GetComponent<AudioSource>().clip = null;
 			SoundUtil.DecSndCount(pSoundObject);
 		}
 		VOSubTitle = "";

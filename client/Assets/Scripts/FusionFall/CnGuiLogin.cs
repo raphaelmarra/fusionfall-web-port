@@ -68,7 +68,7 @@ public class CnGuiLogin : MonoBehaviour
 	private void Start()
 	{
 		cnOption.Load();
-		if (Application.platform == RuntimePlatform.WindowsWebPlayer || Application.platform == RuntimePlatform.OSXWebPlayer)
+		if (Application.platform == RuntimePlatform.WebGLPlayer)
 		{
 			iServerSelected = 0;
 		}

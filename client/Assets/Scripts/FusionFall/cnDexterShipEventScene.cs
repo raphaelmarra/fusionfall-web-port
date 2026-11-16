@@ -809,7 +809,6 @@ public class cnDexterShipEventScene : MonoBehaviour
 		bTalkFalg = new bool[100];
 		kCTargetRotation = Quaternion.identity;
 		fCameraDist = 3f;
-		base._002Ector();
 	}
 
 	private void Start()
@@ -1129,7 +1128,7 @@ public class cnDexterShipEventScene : MonoBehaviour
 		if (Dexter == null)
 		{
 			Dexter = new GameObject("Event Dexter");
-			Dexter.AddComponent("NpcAnimation");
+			Dexter.AddComponent<NpcAnimation>();
 			Transform transform = (Transform)AssetLoader.Load("Mob/npc_dexter.kfm", typeof(Transform));
 			Dexter.transform.position = vNpcPosition;
 			if ((bool)transform)
@@ -1169,7 +1168,7 @@ public class cnDexterShipEventScene : MonoBehaviour
 		if (DeeDee == null)
 		{
 			DeeDee = new GameObject("Event DeeDee");
-			DeeDee.AddComponent("NpcAnimation");
+			DeeDee.AddComponent<NpcAnimation>();
 			Transform transform3 = (Transform)AssetLoader.Load("Mob/npc_deedee.kfm", typeof(Transform));
 			Transform transform4 = DeeDee.transform;
 			Vector3 vector = vNpcPosition;
@@ -1213,7 +1212,7 @@ public class cnDexterShipEventScene : MonoBehaviour
 		if (Computress == null)
 		{
 			Computress = new GameObject("Event Computress");
-			Computress.AddComponent("NpcAnimation");
+			Computress.AddComponent<NpcAnimation>();
 			Transform transform6 = (Transform)AssetLoader.Load("Mob/npc_computress.kfm", typeof(Transform));
 			if ((bool)transform6)
 			{
@@ -1255,7 +1254,7 @@ public class cnDexterShipEventScene : MonoBehaviour
 			Computress.SendMessage("SetEventAni", "stand1");
 		}
 		GameObject gameObject = (GameObject)UnityEngine.Object.Instantiate((UnityEngine.Object)OtherUserCameraPrefab);
-		PlayerCamera = gameObject.camera;
+		PlayerCamera = gameObject.GetComponent<Camera>();
 		switch (CurScene)
 		{
 		case eEventScene.NameCreate:
@@ -1308,9 +1307,9 @@ public class cnDexterShipEventScene : MonoBehaviour
 		for (int i = 0; i < num; i++)
 		{
 			GameObject gameObject = array2[i];
-			if ((bool)gameObject.audio && gameObject.audio.isPlaying)
+			if ((bool)gameObject.GetComponent<AudioSource>() && gameObject.GetComponent<AudioSource>().isPlaying)
 			{
-				gameObject.audio.Stop();
+				gameObject.GetComponent<AudioSource>().Stop();
 			}
 		}
 		switch (CurScene)

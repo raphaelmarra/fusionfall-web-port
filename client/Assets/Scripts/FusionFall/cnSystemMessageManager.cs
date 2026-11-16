@@ -85,7 +85,6 @@ public class cnSystemMessageManager : MonoBehaviour
 		ExitCCRect = ExitCCRect;
 		arrayCallFunc = new ManagerFunc[2];
 		pIcon = new Texture[8];
-		base._002Ector();
 	}
 
 	public static void SetFocusOUt(bool focus)

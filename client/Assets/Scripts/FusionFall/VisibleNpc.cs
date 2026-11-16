@@ -11,11 +11,11 @@ public class VisibleNpc : MonoBehaviour
 
 	private void RecursiveVisible(Transform tr, bool flag)
 	{
-		if (((Component)tr).renderer != null)
+		if (((Component)tr).GetComponent<Renderer>() != null)
 		{
-			((Component)tr).renderer.enabled = flag;
+			((Component)tr).GetComponent<Renderer>().enabled = flag;
 		}
-		for (int i = 0; i < tr.GetChildCount(); i++)
+		for (int i = 0; i < tr.childCount; i++)
 		{
 			RecursiveVisible(tr.GetChild(i), flag);
 		}

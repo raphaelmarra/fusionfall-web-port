@@ -276,7 +276,6 @@ public class cnOptionMode : MonoBehaviour
 		config = -1;
 		selection = ConfigurableInput.Key.None;
 		scrollPos = Vector2.zero;
-		base._002Ector();
 	}
 
 	private void Start()

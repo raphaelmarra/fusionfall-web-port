@@ -390,7 +390,6 @@ public class cnMissionJournal : MonoBehaviour
 		ref Rect infoRect = ref InfoRect;
 		infoRect = new Rect(10f, 200f, 290f, 197f);
 		InfoRect = InfoRect;
-		base._002Ector();
 	}
 
 	private void Awake()

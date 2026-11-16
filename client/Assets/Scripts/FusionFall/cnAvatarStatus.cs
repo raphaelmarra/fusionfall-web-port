@@ -105,15 +105,15 @@ public class cnAvatarStatus : MonoBehaviour
 					_003C152_003Ascope620_003E._003C620_003Ago_003E = new GameObject("SFXSound " + _003C152_003Aname_003E);
 					_003C152_003Ascope620_003E._003C620_003Ago_003E.AddComponent(typeof(AudioSource));
 					_003C152_003Ascope620_003E._003C620_003Ago_003E.tag = "SFXSound";
-					_003C152_003Ascope620_003E._003C620_003Ago_003E.audio.playOnAwake = false;
-					_003C152_003Ascope620_003E._003C620_003Ago_003E.audio.loop = false;
+					_003C152_003Ascope620_003E._003C620_003Ago_003E.GetComponent<AudioSource>().playOnAwake = false;
+					_003C152_003Ascope620_003E._003C620_003Ago_003E.GetComponent<AudioSource>().loop = false;
 					_003C152_003Ascope620_003E._003C620_003Ago_003E.AddComponent(typeof(SoundShotManager));
 					_003C152_003Ascope620_003E._003C620_003Ago_003E.transform.position = _003C152_003A_003C_003ETHIS_003E.transform.position;
-					_003C152_003Ascope620_003E._003C620_003Ago_003E.audio.volume = cnOption.soundOption.GetSFXVolume();
-					_003C152_003Ascope620_003E._003C620_003Ago_003E.audio.rolloffFactor = 0.1f;
+					_003C152_003Ascope620_003E._003C620_003Ago_003E.GetComponent<AudioSource>().volume = cnOption.soundOption.GetSFXVolume();
+					Compat25.SetRolloffFactor(_003C152_003Ascope620_003E._003C620_003Ago_003E.GetComponent<AudioSource>(), 0.1f);
 					_003C152_003Ascope620_003E._003C620_003Ago_003E.transform.parent = _003C152_003A_003C_003ETHIS_003E.transform;
-					_003C152_003Ascope620_003E._003C620_003Ago_003E.audio.clip = (AudioClip)_003C152_003Arh_003E.result;
-					_003C152_003Ascope620_003E._003C620_003Ago_003E.audio.Play();
+					_003C152_003Ascope620_003E._003C620_003Ago_003E.GetComponent<AudioSource>().clip = (AudioClip)_003C152_003Arh_003E.result;
+					_003C152_003Ascope620_003E._003C620_003Ago_003E.GetComponent<AudioSource>().Play();
 					_ = 617;
 					_003C152_003Ascope621_003E = new _003C_003Ec__CompilerGenerated740();
 					_003C152_003Ascope621_003E._003C621_003Asm_003E = _003C152_003Ascope620_003E._003C620_003Ago_003E.GetComponent(typeof(SoundShotManager)) as SoundShotManager;
@@ -1018,7 +1018,6 @@ public class cnAvatarStatus : MonoBehaviour
 		subname = new string[6];
 		EquipItemSlotQList = new ArrayList();
 		EquipItemQList = new ArrayList();
-		base._002Ector();
 	}
 
 	public void SetModel(Transform tr)
@@ -1240,9 +1239,9 @@ public class cnAvatarStatus : MonoBehaviour
 			{
 				gameObject = AssetLoader.Load("Actor/w.kfm", typeof(GameObject)) as GameObject;
 			}
-			if ((bool)gameObject.animation)
+			if ((bool)gameObject.GetComponent<Animation>())
 			{
-				gameObject.animation.playAutomatically = false;
+				gameObject.GetComponent<Animation>().playAutomatically = false;
 			}
 			gameObject2 = (GameObject)UnityEngine.Object.Instantiate((UnityEngine.Object)gameObject, transform.position, transform.rotation);
 			gameObject2.layer = base.gameObject.layer;
@@ -1296,7 +1295,7 @@ public class cnAvatarStatus : MonoBehaviour
 		LoadZiplineObject();
 		if (GetComponent(typeof(cnAvatarAnimation)) == null)
 		{
-			foreach (AnimationState item in ((Component)Model).animation)
+			foreach (AnimationState item in ((Component)Model).GetComponent<Animation>())
 			{
 				if (item.name.IndexOf("stand") >= 0)
 				{

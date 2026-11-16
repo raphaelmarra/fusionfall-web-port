@@ -64,7 +64,6 @@ internal class cnUpsell : MonoBehaviour
 		ref Rect reference6 = ref rectadvertis;
 		reference6 = new Rect(300f, 100f, 92f, 18f);
 		rectadvertis = rectadvertis;
-		base._002Ector();
 	}
 
 	private void Awake()

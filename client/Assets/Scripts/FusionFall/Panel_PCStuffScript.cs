@@ -139,7 +139,6 @@ public class Panel_PCStuffScript : MonoBehaviour
 		vecScrollPos = default;
 		vecScrollPos = vecScrollPos;
 		fHeight = 500f;
-		base._002Ector();
 	}
 
 	private void Update()

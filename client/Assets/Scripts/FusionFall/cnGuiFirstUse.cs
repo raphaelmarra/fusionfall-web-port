@@ -124,13 +124,13 @@ public class cnGuiFirstUse : MonoBehaviour
 					_003C33_003A_003C_003ETHIS_003E.SoundObject = null;
 					_003C33_003A_003C_003ETHIS_003E.SoundObject = new GameObject("FirstUseSoundObject");
 					_003C33_003A_003C_003ETHIS_003E.SoundObject.AddComponent(typeof(AudioSource));
-					_003C33_003A_003C_003ETHIS_003E.SoundObject.audio.playOnAwake = false;
-					_003C33_003A_003C_003ETHIS_003E.SoundObject.audio.loop = false;
+					_003C33_003A_003C_003ETHIS_003E.SoundObject.GetComponent<AudioSource>().playOnAwake = false;
+					_003C33_003A_003C_003ETHIS_003E.SoundObject.GetComponent<AudioSource>().loop = false;
 					_003C33_003A_003C_003ETHIS_003E.SoundObject.AddComponent(typeof(SoundShotManager));
-					_003C33_003A_003C_003ETHIS_003E.SoundObject.audio.volume = cnOption.soundOption.GetMasterVolume();
-					_003C33_003A_003C_003ETHIS_003E.SoundObject.audio.rolloffFactor = 0f;
-					_003C33_003A_003C_003ETHIS_003E.SoundObject.audio.clip = (AudioClip)_003C33_003Ascope249_003E._003C249_003Arh_003E.result;
-					_003C33_003A_003C_003ETHIS_003E.SoundObject.audio.Play();
+					_003C33_003A_003C_003ETHIS_003E.SoundObject.GetComponent<AudioSource>().volume = cnOption.soundOption.GetMasterVolume();
+					Compat25.SetRolloffFactor(_003C33_003A_003C_003ETHIS_003E.SoundObject.GetComponent<AudioSource>(), 0f);
+					_003C33_003A_003C_003ETHIS_003E.SoundObject.GetComponent<AudioSource>().clip = (AudioClip)_003C33_003Ascope249_003E._003C249_003Arh_003E.result;
+					_003C33_003A_003C_003ETHIS_003E.SoundObject.GetComponent<AudioSource>().Play();
 					_ = 125;
 					_003C33_003Ascope250_003E = new _003C_003Ec__CompilerGenerated286();
 					_003C33_003Ascope250_003E._003C250_003Asm_003E = _003C33_003A_003C_003ETHIS_003E.SoundObject.GetComponent(typeof(SoundShotManager)) as SoundShotManager;
@@ -208,7 +208,6 @@ public class cnGuiFirstUse : MonoBehaviour
 		rectBubble = rectBubble;
 		sCurInfo = default;
 		sCurInfo = sCurInfo;
-		base._002Ector();
 	}
 
 	public void ClearFirstUse()

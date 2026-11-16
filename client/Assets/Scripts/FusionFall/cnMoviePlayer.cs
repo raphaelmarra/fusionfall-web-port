@@ -77,7 +77,7 @@ public class cnMoviePlayer : MonoBehaviour
 						_003C9_003Ascope194_003E = new _003C_003Ec__CompilerGenerated193();
 						_003C9_003Ascope194_003E._003C194_003Aurl_003E = AssetLoader.GetFullUrl("movie/" + _003C9_003A_003C_003ETHIS_003E.m_FileName);
 						_003C9_003A_003C_003ETHIS_003E.m_Download = new WWW(_003C9_003Ascope194_003E._003C194_003Aurl_003E);
-						_003C9_003A_003C_003ETHIS_003E.m_Movie = _003C9_003A_003C_003ETHIS_003E.m_Download.movie;
+						_003C9_003A_003C_003ETHIS_003E.m_Movie = _003C9_003A_003C_003ETHIS_003E.m_Download.GetMovieTexture();
 						goto case 1;
 					}
 					_003C9_003A_003C_003ETHIS_003E.m_Movie = AssetLoader.Load("movie/" + _003C9_003A_003C_003ETHIS_003E.m_FileName, typeof(Texture)) as Texture;
@@ -106,10 +106,10 @@ public class cnMoviePlayer : MonoBehaviour
 					_003C9_003Ascope195_003E._003C195_003AnRect_003E.yMin = -((Component)_003C9_003A_003C_003ETHIS_003E).guiTexture.texture.height;
 					_003C9_003Ascope195_003E._003C195_003AnRect_003E.yMax = ((Component)_003C9_003A_003C_003ETHIS_003E).guiTexture.texture.height;
 					((Component)_003C9_003A_003C_003ETHIS_003E).guiTexture.pixelInset = _003C9_003Ascope195_003E._003C195_003AnRect_003E;
-					((Component)_003C9_003A_003C_003ETHIS_003E).audio.clip = _003C9_003A_003C_003ETHIS_003E.m_Movie.audioClip;
+					((Component)_003C9_003A_003C_003ETHIS_003E).GetComponent<AudioSource>().clip = _003C9_003A_003C_003ETHIS_003E.m_Movie.audioClip;
 					_003C9_003A_003C_003ETHIS_003E.hasStartedPlayback = true;
 					_003C9_003A_003C_003ETHIS_003E.m_Movie.Play();
-					((Component)_003C9_003A_003C_003ETHIS_003E).audio.Play();
+					((Component)_003C9_003A_003C_003ETHIS_003E).GetComponent<AudioSource>().Play();
 					_0024PC = -1;
 					break;
 				}
@@ -205,9 +205,9 @@ public class cnMoviePlayer : MonoBehaviour
 		{
 			m_Movie.Play();
 		}
-		if ((bool)((Component)this).audio)
+		if ((bool)((Component)this).GetComponent<AudioSource>())
 		{
-			((Component)this).audio.Play();
+			((Component)this).GetComponent<AudioSource>().Play();
 		}
 	}
 }

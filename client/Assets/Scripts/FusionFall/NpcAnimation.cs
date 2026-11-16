@@ -62,8 +62,8 @@ public class NpcAnimation : MonoBehaviour
 	{
 		if ((bool)Model)
 		{
-			mainAniState = ((Component)Model).animation[aniName];
-			((Component)Model).animation.CrossFade(aniName);
+			mainAniState = ((Component)Model).GetComponent<Animation>()[aniName];
+			((Component)Model).GetComponent<Animation>().CrossFade(aniName);
 		}
 		bReady = false;
 	}
@@ -72,8 +72,8 @@ public class NpcAnimation : MonoBehaviour
 	{
 		if ((bool)Model)
 		{
-			mainAniState = ((Component)Model).animation[aniName];
-			((Component)Model).animation.CrossFade(aniName, fadeTime);
+			mainAniState = ((Component)Model).GetComponent<Animation>()[aniName];
+			((Component)Model).GetComponent<Animation>().CrossFade(aniName, fadeTime);
 		}
 		bReady = false;
 	}
@@ -82,7 +82,7 @@ public class NpcAnimation : MonoBehaviour
 	{
 		if ((bool)Model)
 		{
-			((Component)Model).animation.CrossFadeQueued(AniName, fadeLength, mode);
+			((Component)Model).GetComponent<Animation>().CrossFadeQueued(AniName, fadeLength, mode);
 		}
 	}
 
@@ -90,7 +90,7 @@ public class NpcAnimation : MonoBehaviour
 	{
 		if ((bool)Model)
 		{
-			((Component)Model).animation.Play(aniName);
+			((Component)Model).GetComponent<Animation>().Play(aniName);
 		}
 	}
 
@@ -98,7 +98,7 @@ public class NpcAnimation : MonoBehaviour
 	{
 		if ((bool)Model)
 		{
-			((Component)Model).animation[CurLowAniName].speed = 0f;
+			((Component)Model).GetComponent<Animation>()[CurLowAniName].speed = 0f;
 		}
 	}
 
@@ -108,7 +108,7 @@ public class NpcAnimation : MonoBehaviour
 		{
 			return;
 		}
-		foreach (AnimationState item in ((Component)Model).animation)
+		foreach (AnimationState item in ((Component)Model).GetComponent<Animation>())
 		{
 			if (item.name.IndexOf("upper", 0) >= 0)
 			{
@@ -197,7 +197,7 @@ public class NpcAnimation : MonoBehaviour
 		movecontrol = GetComponent(typeof(NpcMoveController)) as NpcMoveController;
 		if ((bool)movecontrol)
 		{
-			foreach (AnimationState item in ((Component)Model).animation)
+			foreach (AnimationState item in ((Component)Model).GetComponent<Animation>())
 			{
 				if (item.name == "walk")
 				{
@@ -211,15 +211,15 @@ public class NpcAnimation : MonoBehaviour
 		}
 		if (iCurrentLowMode == 18)
 		{
-			((Component)Model).animation[CurLowAniName].blendMode = AnimationBlendMode.Blend;
-			((Component)Model).animation[CurLowAniName].layer = 1;
+			((Component)Model).GetComponent<Animation>()[CurLowAniName].blendMode = AnimationBlendMode.Blend;
+			((Component)Model).GetComponent<Animation>()[CurLowAniName].layer = 1;
 			if (name.IndexOf("death", 0) >= 0)
 			{
-				((Component)Model).animation[CurLowAniName].wrapMode = WrapMode.Once;
+				((Component)Model).GetComponent<Animation>()[CurLowAniName].wrapMode = WrapMode.Once;
 			}
 			else
 			{
-				((Component)Model).animation[CurLowAniName].wrapMode = WrapMode.Loop;
+				((Component)Model).GetComponent<Animation>()[CurLowAniName].wrapMode = WrapMode.Loop;
 			}
 			PlayAnimation(CurLowAniName);
 		}
@@ -239,15 +239,15 @@ public class NpcAnimation : MonoBehaviour
 		CurLowAniName = name;
 		if ((bool)Model)
 		{
-			((Component)Model).animation[name].blendMode = AnimationBlendMode.Blend;
-			((Component)Model).animation[name].layer = 1;
+			((Component)Model).GetComponent<Animation>()[name].blendMode = AnimationBlendMode.Blend;
+			((Component)Model).GetComponent<Animation>()[name].layer = 1;
 			if (name.IndexOf("death", 0) >= 0)
 			{
-				((Component)Model).animation[name].wrapMode = WrapMode.Once;
+				((Component)Model).GetComponent<Animation>()[name].wrapMode = WrapMode.Once;
 			}
 			else
 			{
-				((Component)Model).animation[name].wrapMode = WrapMode.Loop;
+				((Component)Model).GetComponent<Animation>()[name].wrapMode = WrapMode.Loop;
 			}
 		}
 		PlayCrossFade(CurLowAniName);
@@ -263,15 +263,15 @@ public class NpcAnimation : MonoBehaviour
 		CurLowAniName = name;
 		if ((bool)Model)
 		{
-			((Component)Model).animation[name].blendMode = AnimationBlendMode.Blend;
-			((Component)Model).animation[name].layer = 1;
+			((Component)Model).GetComponent<Animation>()[name].blendMode = AnimationBlendMode.Blend;
+			((Component)Model).GetComponent<Animation>()[name].layer = 1;
 			if (name.IndexOf("death", 0) >= 0)
 			{
-				((Component)Model).animation[name].wrapMode = WrapMode.Once;
+				((Component)Model).GetComponent<Animation>()[name].wrapMode = WrapMode.Once;
 			}
 			else
 			{
-				((Component)Model).animation[name].wrapMode = WrapMode.Once;
+				((Component)Model).GetComponent<Animation>()[name].wrapMode = WrapMode.Once;
 			}
 		}
 		PlayCrossFade(CurLowAniName);
@@ -307,7 +307,7 @@ public class NpcAnimation : MonoBehaviour
 	{
 		if (iCurrentLowMode != 8 && !(Model == null))
 		{
-			if (((Component)Model).animation["readyspell"] != null)
+			if (((Component)Model).GetComponent<Animation>()["readyspell"] != null)
 			{
 				CurLowAniName = "readyspell";
 				PlayCrossFade(CurLowAniName, fadeTime);
@@ -386,7 +386,7 @@ public class NpcAnimation : MonoBehaviour
 	{
 		if (iCurrentLowMode != 8 && !(Model == null))
 		{
-			if (((Component)Model).animation["megatak_readyspell"] != null)
+			if (((Component)Model).GetComponent<Animation>()["megatak_readyspell"] != null)
 			{
 				CurLowAniName = "megatak_readyspell";
 				PlayCrossFade(CurLowAniName, fadeTime);
@@ -406,7 +406,7 @@ public class NpcAnimation : MonoBehaviour
 	{
 		if (iCurrentLowMode != 8 && !(Model == null))
 		{
-			if (((Component)Model).animation["corruptak_readyspell"] != null)
+			if (((Component)Model).GetComponent<Animation>()["corruptak_readyspell"] != null)
 			{
 				CurLowAniName = "corruptak_readyspell";
 				PlayCrossFade(CurLowAniName, fadeTime);
@@ -449,7 +449,7 @@ public class NpcAnimation : MonoBehaviour
 		bOldWalk = bWalk;
 		if (!(Model == null))
 		{
-			if (((Component)Model).animation[CurLowAniName] != null)
+			if (((Component)Model).GetComponent<Animation>()[CurLowAniName] != null)
 			{
 				PlayCrossFade(CurLowAniName);
 			}
@@ -508,11 +508,11 @@ public class NpcAnimation : MonoBehaviour
 			}
 		}
 		CurLowAniName = name;
-		if (((Component)Model).animation[CurLowAniName] == null)
+		if (((Component)Model).GetComponent<Animation>()[CurLowAniName] == null)
 		{
 			CurLowAniName = "stand1";
 		}
-		if (((Component)Model).animation != null && (bool)((Component)Model).animation[CurLowAniName])
+		if (((Component)Model).GetComponent<Animation>() != null && (bool)((Component)Model).GetComponent<Animation>()[CurLowAniName])
 		{
 			PlayCrossFade(CurLowAniName, 0.3f);
 		}
@@ -558,7 +558,7 @@ public class NpcAnimation : MonoBehaviour
 				}
 			}
 			CurLowAniName = text;
-			if (((Component)Model).animation[CurLowAniName] == null)
+			if (((Component)Model).GetComponent<Animation>()[CurLowAniName] == null)
 			{
 				CurLowAniName = "stand1";
 			}
@@ -572,7 +572,7 @@ public class NpcAnimation : MonoBehaviour
 					AvatarUtil.MakeBullet(transform, vector, 154, 2, 1);
 				}
 			}
-			if (((Component)Model).animation != null && (bool)((Component)Model).animation[CurLowAniName])
+			if (((Component)Model).GetComponent<Animation>() != null && (bool)((Component)Model).GetComponent<Animation>()[CurLowAniName])
 			{
 				PlayCrossFade(CurLowAniName, 0.3f);
 			}
@@ -585,7 +585,7 @@ public class NpcAnimation : MonoBehaviour
 		if ((bool)Model && iCurrentLowMode != 8)
 		{
 			iCurrentHighMode = 9;
-			if (((Component)Model).animation["wound"] != null)
+			if (((Component)Model).GetComponent<Animation>()["wound"] != null)
 			{
 				CurHighAniName = "wound";
 				PlayAnimation(CurHighAniName);
@@ -601,7 +601,7 @@ public class NpcAnimation : MonoBehaviour
 			CurLowAniName = "death";
 			PlayCrossFade("death");
 			iCurrentHighMode = 9;
-			if (((Component)Model).animation["wound"] != null)
+			if (((Component)Model).GetComponent<Animation>()["wound"] != null)
 			{
 				CurHighAniName = "wound";
 				PlayAnimation(CurHighAniName);
@@ -618,7 +618,7 @@ public class NpcAnimation : MonoBehaviour
 			Logger.Log("AttackMotion");
 			int num2 = iCurrentLowMode;
 			CurHighAniName = "melee" + num;
-			if (((Component)Model).animation[CurHighAniName] == null)
+			if (((Component)Model).GetComponent<Animation>()[CurHighAniName] == null)
 			{
 				num = 1;
 				CurHighAniName = "melee1";

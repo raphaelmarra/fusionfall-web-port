@@ -125,7 +125,6 @@ public class UnequipPopup : BagicPopup
 		ref Color reference6 = ref colorW;
 		reference6 = new Color(1f, 1f, 1f);
 		colorW = colorW;
-		base._002Ector();
 	}
 
 	private void ValueColor()

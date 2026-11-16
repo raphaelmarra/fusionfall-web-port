@@ -383,7 +383,6 @@ public class cnNanoWheel : MonoBehaviour
 		RenderRect2 = RenderRect2;
 		nnRect = default;
 		nnRect = nnRect;
-		base._002Ector();
 	}
 
 	private void SetAvatar(Transform tr)

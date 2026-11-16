@@ -918,7 +918,7 @@ public class ConfigurableInput : MonoBehaviour
 	private void Start()
 	{
 		Logger.Log("configurableInput");
-		if (Application.platform == RuntimePlatform.WindowsWebPlayer)
+		if (Application.platform == RuntimePlatform.WebGLPlayer)
 		{
 			bWinPc = true;
 		}

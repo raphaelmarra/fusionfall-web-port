@@ -282,7 +282,6 @@ internal class cnTrans : MonoBehaviour
 		vStartLocation = vStartLocation;
 		scrollPos = default;
 		scrollPos = scrollPos;
-		base._002Ector();
 	}
 
 	private void Awake()

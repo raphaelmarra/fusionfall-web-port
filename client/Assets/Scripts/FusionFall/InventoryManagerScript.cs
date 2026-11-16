@@ -396,7 +396,7 @@ public class InventoryManagerScript : MonoBehaviour
 					}
 					_ = 169;
 					_003C35_003Ascope264_003E = new _003C_003Ec__CompilerGenerated301();
-					_003C35_003Ascope264_003E._003C264_003A_0024s_63_003E = _003C35_003A_003C_003ETHIS_003E.VehicleObj.animation.GetEnumerator();
+					_003C35_003Ascope264_003E._003C264_003A_0024s_63_003E = _003C35_003A_003C_003ETHIS_003E.VehicleObj.GetComponent<Animation>().GetEnumerator();
 					try
 					{
 						while (_003C35_003Ascope264_003E._003C264_003A_0024s_63_003E.MoveNext())
@@ -1250,7 +1250,6 @@ public class InventoryManagerScript : MonoBehaviour
 		DoBuyGen06 = DoBuyGen06;
 		arrayCallFunc = new ManagerFunc[19];
 		mInfo = new PlayerInventoryItem[2];
-		base._002Ector();
 	}
 
 	public void ReceiveEvent(cnEvent myevent)
@@ -1738,38 +1737,38 @@ public class InventoryManagerScript : MonoBehaviour
 		if (cnAvatarAnimation2.iVehicle == 1)
 		{
 			cnAvatarStatus2.actorSkin.LinkObjectActive(ActorSkinCombiner.AttachName.RightPistol, bActive: false);
-			((Component)cnAvatarStatus2.Model).animation.Play("board_stand1");
+			((Component)cnAvatarStatus2.Model).GetComponent<Animation>().Play("board_stand1");
 			StartCoroutine(LoadVehicle(cnAvatarStatus2.Model));
 		}
 		else if (cnAvatarAnimation2.iVehicle == 2)
 		{
 			cnAvatarStatus2.actorSkin.LinkObjectActive(ActorSkinCombiner.AttachName.RightPistol, bActive: false);
-			((Component)cnAvatarStatus2.Model).animation.Play("scooter_stand1");
+			((Component)cnAvatarStatus2.Model).GetComponent<Animation>().Play("scooter_stand1");
 			StartCoroutine(LoadVehicle(cnAvatarStatus2.Model));
 		}
 		else if (cnAvatarStatus2.iAniStyle == 0)
 		{
-			((Component)cnAvatarStatus2.Model).animation.Play("stand1");
+			((Component)cnAvatarStatus2.Model).GetComponent<Animation>().Play("stand1");
 		}
 		else if (cnAvatarStatus2.iAniStyle == 1)
 		{
-			((Component)cnAvatarStatus2.Model).animation.Play("stand1");
+			((Component)cnAvatarStatus2.Model).GetComponent<Animation>().Play("stand1");
 		}
 		else if (cnAvatarStatus2.iAniStyle == 2)
 		{
-			((Component)cnAvatarStatus2.Model).animation.Play("pistolstand1");
+			((Component)cnAvatarStatus2.Model).GetComponent<Animation>().Play("pistolstand1");
 		}
 		else if (cnAvatarStatus2.iAniStyle == 3)
 		{
-			((Component)cnAvatarStatus2.Model).animation.Play("riflestand1");
+			((Component)cnAvatarStatus2.Model).GetComponent<Animation>().Play("riflestand1");
 		}
 		else if (cnAvatarStatus2.iAniStyle == 4)
 		{
-			((Component)cnAvatarStatus2.Model).animation.Play("rocketstand1");
+			((Component)cnAvatarStatus2.Model).GetComponent<Animation>().Play("rocketstand1");
 		}
 		else
 		{
-			((Component)cnAvatarStatus2.Model).animation.Play("stand1");
+			((Component)cnAvatarStatus2.Model).GetComponent<Animation>().Play("stand1");
 		}
 		if (cnAvatarAnimation2.iVehicle == 0)
 		{
@@ -3722,7 +3721,7 @@ public class InventoryManagerScript : MonoBehaviour
 
 	public bool DragButton(Rect position, GUIContent content, GUIStyle style, PlayerInventoryItem mPlayerInvItem, bool mIsDraggable, bool mIsDropTarget, sItemType mDropTargetType)
 	{
-		int controlID = GUIUtility.GetControlID(dragButtonHash, FocusType.Native);
+		int controlID = GUIUtility.GetControlID(dragButtonHash, FocusType.Passive);
 		switch (Event.current.GetTypeForControl(controlID))
 		{
 		case EventType.MouseDown:

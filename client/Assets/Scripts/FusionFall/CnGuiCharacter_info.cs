@@ -91,7 +91,6 @@ public class CnGuiCharacter_info : MonoBehaviour
 		ref Rect freeChatRect = ref FreeChatRect;
 		freeChatRect = new Rect(3f, 10f, 19f, 14f);
 		FreeChatRect = FreeChatRect;
-		base._002Ector();
 	}
 
 	private void SetAvatar(Transform tr)
@@ -216,7 +215,7 @@ public class CnGuiCharacter_info : MonoBehaviour
 		GUI.DrawTexture(position5, barTexture);
 		if (!bBuggyCamera)
 		{
-			AvatarUtil.DrawCamera(user_characterRect, PlayerCamera.camera);
+			AvatarUtil.DrawCamera(user_characterRect, PlayerCamera.GetComponent<Camera>());
 		}
 		Rect position6 = new Rect(1f, 49f, 69f, 23f);
 		GUI.DrawTexture(position6, DiskFrontTexture);

@@ -207,7 +207,6 @@ public class Panel_Vendor : MonoBehaviour
 		ownposition = ownposition;
 		mNpcName = "";
 		mNpcService = "";
-		base._002Ector();
 	}
 
 	private void Start()

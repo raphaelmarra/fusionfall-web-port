@@ -67,7 +67,6 @@ public class CacuPopup : BagicPopup
 		reference5 = new Rect(166f, 58f, 32f, 32f);
 		rectTarosIcon = rectTarosIcon;
 		butstyle = new GUIStyle[12];
-		base._002Ector();
 	}
 
 	private void InitStack(object[] arrO)

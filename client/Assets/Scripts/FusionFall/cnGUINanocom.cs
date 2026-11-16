@@ -451,7 +451,6 @@ public class cnGUINanocom : MonoBehaviour
 		npcRect = npcRect;
 		bkRect = default;
 		bkRect = bkRect;
-		base._002Ector();
 	}
 
 	public static cnNanoMessage SendMessageBox(string Title, Texture tex, GameObject pMode, int iNpc, int iStrNum, int iButtonType, object obj, string funcName1, string funcName2, params string[] strlist)

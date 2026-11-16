@@ -339,12 +339,12 @@ public class EpSynchronizer : MonoBehaviour
 		foreach (Transform item in transform)
 		{
 			EpTrigger epTrigger = item.GetComponent(typeof(EpTrigger)) as EpTrigger;
-			if ((bool)epTrigger && epTrigger.triggerType == EpTrigger.TriggerType.Ring && ((Component)epTrigger).active)
+			if ((bool)epTrigger && epTrigger.triggerType == EpTrigger.TriggerType.Ring && ((Component)epTrigger).gameObject.activeSelf)
 			{
 				epTrigger.serverId = -1;
 				epTrigger.Deactive();
 			}
-			if ((bool)epTrigger && epTrigger.triggerType == EpTrigger.TriggerType.Switch && ((Component)epTrigger).active)
+			if ((bool)epTrigger && epTrigger.triggerType == EpTrigger.TriggerType.Switch && ((Component)epTrigger).gameObject.activeSelf)
 			{
 				epTrigger.serverId = -1;
 				epTrigger.SwitchOff();

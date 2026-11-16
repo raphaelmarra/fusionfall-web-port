@@ -29,7 +29,6 @@ public class BagicPopup
 		ref Rect reference2 = ref rectTaros;
 		reference2 = new Rect(0f, 0f, 100f, 25f);
 		rectTaros = rectTaros;
-		base._002Ector();
 	}
 
 	public string TimeZoneName(DateTime dt)

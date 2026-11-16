@@ -304,9 +304,9 @@ public class NanoContainer : MonoBehaviour
 				{
 				case 0:
 					_003C147_003Ahandle_003E = _003C147_003A_003C_003ETHIS_003E.pCurNanoAnimation.pModel.GetComponent(typeof(AnimationEventHandler)) as AnimationEventHandler;
-					if ((bool)_003C147_003Ahandle_003E && (bool)_003C147_003Ahandle_003E.currentVO && _003C147_003Ahandle_003E.currentVO.audio.isPlaying)
+					if ((bool)_003C147_003Ahandle_003E && (bool)_003C147_003Ahandle_003E.currentVO && _003C147_003Ahandle_003E.currentVO.GetComponent<AudioSource>().isPlaying)
 					{
-						_0024current = new WaitForSeconds(_003C147_003Ahandle_003E.currentVO.audio.clip.length - _003C147_003Ahandle_003E.currentVO.audio.time);
+						_0024current = new WaitForSeconds(_003C147_003Ahandle_003E.currentVO.GetComponent<AudioSource>().clip.length - _003C147_003Ahandle_003E.currentVO.GetComponent<AudioSource>().time);
 						_0024PC = 1;
 						break;
 					}
@@ -330,14 +330,14 @@ public class NanoContainer : MonoBehaviour
 						_003C147_003Ascope598_003E._003C598_003Ago_003E = new GameObject("VOSound " + _003C147_003Aname_003E);
 						_003C147_003Ascope598_003E._003C598_003Ago_003E.AddComponent(typeof(AudioSource));
 						_003C147_003Ascope598_003E._003C598_003Ago_003E.tag = "VoiceSound";
-						_003C147_003Ascope598_003E._003C598_003Ago_003E.audio.playOnAwake = false;
-						_003C147_003Ascope598_003E._003C598_003Ago_003E.audio.loop = false;
+						_003C147_003Ascope598_003E._003C598_003Ago_003E.GetComponent<AudioSource>().playOnAwake = false;
+						_003C147_003Ascope598_003E._003C598_003Ago_003E.GetComponent<AudioSource>().loop = false;
 						_003C147_003Ascope598_003E._003C598_003Ago_003E.AddComponent(typeof(SoundShotManager));
 						_003C147_003Ascope598_003E._003C598_003Ago_003E.transform.position = _003C147_003A_003C_003ETHIS_003E.transform.position;
-						_003C147_003Ascope598_003E._003C598_003Ago_003E.audio.volume = cnOption.soundOption.GetVOVolume();
-						_003C147_003Ascope598_003E._003C598_003Ago_003E.audio.rolloffFactor = 0.1f;
-						_003C147_003Ascope598_003E._003C598_003Ago_003E.audio.clip = (AudioClip)_003C147_003Ascope597_003E._003C597_003Arh_003E.result;
-						_003C147_003Ascope598_003E._003C598_003Ago_003E.audio.Play();
+						_003C147_003Ascope598_003E._003C598_003Ago_003E.GetComponent<AudioSource>().volume = cnOption.soundOption.GetVOVolume();
+						Compat25.SetRolloffFactor(_003C147_003Ascope598_003E._003C598_003Ago_003E.GetComponent<AudioSource>(), 0.1f);
+						_003C147_003Ascope598_003E._003C598_003Ago_003E.GetComponent<AudioSource>().clip = (AudioClip)_003C147_003Ascope597_003E._003C597_003Arh_003E.result;
+						_003C147_003Ascope598_003E._003C598_003Ago_003E.GetComponent<AudioSource>().Play();
 						_ = 588;
 						_003C147_003Ascope599_003E = new _003C_003Ec__CompilerGenerated718();
 						_003C147_003Ascope599_003E._003C599_003Asm_003E = _003C147_003Ascope598_003E._003C598_003Ago_003E.GetComponent(typeof(SoundShotManager)) as SoundShotManager;

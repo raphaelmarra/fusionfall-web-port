@@ -195,7 +195,6 @@ public class cnRaceMode : MonoBehaviour
 		ref Rect reference17 = ref ependButRect;
 		reference17 = new Rect(230f, 393f, 154f, 26f);
 		ependButRect = ependButRect;
-		base._002Ector();
 	}
 
 	private void Awake()

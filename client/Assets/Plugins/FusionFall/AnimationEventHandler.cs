@@ -230,7 +230,7 @@ public class AnimationEventHandler : MonoBehaviour
 					_003C3_003Ascope42_003E._003C42_003Asm_003E = _003C3_003Ascope41_003E._003C41_003Ago_003E.AddComponent(typeof(SoundShotManager)) as SoundShotManager;
 					_003C3_003Ascope41_003E._003C41_003Ago_003E.transform.position = _003C3_003A_003C_003ETHIS_003E.transform.position;
 					_003C3_003Ascope41_003E._003C41_003Ago_003E.GetComponent<AudioSource>().volume = cnOption.soundOption.GetSFXVolume();
-					_003C3_003Ascope41_003E._003C41_003Ago_003E.GetComponent<AudioSource>().rolloffFactor = 0.1f;
+					Compat25.SetRolloffFactor(_003C3_003Ascope41_003E._003C41_003Ago_003E.GetComponent<AudioSource>(), 0.1f);
 					_003C3_003Ascope41_003E._003C41_003Ago_003E.GetComponent<AudioSource>().clip = (AudioClip)_003C3_003Arh_003E.result;
 					_003C3_003Ascope41_003E._003C41_003Ago_003E.GetComponent<AudioSource>().Play();
 					_003C3_003Ascope42_003E._003C42_003Asm_003E.bPlay = true;
@@ -372,7 +372,7 @@ public class AnimationEventHandler : MonoBehaviour
 						_003C4_003Ascope45_003E._003C45_003Asm_003E = _003C4_003Ascope44_003E._003C44_003Ago_003E.AddComponent(typeof(SoundShotManager)) as SoundShotManager;
 						_003C4_003Ascope44_003E._003C44_003Ago_003E.transform.position = _003C4_003A_003C_003ETHIS_003E.transform.position;
 						_003C4_003Ascope44_003E._003C44_003Ago_003E.GetComponent<AudioSource>().volume = cnOption.soundOption.GetVOVolume();
-						_003C4_003Ascope44_003E._003C44_003Ago_003E.GetComponent<AudioSource>().rolloffFactor = 0.1f;
+						Compat25.SetRolloffFactor(_003C4_003Ascope44_003E._003C44_003Ago_003E.GetComponent<AudioSource>(), 0.1f);
 						_003C4_003Ascope44_003E._003C44_003Ago_003E.GetComponent<AudioSource>().clip = (AudioClip)_003C4_003Ascope43_003E._003C43_003Arh_003E.result;
 						_003C4_003Ascope44_003E._003C44_003Ago_003E.GetComponent<AudioSource>().Play();
 						_003C4_003Ascope45_003E._003C45_003Asm_003E.bPlay = true;

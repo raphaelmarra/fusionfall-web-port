@@ -90,7 +90,6 @@ public class cnDisplayMapName : MonoBehaviour
 		RewardPotion = new ArrayList();
 		ShinyBuffIcon = new ArrayList();
 		QuestItemList = new ArrayList();
-		base._002Ector();
 	}
 
 	private void Start()

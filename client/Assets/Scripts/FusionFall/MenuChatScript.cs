@@ -1058,7 +1058,6 @@ public class MenuChatScript : MonoBehaviour
 		menu_chat_butString = "MENU CHAT";
 		lvgroup_String = "LEAVE GROUP";
 		emoteIcon = new Texture[16];
-		base._002Ector();
 	}
 
 	private void Start()

@@ -81,7 +81,7 @@ public class AvatarUtil
 	public static void SetChildLayer(Transform tr, int layer)
 	{
 		tr.gameObject.layer = layer;
-		for (int i = 0; i < tr.GetChildCount(); i++)
+		for (int i = 0; i < tr.childCount; i++)
 		{
 			SetChildLayer(tr.GetChild(i), layer);
 		}
@@ -90,7 +90,7 @@ public class AvatarUtil
 	public static void SetChildTag(Transform tr, string tag)
 	{
 		tr.gameObject.tag = tag;
-		for (int i = 0; i < tr.GetChildCount(); i++)
+		for (int i = 0; i < tr.childCount; i++)
 		{
 			SetChildTag(tr.GetChild(i), tag);
 		}
@@ -460,7 +460,7 @@ public class AvatarUtil
 		{
 			return pRoot;
 		}
-		for (int i = 0; i < pRoot.GetChildCount(); i++)
+		for (int i = 0; i < pRoot.childCount; i++)
 		{
 			Transform transform = FindObjectByName(pRoot.GetChild(i), name);
 			if (transform != null)

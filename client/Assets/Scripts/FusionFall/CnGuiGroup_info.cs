@@ -96,7 +96,6 @@ public class CnGuiGroup_info : MonoBehaviour
 		RenderRect = RenderRect;
 		progress = default;
 		progress = progress;
-		base._002Ector();
 	}
 
 	private void Awake()

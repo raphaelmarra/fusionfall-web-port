@@ -50,7 +50,6 @@ public class CnCharNameCreationMode : MonoBehaviour
 		temp = default;
 		temp = temp;
 		arrayCallFunc = new ManagerFunc[4];
-		base._002Ector();
 	}
 
 	private void Awake()

@@ -209,9 +209,9 @@ public class NpcMoveController : MonoBehaviour
 					}
 					else
 					{
-						if ((bool)_003C95_003Ascope367_003E._003C367_003Aprefab_003E.animation)
+						if ((bool)_003C95_003Ascope367_003E._003C367_003Aprefab_003E.GetComponent<Animation>())
 						{
-							_003C95_003Ascope367_003E._003C367_003Aprefab_003E.animation.playAutomatically = false;
+							_003C95_003Ascope367_003E._003C367_003Aprefab_003E.GetComponent<Animation>().playAutomatically = false;
 						}
 						_ = 312;
 						_003C95_003Ascope368_003E = new _003C_003Ec__CompilerGenerated474();
@@ -817,9 +817,9 @@ public class NpcMoveController : MonoBehaviour
 					}
 					else
 					{
-						if ((bool)((Component)_003C96_003Ascope377_003E._003C377_003Aprefab_003E).animation)
+						if ((bool)((Component)_003C96_003Ascope377_003E._003C377_003Aprefab_003E).GetComponent<Animation>())
 						{
-							((Component)_003C96_003Ascope377_003E._003C377_003Aprefab_003E).animation.playAutomatically = false;
+							((Component)_003C96_003Ascope377_003E._003C377_003Aprefab_003E).GetComponent<Animation>().playAutomatically = false;
 						}
 						_ = 324;
 						_003C96_003Ascope380_003E = new _003C_003Ec__CompilerGenerated486();
@@ -1750,18 +1750,18 @@ public class NpcMoveController : MonoBehaviour
 						_0024PC = -1;
 						break;
 					}
-					if (((Component)_003C102_003A_003C_003ETHIS_003E).audio.isPlaying)
+					if (((Component)_003C102_003A_003C_003ETHIS_003E).GetComponent<AudioSource>().isPlaying)
 					{
 						_003C102_003A_003C_003ETHIS_003E.bVOPlay = false;
-						((Component)_003C102_003A_003C_003ETHIS_003E).audio.Stop();
+						((Component)_003C102_003A_003C_003ETHIS_003E).GetComponent<AudioSource>().Stop();
 						SoundUtil.DecSndCount(_003C102_003A_003C_003ETHIS_003E.gameObject);
 					}
-					((Component)_003C102_003A_003C_003ETHIS_003E).audio.playOnAwake = false;
-					((Component)_003C102_003A_003C_003ETHIS_003E).audio.clip = (AudioClip)_003C102_003Ascope399_003E._003C399_003Arh_003E.result;
-					((Component)_003C102_003A_003C_003ETHIS_003E).audio.rolloffFactor = 0.1f;
-					((Component)_003C102_003A_003C_003ETHIS_003E).audio.volume = cnOption.soundOption.GetVOVolume();
+					((Component)_003C102_003A_003C_003ETHIS_003E).GetComponent<AudioSource>().playOnAwake = false;
+					((Component)_003C102_003A_003C_003ETHIS_003E).GetComponent<AudioSource>().clip = (AudioClip)_003C102_003Ascope399_003E._003C399_003Arh_003E.result;
+					Compat25.SetRolloffFactor(((Component)_003C102_003A_003C_003ETHIS_003E).GetComponent<AudioSource>(), 0.1f);
+					((Component)_003C102_003A_003C_003ETHIS_003E).GetComponent<AudioSource>().volume = cnOption.soundOption.GetVOVolume();
 					_003C102_003A_003C_003ETHIS_003E.bVOPlay = true;
-					((Component)_003C102_003A_003C_003ETHIS_003E).audio.Play();
+					((Component)_003C102_003A_003C_003ETHIS_003E).GetComponent<AudioSource>().Play();
 					SoundUtil.IncSndCount(_003C102_003A_003C_003ETHIS_003E.gameObject);
 					_0024PC = -1;
 					break;
@@ -2207,7 +2207,7 @@ public class NpcMoveController : MonoBehaviour
 		{
 			bCorruptionReady = false;
 		}
-		if (bVOPlay && !((Component)this).audio.isPlaying)
+		if (bVOPlay && !((Component)this).GetComponent<AudioSource>().isPlaying)
 		{
 			bVOPlay = false;
 			SoundUtil.DecSndCount(gameObject);
@@ -2560,7 +2560,7 @@ public class NpcMoveController : MonoBehaviour
 		if (pTable.m_iMegaType == iSkillID && skillElement.m_iSkillType != 23)
 		{
 			GameObject gameObject = new GameObject("Mega Attack Object");
-			MegaAttackMark megaAttackMark = gameObject.AddComponent("MegaAttackMark") as MegaAttackMark;
+			MegaAttackMark megaAttackMark = gameObject.AddComponent<MegaAttackMark>() as MegaAttackMark;
 			megaAttackMark.kTargetPos = kVec;
 			megaAttackMark.scale = (float)skillElement.m_iEffectArea * 0.02f * 1.414f * 1.3f;
 			megaAttackMark.fMaxTimer = 3f;

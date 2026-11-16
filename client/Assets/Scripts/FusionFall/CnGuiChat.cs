@@ -273,7 +273,6 @@ public class CnGuiChat : MonoBehaviour
 		EmoteBoxRect = EmoteBoxRect;
 		fBuddyListHeight = 16f;
 		bAlert = new bool[3];
-		base._002Ector();
 	}
 
 	private void Awake()
@@ -3035,13 +3034,13 @@ public class CnGuiChat : MonoBehaviour
 					for (int i = 0; i < num7; i++)
 					{
 						Collider collider = (Collider)array8[i];
-						if ((bool)((Component)collider).renderer)
+						if ((bool)((Component)collider).GetComponent<Renderer>())
 						{
-							((Component)collider).renderer.enabled = bToggleViewCollision;
+							((Component)collider).GetComponent<Renderer>().enabled = bToggleViewCollision;
 							continue;
 						}
-						collider.gameObject.AddComponent("MeshRenderer");
-						((Component)collider).renderer.enabled = bToggleViewCollision;
+						collider.gameObject.AddComponent<MeshRenderer>();
+						((Component)collider).GetComponent<Renderer>().enabled = bToggleViewCollision;
 					}
 					return true;
 				}

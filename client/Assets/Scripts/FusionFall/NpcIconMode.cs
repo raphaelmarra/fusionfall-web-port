@@ -230,7 +230,6 @@ public class NpcIconMode : MonoBehaviour
 		pButtonTex = new Texture[24];
 		pMissionIcon = new Texture[6];
 		strName = "";
-		base._002Ector();
 	}
 
 	private void Awake()

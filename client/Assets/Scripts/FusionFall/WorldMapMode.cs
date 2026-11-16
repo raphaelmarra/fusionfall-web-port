@@ -221,7 +221,6 @@ public class WorldMapMode : MonoBehaviour
 		ZoomOut = ZoomOut;
 		arrayCallFunc = new ManagerFunc[3];
 		localmap_name = "Player Location";
-		base._002Ector();
 	}
 
 	private void Awake()

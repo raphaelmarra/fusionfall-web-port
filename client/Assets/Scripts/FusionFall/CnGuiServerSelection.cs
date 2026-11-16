@@ -44,7 +44,6 @@ public class CnGuiServerSelection : MonoBehaviour
 		reference2 = new Rect(37f, 57f, 272f, 17f);
 		rectButtonPos = rectButtonPos;
 		arrServerList = new ArrayList();
-		base._002Ector();
 	}
 
 	private void Awake()

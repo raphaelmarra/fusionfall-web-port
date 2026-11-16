@@ -16,7 +16,7 @@ public class ImageEffects
 		{
 			if (m_Material == null)
 			{
-				m_Material = new Material(blurMatString);
+				m_Material = Compat25.MaterialFromSource(blurMatString);
 				m_Material.hideFlags = HideFlags.HideInHierarchy | HideFlags.DontSaveInEditor | HideFlags.NotEditable;
 				m_Material.shader.hideFlags = HideFlags.HideInHierarchy | HideFlags.DontSaveInEditor | HideFlags.NotEditable;
 			}
@@ -30,13 +30,13 @@ public class ImageEffects
 		{
 			return m_BlitMaterials[(int)mode];
 		}
-		m_BlitMaterials[0] = new Material("Shader \"BlitCopy\" {\n\tSubShader { Pass {\n \t\tZTest Always Cull Off ZWrite Off Fog { Mode Off }\n\t\tSetTexture [__RenderTex] { combine texture}\t}}\nFallback Off }");
-		m_BlitMaterials[1] = new Material("Shader \"BlitMultiply\" {\n\tSubShader { Pass {\n\t\tBlend DstColor Zero\n \t\tZTest Always Cull Off ZWrite Off Fog { Mode Off }\n\t\tSetTexture [__RenderTex] { combine texture }\t}}\nFallback Off }");
-		m_BlitMaterials[2] = new Material("Shader \"BlitMultiplyDouble\" {\n\tSubShader { Pass {\n\t\tBlend DstColor SrcColor\n \t\tZTest Always Cull Off ZWrite Off Fog { Mode Off }\n\t\tSetTexture [__RenderTex] { combine texture }\t}}\nFallback Off }");
-		m_BlitMaterials[3] = new Material("Shader \"BlitAdd\" {\n\tSubShader { Pass {\n\t\tBlend One One\n \t\tZTest Always Cull Off ZWrite Off Fog { Mode Off }\n\t\tSetTexture [__RenderTex] { combine texture }\t}}\nFallback Off }");
-		m_BlitMaterials[4] = new Material("Shader \"BlitAddSmooth\" {\n\tSubShader { Pass {\n\t\tBlend OneMinusDstColor One\n \t\tZTest Always Cull Off ZWrite Off Fog { Mode Off }\n\t\tSetTexture [__RenderTex] { combine texture }\t}}\nFallback Off }");
-		m_BlitMaterials[5] = new Material("Shader \"BlitBlend\" {\n\tSubShader { Pass {\n\t\tBlend SrcAlpha OneMinusSrcAlpha\n \t\tZTest Always Cull Off ZWrite Off Fog { Mode Off }\n\t\tSetTexture [__RenderTex] { combine texture }\t}}\nFallback Off }");
-		m_BlitMaterials[6] = new Material("Shader \"BlitAlphaTest\" {\n\tSubShader { Pass {\n \t\tZTest Always Cull Off ZWrite Off Fog { Mode Off }\n\t\talphaTest greater .5\n\t\tSetTexture [__RenderTex] { combine texture }\t}}\nFallback Off }");
+		m_BlitMaterials[0] = Compat25.MaterialFromSource("Shader \"BlitCopy\" {\n\tSubShader { Pass {\n \t\tZTest Always Cull Off ZWrite Off Fog { Mode Off }\n\t\tSetTexture [__RenderTex] { combine texture}\t}}\nFallback Off }");
+		m_BlitMaterials[1] = Compat25.MaterialFromSource("Shader \"BlitMultiply\" {\n\tSubShader { Pass {\n\t\tBlend DstColor Zero\n \t\tZTest Always Cull Off ZWrite Off Fog { Mode Off }\n\t\tSetTexture [__RenderTex] { combine texture }\t}}\nFallback Off }");
+		m_BlitMaterials[2] = Compat25.MaterialFromSource("Shader \"BlitMultiplyDouble\" {\n\tSubShader { Pass {\n\t\tBlend DstColor SrcColor\n \t\tZTest Always Cull Off ZWrite Off Fog { Mode Off }\n\t\tSetTexture [__RenderTex] { combine texture }\t}}\nFallback Off }");
+		m_BlitMaterials[3] = Compat25.MaterialFromSource("Shader \"BlitAdd\" {\n\tSubShader { Pass {\n\t\tBlend One One\n \t\tZTest Always Cull Off ZWrite Off Fog { Mode Off }\n\t\tSetTexture [__RenderTex] { combine texture }\t}}\nFallback Off }");
+		m_BlitMaterials[4] = Compat25.MaterialFromSource("Shader \"BlitAddSmooth\" {\n\tSubShader { Pass {\n\t\tBlend OneMinusDstColor One\n \t\tZTest Always Cull Off ZWrite Off Fog { Mode Off }\n\t\tSetTexture [__RenderTex] { combine texture }\t}}\nFallback Off }");
+		m_BlitMaterials[5] = Compat25.MaterialFromSource("Shader \"BlitBlend\" {\n\tSubShader { Pass {\n\t\tBlend SrcAlpha OneMinusSrcAlpha\n \t\tZTest Always Cull Off ZWrite Off Fog { Mode Off }\n\t\tSetTexture [__RenderTex] { combine texture }\t}}\nFallback Off }");
+		m_BlitMaterials[6] = Compat25.MaterialFromSource("Shader \"BlitAlphaTest\" {\n\tSubShader { Pass {\n \t\tZTest Always Cull Off ZWrite Off Fog { Mode Off }\n\t\talphaTest greater .5\n\t\tSetTexture [__RenderTex] { combine texture }\t}}\nFallback Off }");
 		for (int i = 0; i < m_BlitMaterials.Length; i++)
 		{
 			m_BlitMaterials[i].hideFlags = HideFlags.HideInHierarchy | HideFlags.DontSaveInEditor | HideFlags.NotEditable;

@@ -47,14 +47,14 @@ public class EventNanoAnimation : MonoBehaviour
 		AnimationEventHandler animationEventHandler = pModel.GetComponent(typeof(AnimationEventHandler)) as AnimationEventHandler;
 		if (animationEventHandler == null)
 		{
-			pModel.gameObject.AddComponent("AnimationEventHandler");
+			pModel.gameObject.AddComponent<AnimationEventHandler>();
 			animationEventHandler = pModel.GetComponent(typeof(AnimationEventHandler)) as AnimationEventHandler;
 		}
 		animationEventHandler.pEndAnimation = EndAnimation;
 		animationEventHandler.pIsStand = IsStand;
 		animationEventHandler.pIsNano = IsNano;
 		Logger.Log("Nano SetModel");
-		foreach (AnimationState item in ((Component)pModel).animation)
+		foreach (AnimationState item in ((Component)pModel).GetComponent<Animation>())
 		{
 			item.wrapMode = WrapMode.Loop;
 		}
@@ -93,11 +93,11 @@ public class EventNanoAnimation : MonoBehaviour
 			{
 				strCurName = text;
 			}
-			if ((bool)pModel && ((Component)pModel).animation[strCurName] == null)
+			if ((bool)pModel && ((Component)pModel).GetComponent<Animation>()[strCurName] == null)
 			{
 				strCurName = "stand1";
 			}
-			((Component)pModel).animation.CrossFade(strCurName, 0.1f);
+			((Component)pModel).GetComponent<Animation>().CrossFade(strCurName, 0.1f);
 		}
 	}
 
@@ -107,7 +107,7 @@ public class EventNanoAnimation : MonoBehaviour
 		{
 			iCurMode = 3;
 			strCurName = "discharge";
-			((Component)pModel).animation.CrossFade(strCurName, 0.1f);
+			((Component)pModel).GetComponent<Animation>().CrossFade(strCurName, 0.1f);
 		}
 	}
 
@@ -123,7 +123,7 @@ public class EventNanoAnimation : MonoBehaviour
 		{
 			iCurMode = 9;
 			strCurName = "tie";
-			((Component)pModel).animation.CrossFade(strCurName, 0.1f);
+			((Component)pModel).GetComponent<Animation>().CrossFade(strCurName, 0.1f);
 		}
 	}
 
@@ -133,7 +133,7 @@ public class EventNanoAnimation : MonoBehaviour
 		{
 			iCurMode = 7;
 			strCurName = "win";
-			((Component)pModel).animation.CrossFade(strCurName, 0.1f);
+			((Component)pModel).GetComponent<Animation>().CrossFade(strCurName, 0.1f);
 		}
 	}
 
@@ -143,7 +143,7 @@ public class EventNanoAnimation : MonoBehaviour
 		{
 			iCurMode = 8;
 			strCurName = "lose";
-			((Component)pModel).animation.CrossFade(strCurName, 0.1f);
+			((Component)pModel).GetComponent<Animation>().CrossFade(strCurName, 0.1f);
 		}
 	}
 
@@ -172,7 +172,7 @@ public class EventNanoAnimation : MonoBehaviour
 		{
 			iCurMode = 11;
 			strCurName = "skill1";
-			((Component)pModel).animation.CrossFade(strCurName, 0.1f);
+			((Component)pModel).GetComponent<Animation>().CrossFade(strCurName, 0.1f);
 			Logger.Log("Nano SkillMotion : " + strCurName);
 		}
 	}
@@ -183,7 +183,7 @@ public class EventNanoAnimation : MonoBehaviour
 		{
 			iCurMode = 12;
 			strCurName = "skill2";
-			((Component)pModel).animation.CrossFade(strCurName, 0.1f);
+			((Component)pModel).GetComponent<Animation>().CrossFade(strCurName, 0.1f);
 			Logger.Log("Nano SkillMotion : " + strCurName);
 		}
 	}
@@ -194,7 +194,7 @@ public class EventNanoAnimation : MonoBehaviour
 		{
 			iCurMode = 13;
 			strCurName = "skill3";
-			((Component)pModel).animation.CrossFade(strCurName, 0.1f);
+			((Component)pModel).GetComponent<Animation>().CrossFade(strCurName, 0.1f);
 			Logger.Log("Nano SkillMotion : " + strCurName);
 		}
 	}
@@ -205,7 +205,7 @@ public class EventNanoAnimation : MonoBehaviour
 		{
 			iCurMode = 14;
 			strCurName = aniscript.m_pNanoData[iAni].m_szSequenceName;
-			((Component)pModel).animation.CrossFade(strCurName, 0.3f);
+			((Component)pModel).GetComponent<Animation>().CrossFade(strCurName, 0.3f);
 		}
 	}
 
@@ -215,7 +215,7 @@ public class EventNanoAnimation : MonoBehaviour
 		{
 			iCurMode = 14;
 			strCurName = name;
-			((Component)pModel).animation.CrossFade(strCurName, 0.3f);
+			((Component)pModel).GetComponent<Animation>().CrossFade(strCurName, 0.3f);
 		}
 	}
 
@@ -225,7 +225,7 @@ public class EventNanoAnimation : MonoBehaviour
 		{
 			iCurMode = 6;
 			strCurName = "sad";
-			((Component)pModel).animation.CrossFade(strCurName, 0.1f);
+			((Component)pModel).GetComponent<Animation>().CrossFade(strCurName, 0.1f);
 		}
 	}
 
@@ -235,7 +235,7 @@ public class EventNanoAnimation : MonoBehaviour
 		{
 			iCurMode = 5;
 			strCurName = "happy";
-			((Component)pModel).animation.CrossFade(strCurName, 0.1f);
+			((Component)pModel).GetComponent<Animation>().CrossFade(strCurName, 0.1f);
 		}
 	}
 
@@ -245,7 +245,7 @@ public class EventNanoAnimation : MonoBehaviour
 		{
 			iCurMode = 2;
 			strCurName = "call";
-			((Component)pModel).animation.CrossFade(strCurName, 0.1f);
+			((Component)pModel).GetComponent<Animation>().CrossFade(strCurName, 0.1f);
 		}
 	}
 
@@ -288,14 +288,14 @@ public class EventNanoAnimation : MonoBehaviour
 			EffectController.InstantiateEffect(iHideEffect, transform.position, transform.rotation);
 			iCurMode = 10;
 			strCurName = "withdraw";
-			((Component)pModel).animation.CrossFade(strCurName);
+			((Component)pModel).GetComponent<Animation>().CrossFade(strCurName);
 			break;
 		case 10:
 			Object.Destroy(gameObject);
 			break;
 		case 4:
 		case 6:
-			((Component)pModel).animation.CrossFade(strCurName);
+			((Component)pModel).GetComponent<Animation>().CrossFade(strCurName);
 			break;
 		case 14:
 		{
@@ -305,7 +305,7 @@ public class EventNanoAnimation : MonoBehaviour
 				text = string.IsInterned(text);
 				if ((object)text == "dance1" || (object)text == "dance2" || (object)text == "dance3" || (object)text == "dance4" || (object)text == "dance5")
 				{
-					((Component)pModel).animation.Play(strCurName);
+					((Component)pModel).GetComponent<Animation>().Play(strCurName);
 					break;
 				}
 			}

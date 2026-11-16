@@ -68,7 +68,6 @@ public class CnGuiNano_info : MonoBehaviour
 		CoolTime = new Texture[7];
 		progress = default;
 		progress = progress;
-		base._002Ector();
 	}
 
 	private void SetAvatar(Transform tr)

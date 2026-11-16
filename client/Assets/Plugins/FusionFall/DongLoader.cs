@@ -180,7 +180,7 @@ public class DongLoader : MonoBehaviour
 						{
 							_ = 72;
 							_003C14_003Ascope92_003E = new _003C_003Ec__CompilerGenerated91();
-							_003C14_003Ascope92_003E._003C92_003Aasync_003E = Application.LoadLevelAdditiveAsynchronous(_003C14_003Ascope91_003E._003C91_003Aprefix_003E, 0, m_LateAwakeDelay);
+							_003C14_003Ascope92_003E._003C92_003Aasync_003E = Compat25.LoadLevelAdditiveAsynchronous(_003C14_003Ascope91_003E._003C91_003Aprefix_003E, 0, m_LateAwakeDelay);
 							goto case 1;
 						}
 						Application.LoadLevelAdditive(_003C14_003Ascope91_003E._003C91_003Aprefix_003E);
@@ -468,7 +468,7 @@ public class DongLoader : MonoBehaviour
 						{
 							_ = 84;
 							_003C15_003Ascope104_003E = new _003C_003Ec__CompilerGenerated103();
-							_003C15_003Ascope104_003E._003C104_003Aasync_003E = Application.LoadLevelAdditiveAsynchronous(_003C15_003Ascope102_003E._003C102_003Aprefix_003E, 0, m_LateAwakeDelay);
+							_003C15_003Ascope104_003E._003C104_003Aasync_003E = Compat25.LoadLevelAdditiveAsynchronous(_003C15_003Ascope102_003E._003C102_003Aprefix_003E, 0, m_LateAwakeDelay);
 							goto case 1;
 						}
 						Application.LoadLevelAdditive(_003C15_003Ascope102_003E._003C102_003Aprefix_003E);
@@ -749,10 +749,10 @@ public class DongLoader : MonoBehaviour
 						_003C16_003Ascope119_003E._003C119_003Ago_003E.AddComponent(typeof(SoundLoopManager));
 						_003C16_003Ascope119_003E._003C119_003Ago_003E.transform.position = _003C16_003Ascope118_003E._003C118_003Asnd_003E.Position;
 						_003C16_003Ascope119_003E._003C119_003Ago_003E.GetComponent<AudioSource>().volume = cnOption.soundOption.GetAmbientVolume();
-						_003C16_003Ascope119_003E._003C119_003Ago_003E.GetComponent<AudioSource>().rolloffFactor = 0.4f;
+						Compat25.SetRolloffFactor(_003C16_003Ascope119_003E._003C119_003Ago_003E.GetComponent<AudioSource>(), 0.4f);
 						_003C16_003Ascope119_003E._003C119_003Ago_003E.GetComponent<AudioSource>().clip = (AudioClip)_003C16_003Ascope117_003E._003C117_003Arhsound_003E.result;
 						_003C16_003Ascope119_003E._003C119_003Ago_003E.transform.parent = _003C16_003Ascope115_003E._003C115_003Asound_root_003E.transform;
-						_003C16_003Ascope119_003E._003C119_003Ago_003E.GetComponent<AudioSource>().rolloffFactor = 0.4f;
+						Compat25.SetRolloffFactor(_003C16_003Ascope119_003E._003C119_003Ago_003E.GetComponent<AudioSource>(), 0.4f);
 					}
 					_003C16_003Ascope118_003E._003C118_003A_0024s_33_003E++;
 					goto IL_04ab;
@@ -979,7 +979,7 @@ public class DongLoader : MonoBehaviour
 					m_IsUnloading++;
 					_ = 102;
 					_003C18_003Ascope122_003E = new _003C_003Ec__CompilerGenerated121();
-					_003C18_003Ascope122_003E._003C122_003Aop_003E = Resources.GarbageCollectAssets(-1);
+					_003C18_003Ascope122_003E._003C122_003Aop_003E = Compat25.GarbageCollectAssets(-1);
 					goto case 1;
 				case 1:
 					if (!_003C18_003Ascope122_003E._003C122_003Aop_003E.isDone)
@@ -1079,7 +1079,7 @@ public class DongLoader : MonoBehaviour
 					}
 					_ = 103;
 					_003C19_003Ascope123_003E = new _003C_003Ec__CompilerGenerated122();
-					_003C19_003Ascope123_003E._003C123_003Aop_003E = Resources.GarbageCollectAssets(-1);
+					_003C19_003Ascope123_003E._003C123_003Aop_003E = Compat25.GarbageCollectAssets(-1);
 					goto case 1;
 				case 1:
 					if (!_003C19_003Ascope123_003E._003C123_003Aop_003E.isDone)

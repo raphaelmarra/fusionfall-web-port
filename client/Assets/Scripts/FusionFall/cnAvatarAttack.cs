@@ -741,7 +741,7 @@ public class cnAvatarAttack : MonoBehaviour
 		}
 		bool flag2 = false;
 		bool flag3 = false;
-		if (Application.platform == RuntimePlatform.WindowsWebPlayer)
+		if (Application.platform == RuntimePlatform.WebGLPlayer)
 		{
 			float axisOnly = ConfigurableInput.GetAxisOnly(ConfigurableInput.Axis.Attack);
 			float axisOnly2 = ConfigurableInput.GetAxisOnly(ConfigurableInput.Axis.NanoAttack);

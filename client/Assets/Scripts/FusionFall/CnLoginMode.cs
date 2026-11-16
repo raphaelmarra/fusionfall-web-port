@@ -230,7 +230,7 @@ public class CnLoginMode : MonoBehaviour
 				switch (_0024PC)
 				{
 				case 0:
-					if (Application.platform == RuntimePlatform.WindowsWebPlayer || Application.platform == RuntimePlatform.OSXWebPlayer)
+					if (Application.platform == RuntimePlatform.WebGLPlayer)
 					{
 						_003C5_003AourURL_003E = "rankurl.txt";
 						Logger.Log("Connecting to " + _003C5_003AourURL_003E);
@@ -262,7 +262,7 @@ public class CnLoginMode : MonoBehaviour
 						}
 						_0024PC = -1;
 					}
-					else if (_003C5_003Ascope170_003E._003C170_003Awww_003E.data.Length == 0 || _003C5_003Ascope170_003E._003C170_003Awww_003E.error != null)
+					else if (_003C5_003Ascope170_003E._003C170_003Awww_003E.text.Length == 0 || _003C5_003Ascope170_003E._003C170_003Awww_003E.error != null)
 					{
 						Debug.LogError("rankurl.txt has a zero length.  Using default login server info");
 						_0024PC = -1;
@@ -271,14 +271,14 @@ public class CnLoginMode : MonoBehaviour
 					{
 						_ = 20;
 						_003C5_003Ascope172_003E = new _003C_003Ec__CompilerGenerated171();
-						_003C5_003Ascope172_003E._003C172_003AstartIndex_003E = _003C5_003Ascope170_003E._003C170_003Awww_003E.data.IndexOf("\n");
+						_003C5_003Ascope172_003E._003C172_003AstartIndex_003E = _003C5_003Ascope170_003E._003C170_003Awww_003E.text.IndexOf("\n");
 						if (_003C5_003Ascope172_003E._003C172_003AstartIndex_003E > 0)
 						{
-							rankUrl = _003C5_003Ascope170_003E._003C170_003Awww_003E.data.Substring(0, _003C5_003Ascope172_003E._003C172_003AstartIndex_003E);
+							rankUrl = _003C5_003Ascope170_003E._003C170_003Awww_003E.text.Substring(0, _003C5_003Ascope172_003E._003C172_003AstartIndex_003E);
 						}
 						else
 						{
-							rankUrl = _003C5_003Ascope170_003E._003C170_003Awww_003E.data;
+							rankUrl = _003C5_003Ascope170_003E._003C170_003Awww_003E.text;
 						}
 						Logger.Log("Connecting to " + rankUrl);
 						_0024PC = -1;
@@ -409,7 +409,7 @@ public class CnLoginMode : MonoBehaviour
 				switch (_0024PC)
 				{
 				case 0:
-					if (Application.platform == RuntimePlatform.WindowsWebPlayer || Application.platform == RuntimePlatform.OSXWebPlayer)
+					if (Application.platform == RuntimePlatform.WebGLPlayer)
 					{
 						_003C6_003AourURL_003E = "loginInfo.php";
 					}
@@ -446,7 +446,7 @@ public class CnLoginMode : MonoBehaviour
 						Debug.LogError("Failed login " + (_003C6_003Ascope174_003E._003C174_003AiCount_003E - 1) + " times, falling back to default login info");
 						_0024PC = -1;
 					}
-					else if (_003C6_003Ascope173_003E._003C173_003Awww_003E.data.Length == 0)
+					else if (_003C6_003Ascope173_003E._003C173_003Awww_003E.text.Length == 0)
 					{
 						Debug.LogError(_003C6_003AourURL_003E + " has a zero length.  Using default login server info");
 						_0024PC = -1;
@@ -455,16 +455,16 @@ public class CnLoginMode : MonoBehaviour
 					{
 						_ = 23;
 						_003C6_003Ascope175_003E = new _003C_003Ec__CompilerGenerated174();
-						_003C6_003Ascope175_003E._003C175_003AstartIndex_003E = _003C6_003Ascope173_003E._003C173_003Awww_003E.data.IndexOf(":");
+						_003C6_003Ascope175_003E._003C175_003AstartIndex_003E = _003C6_003Ascope173_003E._003C173_003Awww_003E.text.IndexOf(":");
 						_ = 24;
 						_003C6_003Ascope176_003E = new _003C_003Ec__CompilerGenerated175();
-						_003C6_003Ascope176_003E._003C176_003AstopIndex_003E = _003C6_003Ascope173_003E._003C173_003Awww_003E.data.Length;
+						_003C6_003Ascope176_003E._003C176_003AstopIndex_003E = _003C6_003Ascope173_003E._003C173_003Awww_003E.text.Length;
 						_ = 25;
 						_003C6_003Ascope177_003E = new _003C_003Ec__CompilerGenerated176();
-						_003C6_003Ascope177_003E._003C177_003AloginServerIP_003E = _003C6_003Ascope173_003E._003C173_003Awww_003E.data.Substring(0, _003C6_003Ascope175_003E._003C175_003AstartIndex_003E);
+						_003C6_003Ascope177_003E._003C177_003AloginServerIP_003E = _003C6_003Ascope173_003E._003C173_003Awww_003E.text.Substring(0, _003C6_003Ascope175_003E._003C175_003AstartIndex_003E);
 						_ = 26;
 						_003C6_003Ascope178_003E = new _003C_003Ec__CompilerGenerated177();
-						_003C6_003Ascope178_003E._003C178_003AloginServerPort_003E = Convert.ToInt32(_003C6_003Ascope173_003E._003C173_003Awww_003E.data.Substring(_003C6_003Ascope175_003E._003C175_003AstartIndex_003E + 1, _003C6_003Ascope176_003E._003C176_003AstopIndex_003E - _003C6_003Ascope175_003E._003C175_003AstartIndex_003E - 1));
+						_003C6_003Ascope178_003E._003C178_003AloginServerPort_003E = Convert.ToInt32(_003C6_003Ascope173_003E._003C173_003Awww_003E.text.Substring(_003C6_003Ascope175_003E._003C175_003AstartIndex_003E + 1, _003C6_003Ascope176_003E._003C176_003AstopIndex_003E - _003C6_003Ascope175_003E._003C175_003AstartIndex_003E - 1));
 						Logger.Log("Login server located at " + _003C6_003Ascope177_003E._003C177_003AloginServerIP_003E + ":" + _003C6_003Ascope178_003E._003C178_003AloginServerPort_003E);
 						strLoginServerAddress = _003C6_003Ascope177_003E._003C177_003AloginServerIP_003E;
 						nLoginServerPort = _003C6_003Ascope178_003E._003C178_003AloginServerPort_003E;

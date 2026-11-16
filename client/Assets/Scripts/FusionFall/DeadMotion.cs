@@ -176,7 +176,7 @@ public class DeadMotion : MonoBehaviour
 	{
 		if (!bDeadFlag && (bool)pModel)
 		{
-			fDeadTimer = 0f - ((Component)pModel).animation["death"].length + 1f;
+			fDeadTimer = 0f - ((Component)pModel).GetComponent<Animation>()["death"].length + 1f;
 			bDeadFlag = true;
 			if (from != null && from.CompareTag("Player"))
 			{

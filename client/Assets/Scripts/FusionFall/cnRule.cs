@@ -111,7 +111,6 @@ internal class cnRule : MonoBehaviour
 		ref Rect reference2 = ref rNext;
 		reference2 = new Rect(0f, 505f, 1000f, 50f);
 		rNext = rNext;
-		base._002Ector();
 	}
 
 	private void Awake()

@@ -1,0 +1,76 @@
+"""Trocas no código original decompilado que a camada Compat25 sozinha não resolve.
+Cada regra é uma expressão regular com substituição. Depois de aplicar, o script
+confere que o padrão sumiu e que o texto novo apareceu, e falha se não.
+Rodar de novo numa árvore já trocada é seguro: a regra acha 0 ocorrências.
+Uso: python3 -I tools/compat/trocas.py [--seco]"""
+import glob
+import os
+import re
+import sys
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+PASTAS = ["client/Assets/Plugins/FusionFall", "client/Assets/Scripts/FusionFall"]
+
+# (nome, padrão, substituição, marca que deve aparecer depois, motivo)
+REGRAS = [
+    ("construtor-base", r"^[ \t]*base\._002Ector\(\);[ \t]*\r?\n", "", None,
+     "artefato do decompilador: chamada explícita ao construtor base"),
+    ("rolloffFactor", r"^([ \t]*)(.+?)\.rolloffFactor = (.+?);[ \t]*$", r"\1Compat25.SetRolloffFactor(\2, \3);",
+     "Compat25.SetRolloffFactor(", "AudioSource.rolloffFactor removido"),
+    ("maxVolume", r"^([ \t]*)(.+?)\.maxVolume = (.+?);[ \t]*$", r"\1Compat25.SetMaxVolume(\2, \3);",
+     "Compat25.SetMaxVolume(", "AudioSource.maxVolume removido"),
+    ("Component.active", r"(\(\(Component\)[^()]+\))\.active\b(?!\s*=[^=])", r"\1.gameObject.activeSelf",
+     ".gameObject.activeSelf", "Component.active (atalho do GameObject) removido"),
+    ("particleEmitter", r"\.particleEmitter\b", ".GetComponent<ParticleEmitter>()",
+     ".GetComponent<ParticleEmitter>()", "atalho de componente removido"),
+    ("Material(string)", r"new Material\((\"Shader|blurMatString|compositeMatString|filterMatString)",
+     r"Compat25.MaterialFromSource(\1", "Compat25.MaterialFromSource(", "Material a partir de código ShaderLab removido"),
+    ("WebPlayer duplo",
+     r"RuntimePlatform\.WindowsWebPlayer \|\| Application\.platform == RuntimePlatform\.OSXWebPlayer",
+     "RuntimePlatform.WebGLPlayer", None, "Web Player virou WebGL"),
+    ("WebPlayer", r"RuntimePlatform\.(?:Windows|OSX)WebPlayer\b", "RuntimePlatform.WebGLPlayer",
+     "RuntimePlatform.WebGLPlayer", "Web Player virou WebGL"),
+    ("PreloadAndGarbageCollect", r"\bApplication\.PreloadAndGarbageCollect\(", "Compat25.PreloadAndGarbageCollect(",
+     "Compat25.PreloadAndGarbageCollect(", "API própria do Unity do FusionFall"),
+    ("LoadLevelAdditiveAsynchronous", r"\bApplication\.LoadLevelAdditiveAsynchronous\(",
+     "Compat25.LoadLevelAdditiveAsynchronous(", "Compat25.LoadLevelAdditiveAsynchronous(", "API própria do Unity do FusionFall"),
+    ("GarbageCollectAssets", r"\bResources\.GarbageCollectAssets\(", "Compat25.GarbageCollectAssets(",
+     "Compat25.GarbageCollectAssets(", "API própria do Unity do FusionFall"),
+    ("TerrainData.lightmap", r"\bterrainData\.lightmap\b", "Compat25.GetTerrainLightmap(terrainData)",
+     "Compat25.GetTerrainLightmap(", "lightmap de terreno do Unity 2.x"),
+]
+
+
+def main():
+    seco = "--seco" in sys.argv
+    arquivos = []
+    for p in PASTAS:
+        arquivos += sorted(glob.glob(os.path.join(RAIZ, p, "**", "*.cs"), recursive=True))
+    arquivos = [a for a in arquivos if not a.endswith("Compat25.cs")]
+    textos = {a: open(a, encoding="utf-8").read() for a in arquivos}
+    falhas = 0
+    for nome, padrao, subst, marca, motivo in REGRAS:
+        rx = re.compile(padrao, re.M)
+        total, mudados = 0, 0
+        for a, t in textos.items():
+            novo, n = rx.subn(subst, t)
+            if n:
+                total += n
+                mudados += 1
+                textos[a] = novo
+        resto = sum(len(rx.findall(t)) for t in textos.values())
+        marcas = sum(t.count(marca) for t in textos.values()) if marca else None
+        ok = resto == 0 and (marca is None or total == 0 or marcas >= total)
+        falhas += not ok
+        print(f"{'OK ' if ok else 'ERRO'} {nome:30s} {total:4d} trocas em {mudados:3d} arquivos — {motivo}")
+    if falhas:
+        sys.exit(f"{falhas} regra(s) não conferiram; nada foi gravado")
+    if not seco:
+        for a in arquivos:
+            if textos[a] != open(a, encoding="utf-8").read():
+                open(a, "w", encoding="utf-8").write(textos[a])
+    print("modo seco: nada gravado" if seco else "trocas gravadas")
+
+
+if __name__ == "__main__":
+    main()

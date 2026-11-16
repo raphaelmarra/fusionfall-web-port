@@ -399,7 +399,6 @@ public class MusicController : MonoBehaviour
 		ref Rect futureZoneRect = ref FutureZoneRect;
 		futureZoneRect = new Rect(5632f, 512f, 2048f, 2048f);
 		FutureZoneRect = FutureZoneRect;
-		base._002Ector();
 	}
 
 	private static void PrintDebugMessage(string message)
@@ -449,12 +448,12 @@ public class MusicController : MonoBehaviour
 		gameObject.transform.parent = transform;
 		musicAudio = gameObject.AddComponent(typeof(AudioSource)) as AudioSource;
 		musicAudio.loop = false;
-		musicAudio.rolloffFactor = 0f;
+		Compat25.SetRolloffFactor(musicAudio, 0f);
 		GameObject gameObject2 = new GameObject("AmbientSource");
 		gameObject2.transform.parent = transform;
 		ambientAudio = gameObject2.AddComponent(typeof(AudioSource)) as AudioSource;
 		ambientAudio.loop = true;
-		ambientAudio.rolloffFactor = 0f;
+		Compat25.SetRolloffFactor(ambientAudio, 0f);
 	}
 
 	public void ResetAmbientSound()

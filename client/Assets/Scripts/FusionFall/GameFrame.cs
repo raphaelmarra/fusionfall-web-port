@@ -111,7 +111,7 @@ public class GameFrame : MonoBehaviour
 				switch (_0024PC)
 				{
 				case 0:
-					if (Application.platform == RuntimePlatform.WindowsWebPlayer || Application.platform == RuntimePlatform.OSXWebPlayer)
+					if (Application.platform == RuntimePlatform.WebGLPlayer)
 					{
 						_003C20_003AourURL_003E = "local.php";
 						Logger.Log("Connecting to " + _003C20_003AourURL_003E);
@@ -144,7 +144,7 @@ public class GameFrame : MonoBehaviour
 							break;
 						}
 					}
-					if (_003C20_003Ascope224_003E._003C224_003Awww_003E.data.Length == 0)
+					if (_003C20_003Ascope224_003E._003C224_003Awww_003E.text.Length == 0)
 					{
 						Debug.LogError("local.php has a zero length.  Using default login server info");
 						bSetLocalState = true;
@@ -153,8 +153,8 @@ public class GameFrame : MonoBehaviour
 					}
 					else
 					{
-						Debug.Log("local data " + _003C20_003Ascope224_003E._003C224_003Awww_003E.data);
-						localized.SetLocalState(_003C20_003Ascope224_003E._003C224_003Awww_003E.data);
+						Debug.Log("local data " + _003C20_003Ascope224_003E._003C224_003Awww_003E.text);
+						localized.SetLocalState(_003C20_003Ascope224_003E._003C224_003Awww_003E.text);
 						bSetLocalState = true;
 						AssetLoader.bSetLocalState = true;
 						_0024PC = -1;
@@ -646,12 +646,12 @@ public class GameFrame : MonoBehaviour
 					_003C22_003A_003C_003ETHIS_003E.SoundObj = new GameObject("FirstUseSoundObj");
 					_003C22_003A_003C_003ETHIS_003E.SoundObj.transform.parent = _003C22_003Ascope232_003E._003C232_003ApLink_003E;
 					_003C22_003A_003C_003ETHIS_003E.SoundObj.AddComponent(typeof(AudioSource));
-					_003C22_003A_003C_003ETHIS_003E.SoundObj.audio.playOnAwake = false;
-					_003C22_003A_003C_003ETHIS_003E.SoundObj.audio.loop = true;
-					_003C22_003A_003C_003ETHIS_003E.SoundObj.audio.volume = cnOption.soundOption.GetMasterVolume();
-					_003C22_003A_003C_003ETHIS_003E.SoundObj.audio.rolloffFactor = 0f;
-					_003C22_003A_003C_003ETHIS_003E.SoundObj.audio.clip = (AudioClip)_003C22_003Ascope230_003E._003C230_003Arh_003E.result;
-					_003C22_003A_003C_003ETHIS_003E.SoundObj.audio.Play();
+					_003C22_003A_003C_003ETHIS_003E.SoundObj.GetComponent<AudioSource>().playOnAwake = false;
+					_003C22_003A_003C_003ETHIS_003E.SoundObj.GetComponent<AudioSource>().loop = true;
+					_003C22_003A_003C_003ETHIS_003E.SoundObj.GetComponent<AudioSource>().volume = cnOption.soundOption.GetMasterVolume();
+					Compat25.SetRolloffFactor(_003C22_003A_003C_003ETHIS_003E.SoundObj.GetComponent<AudioSource>(), 0f);
+					_003C22_003A_003C_003ETHIS_003E.SoundObj.GetComponent<AudioSource>().clip = (AudioClip)_003C22_003Ascope230_003E._003C230_003Arh_003E.result;
+					_003C22_003A_003C_003ETHIS_003E.SoundObj.GetComponent<AudioSource>().Play();
 					goto IL_0b8c;
 				default:
 					{
@@ -663,7 +663,7 @@ public class GameFrame : MonoBehaviour
 					IL_08eb:
 					_ = 110;
 					_003C22_003Ascope245_003E = new _003C_003Ec__CompilerGenerated255();
-					_003C22_003Ascope245_003E._003C245_003A_0024s_29_003E = _003C22_003Ast_003E.VehicleObj.animation.GetEnumerator();
+					_003C22_003Ascope245_003E._003C245_003A_0024s_29_003E = _003C22_003Ast_003E.VehicleObj.GetComponent<Animation>().GetEnumerator();
 					try
 					{
 						while (_003C22_003Ascope245_003E._003C245_003A_0024s_29_003E.MoveNext())
@@ -1315,7 +1315,7 @@ public class GameFrame : MonoBehaviour
 
 	private bool LoadSetLocalState()
 	{
-		if (Application.platform == RuntimePlatform.WindowsWebPlayer || Application.platform == RuntimePlatform.OSXWebPlayer)
+		if (Application.platform == RuntimePlatform.WebGLPlayer)
 		{
 			string text = "local.php";
 			Logger.Log("Connecting to " + text);
@@ -1330,13 +1330,13 @@ public class GameFrame : MonoBehaviour
 					break;
 				}
 			}
-			if (wWW.data.Length == 0)
+			if (wWW.text.Length == 0)
 			{
 				Debug.LogError("local.php has a zero length.  Using default login server info");
 				return false;
 			}
-			Debug.Log("local data " + wWW.data);
-			localized.SetLocalState(wWW.data);
+			Debug.Log("local data " + wWW.text);
+			localized.SetLocalState(wWW.text);
 			return true;
 		}
 		if (!AssetLoader.UseWWW())
@@ -1546,7 +1546,7 @@ public class GameFrame : MonoBehaviour
 	{
 		EnAbleComponent(obj, bFlag);
 		Transform transform = obj.transform;
-		for (int i = 0; i < transform.GetChildCount(); i++)
+		for (int i = 0; i < transform.childCount; i++)
 		{
 			ActiveObjects(transform.GetChild(i).gameObject, bFlag);
 		}
@@ -3312,7 +3312,7 @@ public class GameFrame : MonoBehaviour
 			}
 			if ((bool)SoundObj)
 			{
-				SoundObj.audio.Stop();
+				SoundObj.GetComponent<AudioSource>().Stop();
 				UnityEngine.Object.Destroy(SoundObj);
 				SoundObj = null;
 			}
@@ -4739,7 +4739,7 @@ public class GameFrame : MonoBehaviour
 					cnAvatarStatus2.iEquipSlot[8] = 0;
 					if ((bool)SoundObj)
 					{
-						SoundObj.audio.Stop();
+						SoundObj.GetComponent<AudioSource>().Stop();
 						UnityEngine.Object.Destroy(SoundObj);
 						SoundObj = null;
 					}

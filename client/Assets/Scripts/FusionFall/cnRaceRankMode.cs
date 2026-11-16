@@ -219,10 +219,10 @@ internal class cnRaceRankMode : MonoBehaviour
 						_0024PC = 1;
 						return true;
 					}
-					_003C88_003A_003C_003ETHIS_003E.data = _003C88_003A_003C_003ETHIS_003E.www.data;
+					_003C88_003A_003C_003ETHIS_003E.data = _003C88_003A_003C_003ETHIS_003E.www.text;
 					if (_003C88_003A_003C_003ETHIS_003E.www.isDone)
 					{
-						_003C88_003A_003C_003ETHIS_003E.data = _003C88_003A_003C_003ETHIS_003E.www.data;
+						_003C88_003A_003C_003ETHIS_003E.data = _003C88_003A_003C_003ETHIS_003E.www.text;
 						_ = 249;
 						_003C88_003Ascope319_003E = new _003C_003Ec__CompilerGenerated425();
 						_003C88_003Ascope319_003E._003C319_003Ai_003E = 0;

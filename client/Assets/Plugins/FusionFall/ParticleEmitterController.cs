@@ -141,9 +141,9 @@ public class ParticleEmitterController : MonoBehaviour
 		for (int i = 0; !((float)i >= numberPerGeneration); i++)
 		{
 			ConfigureParticleSettings();
-			if ((bool)(UnityEngine.Object)(object)((Component)this).particleEmitter)
+			if ((bool)(UnityEngine.Object)(object)((Component)this).GetComponent<ParticleEmitter>())
 			{
-				((Component)this).particleEmitter.Emit(transform.position + position, transform.TransformDirection(velocity), initialSize, lifeTime, Color.white);
+				((Component)this).GetComponent<ParticleEmitter>().Emit(transform.position + position, transform.TransformDirection(velocity), initialSize, lifeTime, Color.white);
 			}
 		}
 	}
@@ -201,10 +201,10 @@ public class ParticleEmitterController : MonoBehaviour
 
 	private void ConfigureParticleSettings()
 	{
-		if ((UnityEngine.Object)(object)((Component)this).particleEmitter != null)
+		if ((UnityEngine.Object)(object)((Component)this).GetComponent<ParticleEmitter>() != null)
 		{
-			((Component)this).particleEmitter.minEnergy = lifeTime;
-			((Component)this).particleEmitter.maxEnergy = lifeTime;
+			((Component)this).GetComponent<ParticleEmitter>().minEnergy = lifeTime;
+			((Component)this).GetComponent<ParticleEmitter>().maxEnergy = lifeTime;
 		}
 		position = Vector3.zero;
 		if (m_iGenType == EmitterType.GEN_PLANE)

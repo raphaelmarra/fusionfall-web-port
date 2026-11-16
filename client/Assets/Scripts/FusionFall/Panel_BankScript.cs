@@ -95,7 +95,6 @@ public class Panel_BankScript : MonoBehaviour
 		BankDownSlot = BankDownSlot;
 		vecScrollPos = default;
 		vecScrollPos = vecScrollPos;
-		base._002Ector();
 	}
 
 	private void Start()

@@ -83,7 +83,6 @@ public class cnGuiEnchant : MonoBehaviour
 		ref Color reference = ref clrDefault;
 		reference = new Color(204f, 255f, 255f);
 		clrDefault = clrDefault;
-		base._002Ector();
 	}
 
 	private void Awake()

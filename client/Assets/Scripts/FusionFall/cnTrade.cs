@@ -88,7 +88,6 @@ internal class cnTrade : MonoBehaviour
 		OkRect = OkRect;
 		arrayCallFunc = new ManagerFunc[6];
 		mItemList = new ArrayList();
-		base._002Ector();
 	}
 
 	public void Awake()

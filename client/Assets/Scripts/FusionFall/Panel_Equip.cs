@@ -140,7 +140,6 @@ public class Panel_Equip : MonoBehaviour
 			"HEAD", "FACE", "BACK", "CHEST", "LEGS", "FEET", "WEAPON", "WEAPON", "VEHICLE", "BOOSTS",
 			"POTIONS"
 		};
-		base._002Ector();
 	}
 
 	private void Start()

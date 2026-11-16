@@ -138,7 +138,6 @@ public class GumPopup : BagicPopup
 		reference5 = new Rect(59f, 301f, 190f, 25f);
 		rectUnRegEnter = rectUnRegEnter;
 		butstyle = new GUIStyle[12];
-		base._002Ector();
 	}
 
 	private void InitGum(object[] arrO)

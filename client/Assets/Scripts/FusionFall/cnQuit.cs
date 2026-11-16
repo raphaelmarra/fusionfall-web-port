@@ -41,7 +41,6 @@ internal class cnQuit : MonoBehaviour
 		reference3 = new Rect(13f, 16f, 175f, 45f);
 		rectButton = rectButton;
 		ButtonName = new ArrayList();
-		base._002Ector();
 	}
 
 	private void Awake()

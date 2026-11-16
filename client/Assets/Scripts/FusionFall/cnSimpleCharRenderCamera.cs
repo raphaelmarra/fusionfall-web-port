@@ -25,7 +25,6 @@ public class cnSimpleCharRenderCamera : MonoBehaviour
 		fHeight = 0.8f;
 		fRenderInterval = 0.1f;
 		direction = Vector3.forward;
-		base._002Ector();
 	}
 
 	public void SetAvatar(Transform tr)
@@ -50,7 +49,7 @@ public class cnSimpleCharRenderCamera : MonoBehaviour
 
 	private void Start()
 	{
-		((Component)this).camera.fov = 45f;
+		((Component)this).GetComponent<Camera>().fieldOfView = 45f;
 	}
 
 	private void Update()

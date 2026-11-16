@@ -317,7 +317,6 @@ public class Panel_Trade : MonoBehaviour
 		ChatStrings = new ArrayList();
 		userName = "";
 		freeChat = "";
-		base._002Ector();
 	}
 
 	private void Awake()
@@ -512,7 +511,7 @@ public class Panel_Trade : MonoBehaviour
 		GUIStyle gUIStyle2 = new GUIStyle(GUI.skin.GetStyle("label"));
 		gUIStyle2.alignment = TextAnchor.MiddleRight;
 		GUI.Label(obj._003C68_003A_003C_003ETHIS_003E.rectOwnName, TextManager.GetStr("MY OFFER"), gUIStyle2);
-		AvatarUtil.DrawCamera(obj._003C68_003A_003C_003ETHIS_003E.rectOwnFace, obj._003C68_003A_003C_003ETHIS_003E.ownCamera.camera);
+		AvatarUtil.DrawCamera(obj._003C68_003A_003C_003ETHIS_003E.rectOwnFace, obj._003C68_003A_003C_003ETHIS_003E.ownCamera.GetComponent<Camera>());
 		if (!obj._003C68_003A_003C_003ETHIS_003E.statusOwn.CheckSpecialState(64))
 		{
 			Rect position5 = new Rect(obj._003C68_003A_003C_003ETHIS_003E.rectOwnFace.x, obj._003C68_003A_003C_003ETHIS_003E.rectOwnFace.y, 18f, 14f);
@@ -578,7 +577,7 @@ public class Panel_Trade : MonoBehaviour
 		GUI.DrawTexture(position3, obj._003C69_003A_003C_003ETHIS_003E.mInventoryManagerScript.TarosIcon);
 		GUI.EndGroup();
 		GUI.Label(obj._003C69_003A_003C_003ETHIS_003E.rectName, TextManager.GetStr("%s's OFFER", obj._003C69_003A_003C_003ETHIS_003E.userName.ToUpper()));
-		AvatarUtil.DrawCamera(obj._003C69_003A_003C_003ETHIS_003E.rectFace, obj._003C69_003A_003C_003ETHIS_003E.userCamera.camera);
+		AvatarUtil.DrawCamera(obj._003C69_003A_003C_003ETHIS_003E.rectFace, obj._003C69_003A_003C_003ETHIS_003E.userCamera.GetComponent<Camera>());
 		if (!obj._003C69_003A_003C_003ETHIS_003E.statusUser.CheckSpecialState(64))
 		{
 			Rect position4 = new Rect(obj._003C69_003A_003C_003ETHIS_003E.rectFace.x, obj._003C69_003A_003C_003ETHIS_003E.rectFace.y, 18f, 14f);

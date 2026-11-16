@@ -37,7 +37,7 @@ public class GlowEffect : MonoBehaviour
 		{
 			if (m_CompositeMaterial == null)
 			{
-				m_CompositeMaterial = new Material(compositeMatString);
+				m_CompositeMaterial = Compat25.MaterialFromSource(compositeMatString);
 				m_CompositeMaterial.hideFlags = HideFlags.HideInHierarchy | HideFlags.DontSaveInEditor | HideFlags.NotEditable;
 				m_CompositeMaterial.shader.hideFlags = HideFlags.HideInHierarchy | HideFlags.DontSaveInEditor | HideFlags.NotEditable;
 			}
@@ -51,7 +51,7 @@ public class GlowEffect : MonoBehaviour
 		{
 			if (m_FilterMaterial == null)
 			{
-				m_FilterMaterial = new Material(filterMatString);
+				m_FilterMaterial = Compat25.MaterialFromSource(filterMatString);
 				m_FilterMaterial.hideFlags = HideFlags.HideInHierarchy | HideFlags.DontSaveInEditor | HideFlags.NotEditable;
 				m_FilterMaterial.shader.hideFlags = HideFlags.HideInHierarchy | HideFlags.DontSaveInEditor | HideFlags.NotEditable;
 			}
@@ -65,7 +65,7 @@ public class GlowEffect : MonoBehaviour
 		{
 			if (m_BlurMaterial == null)
 			{
-				m_BlurMaterial = new Material(blurMatString);
+				m_BlurMaterial = Compat25.MaterialFromSource(blurMatString);
 				m_BlurMaterial.hideFlags = HideFlags.HideInHierarchy | HideFlags.DontSaveInEditor | HideFlags.NotEditable;
 				m_BlurMaterial.shader.hideFlags = HideFlags.HideInHierarchy | HideFlags.DontSaveInEditor | HideFlags.NotEditable;
 			}
@@ -94,7 +94,6 @@ public class GlowEffect : MonoBehaviour
 		ref Color reference2 = ref filterColor;
 		reference2 = new Color(1f, 1f, 1f, 0f);
 		filterColor = filterColor;
-		base._002Ector();
 	}
 
 	protected void OnDisable()

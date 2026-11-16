@@ -1321,9 +1321,9 @@ public class UserContainer : MonoBehaviour
 			}
 			gameObject = wKFM;
 		}
-		if ((bool)gameObject && (bool)gameObject.animation)
+		if ((bool)gameObject && (bool)gameObject.GetComponent<Animation>())
 		{
-			gameObject.animation.playAutomatically = false;
+			gameObject.GetComponent<Animation>().playAutomatically = false;
 		}
 		gameObject2 = (GameObject)UnityEngine.Object.Instantiate((UnityEngine.Object)gameObject, kVec, Quaternion.Euler(0f, Data.iAngle + 180, 0f));
 		gameObject2.transform.parent = transform;
@@ -1438,9 +1438,9 @@ public class UserContainer : MonoBehaviour
 			}
 			gameObject = wKFM;
 		}
-		if ((bool)gameObject && (bool)gameObject.animation)
+		if ((bool)gameObject && (bool)gameObject.GetComponent<Animation>())
 		{
-			gameObject.animation.playAutomatically = false;
+			gameObject.GetComponent<Animation>().playAutomatically = false;
 		}
 		gameObject2 = (GameObject)UnityEngine.Object.Instantiate((UnityEngine.Object)gameObject, kVec, Quaternion.Euler(0f, Data.PCLoadData2CL.iAngle + 180, 0f));
 		gameObject2.transform.parent = transform;

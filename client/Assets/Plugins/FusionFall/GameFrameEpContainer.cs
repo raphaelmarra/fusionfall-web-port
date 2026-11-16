@@ -560,7 +560,7 @@ public class GameFrameEpContainer : MonoBehaviour
 						_ = 138;
 						_003C26_003Ascope149_003E = new _003C_003Ec__CompilerGenerated148();
 						_003C26_003Ascope149_003E._003C149_003Aet_003E = _003C26_003Ascope148_003E._003C148_003At_003E.GetComponent(typeof(EpTrigger)) as EpTrigger;
-						if ((bool)_003C26_003Ascope149_003E._003C149_003Aet_003E && _003C26_003Ascope149_003E._003C149_003Aet_003E.triggerType == EpTrigger.TriggerType.Ring && ((Component)_003C26_003Ascope149_003E._003C149_003Aet_003E).active)
+						if ((bool)_003C26_003Ascope149_003E._003C149_003Aet_003E && _003C26_003Ascope149_003E._003C149_003Aet_003E.triggerType == EpTrigger.TriggerType.Ring && ((Component)_003C26_003Ascope149_003E._003C149_003Aet_003E).gameObject.activeSelf)
 						{
 							_003C26_003Ascope149_003E._003C149_003Aet_003E.Deactive();
 							_003C26_003Ascope149_003E._003C149_003Aet_003E.serverId = _003C26_003Ascope147_003E._003C147_003AcurrentRingIndex_003E;

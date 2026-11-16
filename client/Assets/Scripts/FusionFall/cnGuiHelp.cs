@@ -51,7 +51,6 @@ public class cnGuiHelp : MonoBehaviour
 		reference5 = new Vector2(0f, 0f);
 		scrollpos2 = scrollpos2;
 		arrHelpPageElement = new ArrayList();
-		base._002Ector();
 	}
 
 	private void Awake()

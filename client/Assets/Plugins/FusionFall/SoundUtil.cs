@@ -257,8 +257,8 @@ public class SoundUtil : MonoBehaviour
 					_003C35_003Ascope186_003E._003C186_003Ago_003E.transform.position = _003C35_003Ap_003E;
 					_003C35_003Ascope186_003E._003C186_003Ago_003E.GetComponent<AudioSource>().playOnAwake = false;
 					_003C35_003Ascope186_003E._003C186_003Ago_003E.GetComponent<AudioSource>().volume = _003C35_003Avolume_003E;
-					_003C35_003Ascope186_003E._003C186_003Ago_003E.GetComponent<AudioSource>().maxVolume = _003C35_003Avolume_003E;
-					_003C35_003Ascope186_003E._003C186_003Ago_003E.GetComponent<AudioSource>().rolloffFactor = 0.1f;
+					Compat25.SetMaxVolume(_003C35_003Ascope186_003E._003C186_003Ago_003E.GetComponent<AudioSource>(), _003C35_003Avolume_003E);
+					Compat25.SetRolloffFactor(_003C35_003Ascope186_003E._003C186_003Ago_003E.GetComponent<AudioSource>(), 0.1f);
 					_003C35_003Ascope186_003E._003C186_003Ago_003E.transform.parent = Camera.main.transform;
 					_003C35_003Ascope186_003E._003C186_003Ago_003E.GetComponent<AudioSource>().clip = (AudioClip)_003C35_003Arh_003E.result;
 					_003C35_003Ascope186_003E._003C186_003Ago_003E.GetComponent<AudioSource>().Play();
@@ -406,8 +406,8 @@ public class SoundUtil : MonoBehaviour
 					_003C36_003Ascope188_003E._003C188_003Ago_003E.GetComponent<AudioSource>().playOnAwake = false;
 					_003C36_003Ascope188_003E._003C188_003Ago_003E.transform.position = _003C36_003Ap_003E;
 					_003C36_003Ascope188_003E._003C188_003Ago_003E.GetComponent<AudioSource>().volume = _003C36_003Avolume_003E;
-					_003C36_003Ascope188_003E._003C188_003Ago_003E.GetComponent<AudioSource>().maxVolume = _003C36_003Avolume_003E;
-					_003C36_003Ascope188_003E._003C188_003Ago_003E.GetComponent<AudioSource>().rolloffFactor = 0f;
+					Compat25.SetMaxVolume(_003C36_003Ascope188_003E._003C188_003Ago_003E.GetComponent<AudioSource>(), _003C36_003Avolume_003E);
+					Compat25.SetRolloffFactor(_003C36_003Ascope188_003E._003C188_003Ago_003E.GetComponent<AudioSource>(), 0f);
 					_003C36_003Ascope188_003E._003C188_003Ago_003E.GetComponent<AudioSource>().clip = (AudioClip)_003C36_003Arh_003E.result;
 					_003C36_003Ascope188_003E._003C188_003Ago_003E.GetComponent<AudioSource>().Play();
 					_ = 190;
@@ -560,8 +560,8 @@ public class SoundUtil : MonoBehaviour
 					_003C37_003Ascope191_003E._003C191_003Ago_003E.GetComponent<AudioSource>().playOnAwake = false;
 					_003C37_003Ascope191_003E._003C191_003Ago_003E.transform.position = _003C37_003Ap_003E;
 					_003C37_003Ascope191_003E._003C191_003Ago_003E.GetComponent<AudioSource>().volume = _003C37_003Avolume_003E;
-					_003C37_003Ascope191_003E._003C191_003Ago_003E.GetComponent<AudioSource>().maxVolume = _003C37_003Avolume_003E;
-					_003C37_003Ascope191_003E._003C191_003Ago_003E.GetComponent<AudioSource>().rolloffFactor = 0.1f;
+					Compat25.SetMaxVolume(_003C37_003Ascope191_003E._003C191_003Ago_003E.GetComponent<AudioSource>(), _003C37_003Avolume_003E);
+					Compat25.SetRolloffFactor(_003C37_003Ascope191_003E._003C191_003Ago_003E.GetComponent<AudioSource>(), 0.1f);
 					_003C37_003Ascope191_003E._003C191_003Ago_003E.GetComponent<AudioSource>().clip = (AudioClip)_003C37_003Arh_003E.result;
 					if (_003C37_003Aparents_003E == null)
 					{
@@ -600,7 +600,7 @@ public class SoundUtil : MonoBehaviour
 					else if ((bool)_003C37_003Ascope191_003E._003C191_003Ago_003E)
 					{
 						_003C37_003Ascope191_003E._003C191_003Ago_003E.GetComponent<AudioSource>().playOnAwake = false;
-						_003C37_003Ascope191_003E._003C191_003Ago_003E.GetComponent<AudioSource>().rolloffFactor = 0.4f;
+						Compat25.SetRolloffFactor(_003C37_003Ascope191_003E._003C191_003Ago_003E.GetComponent<AudioSource>(), 0.4f);
 					}
 					_0024PC = -1;
 					break;
@@ -706,7 +706,7 @@ public class SoundUtil : MonoBehaviour
 					}
 					((Component)_003C38_003Atr_003E).GetComponent<AudioSource>().playOnAwake = false;
 					((Component)_003C38_003Atr_003E).GetComponent<AudioSource>().clip = (AudioClip)_003C38_003Arh_003E.result;
-					((Component)_003C38_003Atr_003E).GetComponent<AudioSource>().rolloffFactor = 0.1f;
+					Compat25.SetRolloffFactor(((Component)_003C38_003Atr_003E).GetComponent<AudioSource>(), 0.1f);
 					((Component)_003C38_003Atr_003E).GetComponent<AudioSource>().volume = _003C38_003Avolume_003E;
 					((Component)_003C38_003Atr_003E).GetComponent<AudioSource>().Play();
 					IncSndCount(_003C38_003Atr_003E.gameObject);
@@ -819,7 +819,7 @@ public class SoundUtil : MonoBehaviour
 					}
 					((Component)_003C39_003Atr_003E).GetComponent<AudioSource>().playOnAwake = false;
 					((Component)_003C39_003Atr_003E).GetComponent<AudioSource>().clip = (AudioClip)_003C39_003Arh_003E.result;
-					((Component)_003C39_003Atr_003E).GetComponent<AudioSource>().rolloffFactor = 0f;
+					Compat25.SetRolloffFactor(((Component)_003C39_003Atr_003E).GetComponent<AudioSource>(), 0f);
 					((Component)_003C39_003Atr_003E).GetComponent<AudioSource>().volume = _003C39_003Avolume_003E;
 					((Component)_003C39_003Atr_003E).GetComponent<AudioSource>().Play();
 					IncSndCount(_003C39_003Atr_003E.gameObject);

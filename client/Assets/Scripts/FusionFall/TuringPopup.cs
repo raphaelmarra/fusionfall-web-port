@@ -45,7 +45,6 @@ public class TuringPopup : BagicPopup
 		ref Rect reference = ref rectWindow;
 		reference = new Rect(0f, 0f, 310f, 235f);
 		rectWindow = rectWindow;
-		base._002Ector();
 	}
 
 	public void ShowPopup(int iUiMode, int iPopupType, eInout inout, Rect Pos, int iDepth, object[] arrO)

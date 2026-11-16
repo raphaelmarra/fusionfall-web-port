@@ -36,7 +36,6 @@ public class CnServerSelectionMode : MonoBehaviour
 		login = login;
 		arrayCallFunc = new ManagerFunc[4];
 		strID = "";
-		base._002Ector();
 	}
 
 	private void Awake()

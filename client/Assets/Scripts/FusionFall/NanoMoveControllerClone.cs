@@ -187,9 +187,9 @@ public class NanoMoveControllerClone : MonoBehaviour
 					}
 					else
 					{
-						if ((bool)((Component)_003C121_003Ascope453_003E._003C453_003Aprefab_003E).animation)
+						if ((bool)((Component)_003C121_003Ascope453_003E._003C453_003Aprefab_003E).GetComponent<Animation>())
 						{
-							((Component)_003C121_003Ascope453_003E._003C453_003Aprefab_003E).animation.playAutomatically = false;
+							((Component)_003C121_003Ascope453_003E._003C453_003Aprefab_003E).GetComponent<Animation>().playAutomatically = false;
 						}
 						_ = 417;
 						_003C121_003Ascope454_003E = new _003C_003Ec__CompilerGenerated573();

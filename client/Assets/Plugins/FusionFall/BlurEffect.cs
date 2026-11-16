@@ -18,7 +18,7 @@ public class BlurEffect : MonoBehaviour
 		{
 			if (m_Material == null)
 			{
-				m_Material = new Material(blurMatString);
+				m_Material = Compat25.MaterialFromSource(blurMatString);
 				m_Material.hideFlags = HideFlags.HideInHierarchy | HideFlags.DontSaveInEditor | HideFlags.NotEditable;
 				m_Material.shader.hideFlags = HideFlags.HideInHierarchy | HideFlags.DontSaveInEditor | HideFlags.NotEditable;
 			}

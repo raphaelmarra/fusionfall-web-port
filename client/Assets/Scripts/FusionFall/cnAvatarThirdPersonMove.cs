@@ -199,7 +199,6 @@ public class cnAvatarThirdPersonMove : MonoBehaviour
 		move = move;
 		move_belt = default;
 		move_belt = move_belt;
-		base._002Ector();
 	}
 
 	public void SetAutoRun(bool bRun)
@@ -258,9 +257,9 @@ public class cnAvatarThirdPersonMove : MonoBehaviour
 
 	private void Start()
 	{
-		if ((bool)((Component)this).rigidbody)
+		if ((bool)((Component)this).GetComponent<Rigidbody>())
 		{
-			((Component)this).rigidbody.freezeRotation = true;
+			((Component)this).GetComponent<Rigidbody>().freezeRotation = true;
 		}
 		kRotation = transform.rotation;
 		fLastSendTime = Time.time;

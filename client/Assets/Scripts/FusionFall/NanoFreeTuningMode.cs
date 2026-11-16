@@ -283,7 +283,7 @@ public class NanoFreeTuningMode : MonoBehaviour
 		if (iNanoCreatePhase == 6)
 		{
 			NanoAnimation nanoAnimation4 = pNewNano.GetComponent(typeof(NanoAnimation)) as NanoAnimation;
-			if (Time.time - fStartTimer > ((Component)nanoAnimation4.pModel).animation[nanoAnimation4.strCurName].length)
+			if (Time.time - fStartTimer > ((Component)nanoAnimation4.pModel).GetComponent<Animation>()[nanoAnimation4.strCurName].length)
 			{
 				fStartTimer = Time.time;
 				iNanoCreatePhase = 7;

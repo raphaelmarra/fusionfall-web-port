@@ -227,9 +227,9 @@ public class MegaAttackMark : MonoBehaviour
 						_003C12_003A_003C_003ETHIS_003E.m_Texture.wrapMode = TextureWrapMode.Clamp;
 					}
 					_003C12_003A_003C_003ETHIS_003E.mesh = new Mesh();
-					((Component)_003C12_003A_003C_003ETHIS_003E).renderer.enabled = true;
-					((Component)_003C12_003A_003C_003ETHIS_003E).renderer.material = new Material(_003C12_003A_003C_003ETHIS_003E.m_Shader);
-					((Component)_003C12_003A_003C_003ETHIS_003E).renderer.material.mainTexture = _003C12_003A_003C_003ETHIS_003E.m_Texture;
+					((Component)_003C12_003A_003C_003ETHIS_003E).GetComponent<Renderer>().enabled = true;
+					((Component)_003C12_003A_003C_003ETHIS_003E).GetComponent<Renderer>().material = new Material(_003C12_003A_003C_003ETHIS_003E.m_Shader);
+					((Component)_003C12_003A_003C_003ETHIS_003E).GetComponent<Renderer>().material.mainTexture = _003C12_003A_003C_003ETHIS_003E.m_Texture;
 					_ = 53;
 					_003C12_003Ascope199_003E = new _003C_003Ec__CompilerGenerated198();
 					_003C12_003Ascope199_003E._003C199_003Amf_003E = (MeshFilter)_003C12_003A_003C_003ETHIS_003E.GetComponent(typeof(MeshFilter));
@@ -260,7 +260,7 @@ public class MegaAttackMark : MonoBehaviour
 								_003C12_003Ascope202_003E._003C202_003Am2_003E[5] = _003C12_003Ascope201_003E._003C201_003Am1_003E[6] / _003C12_003A_003C_003ETHIS_003E.scale;
 								_003C12_003Ascope202_003E._003C202_003Am2_003E[9] = _003C12_003Ascope201_003E._003C201_003Am1_003E[10] / _003C12_003A_003C_003ETHIS_003E.scale;
 								_003C12_003Ascope202_003E._003C202_003Am2_003E[13] = 0.5f - (_003C12_003A_003C_003ETHIS_003E.kTargetPos.z - _003C12_003Ascope201_003E._003C201_003Am1_003E[14]) / _003C12_003A_003C_003ETHIS_003E.scale;
-								((Component)_003C12_003A_003C_003ETHIS_003E).renderer.material.SetMatrix("_TexGen", _003C12_003Ascope202_003E._003C202_003Am2_003E);
+								((Component)_003C12_003A_003C_003ETHIS_003E).GetComponent<Renderer>().material.SetMatrix("_TexGen", _003C12_003Ascope202_003E._003C202_003Am2_003E);
 								_003C12_003Ascope199_003E._003C199_003Amf_003E.sharedMesh = ((MeshCollider)_003C12_003Ascope199_003E._003C199_003Ahit_003E.collider).sharedMesh;
 							}
 						}
@@ -283,16 +283,16 @@ public class MegaAttackMark : MonoBehaviour
 							_003C12_003Ascope204_003E._003C204_003Am_003E[5] = 0f;
 							_003C12_003Ascope204_003E._003C204_003Am_003E[9] = 1f / _003C12_003A_003C_003ETHIS_003E.scale;
 							_003C12_003Ascope204_003E._003C204_003Am_003E[13] = 0.5f - _003C12_003Ascope203_003E._003C203_003Adiff_003E.z / _003C12_003A_003C_003ETHIS_003E.scale;
-							((Component)_003C12_003A_003C_003ETHIS_003E).renderer.material.SetMatrix("_TexGen", _003C12_003Ascope204_003E._003C204_003Am_003E);
+							((Component)_003C12_003A_003C_003ETHIS_003E).GetComponent<Renderer>().material.SetMatrix("_TexGen", _003C12_003Ascope204_003E._003C204_003Am_003E);
 							_ = 59;
 							_003C12_003Ascope205_003E = new _003C_003Ec__CompilerGenerated204();
 							_003C12_003Ascope205_003E._003C205_003Aterrain_003E = ((TerrainCollider)_003C12_003Ascope199_003E._003C199_003Ahit_003E.collider).terrainData;
 							_ = 60;
 							_003C12_003Ascope206_003E = new _003C_003Ec__CompilerGenerated205();
-							_003C12_003Ascope206_003E._003C206_003AxFactor_003E = _003C12_003Ascope205_003E._003C205_003Aterrain_003E.size.x / (float)(_003C12_003Ascope205_003E._003C205_003Aterrain_003E.heightmapWidth - 1);
+							_003C12_003Ascope206_003E._003C206_003AxFactor_003E = _003C12_003Ascope205_003E._003C205_003Aterrain_003E.size.x / (float)(_003C12_003Ascope205_003E._003C205_003Aterrain_003E.heightmapResolution - 1);
 							_ = 61;
 							_003C12_003Ascope207_003E = new _003C_003Ec__CompilerGenerated206();
-							_003C12_003Ascope207_003E._003C207_003AzFactor_003E = _003C12_003Ascope205_003E._003C205_003Aterrain_003E.size.z / (float)(_003C12_003Ascope205_003E._003C205_003Aterrain_003E.heightmapHeight - 1);
+							_003C12_003Ascope207_003E._003C207_003AzFactor_003E = _003C12_003Ascope205_003E._003C205_003Aterrain_003E.size.z / (float)(_003C12_003Ascope205_003E._003C205_003Aterrain_003E.heightmapResolution - 1);
 							_ = 62;
 							_003C12_003Ascope208_003E = new _003C_003Ec__CompilerGenerated207();
 							_003C12_003Ascope208_003E._003C208_003AxRelative_003E = _003C12_003A_003C_003ETHIS_003E.kTargetPos.x - _003C12_003A_003C_003ETHIS_003E.transform.position.x;
@@ -319,13 +319,13 @@ public class MegaAttackMark : MonoBehaviour
 							{
 								_003C12_003Ascope211_003E._003C211_003AtZMin_003E = 0;
 							}
-							if (_003C12_003Ascope212_003E._003C212_003AtXMax_003E > _003C12_003Ascope205_003E._003C205_003Aterrain_003E.heightmapWidth - 1)
+							if (_003C12_003Ascope212_003E._003C212_003AtXMax_003E > _003C12_003Ascope205_003E._003C205_003Aterrain_003E.heightmapResolution - 1)
 							{
-								_003C12_003Ascope212_003E._003C212_003AtXMax_003E = _003C12_003Ascope205_003E._003C205_003Aterrain_003E.heightmapWidth - 1;
+								_003C12_003Ascope212_003E._003C212_003AtXMax_003E = _003C12_003Ascope205_003E._003C205_003Aterrain_003E.heightmapResolution - 1;
 							}
-							if (_003C12_003Ascope213_003E._003C213_003AtZMax_003E > _003C12_003Ascope205_003E._003C205_003Aterrain_003E.heightmapHeight - 1)
+							if (_003C12_003Ascope213_003E._003C213_003AtZMax_003E > _003C12_003Ascope205_003E._003C205_003Aterrain_003E.heightmapResolution - 1)
 							{
-								_003C12_003Ascope213_003E._003C213_003AtZMax_003E = _003C12_003Ascope205_003E._003C205_003Aterrain_003E.heightmapHeight - 1;
+								_003C12_003Ascope213_003E._003C213_003AtZMax_003E = _003C12_003Ascope205_003E._003C205_003Aterrain_003E.heightmapResolution - 1;
 							}
 							_003C12_003Ascope199_003E._003C199_003Amf_003E.sharedMesh = _003C12_003A_003C_003ETHIS_003E.mesh;
 							_003C12_003Ascope205_003E._003C205_003Aterrain_003E.GetSubMesh(_003C12_003Ascope210_003E._003C210_003AtXMin_003E, _003C12_003Ascope211_003E._003C211_003AtZMin_003E, _003C12_003Ascope212_003E._003C212_003AtXMax_003E - _003C12_003Ascope210_003E._003C210_003AtXMin_003E + 1, _003C12_003Ascope213_003E._003C213_003AtZMax_003E - _003C12_003Ascope211_003E._003C211_003AtZMin_003E + 1, _003C12_003A_003C_003ETHIS_003E.mesh);

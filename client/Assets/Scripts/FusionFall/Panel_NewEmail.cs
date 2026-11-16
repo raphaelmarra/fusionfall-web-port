@@ -229,7 +229,6 @@ public class Panel_NewEmail : MonoBehaviour
 		subject = "";
 		subdata = "";
 		buddyList = new List<sBuddyBaseInfo>();
-		base._002Ector();
 	}
 
 	private void Start()

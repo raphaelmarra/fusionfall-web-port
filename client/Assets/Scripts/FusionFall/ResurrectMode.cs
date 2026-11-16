@@ -275,7 +275,6 @@ public class ResurrectMode : MonoBehaviour
 		iPheonixSelfIconNum = 23;
 		iPheonixGroupIconNum = 24;
 		iResuItemSlot = -1;
-		base._002Ector();
 	}
 
 	private void Awake()

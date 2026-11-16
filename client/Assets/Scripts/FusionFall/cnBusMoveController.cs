@@ -300,8 +300,8 @@ public class cnBusMoveController : MonoBehaviour
 	{
 		pModel = tr;
 		AvatarUtil.SetChildTag(pModel, gameObject.tag);
-		((Component)tr).animation["stand1"].wrapMode = WrapMode.Loop;
-		((Component)tr).animation.Play("stand1");
+		((Component)tr).GetComponent<Animation>()["stand1"].wrapMode = WrapMode.Loop;
+		((Component)tr).GetComponent<Animation>().Play("stand1");
 		AppearEffect appearEffect = GetComponent(typeof(AppearEffect)) as AppearEffect;
 		if ((bool)appearEffect)
 		{

@@ -168,7 +168,7 @@ public class cnAvatarAnimation : MonoBehaviour
 					}
 					_ = 612;
 					_003C151_003Ascope619_003E = new _003C_003Ec__CompilerGenerated738();
-					_003C151_003Ascope619_003E._003C619_003A_0024s_352_003E = _003C151_003A_003C_003ETHIS_003E.BroomStickObject.animation.GetEnumerator();
+					_003C151_003Ascope619_003E._003C619_003A_0024s_352_003E = _003C151_003A_003C_003ETHIS_003E.BroomStickObject.GetComponent<Animation>().GetEnumerator();
 					try
 					{
 						while (_003C151_003Ascope619_003E._003C619_003A_0024s_352_003E.MoveNext())
@@ -388,10 +388,10 @@ public class cnAvatarAnimation : MonoBehaviour
 	{
 		if ((bool)upperAniState)
 		{
-			if (actor.animation.IsPlaying(upperAniState.name))
+			if (actor.GetComponent<Animation>().IsPlaying(upperAniState.name))
 			{
 				Logger.Log("++++++++++++++++++@@@@@@@@@@@@@@@@Upper Animation name : " + upperAniState.name + " stop!");
-				actor.animation.Stop(upperAniState.name);
+				actor.GetComponent<Animation>().Stop(upperAniState.name);
 			}
 			else
 			{
@@ -402,11 +402,11 @@ public class cnAvatarAnimation : MonoBehaviour
 		{
 			PrevAniName = mainAniState.name;
 		}
-		AnimationState animationState = actor.animation[AniName];
+		AnimationState animationState = actor.GetComponent<Animation>()[AniName];
 		if (animationState != null)
 		{
 			upperAniState = animationState;
-			actor.animation.CrossFade(AniName, fadeLength);
+			actor.GetComponent<Animation>().CrossFade(AniName, fadeLength);
 		}
 	}
 
@@ -417,11 +417,11 @@ public class cnAvatarAnimation : MonoBehaviour
 		{
 			PrevAniName = mainAniState.name;
 		}
-		AnimationState animationState = actor.animation[AniName];
+		AnimationState animationState = actor.GetComponent<Animation>()[AniName];
 		if (animationState != null)
 		{
 			mainAniState = animationState;
-			actor.animation.CrossFade(AniName, fadeLength);
+			actor.GetComponent<Animation>().CrossFade(AniName, fadeLength);
 			curMainAniname = AniName;
 		}
 		else
@@ -433,11 +433,11 @@ public class cnAvatarAnimation : MonoBehaviour
 
 	public void Play(string AniName)
 	{
-		AnimationState animationState = actor.animation[AniName];
+		AnimationState animationState = actor.GetComponent<Animation>()[AniName];
 		if (animationState != null)
 		{
 			mainAniState = animationState;
-			actor.animation.Play(AniName);
+			actor.GetComponent<Animation>().Play(AniName);
 			curMainAniname = AniName;
 		}
 		else
@@ -676,11 +676,11 @@ public class cnAvatarAnimation : MonoBehaviour
 					CrossFade(animationName4, 0.3f);
 				}
 			}
-			else if (actor.animation[name].wrapMode != WrapMode.Loop)
+			else if (actor.GetComponent<Animation>()[name].wrapMode != WrapMode.Loop)
 			{
 				string text = SetNextMotion(name);
 				Logger.Log("curName " + curMainAniname + " nextName " + text);
-				if (!IndexOf(mainAniState.name, "attack") || !(upperAniState != null) || actor.animation.IsPlaying(upperAniState.name))
+				if (!IndexOf(mainAniState.name, "attack") || !(upperAniState != null) || actor.GetComponent<Animation>().IsPlaying(upperAniState.name))
 				{
 				}
 				if (text != null)
@@ -892,7 +892,7 @@ public class cnAvatarAnimation : MonoBehaviour
 
 	private void MakeUperLayer()
 	{
-		foreach (AnimationState item in actor.animation)
+		foreach (AnimationState item in actor.GetComponent<Animation>())
 		{
 			if (item.name.IndexOf("sheath") >= 0)
 			{
@@ -1071,7 +1071,7 @@ public class cnAvatarAnimation : MonoBehaviour
 		if (trans != null)
 		{
 			actor = trans.gameObject;
-			AnimationEventHandler animationEventHandler = actor.animation.GetComponent("AnimationEventHandler") as AnimationEventHandler;
+			AnimationEventHandler animationEventHandler = actor.GetComponent<Animation>().GetComponent("AnimationEventHandler") as AnimationEventHandler;
 			avatarstatus = GetComponent(typeof(cnAvatarStatus)) as cnAvatarStatus;
 			personMove = GetComponent(typeof(cnAvatarThirdPersonMove)) as cnAvatarThirdPersonMove;
 			stat = GetComponent(typeof(Status)) as Status;
@@ -1097,7 +1097,7 @@ public class cnAvatarAnimation : MonoBehaviour
 	public void Landing()
 	{
 		string animationName = GetAnimationName("jumpend");
-		if (!actor.animation.IsPlaying(animationName))
+		if (!actor.GetComponent<Animation>().IsPlaying(animationName))
 		{
 			CrossFade(animationName, 0.15f);
 		}
@@ -1106,7 +1106,7 @@ public class cnAvatarAnimation : MonoBehaviour
 	public void LandRun()
 	{
 		string animationName = GetAnimationName(StrModifyForVehicle("jumplandrun"));
-		if (!actor.animation.IsPlaying(animationName))
+		if (!actor.GetComponent<Animation>().IsPlaying(animationName))
 		{
 			CrossFade(animationName, 0.15f);
 		}
@@ -1158,7 +1158,7 @@ public class cnAvatarAnimation : MonoBehaviour
 			iCurMoveDir = 0;
 		}
 		text = GetAnimationName(text);
-		if (!actor.animation.IsPlaying(text))
+		if (!actor.GetComponent<Animation>().IsPlaying(text))
 		{
 			CrossFade(text, 0.15f);
 			float num = CoordUtil.Distance_SToC(avatarstatus.CurAttrib.iRunSpeed);
@@ -1207,7 +1207,7 @@ public class cnAvatarAnimation : MonoBehaviour
 			iCurMoveDir = 0;
 		}
 		text = GetAnimationName(text);
-		if (!actor.animation.IsPlaying(text))
+		if (!actor.GetComponent<Animation>().IsPlaying(text))
 		{
 			CrossFade(text, 0.15f);
 		}
@@ -1269,7 +1269,7 @@ public class cnAvatarAnimation : MonoBehaviour
 		{
 			iAttackAniNum = 1;
 		}
-		if ((bool)upperAniState && !actor.animation.IsPlaying(upperAniState.name))
+		if ((bool)upperAniState && !actor.GetComponent<Animation>().IsPlaying(upperAniState.name))
 		{
 			bLayerAnimation = false;
 		}
@@ -1280,7 +1280,7 @@ public class cnAvatarAnimation : MonoBehaviour
 			{
 				text = "attack" + iAttackAniNum;
 				text = GetAnimationName(text);
-				if (actor.animation[text] == null)
+				if (actor.GetComponent<Animation>()[text] == null)
 				{
 					text = GetAnimationName("attack1");
 					iAttackAniNum = 1;
@@ -1294,7 +1294,7 @@ public class cnAvatarAnimation : MonoBehaviour
 			}
 			text = "attack" + iAttackAniNum + "upper";
 			text = GetAnimationName(text);
-			if (actor.animation[text] == null)
+			if (actor.GetComponent<Animation>()[text] == null)
 			{
 				text = GetAnimationName("attack1upper");
 				iAttackAniNum = 1;
@@ -1802,7 +1802,7 @@ public class cnAvatarAnimation : MonoBehaviour
 		text = GetAnimationName(text);
 		if (text != null && (!(mainAniState != null) || !IndexOf(mainAniState.name, "die")) && !IndexOf(mainAniState.name, "dead"))
 		{
-			actor.animation.Play(text);
+			actor.GetComponent<Animation>().Play(text);
 		}
 	}
 
@@ -1960,7 +1960,7 @@ public class cnAvatarAnimation : MonoBehaviour
 				CrossFade(animationName, 0.15f);
 			}
 		}
-		if ((bool)mainAniState && !actor.animation.IsPlaying(mainAniState.name))
+		if ((bool)mainAniState && !actor.GetComponent<Animation>().IsPlaying(mainAniState.name))
 		{
 			EndAnimation(mainAniState.name);
 		}
@@ -2046,7 +2046,7 @@ public class cnAvatarAnimation : MonoBehaviour
 	{
 		if (type != eAniType.eAniType_Move && type == eAniType.eAniType_Attack)
 		{
-			AnimationState animationState = actor.animation[name];
+			AnimationState animationState = actor.GetComponent<Animation>()[name];
 			if (fMaxPlayTime < animationState.length)
 			{
 				animationState.speed = fMaxPlayTime / animationState.length;
@@ -2067,13 +2067,13 @@ public class cnAvatarAnimation : MonoBehaviour
 		{
 			text = "attack" + num;
 			text = GetAnimationName(text);
-			if (actor.animation[text] == null)
+			if (actor.GetComponent<Animation>()[text] == null)
 			{
 				text = GetAnimationName("attack1");
 				flag = false;
-				if (actor.animation[text] != null)
+				if (actor.GetComponent<Animation>()[text] != null)
 				{
-					AnimationState animationState = actor.animation[text];
+					AnimationState animationState = actor.GetComponent<Animation>()[text];
 					if ((float)avatarstatus.CurAttrib.iDelayTime * 0.1f < animationState.length)
 					{
 						animationState.speed = (float)avatarstatus.CurAttrib.iDelayTime * 0.1f / animationState.length * 0.9f;
@@ -2086,7 +2086,7 @@ public class cnAvatarAnimation : MonoBehaviour
 			}
 			else
 			{
-				AnimationState animationState2 = actor.animation[text];
+				AnimationState animationState2 = actor.GetComponent<Animation>()[text];
 				if ((float)avatarstatus.CurAttrib.iDelayTime * 0.1f < animationState2.length)
 				{
 					animationState2.speed = (float)avatarstatus.CurAttrib.iDelayTime * 0.1f / animationState2.length * 0.9f;
@@ -2098,13 +2098,13 @@ public class cnAvatarAnimation : MonoBehaviour
 			}
 			text = "attack" + num + "upper";
 			text = GetAnimationName(text);
-			if (actor.animation[text] == null)
+			if (actor.GetComponent<Animation>()[text] == null)
 			{
 				text = GetAnimationName("attack1upper");
 				flag = false;
-				if (actor.animation[text] != null)
+				if (actor.GetComponent<Animation>()[text] != null)
 				{
-					AnimationState animationState3 = actor.animation[text];
+					AnimationState animationState3 = actor.GetComponent<Animation>()[text];
 					if ((float)avatarstatus.CurAttrib.iDelayTime * 0.1f < animationState3.length)
 					{
 						animationState3.speed = (float)avatarstatus.CurAttrib.iDelayTime * 0.1f / animationState3.length * 0.9f;
@@ -2117,7 +2117,7 @@ public class cnAvatarAnimation : MonoBehaviour
 			}
 			else
 			{
-				AnimationState animationState4 = actor.animation[text];
+				AnimationState animationState4 = actor.GetComponent<Animation>()[text];
 				if ((float)avatarstatus.CurAttrib.iDelayTime * 0.1f < animationState4.length)
 				{
 					animationState4.speed = (float)avatarstatus.CurAttrib.iDelayTime * 0.1f / animationState4.length * 0.9f;
@@ -2131,9 +2131,9 @@ public class cnAvatarAnimation : MonoBehaviour
 		}
 		text = "run";
 		text = GetAnimationName(text);
-		if (actor.animation[text] != null)
+		if (actor.GetComponent<Animation>()[text] != null)
 		{
-			AnimationState animationState5 = actor.animation[text];
+			AnimationState animationState5 = actor.GetComponent<Animation>()[text];
 			if (CoordUtil.Distance_SToC(avatarstatus.CurAttrib.iRunSpeed) < CoordUtil.Distance_SToC(localized.DefaultSpeed))
 			{
 				animationState5.speed = CoordUtil.Distance_SToC(avatarstatus.CurAttrib.iRunSpeed) / CoordUtil.Distance_SToC(localized.DefaultSpeed);

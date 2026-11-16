@@ -72,13 +72,13 @@ public class CnCharCreationMode : MonoBehaviour
 		{
 			avatarMale = new GameObject("avatarMale");
 			avatarMale.transform.parent = transform;
-			avatarMale.AddComponent("cnAvatarStatus");
+			avatarMale.AddComponent<cnAvatarStatus>();
 		}
 		if (avatarFemale == null)
 		{
 			avatarFemale = new GameObject("avatarFemale");
 			avatarFemale.transform.parent = transform;
-			avatarFemale.AddComponent("cnAvatarStatus");
+			avatarFemale.AddComponent<cnAvatarStatus>();
 		}
 		sP_LS2CL_REP_SAVE_CHAR_NAME_SUCC sP_LS2CL_REP_SAVE_CHAR_NAME_SUCC2 = (sP_LS2CL_REP_SAVE_CHAR_NAME_SUCC)myEvent[0];
 		sStyle.iPC_UID = sP_LS2CL_REP_SAVE_CHAR_NAME_SUCC2.iPC_UID;
@@ -268,7 +268,7 @@ public class CnCharCreationMode : MonoBehaviour
 		}
 		cnAvatarStatus2.iEquipSlot = iEquipSlot;
 		cnAvatarStatus2.SetLook(sStyle);
-		((Component)cnAvatarStatus2.Model).animation.Play("stand1");
+		((Component)cnAvatarStatus2.Model).GetComponent<Animation>().Play("stand1");
 		fCamHeight = cnSimpleCharRenderCamera2.fHeight;
 		fCamDistance = cnSimpleCharRenderCamera2.Distance;
 		if (sStyle.iGender == 1)
@@ -739,7 +739,7 @@ public class CnCharCreationMode : MonoBehaviour
 			Transform transform2 = AvatarUtil.FindObjectByName(avatarFemale.transform, "Bip01 Head");
 			fAvatarFemaleHead = transform2.position.y;
 		}
-		((Component)cnAvatarStatus2.Model).animation.Play("stand1");
+		((Component)cnAvatarStatus2.Model).GetComponent<Animation>().Play("stand1");
 	}
 
 	public void SkinColorSelected(int iSkinColor)

@@ -64,7 +64,6 @@ public class cnPlayerCamera : MonoBehaviour
 		ref Rect tutorialZoneRect = ref TutorialZoneRect;
 		tutorialZoneRect = new Rect(512f, 512f, 512f, 512f);
 		TutorialZoneRect = TutorialZoneRect;
-		base._002Ector();
 	}
 
 	private void SetInputEnable(cnEvent myevent)
@@ -86,7 +85,7 @@ public class cnPlayerCamera : MonoBehaviour
 				num |= 1 << (i & 0x1F);
 			}
 		}
-		((Component)this).camera.cullingMask = num;
+		((Component)this).GetComponent<Camera>().cullingMask = num;
 		pname.SetVisible(flag: false);
 	}
 
@@ -98,7 +97,7 @@ public class cnPlayerCamera : MonoBehaviour
 		{
 			num |= 1 << i;
 		}
-		((Component)this).camera.cullingMask = num;
+		((Component)this).GetComponent<Camera>().cullingMask = num;
 		pname.SetVisible(flag: true);
 	}
 
@@ -112,7 +111,7 @@ public class cnPlayerCamera : MonoBehaviour
 				num |= 1 << (i & 0x1F);
 			}
 		}
-		((Component)this).camera.cullingMask = num;
+		((Component)this).GetComponent<Camera>().cullingMask = num;
 		pname.SetVisible(flag: false);
 	}
 
@@ -124,7 +123,7 @@ public class cnPlayerCamera : MonoBehaviour
 		{
 			num |= 1 << i;
 		}
-		((Component)this).camera.cullingMask = num;
+		((Component)this).GetComponent<Camera>().cullingMask = num;
 		pname.SetVisible(flag: true);
 	}
 
@@ -133,7 +132,7 @@ public class cnPlayerCamera : MonoBehaviour
 		Avatar = tr;
 		move = Avatar.GetComponent(typeof(cnAvatarThirdPersonMove)) as cnAvatarThirdPersonMove;
 		pname = Avatar.GetComponent(typeof(PrintName)) as PrintName;
-		((Component)this).camera.clearFlags = CameraClearFlags.Skybox;
+		((Component)this).GetComponent<Camera>().clearFlags = CameraClearFlags.Skybox;
 		transform.rotation = tr.rotation;
 		RotationY = move.fCurAngle;
 		BroadcastMessage("TurnOn");
@@ -141,7 +140,7 @@ public class cnPlayerCamera : MonoBehaviour
 
 	public void SetupRenderOptions()
 	{
-		((Component)this).camera.farClipPlane = cnOption.graphicOption.GetCameraCull();
+		((Component)this).GetComponent<Camera>().farClipPlane = cnOption.graphicOption.GetCameraCull();
 		float[] array = new float[32];
 		array[0] = cnOption.graphicOption.GetDefaultObjectCull();
 		array[LayerMask.NameToLayer("TinyStuff")] = cnOption.graphicOption.GetTinyObjectCull();
@@ -153,7 +152,7 @@ public class cnPlayerCamera : MonoBehaviour
 		array[LayerMask.NameToLayer("User")] = cnOption.graphicOption.GetPlayerCull();
 		array[LayerMask.NameToLayer("Npc")] = cnOption.graphicOption.GetNpcCull();
 		array[LayerMask.NameToLayer("Nano")] = cnOption.graphicOption.GetNanoCull();
-		((Component)this).camera.layerCullDistances = array;
+		((Component)this).GetComponent<Camera>().layerCullDistances = array;
 		MonoBehaviour monoBehaviour = (GlowEffect)GetComponent(typeof(GlowEffect));
 		if (monoBehaviour != null)
 		{
@@ -296,9 +295,9 @@ public class cnPlayerCamera : MonoBehaviour
 		}
 		else if (Avatar == null)
 		{
-			if (((Component)this).camera.clearFlags == CameraClearFlags.Skybox)
+			if (((Component)this).GetComponent<Camera>().clearFlags == CameraClearFlags.Skybox)
 			{
-				((Component)this).camera.clearFlags = CameraClearFlags.Color;
+				((Component)this).GetComponent<Camera>().clearFlags = CameraClearFlags.Color;
 				BroadcastMessage("TurnOff");
 			}
 		}

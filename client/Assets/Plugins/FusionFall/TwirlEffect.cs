@@ -19,7 +19,6 @@ public class TwirlEffect : ImageEffectBase
 		ref Vector2 reference2 = ref center;
 		reference2 = new Vector2(0.5f, 0.5f);
 		center = center;
-		base._002Ector();
 	}
 
 	private void OnRenderImage(RenderTexture source, RenderTexture destination)

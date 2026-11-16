@@ -167,7 +167,6 @@ public class CnGuiMonster_info : MonoBehaviour
 		RenderRect = RenderRect;
 		progress = default;
 		progress = progress;
-		base._002Ector();
 	}
 
 	private void SetAvatar(Transform tr)
@@ -293,7 +292,7 @@ public class CnGuiMonster_info : MonoBehaviour
 		progress = hpRect;
 		progress.width *= hpValue;
 		GUI.DrawTexture(progress, barTexture);
-		AvatarUtil.DrawCamera(iconRect, UserCamera.camera);
+		AvatarUtil.DrawCamera(iconRect, UserCamera.GetComponent<Camera>());
 		if (bFreeChat)
 		{
 			GUI.DrawTexture(FreeChatRect, FreeChatTexture);

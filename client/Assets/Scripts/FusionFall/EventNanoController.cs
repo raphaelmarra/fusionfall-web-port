@@ -151,9 +151,9 @@ public class EventNanoController : MonoBehaviour
 					}
 					else
 					{
-						if ((bool)((Component)_003C117_003Ascope433_003E._003C433_003Aprefab_003E).animation)
+						if ((bool)((Component)_003C117_003Ascope433_003E._003C433_003Aprefab_003E).GetComponent<Animation>())
 						{
-							((Component)_003C117_003Ascope433_003E._003C433_003Aprefab_003E).animation.playAutomatically = false;
+							((Component)_003C117_003Ascope433_003E._003C433_003Aprefab_003E).GetComponent<Animation>().playAutomatically = false;
 						}
 						if (_003C117_003A_003C_003ETHIS_003E == null)
 						{

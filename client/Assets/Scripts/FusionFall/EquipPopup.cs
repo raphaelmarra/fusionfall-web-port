@@ -258,7 +258,6 @@ public class EquipPopup : BagicPopup
 		reference11 = new Vector2(200f, 60f);
 		vecClothPos = vecClothPos;
 		fSpeed = 100f;
-		base._002Ector();
 	}
 
 	private void ValueColor()
@@ -760,7 +759,7 @@ public class EquipPopup : BagicPopup
 			cnAvatarStatus2.iEquipSlot[AvatarUtil.GetItemTypeToSlotNumber((int)mClickItem.ItemType)] = mClickItem.iID;
 		}
 		cnAvatarStatus2.SetLook(style);
-		((Component)cnAvatarStatus2.Model).animation.wrapMode = WrapMode.Loop;
+		((Component)cnAvatarStatus2.Model).GetComponent<Animation>().wrapMode = WrapMode.Loop;
 		Transform transform = OwnAvatar.transform;
 		Vector3 position = new Vector3(0f, -2000f, 0f);
 		transform.position = position;
@@ -776,27 +775,27 @@ public class EquipPopup : BagicPopup
 		bTryon = true;
 		if (cnAvatarStatus2.iAniStyle == 0)
 		{
-			((Component)cnAvatarStatus2.Model).animation.Play("stand1");
+			((Component)cnAvatarStatus2.Model).GetComponent<Animation>().Play("stand1");
 		}
 		else if (cnAvatarStatus2.iAniStyle == 1)
 		{
-			((Component)cnAvatarStatus2.Model).animation.Play("stand1");
+			((Component)cnAvatarStatus2.Model).GetComponent<Animation>().Play("stand1");
 		}
 		else if (cnAvatarStatus2.iAniStyle == 2)
 		{
-			((Component)cnAvatarStatus2.Model).animation.Play("pistolstand1");
+			((Component)cnAvatarStatus2.Model).GetComponent<Animation>().Play("pistolstand1");
 		}
 		else if (cnAvatarStatus2.iAniStyle == 3)
 		{
-			((Component)cnAvatarStatus2.Model).animation.Play("riflestand1");
+			((Component)cnAvatarStatus2.Model).GetComponent<Animation>().Play("riflestand1");
 		}
 		else if (cnAvatarStatus2.iAniStyle == 4)
 		{
-			((Component)cnAvatarStatus2.Model).animation.Play("rocketstand1");
+			((Component)cnAvatarStatus2.Model).GetComponent<Animation>().Play("rocketstand1");
 		}
 		else
 		{
-			((Component)cnAvatarStatus2.Model).animation.Play("stand1");
+			((Component)cnAvatarStatus2.Model).GetComponent<Animation>().Play("stand1");
 		}
 	}
 

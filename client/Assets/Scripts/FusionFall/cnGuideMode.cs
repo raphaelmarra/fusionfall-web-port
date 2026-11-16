@@ -100,7 +100,6 @@ public class cnGuideMode : MonoBehaviour
 			new Vector2(897f, 540f)
 		};
 		arrayCallFunc = new ManagerFunc[2];
-		base._002Ector();
 	}
 
 	private void Awake()

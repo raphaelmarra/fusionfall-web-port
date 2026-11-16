@@ -263,7 +263,6 @@ public class Panel_UserStore : MonoBehaviour
 		vecItemPrice = vecItemPrice;
 		mUserName = "";
 		list = new List<sRegistItem>();
-		base._002Ector();
 	}
 
 	private void Start()

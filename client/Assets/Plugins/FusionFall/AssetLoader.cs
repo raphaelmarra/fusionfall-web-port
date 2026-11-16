@@ -933,7 +933,7 @@ public class AssetLoader : MonoBehaviour
 					_0024PC = 6;
 					break;
 				case 6:
-					Application.PreloadAndGarbageCollect();
+					Compat25.PreloadAndGarbageCollect();
 					_0024current = 0;
 					_0024PC = 7;
 					break;
@@ -952,7 +952,7 @@ public class AssetLoader : MonoBehaviour
 					_0024PC = 10;
 					break;
 				case 10:
-					Application.PreloadAndGarbageCollect();
+					Compat25.PreloadAndGarbageCollect();
 					_0024current = 0;
 					_0024PC = 11;
 					break;
@@ -1127,7 +1127,7 @@ public class AssetLoader : MonoBehaviour
 					{
 						_ = 32;
 						_003C11_003Ascope60_003E = new _003C_003Ec__CompilerGenerated59();
-						if (Application.platform == RuntimePlatform.WindowsWebPlayer || Application.platform == RuntimePlatform.OSXWebPlayer)
+						if (Application.platform == RuntimePlatform.WebGLPlayer)
 						{
 							_003C11_003Ascope60_003E._003C60_003AtheUrl_003E = "assetInfo.php";
 							Logger.Log("Requesting to " + _003C11_003Ascope60_003E._003C60_003AtheUrl_003E + "");
