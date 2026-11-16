@@ -42,3 +42,16 @@ As peças ficam de pé com o esqueleto, sem rasgar a malha. A mochila `back_plum
 - **Suspeita aberta:** o chão azul com padrão de "escamas" pode ser o chão real da zona ou camadas do terreno trocadas (ordem dos canais ou eixo transposto do alfa). Precisa de gabarito do RM ou de comparação com um tile de zona comum.
 - **Prévia A/B** (`04-Map_11_09-AB-original.png` × `-AB-melhorado.png`): sombra suave, antialiasing 8x e filtro anisotrópico sobre materiais provisórios mudam pouco a imagem. Conclusão: o ganho visual da Fase 3 depende dos shaders portados, do URP (oclusão, bloom, correção de cor) e do terreno certo; esta prévia não representa o modo melhorado.
 - Ainda não aplicados: lightmap do terreno, shaders originais (21 famílias), lightmaps de objetos.
+
+### Chão do terreno: causa achada e corrigida (2026-11-16)
+
+O chão azul era defeito meu, em duas partes:
+
+1. **Mistura das camadas.** O Unity 2.5 pinta as camadas do terreno em ordem, cada uma sobre a anterior com o próprio alfa (alfas não somam 1), e camadas com a textura vazia 4×4 não pesam. A regra foi lida no `TerrainBuilder` do OpenFusion-Pocket e aplicada: `w_i = a_i × prod(1 − a_j, j > i)`, `w_0` = o que sobra.
+2. **Resolução dupla da referência.** O importador resolvia a referência da camada no arquivo do terreno e depois a resolvia de novo a partir do arquivo de destino, o que pulava para o bundle `Effects`. Por isso as camadas eram texturas de golpe (`T_swan_sk2_shockwave`, `attack_hit_06`). Agora resolve uma vez, a partir do arquivo do terreno: `Map_11_09` usa `WD_WLDC_canyontile_*` e `Map_05_05` usa `Tile_grass_01`, `WD_natureTile_*`, `Tile_Road_Basic_02`.
+
+Controle: a depuração listou o nome do objeto de cada camada em cada um dos 5 arquivos externos; só o externo 2 (`World_shared_part4`) tinha texturas de chão, e era o certo pela regra `FileID − 1`.
+
+Prints: `04-Map_05_05-geral-sem-neblina.png` (parque com grama, morros, ruas), `04-Map_11_09-medio.png` (cânion de rocha clara).
+
+Diferenças ainda abertas: lightmap do terreno não aplicado (chão claro demais); manchas brancas em caminhos de `Map_05_05` (camada a investigar).

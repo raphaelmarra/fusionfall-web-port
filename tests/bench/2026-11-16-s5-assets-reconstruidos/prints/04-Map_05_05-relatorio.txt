@@ -1,0 +1,26 @@
+externos do arquivo do terreno: 1=customassetbundle-b4f543c102ded400fbc6f1da25d9679a | 2=customassetbundle-eb3e0153c75d642be888dac9b6af516e | 3=customassetbundle-fa9dbcf4604f64024b06ff1d5e375918 | 4=customassetbundle-bd5f53480423447d7bcaed95cb2a96c8 | 5=customassetbundle-d304c52c4bae348e38c743762c1bd818 | 6=library/unity default resources
+  camada -> FileID 2 PathID 228
+  camada -> FileID 1 PathID 347
+  camada -> FileID 2 PathID 105
+  camada -> FileID 1 PathID 161
+  camada -> FileID 0 PathID 41
+  camada -> FileID 0 PathID 55
+  camada -> FileID 2 PathID 66
+  camada -> FileID 0 PathID 24
+  camada -> FileID 1 PathID 204
+  camada -> FileID 2 PathID 306
+  camada -> FileID 1 PathID 137
+  camada -> FileID 0 PathID 25
+camadas usadas: 12 de 12: Tile_grass_01, WD_natureTile_08, DT_SDAT_arboretum_tile_06, WD_natureTile_16, DT_SDAT_arboretum_tile_07, WD_ground_tile_01, ruins_ston, EP_swamp01, Tile_Road_Basic_02, Surface_f_05D, Surface_01D_D1, tile_dt_10
+terreno: TerrainData_05_05 129x129, escala (4, 600, 4), camadas 12, alfa 3
+cena: buildplayer-map_05_05; transforms: 9439; raízes: 1
+malhas renderizadas: 1932
+materiais: 289
+script de cor da zona: 1
+scripts: 741
+terrenos: 1
+textura não resolvida: 7
+texturas: 212
+shaders: ffWater, normal_blendOneOne, normal_blendOneOne_cullOff, normal_blendOneOne_zwriteOff, normal_blendOneOne_zwriteOff_cullOff, normal_blendSrcalphaInvsrcalpha, normal_blendSrcalphaInvsrcalpha_cullOff, normal_blendSrcalphaInvsrcalpha_cullOff_vertexColorAD, normal_blendSrcalphaInvsrcalpha_vertexColorAD, normal_blendSrcalphaInvsrcalpha_zwriteOff, normal_blendSrcalphaInvsrcalpha_zwriteOff_cullOff, normal_blendSrcalphaInvsrcalpha_zwriteOff_cullOff_vertexColorAD, normal_blendSrcalphaInvsrcalphaTest, normal_blendSrcalphaInvsrcalphaTest_cullOff, normal_blendSrcalphaInvsrccolor, normal_blendSrcalphaOne_zwriteOff, normal_blendSrcalphaOne_zwriteOff_cullOff, normal_blendSrcalphaOne_zwriteOff_cullOff_vertexColorAD, normal_glow_blendSrcalphaInvsrcalpha
+arquivos externos faltando: nenhum
+cor da zona: neblina RGBA(0.500, 0.771, 0.500, 1.000), densidade 0.01, glow RGBA(0.871, 0.976, 0.842, 1.000)

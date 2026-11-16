@@ -1,3 +1,17 @@
+externos do arquivo do terreno: 1=customassetbundle-b4f543c102ded400fbc6f1da25d9679a | 2=customassetbundle-755e8d758154e4b5cb1ee36c6cdedc63 | 3=customassetbundle-fa9dbcf4604f64024b06ff1d5e375918 | 4=customassetbundle-bd5f53480423447d7bcaed95cb2a96c8 | 5=customassetbundle-d304c52c4bae348e38c743762c1bd818 | 6=library/unity default resources
+  camada -> FileID 2 PathID 3
+  camada -> FileID 2 PathID 201
+  camada -> FileID 2 PathID 91
+  camada -> FileID 2 PathID 53
+  camada -> FileID 2 PathID 251
+  camada -> FileID 2 PathID 79
+  camada -> FileID 2 PathID 8
+  camada -> FileID 2 PathID 220
+  camada -> FileID 0 PathID 2
+  camada -> FileID 2 PathID 268
+  camada -> FileID 2 PathID 69
+  camada -> FileID 2 PathID 275
+camadas usadas: 12 de 12: WD_tile_14-1, tile_07, WD_WLDC_canyontile_05, WD_WLDC_canyontile_04, WT_tile_03, WD_WLDC_tile_03, WD_WLDC_tile_04, WD_WLDC_tile_01_1, WD_WLDC_tile_01, WD_WLDC_canyontile_03, WD_WLDC_canyontile_06, Tile_Ground_02
 terreno: TerrainData_11_09 129x129, escala (4, 600, 4), camadas 12, alfa 3
 cena: buildplayer-map_11_09; transforms: 1763; raízes: 1
 malhas renderizadas: 739

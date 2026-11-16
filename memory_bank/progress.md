@@ -5,6 +5,7 @@
 
 ## 2026-11-16
 
+- **[fracasso]** Chão azul no tile: resolvi a referência da camada duas vezes (a segunda a partir do arquivo de destino) e usei alfas crus. Achado por controle (nome do objeto em cada externo). Lição: uma referência PPtr se resolve uma vez, sempre a partir do arquivo que a contém.
 - **[sucesso]** S5: primeiras imagens do jogo no Unity 6 — roupas em bind pose (12/12 vértices iguais ao arquivo), esqueleto com animação (45/45 ossos), tile `Map_11_09` com terreno e objetos.
 - **[fracasso]** Primeiro print do tile só com silhueta: usei `fogDepth` como distância. A fórmula real (densidade × 0,01, neblina exponencial) estava no `cnPlayerCamera` decompilado. Lição: valor de dado sem unidade se procura no código original antes de usar.
 - **[decisão]** RM aprovou duas versões do cliente com um código só: perfil Original (estável) e perfil Melhorado (em desenvolvimento), cada um com seu endereço, mesmo servidor. Registrado em `docs/PLANO.md`.

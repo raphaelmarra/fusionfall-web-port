@@ -1,0 +1,13 @@
+terreno: TerrainData_08_05 129x129, escala (4, 600, 4), camadas 4, alfa 1
+cena: buildplayer-map_08_05; transforms: 13; raízes: 1
+malhas renderizadas: 3
+materiais: 3
+script de cor da zona: 1
+scripts: 9
+terrenos: 1
+textura com erro: KeyNotFoundException: 1
+textura não resolvida: 2
+texturas: 3
+shaders: ffWater, normal_blendSrcalphaInvsrcalphaTest
+arquivos externos faltando: nenhum
+cor da zona: neblina RGBA(0.810, 0.753, 0.857, 1.000), densidade 0.01, glow RGBA(1.000, 0.861, 0.861, 1.000)

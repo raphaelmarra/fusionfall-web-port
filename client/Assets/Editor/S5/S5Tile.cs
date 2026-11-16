@@ -345,11 +345,13 @@ public static partial class S5
                 for (int z = 0; z < t.Height; z++)
                     h[z, x] = t.Heights[x * t.Height + z] / Terrain25.HeightDiv;
             td.SetHeights(0, 0, h);
+            Relatorio.AppendLine("externos do arquivo do terreno: " + string.Join(" | ", sf.Externals.Select((e, i) => (i + 1) + "=" + e)));
+            foreach (SplatLayer25 s in t.Splats) Relatorio.AppendLine($"  camada -> FileID {s.Texture.FileId} PathID {s.Texture.PathId}");
             var camadas = new List<TerrainLayer>();
             foreach (SplatLayer25 s in t.Splats)
             {
-                var (ssf, so) = loja.Resolve(sf, PPtr(s.Texture));
-                Texture2D tex = so == null ? null : TexturaDe(ssf, PPtr(s.Texture));
+                // A referência é relativa ao arquivo do terreno: TexturaDe resolve a partir de sf.
+                Texture2D tex = TexturaDe(sf, PPtr(s.Texture));
                 camadas.Add(new TerrainLayer { diffuseTexture = tex, tileSize = new Vector2(s.TileX > 0 ? s.TileX : 15f, s.TileY > 0 ? s.TileY : 15f) });
             }
             td.terrainLayers = camadas.ToArray();
@@ -357,19 +359,40 @@ public static partial class S5
             if (camadas.Count > 0 && t.AlphaTextures.Count > 0 && res > 0)
             {
                 td.alphamapResolution = res;
-                var alfa = new float[res, res, camadas.Count];
-                for (int a = 0; a < t.AlphaTextures.Count; a++)
+                // Camada com textura vazia (placeholder 4x4) ou sem textura não pesa.
+                bool[] usa = camadas.Select(c => c.diffuseTexture != null && c.diffuseTexture.width > 4).ToArray();
+                var px = new byte[t.AlphaTextures.Count][]; var lw = new int[px.Length]; var lh = new int[px.Length];
+                for (int a = 0; a < px.Length; a++)
                 {
                     var (asf, ao) = loja.Resolve(sf, PPtr(t.AlphaTextures[a]));
                     if (ao == null) continue;
                     Texture25 t25 = Texture25.From(loja.Le(asf, ao));
-                    byte[] px = t25.ToRGBA32();
-                    for (int y = 0; y < res && y < t25.Height; y++)
-                        for (int x = 0; x < res && x < t25.Width; x++)
-                            for (int c = 0; c < 4 && a * 4 + c < camadas.Count; c++)
-                                alfa[y, x, a * 4 + c] = px[4 * (y * t25.Width + x) + c] / 255f;
+                    px[a] = t25.ToRGBA32(); lw[a] = t25.Width; lh[a] = t25.Height;
                 }
+                // Unity 2.5 pintava as camadas em ordem, cada uma por cima da anterior com o próprio alfa
+                // (alfas não normalizados). Peso moderno: w_i = a_i * prod(1 - a_j, j > i); w_0 = o que sobra.
+                // Regra lida no TerrainBuilder do OpenFusion-Pocket (MIT).
+                int nl = camadas.Count;
+                var alfa = new float[res, res, nl]; var al = new float[nl];
+                for (int y = 0; y < res; y++)
+                    for (int x = 0; x < res; x++)
+                    {
+                        for (int l = 0; l < nl; l++)
+                        {
+                            int ti = l / 4, ch = l % 4; float v = 0f;
+                            if (usa[l] && ti < px.Length && px[ti] != null)
+                            {
+                                int sx = Math.Min(x * lw[ti] / res, lw[ti] - 1), sy = Math.Min(y * lh[ti] / res, lh[ti] - 1);
+                                v = px[ti][(sy * lw[ti] + sx) * 4 + ch] / 255f;
+                            }
+                            al[l] = v;
+                        }
+                        float sobra = 1f;
+                        for (int l = nl - 1; l >= 1; l--) { alfa[y, x, l] = al[l] * sobra; sobra *= 1f - al[l]; }
+                        alfa[y, x, 0] = sobra;
+                    }
                 td.SetAlphamaps(0, 0, alfa);
+                Relatorio.AppendLine($"camadas usadas: {usa.Count(u => u)} de {nl}: " + string.Join(", ", camadas.Select(c => c.diffuseTexture ? c.diffuseTexture.name : "-")));
             }
             GameObject go = Terrain.CreateTerrainGameObject(td);
             go.transform.SetParent(pai, false);
