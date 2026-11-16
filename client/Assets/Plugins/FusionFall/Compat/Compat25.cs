@@ -115,6 +115,17 @@ public static class RefVazio<T>
 
 public static class Compat25
 {
+    // UnityEditor.AssetDatabase.LoadAssetAtPath no código original: só existe no editor.
+    // No build do jogo devolve null, como no Web Player de 2010.
+    public static UnityEngine.Object EditorLoadAssetAtPath(string caminho, Type tipo)
+    {
+#if UNITY_EDITOR
+        return UnityEditor.AssetDatabase.LoadAssetAtPath(caminho, tipo);
+#else
+        return null;
+#endif
+    }
+
     // WWW.movie: sem fonte de vídeo provada (ver MovieTexture acima).
     public static MovieTexture MovieDeWWW(WWW www) => ScriptableObject.CreateInstance<MovieTexture>();
 

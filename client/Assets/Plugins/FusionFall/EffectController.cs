@@ -20,7 +20,7 @@ public class EffectController : MonoBehaviour
 
 	public static GameObject LoadEffectPrefab(int index)
 	{
-		return UnityEditor.AssetDatabase.LoadAssetAtPath("Assets/_BuildProducts/Prefabs/Particle/EffectScripts/ES[" + index + "].prefab", typeof(GameObject)) as GameObject;
+		return Compat25.EditorLoadAssetAtPath("Assets/_BuildProducts/Prefabs/Particle/EffectScripts/ES[" + index + "].prefab", typeof(GameObject)) as GameObject;
 	}
 
 	public static GameObject InstantiateEffect(int index, Vector3 _position, Quaternion _rotation)

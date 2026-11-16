@@ -44,7 +44,7 @@ public class SkinFont : MonoBehaviour
 			{
 				for (int i = 0; i < m_pFont.Length; i++)
 				{
-					m_pSelFont[i] = (Font)UnityEditor.AssetDatabase.LoadAssetAtPath("Assets/CharacterCreationAssets/Font/" + localized.attachFolderNameStr[(int)localized.local] + "Font/" + m_pFont[i].name + ".ttf", typeof(Font));
+					m_pSelFont[i] = (Font)Compat25.EditorLoadAssetAtPath("Assets/CharacterCreationAssets/Font/" + localized.attachFolderNameStr[(int)localized.local] + "Font/" + m_pFont[i].name + ".ttf", typeof(Font));
 				}
 			}
 		}

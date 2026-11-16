@@ -1671,29 +1671,29 @@ public class AssetLoader : MonoBehaviour
 		}
 		else
 		{
-			UnityEngine.Object obj2 = UnityEditor.AssetDatabase.LoadAssetAtPath("Assets/cnGUISkin/" + path, type);
+			UnityEngine.Object obj2 = Compat25.EditorLoadAssetAtPath("Assets/cnGUISkin/" + path, type);
 			if (obj2 != null)
 			{
 				return obj2;
 			}
-			UnityEngine.Object obj3 = UnityEditor.AssetDatabase.LoadAssetAtPath("Assets/_ExternalAssets/" + path, type);
+			UnityEngine.Object obj3 = Compat25.EditorLoadAssetAtPath("Assets/_ExternalAssets/" + path, type);
 			if (obj3 != null)
 			{
 				return obj3;
 			}
-			UnityEngine.Object obj4 = UnityEditor.AssetDatabase.LoadAssetAtPath("Assets/_BuildProducts/" + path, type);
+			UnityEngine.Object obj4 = Compat25.EditorLoadAssetAtPath("Assets/_BuildProducts/" + path, type);
 			if (obj4 != null)
 			{
 				return obj4;
 			}
-			UnityEngine.Object obj5 = UnityEditor.AssetDatabase.LoadAssetAtPath("Assets/_BuildProducts/Player/" + path, type);
+			UnityEngine.Object obj5 = Compat25.EditorLoadAssetAtPath("Assets/_BuildProducts/Player/" + path, type);
 			if (obj5 != null)
 			{
 				return obj5;
 			}
 			if (path.IndexOf("FreezoneSharedAssets") == 0 || path.IndexOf("TutorialAssets") == 0 || path.IndexOf("CharacterCreationAssets") == 0 || path.IndexOf("CharacterSelectionAssets") == 0)
 			{
-				UnityEngine.Object obj6 = UnityEditor.AssetDatabase.LoadAssetAtPath("Assets/" + path, type);
+				UnityEngine.Object obj6 = Compat25.EditorLoadAssetAtPath("Assets/" + path, type);
 				if (obj6 != null)
 				{
 					return obj6;
@@ -1701,7 +1701,7 @@ public class AssetLoader : MonoBehaviour
 			}
 			if (path.IndexOf("FreezoneSharedAssets") == 0)
 			{
-				UnityEngine.Object obj7 = UnityEditor.AssetDatabase.LoadAssetAtPath("Assets/" + path, type);
+				UnityEngine.Object obj7 = Compat25.EditorLoadAssetAtPath("Assets/" + path, type);
 				if (obj7 != null)
 				{
 					return obj7;
@@ -2607,7 +2607,7 @@ public class AssetLoader : MonoBehaviour
 			Debug.LogError("LoadSourceAsset cant be called in playmode");
 			return null;
 		}
-		UnityEngine.Object obj = UnityEditor.AssetDatabase.LoadAssetAtPath("Assets/_ExternalAssets/" + path, type);
+		UnityEngine.Object obj = Compat25.EditorLoadAssetAtPath("Assets/_ExternalAssets/" + path, type);
 		if (obj != null)
 		{
 			return obj;

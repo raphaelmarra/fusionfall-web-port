@@ -9,7 +9,7 @@ public class EPController : MonoBehaviour
 
 	public static GameObject LoadEPElementPrefab(int index)
 	{
-		return UnityEditor.AssetDatabase.LoadAssetAtPath("Assets/_BuildProducts/Prefabs/EPs/EPElements/epe[" + index + "].prefab", typeof(GameObject)) as GameObject;
+		return Compat25.EditorLoadAssetAtPath("Assets/_BuildProducts/Prefabs/EPs/EPElements/epe[" + index + "].prefab", typeof(GameObject)) as GameObject;
 	}
 
 	public static GameObject InstantiateEPELement(int index, Vector3 _position, Quaternion _rotation)

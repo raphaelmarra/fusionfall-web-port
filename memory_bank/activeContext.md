@@ -44,7 +44,7 @@ Plano aprovado pelo RM em 2026-11-16: `docs/PLANO.md`. Portar o cliente original
 ## Próximos passos
 
 1. RM decide os 32 tiles sem conteúdo (pendência, não bloqueia).
-2. S6: build Web com login, personagem e 9 tiles (convertidos no editor, se a ADR passar).
+2. S6a em andamento: 9 tiles (Map_04_04 a Map_06_06) convertidos em prefabs nativos por `S6Converte.Converte` (24 s, 216 MB, texturas duplicadas entre tiles); build WebGL por `S6Converte.MontaECompila` em `derived/webgl-s6`. O 1º build falhou por `UnityEditor.AssetDatabase` no código do jogo (troca nova no `trocas.py`). Depois: S6b, login de dentro do Unity Web.
 3. Shader de terreno próprio (lightmap e manchas brancas), junto com o porte dos shaders.
 4. Fase 1, passo 1: transporte WebSocket no lugar de `Socket`/`Thread`.
 

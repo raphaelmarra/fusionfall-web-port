@@ -48,6 +48,8 @@ REGRAS = [
      "construtor de Texture ficou inacessível; Texture2D é a textura concreta"),
     ("ref sem valor", r"^([ \t]*)ref (\w+) (\w+);[ \t]*$", r"\1ref \2 \3 = ref RefVazio<\2>.Valor;",
      "= ref RefVazio<", "artefato do decompilador: variável ref sem valor inicial"),
+    ("AssetDatabase do editor", r"\bUnityEditor\.AssetDatabase\.LoadAssetAtPath\(", "Compat25.EditorLoadAssetAtPath(",
+     "Compat25.EditorLoadAssetAtPath(", "API do editor no código do jogo; no build devolve null"),
     ("TerrainData.lightmap", r"\bterrainData\.lightmap\b", "Compat25.GetTerrainLightmap(terrainData)",
      "Compat25.GetTerrainLightmap(", "lightmap de terreno do Unity 2.x"),
 ]
