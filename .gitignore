@@ -1,0 +1,8 @@
+logs/
+.env*
+.compact-pending
+# assets originais do jogo: baixar com scripts/baixar-assets.py
+game-assets/
+# repositórios oficiais clonados, sem alteração
+vendor/
+__pycache__/

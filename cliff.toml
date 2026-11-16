@@ -1,0 +1,50 @@
+# git-cliff — changelog e versão a partir de Conventional Commits (ADR-0018).
+# Formato: Keep a Changelog. Versão: SemVer, em 0.y.z até a primeira versão estável.
+# Uso e fluxo de release: skills/versioning/SKILL.md
+
+[changelog]
+header = """
+# Changelog
+
+Mudanças relevantes deste hub. Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/);
+versões [SemVer](https://semver.org/lang/pt-BR/), em `0.y.z` até a primeira versão estável.\n
+"""
+body = """
+{% if version -%}
+    ## [{{ version | trim_start_matches(pat="v") }}] - {{ timestamp | date(format="%Y-%m-%d") }}
+{% else -%}
+    ## [Unreleased]
+{% endif -%}
+{% for group, commits in commits | group_by(attribute="group") %}
+    ### {{ group | upper_first }}
+    {% for commit in commits %}
+        - {% if commit.scope %}**{{ commit.scope }}:** {% endif %}{{ commit.message | split(pat="\n") | first | upper_first | trim }}\
+    {% endfor %}
+{% endfor %}\n
+"""
+# O hub não tem remote: sem links de comparação.
+footer = ""
+trim = true
+
+[git]
+conventional_commits = true
+filter_unconventional = false
+# Mapeia os tipos de commit para as seções do Keep a Changelog. Documentação, testes e
+# manutenção não entram, exceto remoções (chore: remove ...), que são mudança relevante.
+commit_parsers = [
+    { message = "^feat", group = "Added" },
+    { message = "^fix", group = "Fixed" },
+    { message = "^(perf|refactor|revert)", group = "Changed" },
+    { message = "^chore.*: remove", group = "Removed" },
+    { message = "^(docs|test|chore|ci|build|style)", skip = true },
+]
+filter_commits = false
+tag_pattern = "v[0-9]*"
+topo_order = false
+sort_commits = "oldest"
+
+[bump]
+# Em 0.y.z, uma funcionalidade nova sobe o MINOR e uma quebra também (o MAJOR só vem com a 1.0.0).
+features_always_bump_minor = true
+breaking_always_bump_major = false
+initial_tag = "v0.1.0"
