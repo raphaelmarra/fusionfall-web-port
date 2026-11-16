@@ -1,0 +1,11 @@
+c1 caminhos no m_Container: 599 (esperado 599)
+textura: 1020x638
+áudio original: m_Format 5, m_Length 1.2 s, m_Frequency 44100; tipo do dado Byte[]
+áudio: 9347 bytes Ogg a partir de 0; importado com 1.200 s
+modelo: raiz 'npc_computress', 2 renderizadores; recursos gravados: 25
+c2 CachingManifest lido do disco: 7 grupos com itens, 351 arquivos (esperado 7 e 351)
+bundles: charactercreation.resourcefile, rec/charactercreation; dependências de charactercreation.resourcefile: rec/charactercreation
+  CharacterCreation.resourceFile: 1209 KB
+  bundles: 1 KB
+  rec/charactercreation: 315 KB
+build da cena (com manifesto): Succeeded; 35 MB; erros 0

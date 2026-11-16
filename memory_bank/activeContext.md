@@ -46,7 +46,7 @@ Plano aprovado pelo RM em 2026-11-16: `docs/PLANO.md`. Portar o cliente original
 
 ## Próximos passos
 
-1. Spike do 4a em execução, pedido do RM antes de escalar: `tests/bench/2026-11-16-f1-4a-spike/` (3 caminhos de CharacterCreation, dependências pelo manifesto no `WWWCached`, `CachingManifest` como asset). Código em `client/Assets/Editor/Fase1/Spike4a.cs` e `client/Assets/Spike4a/`.
+1. Spike do 4a: 3 rodadas (limite), INCONCLUSIVO. Mecanismo de bundles passou (nome original, caixa mista, dependência, textura, áudio, cache, manifesto). Modelos falharam: `Load(..., typeof(Transform))` devolve nulo no Unity 6. Rodada 4 (Compat devolve o componente da raiz) aguarda o RM. Detalhe em `tests/bench/2026-11-16-f1-4a-spike/resultados.md`.
 2. Passo 4a: tela de login original no navegador (objetos soltos e `Resources`, 6 bundles por caminho original, arquivos `loginInfo.php`/`assetInfo.php`/`rankurl.txt`).
 3. Depois: 4b seleção, 4c mundo e movimento, 4d criação, 4e tutorial; passo 5 (shaders).
 
