@@ -20,7 +20,7 @@ Plano aprovado pelo RM em 2026-11-16: `docs/PLANO.md`. Portar o cliente original
 
 ## Últimos registros
 
-- Último ADR: nenhum (a ADR-0001 sai no fim da Fase 0)
+- Último ADR: ADR-0001 proposta (converter assets no editor), aguarda o RM
 - Último postmortem: nenhum
 - Última release: nenhuma
 
@@ -38,14 +38,14 @@ Plano aprovado pelo RM em 2026-11-16: `docs/PLANO.md`. Portar o cliente original
 - Licença Unity Personal ativa e termos aceitos (2026-11-16).
 - S4 passou: os três assemblies do cliente (C#, first pass e UnityScript) compilam no Unity 6.3 com 0 erros, nos alvos editor e WebGL. Caminho: `scripts/decompilar.sh` → cópia para `client/` → `tools/compat/trocas.py` → editor com `-accept-apiupdate`. Camada em `client/Assets/Plugins/FusionFall/Compat25.cs`.
 
-- S5 em andamento (`tests/bench/2026-11-16-s5-assets-reconstruidos/`): critérios 1 (bind pose) e 2 (esqueleto e animação) passaram. Tile `Map_11_09` montado com `S5.Tile` (terreno, 739 malhas, texturas, neblina pela fórmula do `cnPlayerCamera`). Chão do terreno corrigido (mistura em camadas do Unity 2.5, resolução única da referência, shader difuso). Lightmap do terreno e manchas brancas ficam para o shader de terreno próprio da Fase 1. Prévia A/B pouco representativa (materiais provisórios).
+- S5 fechado: critérios 1, 2, 3, 6 e 7 passaram; 4 com ressalvas (shader de terreno); 5 com a estrutura aberta, mas 32 tiles dependem de 36 bundles ausentes da versão (pendência do RM).
 - Leitor v6 do OpenFusion-Pocket (MIT) em `client/Assets/Plugins/Leitor25/`; índice de bundles por `scripts/indexar-bundles.py`.
 
 ## Próximos passos
 
-1. Shader de terreno próprio (lightmap e manchas brancas), junto com o porte dos shaders.
-2. S5 critérios 3, 5, 6 e 7: scripts ligados, tile sem descrição de tipos, cena de login, hash.
-3. S6: build Web com login, personagem e 9 tiles.
+1. RM aprova ou não a ADR-0001 e decide os 32 tiles sem conteúdo.
+2. S6: build Web com login, personagem e 9 tiles (convertidos no editor, se a ADR passar).
+3. Shader de terreno próprio (lightmap e manchas brancas), junto com o porte dos shaders.
 4. Fase 1, passo 1: transporte WebSocket no lugar de `Socket`/`Thread`.
 
 Riscos registrados: 30 usos de `GameObject.active` (semântica de hierarquia mudou desde o Unity 2.x); aproximações marcadas em `Compat/Compat25.cs`.

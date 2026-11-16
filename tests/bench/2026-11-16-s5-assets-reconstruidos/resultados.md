@@ -61,3 +61,19 @@ Diferenças ainda abertas: lightmap do terreno não aplicado (chão claro demais
 - O shader padrão do terreno (Unity 6) lê o alfa da textura como brilho especular; trocado pelo `Nature/Terrain/Diffuse`, que ignora o alfa como o Unity 2.5. A grama e a rocha ganharam cor natural (prints `04-Map_05_05-*` e `04-Map_11_09-*` regenerados nesse modo).
 - **Lightmap do terreno: pendente.** Aplicado pelo caminho de lightmap do Unity, estourou o tile em branco: o alvo WebGL usa codificação de alta faixa, e a API para forçar a codificação baixa não é pública. Vai para o shader de terreno próprio (Fase 1), que multiplica as camadas pelo lightmap — o OpenFusion-Pocket faz isso no `OpenFusion/TerrainBaked`.
 - **Manchas brancas: pendente, com causa provável.** Não é decodificação (as 12 camadas são DXT1, mesmo caminho) nem textura branca (a mais clara tem média 151/255). As manchas têm a forma da máscara de uma camada: hipótese de falha nos passes adicionais do shader legado com mais de 4 camadas. Resolve no mesmo shader de terreno próprio.
+
+# S5 — Fechamento (2026-11-16)
+
+| # | Critério | Veredito | Evidência |
+|---|---|---|---|
+| 1 | Controle positivo (bind pose) | PASSOU | 12 malhas sólidas; vértices = arquivo nas 12 |
+| 2 | Esqueleto e animação | PASSOU | 45/45 ossos ligados; clipe da mochila anima sem rasgar |
+| 3 | Scripts ligados com campos | PASSOU | `Map_05_05`: 740 de 741 componentes ligados às classes recompiladas; 2.765 campos salvos = 2.369 preenchidos + 396 referências de cena (segundo passe pendente). O único sem classe é o `Terrain` interno do motor, montado à parte. `mainData`: 8 de 8 |
+| 4 | Tile com terreno, objetos, texturas e cor da zona | PASSOU COM RESSALVAS | `Map_05_05` e `Map_11_09` montados; neblina pela fórmula do `cnPlayerCamera`. Ressalvas: lightmap do terreno e manchas brancas ficam para o shader de terreno próprio; shaders ainda provisórios |
+| 5 | Tile sem descrição de tipos | ESTRUTURA PASSOU; CONTEÚDO AUSENTE | `Map_16_12` abre com tipos do motor emprestados de tiles doadores (71 objetos). Os 32 tiles sem descrição de tipos são exatamente os 32 que apontam para 36 bundles que não existem nos arquivos da beta-20100104 (ex.: `customassetbundle-13c673…` em 32 tiles). Pendência do RM |
+| 6 | Cena inicial (`mainData` + `sharedassets0`) | PASSOU | 5 objetos, 8 scripts ligados (`GlobalManager`, `cnPlayerCamera`, `GlowEffect`…). A tela de login é OnGUI em tempo de execução: entra no Marco 1 |
+| 7 | Hash contra implementação independente | PASSOU (texturas) | 40 texturas de `CharTexture` (DXT1/DXT5): SHA-256 dos pixels lidos de volta do Unity idêntico ao do `texture2ddecoder`, diferença 0 em todos os pixels. Malhas: contagem de vértices igual ao arquivo; sem segunda implementação para os vértices comprimidos (o UnityPy não decodifica `m_MeshCompression = 2`) |
+
+## Decisão que sai daqui
+
+Proposta em `docs/adr/0001-converter-assets-fora-do-jogo.md`: converter os assets fora do jogo, no editor, para assets nativos do Unity 6.

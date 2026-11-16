@@ -17,10 +17,31 @@ cena: buildplayer-map_05_05; transforms: 9439; raízes: 1
 malhas renderizadas: 1932
 materiais: 289
 script de cor da zona: 1
+script sem classe: 1
 scripts: 741
+scripts ligados: 740
 terrenos: 1
 textura não resolvida: 7
 texturas: 212
 shaders: ffWater, normal_blendOneOne, normal_blendOneOne_cullOff, normal_blendOneOne_zwriteOff, normal_blendOneOne_zwriteOff_cullOff, normal_blendSrcalphaInvsrcalpha, normal_blendSrcalphaInvsrcalpha_cullOff, normal_blendSrcalphaInvsrcalpha_cullOff_vertexColorAD, normal_blendSrcalphaInvsrcalpha_vertexColorAD, normal_blendSrcalphaInvsrcalpha_zwriteOff, normal_blendSrcalphaInvsrcalpha_zwriteOff_cullOff, normal_blendSrcalphaInvsrcalpha_zwriteOff_cullOff_vertexColorAD, normal_blendSrcalphaInvsrcalphaTest, normal_blendSrcalphaInvsrcalphaTest_cullOff, normal_blendSrcalphaInvsrccolor, normal_blendSrcalphaOne_zwriteOff, normal_blendSrcalphaOne_zwriteOff_cullOff, normal_blendSrcalphaOne_zwriteOff_cullOff_vertexColorAD, normal_glow_blendSrcalphaInvsrcalpha
-arquivos externos faltando: nenhum
+ligação de scripts (classe: componentes, campos salvos, campos preenchidos); referências de cena pendentes: 396
+  EPElementController: 205, 205, 205
+  BillboardNode: 132, 132, 132
+  VisibleSwitch: 132, 132, 0
+  EpRingTrigger: 123, 861, 861
+  EpPlatformTrigger: 49, 784, 637
+  EffectEmitterController: 31, 310, 248
+  Waypoint: 26, 78, 26
+  EpJumppadTrigger: 24, 168, 168
+  EpZiplineTrigger: 7, 63, 63
+  Combiner: 4, 4, 4
+  DongColorSetup: 1, 6, 6
+  EpSynchronizer: 1, 0, 0
+  EpLauncherTrigger: 1, 10, 10
+  CombineChildren: 1, 1, 0
+  EpSlopeTrigger: 1, 10, 8
+  ?: 1, 0, 0
+  TerrainDetailManager: 1, 0, 0
+  MapAttributeTable: 1, 1, 1
+arquivos externos faltando: unity default resources
 cor da zona: neblina RGBA(0.500, 0.771, 0.500, 1.000), densidade 0.01, glow RGBA(0.871, 0.976, 0.842, 1.000)

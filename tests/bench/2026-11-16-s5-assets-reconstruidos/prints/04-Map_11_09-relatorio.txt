@@ -17,10 +17,24 @@ cena: buildplayer-map_11_09; transforms: 1763; raízes: 1
 malhas renderizadas: 739
 materiais: 62
 script de cor da zona: 1
+script sem classe: 1
 scripts: 34
+scripts ligados: 33
 terrenos: 1
 textura não resolvida: 2
 texturas: 51
 shaders: ffWater, normal_blendOneOne_zwriteOff_cullOff, normal_blendSrcalphaInvsrcalpha, normal_blendSrcalphaInvsrcalpha_cullOff, normal_blendSrcalphaInvsrcalpha_vertexColorAD, normal_blendSrcalphaInvsrcalpha_zwriteOff, normal_blendSrcalphaInvsrcalphaTest, normal_blendSrcalphaInvsrcalphaTest_cullOff, normal_blendSrcalphaInvsrcalphaTest_cullOff_vertexColorAD, normal_blendSrcalphaInvsrcalphaTest_zwriteOff_cullOff
-arquivos externos faltando: nenhum
+ligação de scripts (classe: componentes, campos salvos, campos preenchidos); referências de cena pendentes: 17
+  EPElementController: 8, 8, 8
+  EffectEmitterController: 8, 80, 64
+  EpJumppadTrigger: 6, 42, 42
+  Combiner: 4, 4, 4
+  EpZiplineTrigger: 2, 18, 18
+  DongColorSetup: 1, 6, 6
+  ?: 1, 0, 0
+  TerrainDetailManager: 1, 0, 0
+  MapAttributeTable: 1, 1, 1
+  EpSynchronizer: 1, 0, 0
+  CombineChildren: 1, 1, 0
+arquivos externos faltando: unity default resources
 cor da zona: neblina RGBA(0.625, 0.500, 0.500, 1.000), densidade 0.0076, glow RGBA(1.000, 0.929, 0.932, 1.000)

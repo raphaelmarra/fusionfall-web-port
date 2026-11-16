@@ -5,6 +5,7 @@
 
 ## 2026-11-16
 
+- **[marco]** S5 fechado: 740/741 scripts ligados com campos; 40/40 texturas com hash idêntico a implementação independente; cena inicial com 8/8 scripts. Descoberta: os 32 tiles sem descrição de tipos dependem de 36 bundles ausentes da beta-20100104. ADR-0001 proposta (converter no editor).
 - **[sucesso]** Terreno com cor natural: shader difuso legado no lugar do padrão (que lia o alfa como brilho). Lightmap do terreno estourou pelo caminho nativo (codificação WebGL); vai para shader próprio.
 - **[fracasso]** Chão azul no tile: resolvi a referência da camada duas vezes (a segunda a partir do arquivo de destino) e usei alfas crus. Achado por controle (nome do objeto em cada externo). Lição: uma referência PPtr se resolve uma vez, sempre a partir do arquivo que a contém.
 - **[sucesso]** S5: primeiras imagens do jogo no Unity 6 — roupas em bind pose (12/12 vértices iguais ao arquivo), esqueleto com animação (45/45 ossos), tile `Map_11_09` com terreno e objetos.

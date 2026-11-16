@@ -1,0 +1,18 @@
+cena: maindata; transforms: 5; raízes: 3
+malha não resolvida: 1
+material não resolvido: 1
+scripts: 8
+scripts ligados: 8
+shaders: 
+ligação de scripts (classe: componentes, campos salvos, campos preenchidos); referências de cena pendentes: 20
+  GlobalManager: 1, 21, 1
+  SlangChecker: 1, 0, 0
+  ConfigurableInput: 1, 0, 0
+  SoundUtil: 1, 0, 0
+  cnPlayerCamera: 1, 11, 11
+  GlowEffect: 1, 6, 6
+  GrayscaleEffect: 1, 3, 3
+  FusionStar: 1, 0, 0
+tipos emprestados: 0; scripts sem doador: 0
+arquivos externos faltando: unity default resources
+cor da zona: não encontrada

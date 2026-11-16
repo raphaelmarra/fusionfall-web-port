@@ -20,7 +20,8 @@ public static partial class S5
             string tile = Environment.GetEnvironmentVariable("S5_TILE") ?? "Map_11_09";
             var loja = new Loja(Path.Combine(Raiz, "derived/beta-20100104/indice-bundles.tsv"));
             var mundo = new Mundo(loja);
-            GameObject raiz = mundo.InstanciaCena("buildplayer-" + tile.ToLowerInvariant());
+            string interno = tile.StartsWith("Map_") ? "buildplayer-" + tile.ToLowerInvariant() : tile.ToLowerInvariant();
+            GameObject raiz = mundo.InstanciaCena(interno);
             mundo.AplicaCorDaZona();
             Directory.CreateDirectory(Saida);
             File.WriteAllText(Path.Combine(Saida, $"04-{tile}-relatorio.txt"), mundo.Relatorio.ToString());
@@ -120,6 +121,7 @@ public static partial class S5
                 var novo = SerializedFile.Parse(kv.Value);
                 arquivos[kv.Key.ToLowerInvariant()] = novo;
                 objetos[novo] = novo.Objects.ToDictionary(o => o.PathId);
+                if (novo.Types.Count == 0 && novo.Objects.Count > 0) semTipos.Add(novo);
             }
             return arquivos.TryGetValue(interno, out sf) ? sf : null;
         }
@@ -135,8 +137,59 @@ public static partial class S5
             return (alvo, o);
         }
 
+        // Critério 5 do S5: 32 tiles não trazem descrição de tipos. Os tipos do motor vêm de um tile
+        // doador (mesmo build do Unity); os scripts, da mesma classe em outro tile.
+        readonly HashSet<SerializedFile> semTipos = new HashSet<SerializedFile>();
+        public static readonly string[] Doadores = { "buildplayer-map_05_05", "buildplayer-map_11_09", "buildplayer-map_08_05", "buildplayer-map_15_13", "buildplayer-map_10_12", "buildplayer-map_06_10" };
+        Dictionary<int, TypeNode> tiposDoMotor;
+        Dictionary<string, TypeNode> tiposDeScript;
+        TypeNode cabecalhoMB;
+        public int Emprestados, ScriptsSemDoador;
+
+        void PreparaDoadores()
+        {
+            if (tiposDoMotor != null) return;
+            tiposDoMotor = new Dictionary<int, TypeNode>(); tiposDeScript = new Dictionary<string, TypeNode>();
+            foreach (string nome in Doadores)
+            {
+                SerializedFile d = Arquivo(nome);
+                if (d == null) continue;
+                foreach (var kv in d.Types.Where(k => k.Key >= 0)) if (!tiposDoMotor.ContainsKey(kv.Key)) tiposDoMotor[kv.Key] = kv.Value;
+                foreach (var grupo in d.Objects.Where(o => o.ClassId == 114).GroupBy(o => o.TypeId))
+                {
+                    TypeNode arvore = d.TypeOf(grupo.First());
+                    if (arvore == null) continue;
+                    if (cabecalhoMB == null) cabecalhoMB = new TypeNode { Type = arvore.Type, Name = arvore.Name, ByteSize = arvore.ByteSize, MetaFlag = arvore.MetaFlag, Children = arvore.Children.Take(4).ToList() };
+                    string classe = ClasseDoScript(d, Le(d, grupo.First()));
+                    if (classe != null && !tiposDeScript.ContainsKey(classe)) tiposDeScript[classe] = arvore;
+                }
+            }
+        }
+
+        string ClasseDoScript(SerializedFile sf, Dict d)
+        {
+            var (ssf, so) = Resolve(sf, d["m_Script"]);
+            return so == null ? null : (Le(ssf, so).TryGetValue("m_ClassName", out object c) ? c as string : null);
+        }
+
+        void Empresta(SerializedFile sf, ObjectInfo o)
+        {
+            if (sf.TypeOf(o) != null) return;
+            PreparaDoadores();
+            if (o.ClassId != 114)
+            {
+                if (tiposDoMotor.TryGetValue(o.ClassId, out TypeNode t)) { sf.Types[o.ClassId] = t; Emprestados++; }
+                return;
+            }
+            sf.Types[o.TypeId] = cabecalhoMB;                 // lê só m_GameObject, m_Enabled, m_Script, m_Name
+            string classe = ClasseDoScript(sf, sf.ReadObject(o, out _));
+            if (classe != null && tiposDeScript.TryGetValue(classe, out TypeNode completo)) { sf.Types[o.TypeId] = completo; Emprestados++; }
+            else ScriptsSemDoador++;                          // fica só com o cabeçalho
+        }
+
         public Dict Le(SerializedFile sf, ObjectInfo o)
         {
+            if (semTipos.Contains(sf)) Empresta(sf, o);
             if (!lidos.TryGetValue((sf, o.PathId), out Dict d)) { d = sf.ReadObject(o, out _); lidos[(sf, o.PathId)] = d; }
             return d;
         }
@@ -177,6 +230,9 @@ public static partial class S5
             Relatorio.AppendLine($"cena: {interno}; transforms: {trs.Count}; raízes: {raiz.transform.childCount}");
             foreach (var kv in conta.OrderBy(k => k.Key)) Relatorio.AppendLine($"{kv.Key}: {kv.Value}");
             Relatorio.AppendLine("shaders: " + string.Join(", ", shaders.OrderBy(s => s)));
+            Relatorio.AppendLine($"ligação de scripts (classe: componentes, campos salvos, campos preenchidos); referências de cena pendentes: {ReferenciasPendentes}");
+            foreach (var kv in Ligacao.OrderByDescending(k => k.Value.componentes)) Relatorio.AppendLine($"  {kv.Key}: {kv.Value.componentes}, {kv.Value.campos}, {kv.Value.preenchidos}");
+            Relatorio.AppendLine($"tipos emprestados: {loja.Emprestados}; scripts sem doador: {loja.ScriptsSemDoador}");
             Relatorio.AppendLine("arquivos externos faltando: " + (loja.Faltando.Count == 0 ? "nenhum" : string.Join(", ", loja.Faltando)));
             return raiz;
         }
@@ -227,9 +283,90 @@ public static partial class S5
             }
         }
 
+        // Critério 3 do S5: liga o componente à classe recompilada e preenche os campos salvos.
+        public readonly Dictionary<string, (int componentes, int campos, int preenchidos)> Ligacao = new Dictionary<string, (int, int, int)>();
+        static readonly HashSet<string> camposDoMotor = new HashSet<string> { "m_GameObject", "m_Enabled", "m_Script", "m_Name", "m_ObjectHideFlags" };
+
+        void LigaScript(SerializedFile sf, GameObject obj, Dict d)
+        {
+            var (ssf, so) = loja.Resolve(sf, d["m_Script"]);
+            string classe = so == null ? "?" : (loja.Le(ssf, so).TryGetValue("m_ClassName", out object c) ? c as string : "?");
+            Type tipo = AppDomain.CurrentDomain.GetAssemblies()
+                .Where(a => a.GetName().Name.StartsWith("Assembly-CSharp"))
+                .Select(a => a.GetType(classe ?? "")).FirstOrDefault(t => t != null);
+            Ligacao.TryGetValue(classe ?? "?", out var cont);
+            if (tipo == null || !typeof(MonoBehaviour).IsAssignableFrom(tipo)) { Ligacao[classe ?? "?"] = (cont.componentes + 1, cont.campos, cont.preenchidos); Soma("script sem classe"); return; }
+            Component comp;
+            try { comp = obj.AddComponent(tipo); } catch (Exception) { comp = null; }
+            if (comp == null) { Soma("script não anexado"); return; }
+            if (d.TryGetValue("m_Enabled", out object en)) ((Behaviour)comp).enabled = Convert.ToBoolean(en);
+            int campos = 0, ok = 0, refs = 0;
+            foreach (var kv in d)
+            {
+                if (camposDoMotor.Contains(kv.Key)) continue;
+                campos++;
+                var f = tipo.GetField(kv.Key, System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic);
+                if (f == null) continue;
+                if (ReferenciaDeCena(kv.Value, f.FieldType)) { refs++; continue; }
+                try { object v = Converte(sf, kv.Value, f.FieldType); if (v != null || !f.FieldType.IsValueType) { f.SetValue(comp, v); ok++; } }
+                catch (Exception) { }
+            }
+            Ligacao[classe] = (cont.componentes + 1, cont.campos + campos, cont.preenchidos + ok);
+            ReferenciasPendentes += refs;
+            Soma("scripts ligados");
+        }
+
+        public int ReferenciasPendentes;
+
+        // Referência a objeto da cena (Transform, GameObject, componente), sozinha ou em lista: liga num segundo passe.
+        static bool ReferenciaDeCena(object v, Type alvo)
+        {
+            Type el = alvo.IsArray ? alvo.GetElementType() : alvo;
+            bool cena = typeof(Component).IsAssignableFrom(el) || el == typeof(GameObject);
+            if (!cena) return false;
+            if (v is Dict d) return d.ContainsKey("m_PathID");
+            return v is object[];
+        }
+
+        object Converte(SerializedFile sf, object v, Type alvo)
+        {
+            if (v == null) return null;
+            if (alvo == typeof(string)) return v as string;
+            if (alvo.IsEnum) return Enum.ToObject(alvo, Convert.ToInt32(v));
+            if (alvo.IsPrimitive) return Convert.ChangeType(v is byte[] b && b.Length == 1 ? b[0] : v, alvo);
+            if (v is Dict dd)
+            {
+                if (alvo == typeof(Color)) return new Color(F(dd["r"]), F(dd["g"]), F(dd["b"]), F(dd["a"]));
+                if (alvo == typeof(Vector2)) return V2(v);
+                if (alvo == typeof(Vector3)) return V3(v);
+                if (alvo == typeof(Quaternion)) return Q(v);
+                if (alvo == typeof(Rect)) return new Rect(F(dd["x"]), F(dd["y"]), F(dd["width"]), F(dd["height"]));
+                if (dd.ContainsKey("m_PathID") && typeof(UnityEngine.Object).IsAssignableFrom(alvo))
+                {
+                    var (osf, oo) = loja.Resolve(sf, dd);
+                    if (oo == null) return null;
+                    if (alvo == typeof(Texture2D) || alvo == typeof(Texture)) return TexturaDe(sf, dd);
+                    if (alvo == typeof(Material)) return MaterialDe(sf, dd);
+                    if (alvo == typeof(Mesh)) return MalhaDe(sf, dd);
+                    if (alvo == typeof(Transform) || alvo == typeof(GameObject)) return null; // ligado num segundo passe (fora do S5)
+                    return null;
+                }
+            }
+            if (alvo.IsArray && v is object[] arr)
+            {
+                Type el = alvo.GetElementType();
+                Array r = Array.CreateInstance(el, arr.Length);
+                for (int i = 0; i < arr.Length; i++) r.SetValue(Converte(sf, arr[i], el), i);
+                return r;
+            }
+            if (alvo.IsArray && v is byte[] bytes && alvo.GetElementType() == typeof(byte)) return bytes;
+            return null;
+        }
+
         void Script(SerializedFile sf, GameObject obj, Dict d)
         {
             Soma("scripts");
+            LigaScript(sf, obj, d);
             if (d.ContainsKey("fogDepth")) { corDaZona = d; Soma("script de cor da zona"); }
             else if (d.ContainsKey("m_TerrainData"))
             {

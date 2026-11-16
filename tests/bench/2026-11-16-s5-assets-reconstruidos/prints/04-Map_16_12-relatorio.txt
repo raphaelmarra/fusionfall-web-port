@@ -1,0 +1,12 @@
+cena: buildplayer-map_16_12; transforms: 71; raízes: 1
+malha não resolvida: 30
+malhas renderizadas: 2
+material não resolvido: 17
+script sem classe: 9
+scripts: 9
+shaders: 
+ligação de scripts (classe: componentes, campos salvos, campos preenchidos); referências de cena pendentes: 0
+  ?: 9, 0, 0
+tipos emprestados: 7; scripts sem doador: 5
+arquivos externos faltando: unity default resources, customassetbundle-13c673bf9ebb24a5b8384068a995cdf7, customassetbundle-c368b6e69def54d6aae912016d5f4942
+cor da zona: não encontrada
