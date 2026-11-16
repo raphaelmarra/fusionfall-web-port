@@ -109,6 +109,9 @@ public static partial class S5
             }
         }
 
+        readonly Dictionary<SerializedFile, string> nomes = new Dictionary<SerializedFile, string>();
+        public string NomeDe(SerializedFile sf) => nomes.TryGetValue(sf, out string n) ? n : "?";
+
         public SerializedFile Arquivo(string interno)
         {
             interno = interno.ToLowerInvariant();
@@ -120,6 +123,7 @@ public static partial class S5
                 if (kv.Key.EndsWith(".dll")) continue;
                 var novo = SerializedFile.Parse(kv.Value);
                 arquivos[kv.Key.ToLowerInvariant()] = novo;
+                nomes[novo] = kv.Key.ToLowerInvariant();
                 objetos[novo] = novo.Objects.ToDictionary(o => o.PathId);
                 if (novo.Types.Count == 0 && novo.Objects.Count > 0) semTipos.Add(novo);
             }
@@ -200,9 +204,13 @@ public static partial class S5
     internal sealed class Mundo
     {
         readonly Loja loja;
-        readonly Dictionary<(SerializedFile, long), Mesh> malhas = new Dictionary<(SerializedFile, long), Mesh>();
-        readonly Dictionary<(SerializedFile, long), Material> materiais = new Dictionary<(SerializedFile, long), Material>();
-        readonly Dictionary<(SerializedFile, long), Texture2D> texturas = new Dictionary<(SerializedFile, long), Texture2D>();
+        // Caches compartilhados entre tiles (estáticos): o mesmo objeto original vira um objeto só.
+        // Origem: nome interno do arquivo do jogo de onde cada objeto veio (o conversor agrupa por ele).
+        static readonly Dictionary<(SerializedFile, long), Mesh> malhas = new Dictionary<(SerializedFile, long), Mesh>();
+        static readonly Dictionary<(SerializedFile, long), Material> materiais = new Dictionary<(SerializedFile, long), Material>();
+        static readonly Dictionary<(SerializedFile, long), Texture2D> texturas = new Dictionary<(SerializedFile, long), Texture2D>();
+        public static readonly Dictionary<UnityEngine.Object, string> Origem = new Dictionary<UnityEngine.Object, string>();
+        public static void LimpaCaches() { malhas.Clear(); materiais.Clear(); texturas.Clear(); Origem.Clear(); }
         readonly Dictionary<long, Transform> transforms = new Dictionary<long, Transform>();
         readonly List<Terrain> terrenos = new List<Terrain>();
         public readonly StringBuilder Relatorio = new StringBuilder();
@@ -404,6 +412,7 @@ public static partial class S5
                 try { m = ParaUnity(Mesh25.From(loja.Le(msf, mo))); }
                 catch (Exception e) { Soma("malha com erro: " + e.GetType().Name); m = null; }
                 malhas[(msf, mo.PathId)] = m;
+                if (m != null) Origem[m] = loja.NomeDe(msf);
             }
             return m;
         }
@@ -439,6 +448,7 @@ public static partial class S5
             mat = new Material(Shader.Find(unity)) { name = (string)d["m_Name"] + " [" + shader + "]", color = cor };
             if (tex != null) { mat.mainTexture = tex; mat.mainTextureScale = escala; mat.mainTextureOffset = desloc; }
             materiais[(msf, mo.PathId)] = mat;
+            Origem[mat] = loja.NomeDe(msf);
             Soma("materiais");
             return mat;
         }
@@ -472,6 +482,7 @@ public static partial class S5
             }
             catch (Exception e) { Soma("textura com erro: " + e.GetType().Name); t = null; }
             texturas[(tsf, to.PathId)] = t;
+            if (t != null) Origem[t] = loja.NomeDe(tsf);
             return t;
         }
 

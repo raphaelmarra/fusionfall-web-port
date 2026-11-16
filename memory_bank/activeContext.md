@@ -42,6 +42,7 @@ Plano aprovado pelo RM em 2026-11-16: `docs/PLANO.md`. Portar o cliente original
 - Leitor v6 do OpenFusion-Pocket (MIT) em `client/Assets/Plugins/Leitor25/`; índice de bundles por `scripts/indexar-bundles.py`.
 
 - Fase 1 em andamento: cifra sem vazamento (equivalência em 20.000 pacotes); login → criação de personagem → shard → `PC_ENTER_SUCC` pelo navegador com a rede original (`F1Mundo`).
+- Mundo em bundles: 170 tiles convertidos, 4.114 texturas únicas (eram 10.957), 443 bundles / 287 MB; `CarregadorDeTiles` carrega e descarrega por distância. Medição de travadas inconclusiva (painel escondido); refazer com o painel visível.
 
 ## Próximos passos
 

@@ -5,6 +5,8 @@
 
 ## 2026-11-16
 
+- **[sucesso]** Mundo inteiro em AssetBundles: 170 tiles, deduplicação de texturas (10.957 → 4.114), 443 bundles de 287 MB, carregador por distância funcionando no navegador.
+- **[fracasso]** Medição de travadas ao cruzar tiles inválida: o painel do navegador estava escondido (página em segundo plano) e o RM clicou durante o teste. Lição: conferir a visibilidade do painel antes de medir desempenho.
 - **[sucesso]** Fase 1: cifra sem vazamento de memória (0 diferenças em 20.000 pacotes contra a original); entrada no mundo pelo navegador (criação de personagem, shard pela 2ª ponte, `PC_ENTER_SUCC` e `PC_TICK` decifrados). Lista: 15 provados.
 - **[marco]** Fase 0 concluída. S6a: 9 tiles convertidos rodam a 60 FPS em 1600×900 no navegador (193 MB). S6b: o cliente original faz login no OpenFusion pelo navegador, com `csSocketManager` e estruturas originais sobre WebSocket (IL2CPP). Lista de portabilidade: 5 provados, 1 portado.
 - **[decisão]** ADR-0001 aceita pelo RM: converter os assets no editor.

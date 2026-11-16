@@ -1,0 +1,220 @@
+// Fase 1: converte todos os tiles com descrição de tipos em prefabs nativos (ADR-0001), sem
+// duplicatas, e gera os AssetBundles para WebGL.
+//   Unity -batchmode -projectPath client -executeMethod ConverteMundo.Converte -quit
+//   Unity -batchmode -projectPath client -executeMethod ConverteMundo.GeraBundles -quit
+// Variável S5_TILES (opcional): lista de tiles separada por vírgula, para converter só uma parte.
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Text;
+using UnityEditor;
+using UnityEngine;
+
+public static class ConverteMundo
+{
+    const string Pasta = "Assets/Convertido";
+    const string PastaRecursos = "Assets/Convertido/Recursos";
+    static string Raiz => Path.GetFullPath(Path.Combine(Application.dataPath, "../.."));
+
+    // Tiles com descrição de tipos: os 32 de Map_16_12 a Map_23_15 dependem de bundles ausentes da versão.
+    public static List<string> Tiles()
+    {
+        var env = Environment.GetEnvironmentVariable("S5_TILES");
+        if (!string.IsNullOrEmpty(env)) return env.Split(',').Select(t => t.Trim()).ToList();
+        return Directory.GetFiles(Path.Combine(Raiz, "game-assets/beta-20100104"), "Map_*.unity3d")
+            .Select(Path.GetFileNameWithoutExtension)
+            .Where(t => { var p = t.Split('_'); int x = int.Parse(p[1]), y = int.Parse(p[2]); return !(x >= 16 && x <= 23 && y >= 12 && y <= 15); })
+            .OrderBy(t => t).ToList();
+    }
+
+    public static void Converte()
+    {
+        int codigo = 0;
+        var rel = new StringBuilder("tile\tobjetos\tmalhas_novas\tmateriais_novos\ttexturas_novas\tterrenos\tsegundos\n");
+        var indice = new StringBuilder("[\n");
+        int totalTex = 0, somaPorTile = 0;
+        try
+        {
+            Directory.CreateDirectory(Path.Combine(Application.dataPath, "Convertido/Recursos"));
+            S5.Mundo.LimpaCaches();
+            var loja = new S5.Loja(Path.Combine(Raiz, "derived/beta-20100104/indice-bundles.tsv"));
+            var tiles = Tiles();
+            bool primeiro = true;
+            foreach (string tile in tiles)
+            {
+                float t0 = Time.realtimeSinceStartup;
+                var mundo = new S5.Mundo(loja) { LigarScripts = false };
+                GameObject raiz = mundo.InstanciaCena("buildplayer-" + tile.ToLowerInvariant());
+                raiz.name = tile;
+                var (objs, m, ma, tx, te, usadas) = Salva(raiz, tile);
+                Bounds b = Limites(raiz);
+                totalTex += tx; somaPorTile += usadas;
+                UnityEngine.Object.DestroyImmediate(raiz);
+                rel.Append($"{tile}\t{objs}\t{m}\t{ma}\t{tx}\t{te}\t{Time.realtimeSinceStartup - t0:0.0}\n");
+                indice.Append(primeiro ? "" : ",\n").Append(string.Format(CultureInfo.InvariantCulture,
+                    "  {{\"tile\":\"{0}\",\"bundle\":\"tile/{1}\",\"cx\":{2:0.##},\"cy\":{3:0.##},\"cz\":{4:0.##},\"sx\":{5:0.##},\"sy\":{6:0.##},\"sz\":{7:0.##}}}",
+                    tile, tile.ToLowerInvariant(), b.center.x, b.center.y, b.center.z, b.size.x, b.size.y, b.size.z));
+                primeiro = false;
+                if ((tiles.IndexOf(tile) + 1) % 10 == 0) { AssetDatabase.SaveAssets(); Debug.Log($"[F1] {tiles.IndexOf(tile) + 1}/{tiles.Count} tiles"); }
+            }
+            indice.Append("\n]\n");
+            AssetDatabase.SaveAssets();
+            File.WriteAllText(Path.Combine(Application.dataPath, "Convertido/indice-tiles.json"), indice.ToString());
+            string pasta = Path.Combine(Raiz, "tests/bench/2026-11-16-f1-mundo-em-bundles");
+            File.WriteAllText(Path.Combine(pasta, "conversao.tsv"), rel.ToString());
+            File.WriteAllText(Path.Combine(pasta, "deduplicacao.txt"),
+                $"tiles: {tiles.Count}\ntexturas únicas gravadas: {totalTex}\nsoma das texturas usadas por tile (com repetição): {somaPorTile}\n");
+            Debug.Log($"[F1] conversão: {tiles.Count} tiles; texturas únicas {totalTex}; usadas por tile (soma) {somaPorTile}");
+        }
+        catch (Exception e) { Debug.LogError("[F1] falhou: " + e); codigo = 1; }
+        EditorApplication.Exit(codigo);
+    }
+
+    static Bounds Limites(GameObject raiz)
+    {
+        Bounds b = new Bounds(); bool primeiro = true;
+        foreach (Renderer r in raiz.GetComponentsInChildren<Renderer>(true))
+        {
+            if (r.bounds.size.magnitude > 5000f) continue;
+            if (primeiro) { b = r.bounds; primeiro = false; } else b.Encapsulate(r.bounds);
+        }
+        foreach (Terrain t in raiz.GetComponentsInChildren<Terrain>(true))
+        {
+            var tb = new Bounds(t.transform.position + t.terrainData.size / 2f, t.terrainData.size);
+            if (primeiro) { b = tb; primeiro = false; } else b.Encapsulate(tb);
+        }
+        return b;
+    }
+
+    static readonly Dictionary<string, ConteinerDeTile> conteineres = new Dictionary<string, ConteinerDeTile>();
+
+    static string Conteiner(string nome, string pasta)
+    {
+        string caminho = $"{pasta}/{nome}.asset";
+        if (!conteineres.ContainsKey(caminho))
+        {
+            AssetDatabase.DeleteAsset(caminho);
+            var c = ScriptableObject.CreateInstance<ConteinerDeTile>();
+            AssetDatabase.CreateAsset(c, caminho);
+            conteineres[caminho] = c;
+        }
+        return caminho;
+    }
+
+    // Malha, material e textura vão para o contêiner do arquivo de origem; terreno e prefab, para o do tile.
+    static (int, int, int, int, int, int) Salva(GameObject raiz, string tile)
+    {
+        var malhas = new HashSet<Mesh>(); var mats = new HashSet<Material>(); var texs = new HashSet<Texture2D>();
+        foreach (MeshFilter f in raiz.GetComponentsInChildren<MeshFilter>(true)) if (f.sharedMesh) malhas.Add(f.sharedMesh);
+        foreach (Renderer r in raiz.GetComponentsInChildren<Renderer>(true)) foreach (Material m in r.sharedMaterials) if (m) mats.Add(m);
+        foreach (Material m in mats) if (m.mainTexture is Texture2D t) texs.Add(t);
+        string doTile = Conteiner(tile, Pasta);
+        int terrenos = 0;
+        foreach (Terrain ter in raiz.GetComponentsInChildren<Terrain>(true))
+        {
+            TerrainData td = ter.terrainData;
+            foreach (TerrainLayer l in td.terrainLayers) if (l && l.diffuseTexture) texs.Add(l.diffuseTexture);
+            terrenos++;
+        }
+        int usadas = texs.Count, novasM = 0, novosMa = 0, novasT = 0;
+        foreach (Texture2D t in texs)
+        {
+            if (AssetDatabase.Contains(t)) continue;
+            Comprime(t);
+            AssetDatabase.AddObjectToAsset(t, Conteiner(OrigemDe(t), PastaRecursos)); novasT++;
+        }
+        foreach (Mesh m in malhas)
+        {
+            if (AssetDatabase.Contains(m)) continue;
+            m.UploadMeshData(false);
+            AssetDatabase.AddObjectToAsset(m, Conteiner(OrigemDe(m), PastaRecursos)); novasM++;
+        }
+        foreach (Material m in mats)
+        {
+            if (AssetDatabase.Contains(m)) continue;
+            AssetDatabase.AddObjectToAsset(m, Conteiner(OrigemDe(m), PastaRecursos)); novosMa++;
+        }
+        int i = 0;
+        foreach (Terrain ter in raiz.GetComponentsInChildren<Terrain>(true))
+        {
+            TerrainData td = ter.terrainData;
+            foreach (TerrainLayer l in td.terrainLayers) if (l && !AssetDatabase.Contains(l)) { l.name = $"{tile}_camada{i++}"; AssetDatabase.AddObjectToAsset(l, doTile); }
+            td.name = $"{tile}_terreno";
+            if (!AssetDatabase.Contains(td)) AssetDatabase.AddObjectToAsset(td, doTile);
+            if (ter.materialTemplate && !AssetDatabase.Contains(ter.materialTemplate)) { ter.materialTemplate.name = $"{tile}_terreno_mat"; AssetDatabase.AddObjectToAsset(ter.materialTemplate, doTile); }
+        }
+        PrefabUtility.SaveAsPrefabAsset(raiz, $"{Pasta}/{tile}.prefab");
+        int objs = raiz.GetComponentsInChildren<Transform>(true).Length;
+        return (objs, novasM, novosMa, novasT, terrenos, usadas);
+    }
+
+    static string OrigemDe(UnityEngine.Object o) => S5.Mundo.Origem.TryGetValue(o, out string n) ? n : "sem-origem";
+
+    static void Comprime(Texture2D t)
+    {
+        if (t.format == TextureFormat.DXT1 || t.format == TextureFormat.DXT5) return;
+        if (t.width % 4 != 0 || t.height % 4 != 0) return;
+        bool alfa = t.GetPixels32().Any(c => c.a < 250);
+        EditorUtility.CompressTexture(t, alfa ? TextureFormat.DXT5 : TextureFormat.DXT1, TextureCompressionQuality.Normal);
+    }
+
+    // Build Web do teste de voo: câmera com F1Voo (que cria o CarregadorDeTiles), luz e neblina.
+    public static void CompilaVoo()
+    {
+        int codigo = 0;
+        try
+        {
+            var cena = UnityEditor.SceneManagement.EditorSceneManager.NewScene(UnityEditor.SceneManagement.NewSceneSetup.EmptyScene, UnityEditor.SceneManagement.NewSceneMode.Single);
+            var zona = AssetDatabase.LoadAssetAtPath<S6CorDaZona>($"{Pasta}/CorDaZona.asset");
+            RenderSettings.fog = true; RenderSettings.fogMode = FogMode.ExponentialSquared;
+            RenderSettings.fogColor = zona ? zona.neblina : Color.gray; RenderSettings.fogDensity = zona ? zona.densidade : 0.005f;
+            RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat; RenderSettings.ambientLight = new Color(0.45f, 0.45f, 0.45f);
+            var sol = new GameObject("sol").AddComponent<Light>(); sol.type = LightType.Directional; sol.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
+            var cam = new GameObject("camera").AddComponent<Camera>();
+            cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = RenderSettings.fogColor; cam.nearClipPlane = 0.5f;
+            cam.gameObject.AddComponent<F1Voo>();
+            UnityEditor.SceneManagement.EditorSceneManager.SaveScene(cena, "Assets/S6/F1Voo.unity");
+            PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Disabled;
+            PlayerSettings.WebGL.decompressionFallback = false;
+            string saida = Path.Combine(Raiz, "derived/webgl-f1voo");
+            // O manifesto dos bundles diz ao build quais classes do motor os bundles usam;
+            // sem ele, o build remove classes como TerrainLayer, que só aparecem nos bundles.
+            string manifesto = Path.Combine(Raiz, "derived/bundles-webgl/bundles-webgl.manifest");
+            var r = BuildPipeline.BuildPlayer(new BuildPlayerOptions { scenes = new[] { "Assets/S6/F1Voo.unity" }, locationPathName = saida, target = BuildTarget.WebGL, assetBundleManifestPath = manifesto });
+            Debug.Log($"[F1] build voo: {r.summary.result}; {r.summary.totalSize / 1048576} MB; erros {r.summary.totalErrors}");
+            if (r.summary.result != UnityEditor.Build.Reporting.BuildResult.Succeeded) codigo = 1;
+        }
+        catch (Exception e) { Debug.LogError("[F1] falhou: " + e); codigo = 1; }
+        EditorApplication.Exit(codigo);
+    }
+
+    // Nomeia os bundles (um por tile, um por arquivo de origem) e gera para WebGL.
+    public static void GeraBundles()
+    {
+        int codigo = 0;
+        try
+        {
+            foreach (string guid in AssetDatabase.FindAssets("", new[] { Pasta }))
+            {
+                string p = AssetDatabase.GUIDToAssetPath(guid);
+                if (AssetDatabase.IsValidFolder(p)) continue;
+                var imp = AssetImporter.GetAtPath(p);
+                string nome = Path.GetFileNameWithoutExtension(p).ToLowerInvariant();
+                if (p.StartsWith(PastaRecursos + "/")) imp.assetBundleName = "rec/" + nome;
+                else if (nome.StartsWith("map_")) imp.assetBundleName = "tile/" + nome;   // prefab e contêiner do tile
+                else imp.assetBundleName = "";
+            }
+            AssetDatabase.SaveAssets();
+            string saida = Path.Combine(Raiz, "derived/bundles-webgl");
+            Directory.CreateDirectory(saida);
+            var m = BuildPipeline.BuildAssetBundles(saida, BuildAssetBundleOptions.ChunkBasedCompression, BuildTarget.WebGL);
+            File.Copy(Path.Combine(Application.dataPath, "Convertido/indice-tiles.json"), Path.Combine(saida, "indice-tiles.json"), true);
+            long total = Directory.GetFiles(saida, "*", SearchOption.AllDirectories).Sum(f => new FileInfo(f).Length);
+            Debug.Log($"[F1] bundles: {m.GetAllAssetBundles().Length}; total {total / 1048576} MB");
+        }
+        catch (Exception e) { Debug.LogError("[F1] falhou: " + e); codigo = 1; }
+        EditorApplication.Exit(codigo);
+    }
+}
