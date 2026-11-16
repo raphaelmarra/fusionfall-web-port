@@ -21,4 +21,7 @@ cp "$d/main/Assembly - CSharp - first pass.dll" "$d/refs/a5f19caa4f35a471ba29c7d
 comum=(-p -lv CSharp9_0 -r "$d/refs" -r "$d/main" -r "$unity" -r "$unity/UnityEngine")
 ilspycmd "${comum[@]}" -o "$d/decompilado/Assembly-CSharp-firstpass" "$d/main/Assembly - CSharp - first pass.dll"
 ilspycmd "${comum[@]}" -ds AnonymousMethods=false -o "$d/decompilado/Assembly-CSharp" "$d/main/Assembly - CSharp.dll"
+# Terceiro assembly do jogo: 7 scripts dos Standard Assets do Unity, em UnityScript (runtime Boo).
+mkdir -p "$d/decompilado/Assembly-UnityScript-firstpass"
+ilspycmd "${comum[@]}" -o "$d/decompilado/Assembly-UnityScript-firstpass" "$d/main/Assembly - UnityScript - first pass.dll"
 echo "arquivos .cs: $(find "$d/decompilado" -name '*.cs' | wc -l)"
