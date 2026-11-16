@@ -4,7 +4,7 @@
 > Manter curto (máx. ~30 linhas) — detalhes vão para progress.md, ADRs e postmortems.
 
 **Última atualização:** 2026-11-16
-**Versão atual:** nenhuma (Fase 0 concluída em 2026-11-16)
+**Versão atual:** nenhuma (Fase 0 concluída; Fase 1 em estudo antes do passo 4)
 
 ## Foco atual
 
@@ -46,10 +46,9 @@ Plano aprovado pelo RM em 2026-11-16: `docs/PLANO.md`. Portar o cliente original
 
 ## Próximos passos
 
-1. RM decide os 32 tiles sem conteúdo (pendência, não bloqueia).
-2. S6 passou: S6a (9 tiles convertidos a 60 FPS em 1600×900; 48,6 FPS em Retina) e S6b (login pelo navegador com a rede original via WebSocket; `csSocket` sobre `ITransporte`). Fase 0 concluída, salvo S2 adiado.
-3. Shader de terreno próprio (lightmap e manchas brancas), junto com o porte dos shaders.
-4. Fase 1, passo 1: transporte WebSocket no lugar de `Socket`/`Thread`.
+1. RM aprova (ou ajusta) o plano do passo 4 em `docs/MAPA-DO-CLIENTE.md`. Nada em `client/` mudou desde o commit `e0a5d57`.
+2. Passo 4a: tela de login original no navegador (objetos soltos e `Resources`, 6 bundles por caminho original, arquivos `loginInfo.php`/`assetInfo.php`/`rankurl.txt`).
+3. Depois: 4b seleção, 4c mundo e movimento, 4d criação, 4e tutorial; passo 5 (shaders).
 
 Riscos registrados: 30 usos de `GameObject.active` (semântica de hierarquia mudou desde o Unity 2.x); aproximações marcadas em `Compat/Compat25.cs`.
 

@@ -5,6 +5,9 @@
 
 ## 2026-11-16
 
+- **[decisão]** Pausa a pedido do RM para estudar antes do passo 4. Resultado: `docs/MAPA-DO-CLIENTE.md` (inicialização, carregamento, fluxo do login ao mundo, decisões D1–D5 e plano 4a–4e com critérios). Aguarda aprovação do RM.
+- **[fracasso]** A conversão da cena inicial perdeu os 31 ScriptableObjects soltos do `sharedassets0` (entre eles o `CachingManifest` e o `guixdtdatas`): `Inicio.unity` salvou `fileID: 0`. O relatório "0 sem alvo" só media a ligação em memória. Lição: conferir referências no arquivo salvo, não só em memória.
+- **[medição]** Manifesto original: 351 arquivos em 7 grupos; os 32 tiles sem conteúdo não estão nele. Os 6 bundles do login têm 8.149 caminhos originais; os 692 áudios são Ogg Vorbis.
 - **[sucesso]** Mundo inteiro em AssetBundles: 170 tiles, deduplicação de texturas (10.957 → 4.114), 443 bundles de 287 MB, carregador por distância funcionando no navegador.
 - **[fracasso]** Medição de travadas ao cruzar tiles inválida: o painel do navegador estava escondido (página em segundo plano) e o RM clicou durante o teste. Lição: conferir a visibilidade do painel antes de medir desempenho.
 - **[sucesso]** Fase 1: cifra sem vazamento de memória (0 diferenças em 20.000 pacotes contra a original); entrada no mundo pelo navegador (criação de personagem, shard pela 2ª ponte, `PC_ENTER_SUCC` e `PC_TICK` decifrados). Lista: 15 provados.
