@@ -36,7 +36,7 @@ Leitura feita por um agente só de leitura; os pontos centrais foram conferidos 
 
 ## Falta no S0
 
-- `scripts/gerar-checklist.py` (a primeira lista de portabilidade).
+- ~~`scripts/gerar-checklist.py`~~ feito: `docs/paridade/` com 981 itens.
 - Medir as corrotinas com o FFSpy (no S4).
 
 ## Atualização: decompilação com a referência do Unity 6 (2026-11-16)
