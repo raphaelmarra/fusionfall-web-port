@@ -12,3 +12,5 @@ run/
 research/third-party/
 # dados derivados dos originais (regeneráveis por script)
 derived/
+# ambiente Python das ferramentas (uv)
+.venv/

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S3 Login pela Ponte</title>
+<style>
+  :root { --fundo: #0f1115; --texto: #e6e6e6; --ok: #5bd17a; --erro: #ff6b6b; }
+  body { background: var(--fundo); color: var(--texto); font: 14px/1.5 ui-monospace, Menlo, monospace; margin: 16px; }
+  #veredito { font-size: 18px; margin-bottom: 12px; }
+  .ok { color: var(--ok); } .erro { color: var(--erro); }
+  pre { white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div id="veredito">Aguardando…</div>
+<button id="entrar">Entrar com conta de teste nova</button>
+<pre id="log"></pre>
+<script type="module">
+import { TIPO, CHAVE_PADRAO, novaChave, empacota, Remontador, abre, decifra, pedidoLogin, leLoginSucc, nomeDoTipo } from "./protocolo.js";
+
+const logEl = document.getElementById("log"), vered = document.getElementById("veredito");
+const log = (m) => { logEl.textContent += m + "\n"; };
+const hex = (b) => Array.from(b.slice(0, 24), (x) => x.toString(16).padStart(2, "0")).join(" ");
+const aleatorio = (n) => Array.from(crypto.getRandomValues(new Uint8Array(n)), (x) => (x % 36).toString(36)).join("");
+
+function entrar() {
+  // Conta de teste nova a cada execução: o servidor local cria a conta no primeiro login.
+  const login = "s3" + aleatorio(8), senha = aleatorio(16);
+  let chave = CHAVE_PADRAO, logado = false, depoisDoLogin = 0;
+  const rem = new Remontador();
+  const ws = new WebSocket(`ws://${location.host}/websockify`, ["binary"]);
+  ws.binaryType = "arraybuffer";
+  ws.onopen = () => {
+    const p = empacota(TIPO.CL2LS_REQ_LOGIN, pedidoLogin(login, senha), chave);
+    log(`→ REQ_LOGIN ${p.length} bytes, conta ${login.length} caracteres; início do fio: ${hex(p)}`);
+    ws.send(p);
+  };
+  ws.onmessage = (ev) => {
+    for (const corpo of rem.adiciona(new Uint8Array(ev.data))) {
+      const { tipo, struct } = abre(decifra(corpo, chave));
+      log(`← ${nomeDoTipo(tipo)} (${corpo.length} bytes)`);
+      if (tipo === TIPO.LS2CL_REP_LOGIN_SUCC && !logado) {
+        const r = leLoginSucc(struct);
+        logado = true;
+        const igual = r.szID === login;
+        log(`   szID ${igual ? "igual" : "DIFERENTE"} ao enviado; personagens=${r.iCharCount}; uiSvrTime=${r.uiSvrTime}`);
+        chave = novaChave(r.uiSvrTime, r.iCharCount + 1, r.iSlotNum + 1);
+        vered.textContent = igual ? "LOGIN OK — aguardando pacote com a chave nova (até 20 s)…" : "FALHOU: szID diferente";
+        vered.className = igual ? "ok" : "erro";
+      } else if (tipo === TIPO.LS2CL_REP_LOGIN_FAIL) {
+        vered.textContent = "FALHOU: LOGIN_FAIL"; vered.className = "erro";
+      } else if (logado) {
+        depoisDoLogin++;
+        if (tipo === TIPO.LS2CL_REQ_LIVE_CHECK) {
+          ws.send(empacota(TIPO.CL2LS_REP_LIVE_CHECK, new Uint8Array(4), chave));
+          log("→ REP_LIVE_CHECK");
+          vered.textContent = "PASSOU: login e pacote seguinte decifrados com a chave nova";
+          vered.className = "ok";
+          document.body.dataset.s3 = "passou";
+        }
+      }
+    }
+  };
+  ws.onclose = (e) => log(`conexão fechada (código ${e.code})`);
+  ws.onerror = () => { vered.textContent = "FALHOU: erro no WebSocket"; vered.className = "erro"; };
+}
+document.getElementById("entrar").onclick = entrar;
+</script>
+</body>
+</html>
