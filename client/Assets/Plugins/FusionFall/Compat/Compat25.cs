@@ -128,7 +128,17 @@ public static class Compat25Extensoes
     }
 
     // Unity 2.5: AssetBundle.Load(nome, tipo).
-    public static UnityEngine.Object Load(this AssetBundle b, string nome, Type tipo) => b.LoadAsset(nome, tipo);
+    // No Unity 2.5, pedir um tipo de componente (ex.: typeof(Transform)) devolvia o componente da
+    // raiz do prefab. No Unity 6, LoadAsset com tipo de componente devolve nulo (spike 4a, rodada 3).
+    public static UnityEngine.Object Load(this AssetBundle b, string nome, Type tipo)
+    {
+        if (tipo != null && typeof(Component).IsAssignableFrom(tipo))
+        {
+            var go = b.LoadAsset(nome, typeof(GameObject)) as GameObject;
+            return go ? go.GetComponent(tipo) : null;
+        }
+        return b.LoadAsset(nome, tipo);
+    }
 
     // API do Unity do FusionFall: malha da região [x, x+w) × [y, y+h) do heightmap,
     // em coordenadas locais do terreno. APROXIMAÇÃO: conferir no S5 contra o original.
