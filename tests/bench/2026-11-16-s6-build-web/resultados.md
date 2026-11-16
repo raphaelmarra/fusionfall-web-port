@@ -15,6 +15,7 @@
 |---|---|---|---|---|---|---|---|
 | 1 (base) | 3200×1800 (Retina) | frio | 52,8 FPS | 9,0 FPS | 450 ms | 193 MB alocados / 215 reservados | 2,53 s |
 | 2 | 1600×900 | quente | **60,0 FPS** | **60,0 FPS** | **25 ms** | 193 / 215 MB | 2,32 s |
+| 3 | 3200×1800 (Retina) | quente | 48,6 FPS | 20,6 FPS | 51 ms | 193 / 215 MB | — |
 
 Carga: 18.085 renderizadores e 9 terrenos, sem agrupamento de desenho. 60 FPS é o teto da sincronia de tela.
 
@@ -26,4 +27,4 @@ Carga: 18.085 renderizadores e 9 terrenos, sem agrupamento de desenho. 60 FPS é
 | 4. Tempo até o 1º quadro | 2,3 a 2,5 s (servidor local) |
 | 5. Tamanho do build | 115 MB sem compressão |
 
-**Ressalva:** a rodada 2 mudou a resolução com o cache já aquecido. As travadas da rodada 1 (9 a 15 FPS em segundos isolados) podem vir de compilação de shader na primeira aparição; a rodada 3 (Retina com cache quente) separa as duas causas.
+**Leitura das rodadas:** a rodada 3 separa as causas. As travadas longas da rodada 1 (pior quadro 450 ms) eram de primeira carga (compilação de shader e envio de textura) e caem para 51 ms com o cache quente. A resolução Retina sozinha custa cerca de 20% (4× mais pixels, sem agrupamento de desenho). Para 60 FPS em Retina e sem travada na primeira carga: agrupamento de desenho, aquecimento de shaders e AssetBundles sem texturas duplicadas — trabalho da Fase 1.
