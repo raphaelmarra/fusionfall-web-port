@@ -5,6 +5,7 @@
 
 ## 2026-11-16
 
+- **[decisão]** RM aprovou duas versões do cliente com um código só: perfil Original (estável) e perfil Melhorado (em desenvolvimento), cada um com seu endereço, mesmo servidor. Registrado em `docs/PLANO.md`.
 - **[sucesso]** S4: o código inteiro do cliente compila no Unity 6.3 com 0 erros (1.101 na etapa A). O atualizador de API resolveu os atalhos; `Compat25.cs` e 17 trocas resolveram o resto; `AnonymousMethods=false` no ilspycmd dispensou o FFSpy.
 - **[decisão]** Licença Unity Personal ativada com login do RM; termos aceitos com autorização dele.
 - **[sucesso]** S3: login pelo navegador através do websockify, com a chave nova nos dois sentidos; a gravação da ponte, decifrada à parte, bate com os logs (`tests/bench/2026-11-16-s3-ponte-login/`).

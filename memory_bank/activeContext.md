@@ -16,6 +16,7 @@ Plano aprovado pelo RM em 2026-11-16: `docs/PLANO.md`. Portar o cliente original
 - Só OpenFusion próprio (Mac agora, VPS depois).
 - Gabarito: tentar o cliente original no Mac; se falhar, hash dos dados e gabarito visual do RM.
 - Arte do modo melhorado: o original realçado.
+- Duas versões: um código, dois perfis de build (Original estável e Melhorado em desenvolvimento), dois endereços, mesmo servidor.
 
 ## Últimos registros
 

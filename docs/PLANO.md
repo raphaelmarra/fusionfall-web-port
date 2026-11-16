@@ -10,6 +10,7 @@ O RM quer o FusionFall 100% no navegador, com tudo o que o original tem e gráfi
 - Servidores: só um OpenFusion próprio (no Mac agora, na VPS depois).
 - Gabarito: primeiro tento o cliente original no Mac. Se falhar, valido por hash dos dados e pergunto ao RM.
 - Arte do modo melhorado: o original realçado, com o mesmo visual cartoon.
+- Duas versões ao mesmo tempo (2026-11-16): um código só, com dois perfis de build. **Original** (estável, visual de 2010 fiel, versões com tag, endereço próprio como `/original`) e **Melhorado** (camada gráfica em desenvolvimento, endereço próprio como `/beta`). Os dois usam o mesmo servidor e as mesmas contas. Correção de lógica, rede ou asset vale para os dois; só o visual difere. Alternativa descartada: duas cópias do código, porque dobraria cada correção.
 
 ## Enquadramento (regra 11, aprovado pelo RM)
 
