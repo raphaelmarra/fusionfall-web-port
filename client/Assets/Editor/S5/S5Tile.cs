@@ -54,18 +54,40 @@ public static partial class S5
         cam.nearClipPlane = 1f;
         cam.farClipPlane = 50000f;
         float r0 = b.extents.magnitude;
-        // visão geral, de cima e de lado
+        // visão geral sem neblina (a neblina original esconde o tile inteiro a esta distância)
+        bool neblina = RenderSettings.fog;
+        RenderSettings.fog = false;
         cam.transform.position = b.center + new Vector3(-0.6f, 0.75f, -0.6f).normalized * r0 * 1.6f;
         cam.transform.LookAt(b.center);
-        Captura(cam, prefixo + "-geral.png", 1600, 900);
-        // de perto: altura de uma pessoa grande, olhando para o centro do tile
-        Vector3 alvo = b.center;
-        Vector3 olho = alvo + new Vector3(-r0 * 0.25f, 0f, -r0 * 0.25f);
-        olho.y = mundo.AlturaDoChao(olho) + 400f;
-        alvo.y = mundo.AlturaDoChao(alvo) + 200f;
+        Captura(cam, prefixo + "-geral-sem-neblina.png", 1600, 900);
+        RenderSettings.fog = neblina;
+        // de perto, com a neblina original: câmera atrás e acima de um jogador no centro do tile
+        Vector3 alvo = b.center; alvo.y = mundo.AlturaDoChao(alvo) + 4f;
+        Vector3 olho = alvo + new Vector3(-30f, 0f, -30f); olho.y = mundo.AlturaDoChao(olho) + 18f;
         cam.transform.position = olho;
         cam.transform.LookAt(alvo);
         Captura(cam, prefixo + "-perto.png", 1600, 900);
+        Vector3 olho2 = alvo + new Vector3(-90f, 0f, -90f); olho2.y = mundo.AlturaDoChao(olho2) + 45f;
+        cam.transform.position = olho2;
+        cam.transform.LookAt(alvo);
+        Captura(cam, prefixo + "-medio.png", 1600, 900);
+
+        // Prévia A/B no mesmo ponto: "original" (sem sombra, sem suavização) e "melhorado"
+        // (sombra suave, antialiasing 8x, filtro anisotrópico). Só um gosto da Fase 3: lá entram
+        // URP, oclusão de ambiente, bloom e os shaders portados.
+        QualitySettings.anisotropicFiltering = AnisotropicFiltering.Disable;
+        luz.shadows = LightShadows.None;
+        Captura(cam, prefixo + "-AB-original.png", 1600, 900, 1);
+        QualitySettings.anisotropicFiltering = AnisotropicFiltering.ForceEnable;
+        QualitySettings.shadowDistance = 400f;
+        QualitySettings.shadowResolution = ShadowResolution.VeryHigh;
+        luz.shadows = LightShadows.Soft;
+        luz.shadowStrength = 0.6f;
+        RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Trilight;
+        RenderSettings.ambientSkyColor = Color.Lerp(mundo.CorDoCeu, Color.white, 0.3f);
+        RenderSettings.ambientEquatorColor = mundo.CorDoCeu * 0.7f;
+        RenderSettings.ambientGroundColor = mundo.CorDoCeu * 0.35f;
+        Captura(cam, prefixo + "-AB-melhorado.png", 1600, 900, 8);
     }
 
     // Arquivos serializados por nome interno, carregados sob demanda pelo índice de bundles.
@@ -221,13 +243,17 @@ public static partial class S5
         {
             if (corDaZona == null) { Relatorio.AppendLine("cor da zona: não encontrada"); return; }
             Color Cor(string k) { var c = O(corDaZona[k]); return new Color(F(c["r"]), F(c["g"]), F(c["b"]), F(c["a"])); }
-            CorDoCeu = Cor("skyColor"); CorDaLuz = Cor("lightColor");
-            RenderSettings.fog = true;
-            RenderSettings.fogMode = FogMode.Linear;
-            RenderSettings.fogColor = Cor("fogColor");
-            RenderSettings.fogStartDistance = 0f;
-            RenderSettings.fogEndDistance = F(corDaZona["fogDepth"]);
-            Relatorio.AppendLine($"cor da zona: céu {CorDoCeu}, luz {CorDaLuz}, neblina {RenderSettings.fogColor} até {RenderSettings.fogEndDistance}");
+            // Fórmula do original (cnPlayerCamera, decompilado): neblina = metade zona, metade branco;
+            // densidade = max(0,5; fogDepth) × 0,01; o céu recebe a cor da neblina; lightColor vai ao glow.
+            Color neblina = Cor("fogColor") * 0.5f + Color.white * 0.5f;
+            CorDaLuz = Cor("lightColor") * 0.6f + Color.white * 0.4f;
+            CorDoCeu = neblina;
+            float prof = F(corDaZona["fogDepth"]);
+            RenderSettings.fog = prof > 0f;
+            RenderSettings.fogMode = FogMode.ExponentialSquared;
+            RenderSettings.fogColor = neblina;
+            RenderSettings.fogDensity = Mathf.Max(0.5f, prof) * 0.01f;
+            Relatorio.AppendLine($"cor da zona: neblina {RenderSettings.fogColor}, densidade {RenderSettings.fogDensity}, glow {CorDaLuz}");
         }
 
         Mesh MalhaDe(SerializedFile sf, object pptr)

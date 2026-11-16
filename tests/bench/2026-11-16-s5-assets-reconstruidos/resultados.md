@@ -33,3 +33,12 @@ As peças ficam de pé com o esqueleto, sem rasgar a malha. A mochila `back_plum
 ## 4. Tile Map_11_09 (em andamento, 2026-11-16)
 
 `S5.Tile` montou o tile inteiro: 1.763 objetos, 739 malhas, 62 materiais, 51 texturas, terreno 129×129 com 12 camadas, 34 scripts e o script de cor da zona; nenhum arquivo externo faltando; 2 texturas não resolvidas. O print `prints/04-Map_11_09-geral.png` saiu só com a silhueta: a neblina cobriu tudo, porque o `fogDepth` da zona vale 0,76 e eu usei esse valor como distância. Próximo passo: descobrir no código original (`DongColorSetup`) a unidade do `fogDepth` e repetir o print.
+
+### Correção da neblina e prévia A/B (2026-11-16)
+
+- A unidade do `fogDepth` saiu do código original (`cnPlayerCamera.cs`): neblina exponencial com densidade `max(0,5; fogDepth) × 0,01`; cor da neblina = metade zona, metade branco; o céu recebe a cor da neblina; `lightColor` vai para o filtro do glow. Em `Map_11_09`: densidade 0,0076.
+- Prints novos: `04-Map_11_09-geral-sem-neblina.png` (visão geral, neblina desligada só para enxergar o tile), `04-Map_11_09-medio.png` e `-perto.png` (com a neblina original).
+- O tile aparece: relevo, penhascos, árvores mortas, rochas, cabos e neblina rosada (provável zona infectada).
+- **Suspeita aberta:** o chão azul com padrão de "escamas" pode ser o chão real da zona ou camadas do terreno trocadas (ordem dos canais ou eixo transposto do alfa). Precisa de gabarito do RM ou de comparação com um tile de zona comum.
+- **Prévia A/B** (`04-Map_11_09-AB-original.png` × `-AB-melhorado.png`): sombra suave, antialiasing 8x e filtro anisotrópico sobre materiais provisórios mudam pouco a imagem. Conclusão: o ganho visual da Fase 3 depende dos shaders portados, do URP (oclusão, bloom, correção de cor) e do terreno certo; esta prévia não representa o modo melhorado.
+- Ainda não aplicados: lightmap do terreno, shaders originais (21 famílias), lightmaps de objetos.

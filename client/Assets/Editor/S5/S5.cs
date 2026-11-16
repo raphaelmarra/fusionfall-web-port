@@ -341,9 +341,9 @@ public static partial class S5
         Captura(cam, arquivo, 1600, 900);
     }
 
-    static void Captura(Camera cam, string arquivo, int w, int h)
+    static void Captura(Camera cam, string arquivo, int w, int h, int aa = 4)
     {
-        var rt = new RenderTexture(w, h, 24) { antiAliasing = 4 };
+        var rt = new RenderTexture(w, h, 24) { antiAliasing = aa };
         cam.targetTexture = rt;
         cam.Render();
         RenderTexture.active = rt;
