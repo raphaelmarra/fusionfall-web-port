@@ -20,13 +20,13 @@ public class ActorTestGUI : MonoBehaviour
 		for (int i = 0; i < numActors; i++)
 		{
 			actor = generator.Generate(null);
-			actor.animation.wrapMode = WrapMode.Loop;
+			actor.GetComponent<Animation>().wrapMode = WrapMode.Loop;
 			actor = generator.Generate(actor);
 			actor.transform.position += Vector3.right * (-1 + i % 3) - Vector3.forward * (i / 3);
-			int num = Random.Range(0, actor.animation.GetClipCount());
-			actor.animation.Play();
+			int num = Random.Range(0, actor.GetComponent<Animation>().GetClipCount());
+			actor.GetComponent<Animation>().Play();
 			int num2 = 0;
-			foreach (AnimationState item in actor.animation)
+			foreach (AnimationState item in actor.GetComponent<Animation>())
 			{
 				if (num2 == num)
 				{
@@ -36,7 +36,7 @@ public class ActorTestGUI : MonoBehaviour
 					}
 					else
 					{
-						actor.animation.Play(item.name);
+						actor.GetComponent<Animation>().Play(item.name);
 					}
 				}
 				num2++;
@@ -166,19 +166,19 @@ public class ActorTestGUI : MonoBehaviour
 		actorSkinCombiner.height = GUI.HorizontalSlider(position14, actorSkinCombiner.height, 1f, 0f);
 		generator.shape = actorSkinCombiner.shape;
 		generator.height = actorSkinCombiner.height;
-		if ((bool)actor.animation)
+		if ((bool)actor.GetComponent<Animation>())
 		{
 			int num = 0;
 			Rect position15 = new Rect(Screen.width - 200, 10f, 180f, 400f);
 			Vector2 scrollPosition = scrollPos;
 			Rect viewRect = new Rect(0f, 0f, 160f, 2500f);
 			scrollPos = GUI.BeginScrollView(position15, scrollPosition, viewRect);
-			foreach (AnimationState item in actor.animation)
+			foreach (AnimationState item in actor.GetComponent<Animation>())
 			{
 				Rect position16 = new Rect(0f, num++ * 20, 160f, 20f);
 				if (GUI.Button(position16, item.name))
 				{
-					actor.animation.Play(item.name);
+					actor.GetComponent<Animation>().Play(item.name);
 				}
 			}
 			GUI.EndScrollView();
@@ -187,7 +187,7 @@ public class ActorTestGUI : MonoBehaviour
 		{
 			Object.Destroy(actor);
 			actor = generator.Generate(null);
-			actor.animation.wrapMode = WrapMode.Loop;
+			actor.GetComponent<Animation>().wrapMode = WrapMode.Loop;
 			actor = generator.Generate(actor);
 		}
 	}

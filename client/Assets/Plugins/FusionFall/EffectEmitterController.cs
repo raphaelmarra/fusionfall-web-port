@@ -177,7 +177,7 @@ public class EffectEmitterController : MonoBehaviour
 					if (_003C29_003A_003C_003ETHIS_003E.nifObject != null)
 					{
 						_003C29_003A_003C_003ETHIS_003E.go = UnityEngine.Object.Instantiate((UnityEngine.Object)_003C29_003A_003C_003ETHIS_003E.nifObject, _003C29_003A_003C_003ETHIS_003E.transform.position, _003C29_003A_003C_003ETHIS_003E.transform.rotation) as GameObject;
-						_003C29_003A_003C_003ETHIS_003E.go.animation.wrapMode = WrapMode.Loop;
+						_003C29_003A_003C_003ETHIS_003E.go.GetComponent<Animation>().wrapMode = WrapMode.Loop;
 						_003C29_003A_003C_003ETHIS_003E.go.transform.parent = _003C29_003A_003C_003ETHIS_003E.transform;
 						_003C29_003A_003C_003ETHIS_003E.go.transform.localScale = Vector3.one;
 						_003C29_003A_003C_003ETHIS_003E.SetChildLayer(_003C29_003A_003C_003ETHIS_003E.go.transform, _003C29_003A_003C_003ETHIS_003E.gameObject.layer);

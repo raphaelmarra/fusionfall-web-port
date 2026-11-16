@@ -12,7 +12,7 @@ public class SoundShotManager : MonoBehaviour
 
 	private void Start()
 	{
-		sound = ((Component)transform).audio;
+		sound = ((Component)transform).GetComponent<AudioSource>();
 		fCheckTimer = Time.time;
 	}
 

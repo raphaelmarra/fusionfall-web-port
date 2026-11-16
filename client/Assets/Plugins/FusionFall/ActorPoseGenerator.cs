@@ -37,15 +37,15 @@ public class ActorPoseGenerator : MonoBehaviour
 		tables = generator.tables;
 		actor = generator.Generate(null);
 		actor.transform.position = Camera.main.transform.position;
-		actor.animation.wrapMode = WrapMode.Loop;
+		actor.GetComponent<Animation>().wrapMode = WrapMode.Loop;
 		actor = generator.Generate(actor);
 	}
 
 	private void SetTextureInRenderer(Transform t, Texture tx)
 	{
-		if ((bool)((Component)t).renderer)
+		if ((bool)((Component)t).GetComponent<Renderer>())
 		{
-			((Component)t).renderer.material.SetTexture("_MainTex", tx);
+			((Component)t).GetComponent<Renderer>().material.SetTexture("_MainTex", tx);
 			return;
 		}
 		foreach (Transform item in t)
@@ -83,13 +83,13 @@ public class ActorPoseGenerator : MonoBehaviour
 		animatonSpeed = GUI.HorizontalSlider(position3, animatonSpeed, 0f, 1f);
 		if (num != animatonState + animatonSpeed)
 		{
-			actor.animation.Play(currentAnimation);
-			actor.animation[currentAnimation].normalizedTime = animatonState;
-			actor.animation[currentAnimation].enabled = true;
-			actor.animation[currentAnimation].speed = animatonSpeed;
-			actor.animation.Sample();
+			actor.GetComponent<Animation>().Play(currentAnimation);
+			actor.GetComponent<Animation>()[currentAnimation].normalizedTime = animatonState;
+			actor.GetComponent<Animation>()[currentAnimation].enabled = true;
+			actor.GetComponent<Animation>()[currentAnimation].speed = animatonSpeed;
+			actor.GetComponent<Animation>().Sample();
 		}
-		if (!actor.animation)
+		if (!actor.GetComponent<Animation>())
 		{
 			return;
 		}
@@ -98,13 +98,13 @@ public class ActorPoseGenerator : MonoBehaviour
 		Vector2 scrollPosition = scrollPos;
 		Rect viewRect = new Rect(0f, 0f, 160f, 2500f);
 		scrollPos = GUI.BeginScrollView(position4, scrollPosition, viewRect);
-		foreach (AnimationState item in actor.animation)
+		foreach (AnimationState item in actor.GetComponent<Animation>())
 		{
 			Rect position5 = new Rect(0f, num2++ * 20, 160f, 20f);
 			if (GUI.Button(position5, item.name))
 			{
 				currentAnimation = item.name;
-				actor.animation.Play(item.name);
+				actor.GetComponent<Animation>().Play(item.name);
 			}
 		}
 		GUI.EndScrollView();

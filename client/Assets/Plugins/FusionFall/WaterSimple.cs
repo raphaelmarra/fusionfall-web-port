@@ -5,9 +5,9 @@ public class WaterSimple : MonoBehaviour
 {
 	private void Update()
 	{
-		if ((bool)((Component)this).renderer)
+		if ((bool)((Component)this).GetComponent<Renderer>())
 		{
-			Material sharedMaterial = ((Component)this).renderer.sharedMaterial;
+			Material sharedMaterial = ((Component)this).GetComponent<Renderer>().sharedMaterial;
 			if ((bool)sharedMaterial)
 			{
 				Vector4 vector = sharedMaterial.GetVector("WaveSpeed");

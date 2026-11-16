@@ -60,9 +60,9 @@ public class MouseLook : MonoBehaviour
 
 	private void Start()
 	{
-		if ((bool)((Component)this).rigidbody)
+		if ((bool)((Component)this).GetComponent<Rigidbody>())
 		{
-			((Component)this).rigidbody.freezeRotation = true;
+			((Component)this).GetComponent<Rigidbody>().freezeRotation = true;
 		}
 		originalRotation = transform.localRotation;
 	}

@@ -180,9 +180,9 @@ public class ParticleEmitterController : MonoBehaviour
 
 	private void Start()
 	{
-		if ((bool)((Component)this).renderer)
+		if ((bool)((Component)this).GetComponent<Renderer>())
 		{
-			((Component)this).renderer.enabled = true;
+			((Component)this).GetComponent<Renderer>().enabled = true;
 		}
 	}
 

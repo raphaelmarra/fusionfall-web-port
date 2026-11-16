@@ -223,16 +223,16 @@ public class AnimationEventHandler : MonoBehaviour
 					_003C3_003Ascope41_003E._003C41_003Ago_003E = new GameObject("SFXSound " + _003C3_003Aname_003E);
 					_003C3_003Ascope41_003E._003C41_003Ago_003E.AddComponent(typeof(AudioSource));
 					_003C3_003Ascope41_003E._003C41_003Ago_003E.tag = "SFXSound";
-					_003C3_003Ascope41_003E._003C41_003Ago_003E.audio.playOnAwake = false;
-					_003C3_003Ascope41_003E._003C41_003Ago_003E.audio.loop = false;
+					_003C3_003Ascope41_003E._003C41_003Ago_003E.GetComponent<AudioSource>().playOnAwake = false;
+					_003C3_003Ascope41_003E._003C41_003Ago_003E.GetComponent<AudioSource>().loop = false;
 					_ = 7;
 					_003C3_003Ascope42_003E = new _003C_003Ec__CompilerGenerated41();
 					_003C3_003Ascope42_003E._003C42_003Asm_003E = _003C3_003Ascope41_003E._003C41_003Ago_003E.AddComponent(typeof(SoundShotManager)) as SoundShotManager;
 					_003C3_003Ascope41_003E._003C41_003Ago_003E.transform.position = _003C3_003A_003C_003ETHIS_003E.transform.position;
-					_003C3_003Ascope41_003E._003C41_003Ago_003E.audio.volume = cnOption.soundOption.GetSFXVolume();
-					_003C3_003Ascope41_003E._003C41_003Ago_003E.audio.rolloffFactor = 0.1f;
-					_003C3_003Ascope41_003E._003C41_003Ago_003E.audio.clip = (AudioClip)_003C3_003Arh_003E.result;
-					_003C3_003Ascope41_003E._003C41_003Ago_003E.audio.Play();
+					_003C3_003Ascope41_003E._003C41_003Ago_003E.GetComponent<AudioSource>().volume = cnOption.soundOption.GetSFXVolume();
+					_003C3_003Ascope41_003E._003C41_003Ago_003E.GetComponent<AudioSource>().rolloffFactor = 0.1f;
+					_003C3_003Ascope41_003E._003C41_003Ago_003E.GetComponent<AudioSource>().clip = (AudioClip)_003C3_003Arh_003E.result;
+					_003C3_003Ascope41_003E._003C41_003Ago_003E.GetComponent<AudioSource>().Play();
 					_003C3_003Ascope42_003E._003C42_003Asm_003E.bPlay = true;
 					SoundUtil.IncSndCount(_003C3_003Ascope41_003E._003C41_003Ago_003E);
 					_0024PC = -1;
@@ -338,9 +338,9 @@ public class AnimationEventHandler : MonoBehaviour
 				switch (_0024PC)
 				{
 				case 0:
-					if ((bool)_003C4_003A_003C_003ETHIS_003E.currentVO && _003C4_003A_003C_003ETHIS_003E.currentVO.audio.isPlaying)
+					if ((bool)_003C4_003A_003C_003ETHIS_003E.currentVO && _003C4_003A_003C_003ETHIS_003E.currentVO.GetComponent<AudioSource>().isPlaying)
 					{
-						_0024current = new WaitForSeconds(_003C4_003A_003C_003ETHIS_003E.currentVO.audio.clip.length - _003C4_003A_003C_003ETHIS_003E.currentVO.audio.time);
+						_0024current = new WaitForSeconds(_003C4_003A_003C_003ETHIS_003E.currentVO.GetComponent<AudioSource>().clip.length - _003C4_003A_003C_003ETHIS_003E.currentVO.GetComponent<AudioSource>().time);
 						_0024PC = 1;
 						break;
 					}
@@ -365,16 +365,16 @@ public class AnimationEventHandler : MonoBehaviour
 						_003C4_003Ascope44_003E._003C44_003Ago_003E = new GameObject("VOSound " + _003C4_003Aname_003E);
 						_003C4_003Ascope44_003E._003C44_003Ago_003E.AddComponent(typeof(AudioSource));
 						_003C4_003Ascope44_003E._003C44_003Ago_003E.tag = "VoiceSound";
-						_003C4_003Ascope44_003E._003C44_003Ago_003E.audio.playOnAwake = false;
-						_003C4_003Ascope44_003E._003C44_003Ago_003E.audio.loop = false;
+						_003C4_003Ascope44_003E._003C44_003Ago_003E.GetComponent<AudioSource>().playOnAwake = false;
+						_003C4_003Ascope44_003E._003C44_003Ago_003E.GetComponent<AudioSource>().loop = false;
 						_ = 10;
 						_003C4_003Ascope45_003E = new _003C_003Ec__CompilerGenerated44();
 						_003C4_003Ascope45_003E._003C45_003Asm_003E = _003C4_003Ascope44_003E._003C44_003Ago_003E.AddComponent(typeof(SoundShotManager)) as SoundShotManager;
 						_003C4_003Ascope44_003E._003C44_003Ago_003E.transform.position = _003C4_003A_003C_003ETHIS_003E.transform.position;
-						_003C4_003Ascope44_003E._003C44_003Ago_003E.audio.volume = cnOption.soundOption.GetVOVolume();
-						_003C4_003Ascope44_003E._003C44_003Ago_003E.audio.rolloffFactor = 0.1f;
-						_003C4_003Ascope44_003E._003C44_003Ago_003E.audio.clip = (AudioClip)_003C4_003Ascope43_003E._003C43_003Arh_003E.result;
-						_003C4_003Ascope44_003E._003C44_003Ago_003E.audio.Play();
+						_003C4_003Ascope44_003E._003C44_003Ago_003E.GetComponent<AudioSource>().volume = cnOption.soundOption.GetVOVolume();
+						_003C4_003Ascope44_003E._003C44_003Ago_003E.GetComponent<AudioSource>().rolloffFactor = 0.1f;
+						_003C4_003Ascope44_003E._003C44_003Ago_003E.GetComponent<AudioSource>().clip = (AudioClip)_003C4_003Ascope43_003E._003C43_003Arh_003E.result;
+						_003C4_003Ascope44_003E._003C44_003Ago_003E.GetComponent<AudioSource>().Play();
 						_003C4_003Ascope45_003E._003C45_003Asm_003E.bPlay = true;
 						SoundUtil.IncSndCount(_003C4_003Ascope44_003E._003C44_003Ago_003E);
 						_003C4_003A_003C_003ETHIS_003E.currentVO = _003C4_003Ascope44_003E._003C44_003Ago_003E;
@@ -451,7 +451,7 @@ public class AnimationEventHandler : MonoBehaviour
 		{
 			return pRoot;
 		}
-		for (int i = 0; i < pRoot.GetChildCount(); i++)
+		for (int i = 0; i < pRoot.childCount; i++)
 		{
 			Transform transform = FindObjectByName(pRoot.GetChild(i), name);
 			if (transform != null)
@@ -572,9 +572,9 @@ public class AnimationEventHandler : MonoBehaviour
 		{
 			return faceMaterial;
 		}
-		if ((bool)((Component)this).renderer)
+		if ((bool)((Component)this).GetComponent<Renderer>())
 		{
-			Material[] materials = ((Component)this).renderer.materials;
+			Material[] materials = ((Component)this).GetComponent<Renderer>().materials;
 			int num = materials.Length;
 			for (int i = 0; i < num; i++)
 			{

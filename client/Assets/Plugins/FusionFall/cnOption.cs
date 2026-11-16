@@ -345,15 +345,15 @@ public class cnOption
 			QualitySettings.anisotropicFiltering = (bAnisotropicFiltering ? AnisotropicFiltering.Enable : AnisotropicFiltering.Disable);
 			if (eTextureQuality == TextureQuality.High)
 			{
-				QualitySettings.masterTextureLimit = 0;
+				QualitySettings.globalTextureMipmapLimit = 0;
 			}
 			else if (eTextureQuality == TextureQuality.Medium)
 			{
-				QualitySettings.masterTextureLimit = 1;
+				QualitySettings.globalTextureMipmapLimit = 1;
 			}
 			else
 			{
-				QualitySettings.masterTextureLimit = 2;
+				QualitySettings.globalTextureMipmapLimit = 2;
 			}
 			OptionObserver.NotifySettingChange();
 		}
@@ -712,9 +712,9 @@ public class cnOption
 			for (int i = 0; i < num; i++)
 			{
 				GameObject gameObject = array2[i];
-				if ((bool)gameObject.audio)
+				if ((bool)gameObject.GetComponent<AudioSource>())
 				{
-					gameObject.audio.volume = GetSFXVolume();
+					gameObject.GetComponent<AudioSource>().volume = GetSFXVolume();
 				}
 			}
 			GameObject[] array3 = GameObject.FindGameObjectsWithTag("VoiceSound");
@@ -723,9 +723,9 @@ public class cnOption
 			for (int j = 0; j < num2; j++)
 			{
 				GameObject gameObject2 = array4[j];
-				if ((bool)gameObject2.audio)
+				if ((bool)gameObject2.GetComponent<AudioSource>())
 				{
-					gameObject2.audio.volume = GetVOVolume();
+					gameObject2.GetComponent<AudioSource>().volume = GetVOVolume();
 				}
 			}
 			GameObject[] array5 = GameObject.FindGameObjectsWithTag("EnviroSound");
@@ -734,9 +734,9 @@ public class cnOption
 			for (int k = 0; k < num3; k++)
 			{
 				GameObject gameObject3 = array6[k];
-				if ((bool)gameObject3.audio)
+				if ((bool)gameObject3.GetComponent<AudioSource>())
 				{
-					gameObject3.audio.volume = GetAmbientVolume();
+					gameObject3.GetComponent<AudioSource>().volume = GetAmbientVolume();
 				}
 			}
 			MusicController musicController = UnityEngine.Object.FindObjectOfType(typeof(MusicController)) as MusicController;

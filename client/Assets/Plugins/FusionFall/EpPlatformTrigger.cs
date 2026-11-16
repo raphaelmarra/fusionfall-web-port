@@ -339,7 +339,7 @@ public class EpPlatformTrigger : EpTrigger
 			Vector3 lerpPosition = GetLerpPosition(timer);
 			worldTo = initialRotation * (lerpPosition * transform.localScale.x);
 			Vector3 position = initialPosition + worldTo;
-			((Component)this).rigidbody.MovePosition(position);
+			((Component)this).GetComponent<Rigidbody>().MovePosition(position);
 		}
 	}
 
@@ -418,7 +418,7 @@ public class EpPlatformTrigger : EpTrigger
 				float num6 = Mathf.Max(0f, Mathf.Min(1f, timer - Mathf.Sin(timer * 2f * (float)Math.PI) * 0.15f));
 				vector = new Vector3(initialPosition.x + worldTo.x * num6, initialPosition.y + worldTo.y * num6, initialPosition.z + worldTo.z * num6);
 			}
-			((Component)this).rigidbody.MovePosition(vector);
+			((Component)this).GetComponent<Rigidbody>().MovePosition(vector);
 		}
 	}
 
@@ -497,7 +497,7 @@ public class EpPlatformTrigger : EpTrigger
 				float num6 = Mathf.Max(0f, Mathf.Min(1f, timer - Mathf.Sin(timer * 2f * (float)Math.PI) * 0.15f));
 				vector = new Vector3(initialPosition.x + worldTo.x * num6, initialPosition.y + worldTo.y * num6, initialPosition.z + worldTo.z * num6);
 			}
-			((Component)this).rigidbody.MovePosition(vector);
+			((Component)this).GetComponent<Rigidbody>().MovePosition(vector);
 		}
 	}
 }

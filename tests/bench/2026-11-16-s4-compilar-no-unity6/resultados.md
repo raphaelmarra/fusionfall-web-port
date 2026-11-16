@@ -37,3 +37,26 @@ Nenhum grupo ficou sem caminho de correção, então não há ADR de reavaliaç�
 - Esta é a camada visível agora. Ao corrigir os atalhos, erros escondidos pela cascata podem aparecer.
 - `dotnet build` não é o compilador do editor nem o IL2CPP do build Web. A etapa B confirma dentro do Unity.
 - As 122 falhas de delegates indicam que o FFSpy vale a pena antes de corrigir à mão.
+
+# S4 — Resultados da etapa B, parcial (2026-11-16)
+
+**Veredito parcial: o critério 2 passou no first pass; o código principal ainda não foi medido.**
+
+## O que rodou
+
+- Projeto `client/` criado com `Unity -batchmode -createProject` em 14 s (`10def0e`, base crua sem correções).
+- Editor em modo batch com `-accept-apiupdate`, quatro rodadas. Logs em `derived/logs/unity-s4b-*.log`.
+- Rodada 1: o atualizador mudou 26 arquivos do first pass. Rodadas 2 a 4: nenhuma mudança; o first pass fica com 78 erros.
+
+## Medição no first pass
+
+| Medida | Etapa A (`dotnet`) | Etapa B (editor, depois do atualizador) |
+|---|---|---|
+| Erros únicos no first pass | 371 | 78 |
+| Grupos 1+2 (atalhos `UnityUpgradable` e cascata) | 298 | 8 (queda de 97,3%) |
+
+Os 8 restantes dos grupos 1+2 são `Component.active` (3) e `Component.particleEmitter` (5), que o atualizador não cobre. Os outros 70 caem nos grupos da etapa A: carga assíncrona antiga (`AsynchronousOperation`, `LoadAsynchronous`, `AssetBundle.Load` com 2 argumentos), `WWWCached`, `Application.PreloadAndGarbageCollect`, `LoadLevelAdditiveAsynchronous`, `Resources.GarbageCollectAssets`, `RuntimePlatform.*WebPlayer`, `rolloffFactor`, `Material(string)`, `TerrainData.lightmap`, membros de partícula e uma chamada de construtor base.
+
+## Por que o código principal não foi medido
+
+O Unity só compila o código principal depois que o first pass compila sem erro. Os 78 erros do first pass são o começo da camada de compatibilidade (Fase 1, passo 2). Depois dela, a etapa B mede o código principal.

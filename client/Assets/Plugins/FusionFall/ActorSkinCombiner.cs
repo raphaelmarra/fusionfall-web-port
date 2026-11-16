@@ -101,7 +101,7 @@ public class ActorSkinCombiner : MonoBehaviour
 				gameObject.transform.localRotation = rotation;
 				gameObject.transform.localScale = Vector3.one;
 				transform.localScale = Vector3.one;
-				gameObject.animation.wrapMode = WrapMode.Loop;
+				gameObject.GetComponent<Animation>().wrapMode = WrapMode.Loop;
 				Component[] componentsInChildren = gameObject.GetComponentsInChildren(typeof(Renderer));
 				Component[] array = componentsInChildren;
 				int num = array.Length;
@@ -136,27 +136,27 @@ public class ActorSkinCombiner : MonoBehaviour
 
 	private void SetAnimationWrapMode()
 	{
-		if ((bool)(heightAnimAdd = ((Component)this).animation["height_Add"]))
+		if ((bool)(heightAnimAdd = ((Component)this).GetComponent<Animation>()["height_Add"]))
 		{
 			heightAnimAdd.blendMode = AnimationBlendMode.Additive;
 			heightAnimAdd.wrapMode = WrapMode.ClampForever;
 			heightAnimAdd.layer = 100;
 			heightAnimAdd.weight = 1f;
 		}
-		if ((bool)(shapeAnimAdd = ((Component)this).animation["shape_Add"]))
+		if ((bool)(shapeAnimAdd = ((Component)this).GetComponent<Animation>()["shape_Add"]))
 		{
 			shapeAnimAdd.blendMode = AnimationBlendMode.Additive;
 			shapeAnimAdd.wrapMode = WrapMode.ClampForever;
 			shapeAnimAdd.layer = 100;
 			shapeAnimAdd.weight = 1f;
 		}
-		if ((bool)((Component)this).animation["shape"])
+		if ((bool)((Component)this).GetComponent<Animation>()["shape"])
 		{
-			((Component)this).animation["shape"].wrapMode = WrapMode.ClampForever;
+			((Component)this).GetComponent<Animation>()["shape"].wrapMode = WrapMode.ClampForever;
 		}
-		if ((bool)((Component)this).animation["height"])
+		if ((bool)((Component)this).GetComponent<Animation>()["height"])
 		{
-			((Component)this).animation["height"].wrapMode = WrapMode.ClampForever;
+			((Component)this).GetComponent<Animation>()["height"].wrapMode = WrapMode.ClampForever;
 		}
 	}
 
@@ -244,7 +244,7 @@ public class ActorSkinCombiner : MonoBehaviour
 		}
 		Mesh mesh = new Mesh();
 		mesh.CombineMeshes(array3, mergeSubMeshes: false, useMatrices: false);
-		SkinnedMeshRenderer skinnedMeshRenderer = (SkinnedMeshRenderer)((Component)this).renderer;
+		SkinnedMeshRenderer skinnedMeshRenderer = (SkinnedMeshRenderer)((Component)this).GetComponent<Renderer>();
 		skinnedMeshRenderer.bones = array5;
 		if ((bool)skinnedMeshRenderer.sharedMesh)
 		{
@@ -283,8 +283,8 @@ public class ActorSkinCombiner : MonoBehaviour
 		}
 		if ((oldHeight != height || oldShape != shape) && !bInitShape)
 		{
-			AnimationState animationState = ((Component)this).animation["height"];
-			AnimationState animationState2 = ((Component)this).animation["shape"];
+			AnimationState animationState = ((Component)this).GetComponent<Animation>()["height"];
+			AnimationState animationState2 = ((Component)this).GetComponent<Animation>()["shape"];
 			if ((bool)animationState)
 			{
 				animationState.enabled = true;
@@ -299,7 +299,7 @@ public class ActorSkinCombiner : MonoBehaviour
 				animationState2.layer = 100;
 				animationState2.weight = 1f;
 			}
-			((Component)this).animation.Sample();
+			((Component)this).GetComponent<Animation>().Sample();
 			if ((bool)animationState)
 			{
 				animationState.enabled = false;
@@ -319,8 +319,8 @@ public class ActorSkinCombiner : MonoBehaviour
 		if (oldHeight != height || oldShape != shape)
 		{
 			bInitShape = true;
-			AnimationState animationState = ((Component)this).animation["height"];
-			AnimationState animationState2 = ((Component)this).animation["shape"];
+			AnimationState animationState = ((Component)this).GetComponent<Animation>()["height"];
+			AnimationState animationState2 = ((Component)this).GetComponent<Animation>()["shape"];
 			if ((bool)animationState)
 			{
 				animationState.enabled = true;
@@ -335,7 +335,7 @@ public class ActorSkinCombiner : MonoBehaviour
 				animationState2.layer = 100;
 				animationState2.weight = 1f;
 			}
-			((Component)this).animation.Sample();
+			((Component)this).GetComponent<Animation>().Sample();
 			if ((bool)animationState)
 			{
 				animationState.enabled = false;
@@ -352,7 +352,7 @@ public class ActorSkinCombiner : MonoBehaviour
 
 	private void OnDisable()
 	{
-		SkinnedMeshRenderer skinnedMeshRenderer = (SkinnedMeshRenderer)((Component)this).renderer;
+		SkinnedMeshRenderer skinnedMeshRenderer = (SkinnedMeshRenderer)((Component)this).GetComponent<Renderer>();
 		if ((bool)skinnedMeshRenderer.sharedMesh)
 		{
 			Object.DestroyImmediate(skinnedMeshRenderer.sharedMesh);

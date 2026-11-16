@@ -36,18 +36,18 @@ public class MapAttributeTable : MonoBehaviour
 		{
 			t = terrain.terrainData;
 		}
-		float num = t.size.x / (float)(t.heightmapWidth - 1);
-		float num2 = t.size.z / (float)(t.heightmapHeight - 1);
+		float num = t.size.x / (float)(t.heightmapResolution - 1);
+		float num2 = t.size.z / (float)(t.heightmapResolution - 1);
 		float num3 = pos.x - transform.position.x;
 		float num4 = pos.z - transform.position.z;
 		int num5 = (int)Mathf.Floor(num3 / num);
 		int num6 = (int)Mathf.Floor(num4 / num2);
-		if (num5 < 0 || num6 < 0 || num5 > t.heightmapWidth - 1 || num6 > t.heightmapHeight - 1)
+		if (num5 < 0 || num6 < 0 || num5 > t.heightmapResolution - 1 || num6 > t.heightmapResolution - 1)
 		{
 			Debug.LogError("Trying to access out-of-bounds terrain (" + num5 + "," + num6 + ").");
 			return 0;
 		}
-		return attributes[num5 + num6 * t.heightmapWidth];
+		return attributes[num5 + num6 * t.heightmapResolution];
 	}
 
 	private float GetSampleHeight(Vector3 pos)

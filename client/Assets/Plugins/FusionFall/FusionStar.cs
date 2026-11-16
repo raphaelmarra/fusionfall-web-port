@@ -15,7 +15,7 @@ public class FusionStar : MonoBehaviour
 		for (int i = 0; i < num; i++)
 		{
 			Renderer renderer = (Renderer)componentsInChildren[i];
-			if (renderer != ((Component)this).renderer)
+			if (renderer != ((Component)this).GetComponent<Renderer>())
 			{
 				renderer.enabled = false;
 				Transform transform = renderer.transform;
@@ -32,7 +32,7 @@ public class FusionStar : MonoBehaviour
 		for (int i = 0; i < num; i++)
 		{
 			Renderer renderer = (Renderer)componentsInChildren[i];
-			if (renderer != ((Component)this).renderer)
+			if (renderer != ((Component)this).GetComponent<Renderer>())
 			{
 				renderer.enabled = true;
 			}
@@ -46,7 +46,7 @@ public class FusionStar : MonoBehaviour
 		for (int i = 0; i < num; i++)
 		{
 			Renderer renderer = (Renderer)componentsInChildren[i];
-			if (renderer != ((Component)this).renderer)
+			if (renderer != ((Component)this).GetComponent<Renderer>())
 			{
 				renderer.enabled = false;
 			}

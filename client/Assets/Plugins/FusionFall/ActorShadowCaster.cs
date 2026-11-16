@@ -59,8 +59,8 @@ public class ActorShadowCaster : MonoBehaviour
 					_003C1_003A_003C_003ETHIS_003E.RegisterModelReady();
 					if (ms_ShadowShader != null && ms_ShadowTexture != null)
 					{
-						((Component)_003C1_003A_003C_003ETHIS_003E).renderer.material = new Material(ms_ShadowShader);
-						((Component)_003C1_003A_003C_003ETHIS_003E).renderer.material.mainTexture = ms_ShadowTexture;
+						((Component)_003C1_003A_003C_003ETHIS_003E).GetComponent<Renderer>().material = new Material(ms_ShadowShader);
+						((Component)_003C1_003A_003C_003ETHIS_003E).GetComponent<Renderer>().material.mainTexture = ms_ShadowTexture;
 					}
 					else
 					{
@@ -184,7 +184,7 @@ public class ActorShadowCaster : MonoBehaviour
 		for (int i = 0; i < num; i++)
 		{
 			Renderer renderer = (Renderer)componentsInChildren[i];
-			if (!(renderer != ((Component)this).renderer))
+			if (!(renderer != ((Component)this).GetComponent<Renderer>()))
 			{
 				continue;
 			}
@@ -235,7 +235,7 @@ public class ActorShadowCaster : MonoBehaviour
 		{
 			mesh = new Mesh();
 		}
-		((Component)this).renderer.enabled = true;
+		((Component)this).GetComponent<Renderer>().enabled = true;
 		bRefesh = true;
 	}
 
@@ -245,7 +245,7 @@ public class ActorShadowCaster : MonoBehaviour
 		{
 			UnityEngine.Object.Destroy(mesh);
 		}
-		((Component)this).renderer.enabled = false;
+		((Component)this).GetComponent<Renderer>().enabled = false;
 	}
 
 	public void OnUpdate()
@@ -257,10 +257,10 @@ public class ActorShadowCaster : MonoBehaviour
 		Transform parent = base.transform.parent;
 		if (Vector3.Distance(parent.position, Camera.main.transform.position) > 30f)
 		{
-			((Component)this).renderer.enabled = false;
+			((Component)this).GetComponent<Renderer>().enabled = false;
 			return;
 		}
-		((Component)this).renderer.enabled = true;
+		((Component)this).GetComponent<Renderer>().enabled = true;
 		if (parent.rotation == lastRotation && !bRefesh && (parent.position == lastPosition || Vector3.Distance(parent.position, lastPosition) < 0.5f * Time.deltaTime))
 		{
 			return;
@@ -288,7 +288,7 @@ public class ActorShadowCaster : MonoBehaviour
 					identity[5] = localToWorldMatrix[6] / scale;
 					identity[9] = localToWorldMatrix[10] / scale;
 					identity[13] = 0.5f - (parent.position.z - localToWorldMatrix[14]) / scale;
-					((Component)this).renderer.material.SetMatrix("_TexGen", identity);
+					((Component)this).GetComponent<Renderer>().material.SetMatrix("_TexGen", identity);
 					mf.sharedMesh = ((MeshCollider)hitInfo.collider).sharedMesh;
 				}
 				else
@@ -311,10 +311,10 @@ public class ActorShadowCaster : MonoBehaviour
 				identity2[5] = 0f;
 				identity2[9] = 1f / scale;
 				identity2[13] = 0.5f - vector.z / scale;
-				((Component)this).renderer.material.SetMatrix("_TexGen", identity2);
+				((Component)this).GetComponent<Renderer>().material.SetMatrix("_TexGen", identity2);
 				TerrainData terrainData = ((TerrainCollider)hitInfo.collider).terrainData;
-				float num = terrainData.size.x / (float)(terrainData.heightmapWidth - 1);
-				float num2 = terrainData.size.z / (float)(terrainData.heightmapHeight - 1);
+				float num = terrainData.size.x / (float)(terrainData.heightmapResolution - 1);
+				float num2 = terrainData.size.z / (float)(terrainData.heightmapResolution - 1);
 				float num3 = parent.position.x - base.transform.position.x;
 				float num4 = parent.position.z - base.transform.position.z;
 				int num5 = (int)Mathf.Floor((num3 - scale * 0.5f) / num) - 1;
@@ -329,13 +329,13 @@ public class ActorShadowCaster : MonoBehaviour
 				{
 					num6 = 0;
 				}
-				if (num7 > terrainData.heightmapWidth - 1)
+				if (num7 > terrainData.heightmapResolution - 1)
 				{
-					num7 = terrainData.heightmapWidth - 1;
+					num7 = terrainData.heightmapResolution - 1;
 				}
-				if (num8 > terrainData.heightmapHeight - 1)
+				if (num8 > terrainData.heightmapResolution - 1)
 				{
-					num8 = terrainData.heightmapHeight - 1;
+					num8 = terrainData.heightmapResolution - 1;
 				}
 				mf.sharedMesh = mesh;
 				terrainData.GetSubMesh(num5, num6, num7 - num5 + 1, num8 - num6 + 1, mesh);
@@ -381,10 +381,10 @@ public class ActorShadowCaster : MonoBehaviour
 		Transform parent = base.transform.parent;
 		if (Vector3.Distance(parent.position, Camera.main.transform.position) > 30f)
 		{
-			((Component)this).renderer.enabled = false;
+			((Component)this).GetComponent<Renderer>().enabled = false;
 			return;
 		}
-		((Component)this).renderer.enabled = true;
+		((Component)this).GetComponent<Renderer>().enabled = true;
 		if (parent.rotation == lastRotation && !bRefesh && (parent.position == lastPosition || Vector3.Distance(parent.position, lastPosition) < 0.5f * Time.deltaTime))
 		{
 			return;
@@ -417,10 +417,10 @@ public class ActorShadowCaster : MonoBehaviour
 				identity[5] = 0f;
 				identity[9] = 1f / scale;
 				identity[13] = 0.5f - vector.z / scale;
-				((Component)this).renderer.material.SetMatrix("_TexGen", identity);
+				((Component)this).GetComponent<Renderer>().material.SetMatrix("_TexGen", identity);
 				TerrainData terrainData = ((TerrainCollider)hitInfo.collider).terrainData;
-				float num = terrainData.size.x / (float)(terrainData.heightmapWidth - 1);
-				float num2 = terrainData.size.z / (float)(terrainData.heightmapHeight - 1);
+				float num = terrainData.size.x / (float)(terrainData.heightmapResolution - 1);
+				float num2 = terrainData.size.z / (float)(terrainData.heightmapResolution - 1);
 				float num3 = parent.position.x - base.transform.position.x;
 				float num4 = parent.position.z - base.transform.position.z;
 				int num5 = (int)Mathf.Floor((num3 - scale * 0.5f) / num) - 1;
@@ -435,13 +435,13 @@ public class ActorShadowCaster : MonoBehaviour
 				{
 					num6 = 0;
 				}
-				if (num7 > terrainData.heightmapWidth - 1)
+				if (num7 > terrainData.heightmapResolution - 1)
 				{
-					num7 = terrainData.heightmapWidth - 1;
+					num7 = terrainData.heightmapResolution - 1;
 				}
-				if (num8 > terrainData.heightmapHeight - 1)
+				if (num8 > terrainData.heightmapResolution - 1)
 				{
-					num8 = terrainData.heightmapHeight - 1;
+					num8 = terrainData.heightmapResolution - 1;
 				}
 				Texture2D lightmap = terrainData.lightmap;
 				if ((bool)lightmap)

@@ -150,7 +150,7 @@ public class Combiner : MonoBehaviour
 							_003C13_003Ascope82_003E._003C82_003Aj_003E = 0;
 							while (_003C13_003Ascope82_003E._003C82_003Aj_003E < _003C13_003A_003C_003ETHIS_003E.combine[_003C13_003Ascope81_003E._003C81_003Ai_003E].meshes.Length)
 							{
-								((Component)_003C13_003A_003C_003ETHIS_003E.combine[_003C13_003Ascope81_003E._003C81_003Ai_003E].meshes[_003C13_003Ascope82_003E._003C82_003Aj_003E]).renderer.enabled = false;
+								((Component)_003C13_003A_003C_003ETHIS_003E.combine[_003C13_003Ascope81_003E._003C81_003Ai_003E].meshes[_003C13_003Ascope82_003E._003C82_003Aj_003E]).GetComponent<Renderer>().enabled = false;
 								_003C13_003Ascope82_003E._003C82_003Aj_003E++;
 							}
 						}
@@ -216,7 +216,7 @@ public class Combiner : MonoBehaviour
 					{
 						if (_003C13_003A_003C_003ETHIS_003E.combine[_003C13_003Ascope89_003E._003C89_003Ai_003E].meshes.Length > 1)
 						{
-							((Component)_003C13_003A_003C_003ETHIS_003E.combine[_003C13_003Ascope89_003E._003C89_003Ai_003E].meshes[0]).renderer.enabled = true;
+							((Component)_003C13_003A_003C_003ETHIS_003E.combine[_003C13_003Ascope89_003E._003C89_003Ai_003E].meshes[0]).GetComponent<Renderer>().enabled = true;
 						}
 						_003C13_003Ascope89_003E._003C89_003Ai_003E++;
 					}

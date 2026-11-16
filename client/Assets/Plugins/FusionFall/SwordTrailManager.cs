@@ -21,11 +21,11 @@ public class SwordTrailManager : MonoBehaviour
 	public static GameObject CreateSwordTrailObject()
 	{
 		GameObject gameObject = new GameObject("SwordTrailMesh");
-		gameObject.AddComponent("MeshFilter");
-		gameObject.AddComponent("MeshRenderer");
+		gameObject.AddComponent<MeshFilter>();
+		gameObject.AddComponent<MeshRenderer>();
 		if (stm != null)
 		{
-			gameObject.renderer.sharedMaterial = stm.mat;
+			gameObject.GetComponent<Renderer>().sharedMaterial = stm.mat;
 		}
 		return gameObject;
 	}

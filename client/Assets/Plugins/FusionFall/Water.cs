@@ -41,7 +41,7 @@ public class Water : MonoBehaviour
 
 	public void OnWillRenderObject()
 	{
-		if (!enabled || !((Component)this).renderer || !((Component)this).renderer.sharedMaterial || !((Component)this).renderer.enabled)
+		if (!enabled || !((Component)this).GetComponent<Renderer>() || !((Component)this).GetComponent<Renderer>().sharedMaterial || !((Component)this).GetComponent<Renderer>().enabled)
 		{
 			return;
 		}
@@ -76,7 +76,7 @@ public class Water : MonoBehaviour
 				reflectionCamera.projectionMatrix = projection;
 				reflectionCamera.cullingMask = -17 & m_ReflectLayers.value;
 				reflectionCamera.targetTexture = m_ReflectionTexture;
-				GL.SetRevertBackfacing(revertBackFaces: true);
+				GL.invertCulling = true;
 				reflectionCamera.transform.position = position3;
 				Vector3 eulerAngles = current.transform.eulerAngles;
 				Transform transform = reflectionCamera.transform;
@@ -84,8 +84,8 @@ public class Water : MonoBehaviour
 				transform.eulerAngles = eulerAngles2;
 				reflectionCamera.Render();
 				reflectionCamera.transform.position = position2;
-				GL.SetRevertBackfacing(revertBackFaces: false);
-				((Component)this).renderer.sharedMaterial.SetTexture("_ReflectionTex", m_ReflectionTexture);
+				GL.invertCulling = false;
+				((Component)this).GetComponent<Renderer>().sharedMaterial.SetTexture("_ReflectionTex", m_ReflectionTexture);
 			}
 			if (waterMode >= WaterMode.Refractive)
 			{
@@ -99,7 +99,7 @@ public class Water : MonoBehaviour
 				refractionCamera.transform.position = current.transform.position;
 				refractionCamera.transform.rotation = current.transform.rotation;
 				refractionCamera.Render();
-				((Component)this).renderer.sharedMaterial.SetTexture("_RefractionTex", m_RefractionTexture);
+				((Component)this).GetComponent<Renderer>().sharedMaterial.SetTexture("_RefractionTex", m_RefractionTexture);
 			}
 			if (m_DisablePixelLights)
 			{
@@ -155,9 +155,9 @@ public class Water : MonoBehaviour
 
 	private void Update()
 	{
-		if ((bool)((Component)this).renderer)
+		if ((bool)((Component)this).GetComponent<Renderer>())
 		{
-			Material sharedMaterial = ((Component)this).renderer.sharedMaterial;
+			Material sharedMaterial = ((Component)this).GetComponent<Renderer>().sharedMaterial;
 			if ((bool)sharedMaterial)
 			{
 				Vector4 vector = sharedMaterial.GetVector("WaveSpeed");
@@ -227,11 +227,11 @@ public class Water : MonoBehaviour
 			if (!reflectionCamera)
 			{
 				GameObject gameObject = new GameObject("Water Refl Camera id" + GetInstanceID() + " for " + currentCamera.GetInstanceID(), typeof(Camera), typeof(Skybox));
-				reflectionCamera = gameObject.camera;
+				reflectionCamera = gameObject.GetComponent<Camera>();
 				reflectionCamera.enabled = false;
 				reflectionCamera.transform.position = transform.position;
 				reflectionCamera.transform.rotation = transform.rotation;
-				reflectionCamera.gameObject.AddComponent("FlareLayer");
+				reflectionCamera.gameObject.AddComponent<FlareLayer>();
 				gameObject.hideFlags = HideFlags.HideInHierarchy | HideFlags.DontSaveInEditor | HideFlags.NotEditable;
 				m_ReflectionCameras[currentCamera] = reflectionCamera;
 			}
@@ -256,11 +256,11 @@ public class Water : MonoBehaviour
 		if (!refractionCamera)
 		{
 			GameObject gameObject2 = new GameObject("Water Refr Camera id" + GetInstanceID() + " for " + currentCamera.GetInstanceID(), typeof(Camera), typeof(Skybox));
-			refractionCamera = gameObject2.camera;
+			refractionCamera = gameObject2.GetComponent<Camera>();
 			refractionCamera.enabled = false;
 			refractionCamera.transform.position = transform.position;
 			refractionCamera.transform.rotation = transform.rotation;
-			refractionCamera.gameObject.AddComponent("FlareLayer");
+			refractionCamera.gameObject.AddComponent<FlareLayer>();
 			gameObject2.hideFlags = HideFlags.HideInHierarchy | HideFlags.DontSaveInEditor | HideFlags.NotEditable;
 			m_RefractionCameras[currentCamera] = refractionCamera;
 		}
@@ -277,11 +277,11 @@ public class Water : MonoBehaviour
 
 	private WaterMode FindHardwareWaterSupport()
 	{
-		if (!SystemInfo.supportsRenderTextures || !((Component)this).renderer)
+		if (!SystemInfo.supportsRenderTextures || !((Component)this).GetComponent<Renderer>())
 		{
 			return WaterMode.Simple;
 		}
-		Material sharedMaterial = ((Component)this).renderer.sharedMaterial;
+		Material sharedMaterial = ((Component)this).GetComponent<Renderer>().sharedMaterial;
 		if (!sharedMaterial)
 		{
 			return WaterMode.Simple;

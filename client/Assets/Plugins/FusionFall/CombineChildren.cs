@@ -219,7 +219,7 @@ public class CombineChildren : MonoBehaviour
 						_003C12_003Ascope66_003E._003C66_003Afilter_003E = (MeshFilter)_003C12_003Afilters_003E[_003C12_003Ascope65_003E._003C65_003Ai_003E];
 						_ = 40;
 						_003C12_003Ascope67_003E = new _003C_003Ec__CompilerGenerated66();
-						_003C12_003Ascope67_003E._003C67_003AcurRenderer_003E = _003C12_003Afilters_003E[_003C12_003Ascope65_003E._003C65_003Ai_003E].renderer;
+						_003C12_003Ascope67_003E._003C67_003AcurRenderer_003E = _003C12_003Afilters_003E[_003C12_003Ascope65_003E._003C65_003Ai_003E].GetComponent<Renderer>();
 						_ = 41;
 						_003C12_003Ascope68_003E = new _003C_003Ec__CompilerGenerated67();
 						_003C12_003Ascope68_003E._003C68_003Ainstance_003E = default;
@@ -297,8 +297,8 @@ public class CombineChildren : MonoBehaviour
 						_003C12_003Ascope77_003E._003C77_003Amesh_003E = new Mesh();
 						_003C12_003Ascope77_003E._003C77_003Amesh_003E.CombineMeshes(_003C12_003Ascope75_003E._003C75_003Ainstances_003E);
 						_003C12_003Ascope76_003E._003C76_003Afilter_003E.sharedMesh = _003C12_003Ascope77_003E._003C77_003Amesh_003E;
-						((Component)_003C12_003A_003C_003ETHIS_003E).renderer.material = (Material)_003C12_003Ascope72_003E._003C72_003Ade_003E.Key;
-						((Component)_003C12_003A_003C_003ETHIS_003E).renderer.enabled = true;
+						((Component)_003C12_003A_003C_003ETHIS_003E).GetComponent<Renderer>().material = (Material)_003C12_003Ascope72_003E._003C72_003Ade_003E.Key;
+						((Component)_003C12_003A_003C_003ETHIS_003E).GetComponent<Renderer>().enabled = true;
 					}
 					else
 					{
@@ -311,8 +311,8 @@ public class CombineChildren : MonoBehaviour
 						_003C12_003Ascope78_003E._003C78_003Ago_003E.transform.localRotation = Quaternion.identity;
 						_003C12_003Ascope78_003E._003C78_003Ago_003E.transform.localPosition = Vector3.zero;
 						_003C12_003Ascope78_003E._003C78_003Ago_003E.AddComponent(typeof(MeshFilter));
-						_003C12_003Ascope78_003E._003C78_003Ago_003E.AddComponent("MeshRenderer");
-						_003C12_003Ascope78_003E._003C78_003Ago_003E.renderer.material = (Material)_003C12_003Ascope72_003E._003C72_003Ade_003E.Key;
+						_003C12_003Ascope78_003E._003C78_003Ago_003E.AddComponent<MeshRenderer>();
+						_003C12_003Ascope78_003E._003C78_003Ago_003E.GetComponent<Renderer>().material = (Material)_003C12_003Ascope72_003E._003C72_003Ade_003E.Key;
 						_ = 52;
 						_003C12_003Ascope79_003E = new _003C_003Ec__CompilerGenerated78();
 						_003C12_003Ascope79_003E._003C79_003Afilter_003E = (MeshFilter)_003C12_003Ascope78_003E._003C78_003Ago_003E.GetComponent(typeof(MeshFilter));

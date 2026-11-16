@@ -129,7 +129,7 @@ public class ParticleTrailController : MonoBehaviour
 			float num2 = (float)i / ((float)MeshData.Length - 1f);
 			Quaternion quaternion = Quaternion.AngleAxis(num2 * 360f + dTime * 720f, axis);
 			ref Vector3 reference = ref array[i];
-			reference = quaternion * Camera.mainCamera.transform.right;
+			reference = quaternion * Camera.main.transform.right;
 		}
 		mesh.Clear();
 		for (int j = 0; j < MeshData.Length - 1; j++)

@@ -744,15 +744,15 @@ public class DongLoader : MonoBehaviour
 						_003C16_003Ascope119_003E._003C119_003Ago_003E = new GameObject("EnviroSound " + _003C16_003Ascope118_003E._003C118_003Asnd_003E.FileName);
 						_003C16_003Ascope119_003E._003C119_003Ago_003E.tag = "EnviroSound";
 						_003C16_003Ascope119_003E._003C119_003Ago_003E.AddComponent(typeof(AudioSource));
-						_003C16_003Ascope119_003E._003C119_003Ago_003E.audio.playOnAwake = false;
-						_003C16_003Ascope119_003E._003C119_003Ago_003E.audio.loop = true;
+						_003C16_003Ascope119_003E._003C119_003Ago_003E.GetComponent<AudioSource>().playOnAwake = false;
+						_003C16_003Ascope119_003E._003C119_003Ago_003E.GetComponent<AudioSource>().loop = true;
 						_003C16_003Ascope119_003E._003C119_003Ago_003E.AddComponent(typeof(SoundLoopManager));
 						_003C16_003Ascope119_003E._003C119_003Ago_003E.transform.position = _003C16_003Ascope118_003E._003C118_003Asnd_003E.Position;
-						_003C16_003Ascope119_003E._003C119_003Ago_003E.audio.volume = cnOption.soundOption.GetAmbientVolume();
-						_003C16_003Ascope119_003E._003C119_003Ago_003E.audio.rolloffFactor = 0.4f;
-						_003C16_003Ascope119_003E._003C119_003Ago_003E.audio.clip = (AudioClip)_003C16_003Ascope117_003E._003C117_003Arhsound_003E.result;
+						_003C16_003Ascope119_003E._003C119_003Ago_003E.GetComponent<AudioSource>().volume = cnOption.soundOption.GetAmbientVolume();
+						_003C16_003Ascope119_003E._003C119_003Ago_003E.GetComponent<AudioSource>().rolloffFactor = 0.4f;
+						_003C16_003Ascope119_003E._003C119_003Ago_003E.GetComponent<AudioSource>().clip = (AudioClip)_003C16_003Ascope117_003E._003C117_003Arhsound_003E.result;
 						_003C16_003Ascope119_003E._003C119_003Ago_003E.transform.parent = _003C16_003Ascope115_003E._003C115_003Asound_root_003E.transform;
-						_003C16_003Ascope119_003E._003C119_003Ago_003E.audio.rolloffFactor = 0.4f;
+						_003C16_003Ascope119_003E._003C119_003Ago_003E.GetComponent<AudioSource>().rolloffFactor = 0.4f;
 					}
 					_003C16_003Ascope118_003E._003C118_003A_0024s_33_003E++;
 					goto IL_04ab;
