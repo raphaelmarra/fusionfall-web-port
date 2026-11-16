@@ -35,13 +35,15 @@ Plano aprovado pelo RM em 2026-11-16: `docs/PLANO.md`. Portar o cliente original
 - S4 etapa A passou: `dotnet build tools/s4/Tudo.csproj` → 1.101 erros, todos em grupos com correção (438 atalhos `UnityUpgradable`, 362 cascatas, 188 artefatos do decompilador, 33 carga assíncrona, 80 APIs removidas). Fonte: `derived/beta-20100104/src-cs9b/`.
 
 - Licença Unity Personal ativa e termos aceitos (2026-11-16).
-- S4 passou: o cliente inteiro compila no Unity 6.3 com 0 erros. Caminho: `scripts/decompilar.sh` → cópia para `client/` → `tools/compat/trocas.py` → editor com `-accept-apiupdate`. Camada em `client/Assets/Plugins/FusionFall/Compat25.cs`.
+- S4 passou: os três assemblies do cliente (C#, first pass e UnityScript) compilam no Unity 6.3 com 0 erros, nos alvos editor e WebGL. Caminho: `scripts/decompilar.sh` → cópia para `client/` → `tools/compat/trocas.py` → editor com `-accept-apiupdate`. Camada em `client/Assets/Plugins/FusionFall/Compat25.cs`.
 
 ## Próximos passos
 
 1. S5: um personagem, um tile e a cena inicial reconstruídos, com scripts ligados (decide converter ou ler em execução).
 2. S6: build Web com login, personagem e 9 tiles.
 3. Fase 1, passo 1: transporte WebSocket no lugar de `Socket`/`Thread`.
+
+Riscos registrados: 30 usos de `GameObject.active` (semântica de hierarquia mudou desde o Unity 2.x); aproximações marcadas em `Compat/Compat25.cs`.
 
 ## Bloqueios / dúvidas abertas
 
