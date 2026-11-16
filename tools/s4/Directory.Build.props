@@ -1,0 +1,21 @@
+<Project>
+  <!-- Perfil do Unity 6: .NET Standard 2.1 e C# 9. Saída fora do git, em derived/. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <NoWarn>$(NoWarn);CS0618;CS0612;CS0414;CS0169;CS0649;CS0108;CS0114</NoWarn>
+    <UnityManaged>/Applications/Unity/Hub/Editor/6000.3.28f1/Unity.app/Contents/Resources/Scripting/Managed</UnityManaged>
+    <Fonte>$(MSBuildThisFileDirectory)../../derived/beta-20100104/src-cs9b</Fonte>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)../../derived/beta-20100104/s4-build/bin/</BaseOutputPath>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)../../derived/beta-20100104/s4-build/obj/$(MSBuildProjectName)/</BaseIntermediateOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(UnityManaged)/UnityEngine/*.dll" Private="false" />
+  </ItemGroup>
+</Project>

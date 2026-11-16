@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Só para medir: os dois assemblies do cliente num projeto, para contar todos os erros de uma vez. -->
+  <PropertyGroup><AssemblyName>medicao-s4</AssemblyName></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(Fonte)/Assembly-CSharp-firstpass/**/*.cs" />
+    <Compile Include="$(Fonte)/Assembly-CSharp/**/*.cs" Exclude="$(Fonte)/Assembly-CSharp/Properties/AssemblyInfo.cs" />
+    <Compile Include="Compat25.cs" />
+    <Reference Include="$(Fonte)/../main/mysql.data.dll" Private="false" />
+  </ItemGroup>
+</Project>

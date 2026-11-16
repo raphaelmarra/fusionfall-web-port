@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><AssemblyName>2f887ebcc866f44048df0196035a8bd5</AssemblyName></PropertyGroup>
+  <ItemGroup><Compile Include="$(Fonte)/Assembly-CSharp/**/*.cs" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="FirstPass.csproj" /></ItemGroup>
+</Project>

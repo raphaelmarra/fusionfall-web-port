@@ -32,10 +32,12 @@ Plano aprovado pelo RM em 2026-11-16: `docs/PLANO.md`. Portar o cliente original
 - Lista de portabilidade: `python3 -I scripts/gerar-checklist.py` → `docs/paridade/` (981 itens, 791 no teto).
 - Unity 6.3 LTS (`6000.3.28f1`) com módulo Web instalado; telemetria do CLI desligada.
 
+- S4 etapa A passou: `dotnet build tools/s4/Tudo.csproj` → 1.101 erros, todos em grupos com correção (438 atalhos `UnityUpgradable`, 362 cascatas, 188 artefatos do decompilador, 33 carga assíncrona, 80 APIs removidas). Fonte: `derived/beta-20100104/src-cs9b/`.
+
 ## Próximos passos
 
-1. O RM ativa a licença Personal no Unity Hub.
-2. S4: compilar o C# decompilado no Unity 6 e contar os erros por categoria; comparar corrotinas com o FFSpy.
+1. O RM aceita os termos do Unity Editor e ativa a licença Personal (login no Hub).
+2. S4 etapa B: compilar dentro de um projeto Unity 6; testar o FFSpy contra os 122 delegates quebrados.
 3. S5 e S6.
 
 ## Bloqueios / dúvidas abertas

@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><AssemblyName>a5f19caa4f35a471ba29c7d29c97150b</AssemblyName></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(Fonte)/Assembly-CSharp-firstpass/**/*.cs" />
+    <Compile Include="Compat25.cs" />
+    <Reference Include="$(Fonte)/../main/mysql.data.dll" Private="false" />
+  </ItemGroup>
+</Project>
