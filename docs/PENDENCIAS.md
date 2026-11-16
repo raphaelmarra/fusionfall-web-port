@@ -9,9 +9,9 @@ Itens que dependem do RM ou de outro sistema. Item resolvido vai para "Resolvida
 - **2026-11-16 — Wine e gabarito (S2) adiados.** O RM só aprova o Wine se o gabarito for realmente necessário. Padrão provisório: fidelidade provada por hash dos dados; gabarito visual fornecido pelo RM quando preciso.
 - **2026-11-16 — Servidor antigo ainda rodando.** PID 49743, `./bin/fusion` do projeto anterior, iniciado em 2026-11-10, a partir de `/Users/rm/Projects/OpenFusion` (pasta já apagada). Ocupa as portas 23000 e 23001. Padrão provisório: o servidor novo usa 23100 e 23101. Decisão do RM: parar ou manter o processo antigo.
 - **2026-11-16 — 32 tiles sem conteúdo na beta-20100104.** Os tiles `Map_16_12` a `Map_23_15` apontam para 36 bundles que não existem nos 384 arquivos da versão (ex.: `customassetbundle-13c673…` em 32 tiles). Pelas coordenadas, devem ser instâncias (covis, áreas fechadas). Decisão do RM: aceitar fora do teto, procurar os bundles em outra versão do CDN (download novo) ou conferir no jogo original se essas áreas abriam.
-- **2026-11-16 — ADR-0001 proposta.** Converter os assets fora do jogo, no editor (`docs/adr/0001-converter-assets-fora-do-jogo.md`). Aguarda aprovação do RM.
 
 ## Resolvidas
 
+- **2026-11-16 — ADR-0001.** Aprovada pelo RM: converter os assets fora do jogo, no editor.
 - **2026-11-16 — Licença e termos do Unity.** O RM fez login com `unity auth login` e autorizou os aceites. Rodados: `unity license activate --personal --accept-eula` e `unity terms accept 6000.3.28f1`. Estado: Unity Personal `Assigned`; termos `accepted`.
 - **2026-11-16 — Instalações da Fase 0.** Resposta do RM: aprovados os clones para leitura, as ferramentas pequenas (ilspycmd ou FFSpy, UnityPy, websockify) e o Unity Hub com Unity 6 Web. Wine recusado, salvo necessidade real.

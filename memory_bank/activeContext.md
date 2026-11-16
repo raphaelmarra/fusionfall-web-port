@@ -20,7 +20,7 @@ Plano aprovado pelo RM em 2026-11-16: `docs/PLANO.md`. Portar o cliente original
 
 ## Últimos registros
 
-- Último ADR: ADR-0001 proposta (converter assets no editor), aguarda o RM
+- Último ADR: ADR-0001 aceita (converter assets no editor)
 - Último postmortem: nenhum
 - Última release: nenhuma
 
@@ -43,7 +43,7 @@ Plano aprovado pelo RM em 2026-11-16: `docs/PLANO.md`. Portar o cliente original
 
 ## Próximos passos
 
-1. RM aprova ou não a ADR-0001 e decide os 32 tiles sem conteúdo.
+1. RM decide os 32 tiles sem conteúdo (pendência, não bloqueia).
 2. S6: build Web com login, personagem e 9 tiles (convertidos no editor, se a ADR passar).
 3. Shader de terreno próprio (lightmap e manchas brancas), junto com o porte dos shaders.
 4. Fase 1, passo 1: transporte WebSocket no lugar de `Socket`/`Thread`.

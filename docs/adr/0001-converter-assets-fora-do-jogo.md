@@ -1,6 +1,6 @@
 # ADR-0001 — Converter os assets fora do jogo, no editor do Unity
 
-- **Status:** proposto (aguarda aprovação do RM)
+- **Status:** aceito pelo RM em 2026-11-16
 - **Data:** 2026-11-16
 - **Origem:** S0 e S5 da Fase 0 (`tests/bench/2026-11-16-s0-existente-e-decompilacao/`, `tests/bench/2026-11-16-s5-assets-reconstruidos/`)
 

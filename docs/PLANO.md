@@ -28,7 +28,7 @@ Ponte WebSocket→TCP (só repassa bytes; um pacote inteiro por escrita)
    │  TCP 23000 e 23001
 OpenFusion oficial, sem alteração
 
-Assets: originais (SHA-256 do manifesto) → [a decidir no S0 e no S5: converter fora do jogo para AssetBundles do Unity 6, ou ler os originais em execução] → HTTP com cache
+Assets: originais (SHA-256 do manifesto) → conversor no editor (ADR-0001) → assets nativos do Unity 6 em AssetBundles → HTTP com cache
 ```
 
 Regras de construção:
