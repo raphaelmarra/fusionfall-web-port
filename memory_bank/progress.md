@@ -5,6 +5,8 @@
 
 ## 2026-11-16
 
+- **[sucesso]** S5: primeiras imagens do jogo no Unity 6 — roupas em bind pose (12/12 vértices iguais ao arquivo), esqueleto com animação (45/45 ossos), tile `Map_11_09` com terreno e objetos.
+- **[fracasso]** Primeiro print do tile só com silhueta: usei `fogDepth` como distância. A fórmula real (densidade × 0,01, neblina exponencial) estava no `cnPlayerCamera` decompilado. Lição: valor de dado sem unidade se procura no código original antes de usar.
 - **[decisão]** RM aprovou duas versões do cliente com um código só: perfil Original (estável) e perfil Melhorado (em desenvolvimento), cada um com seu endereço, mesmo servidor. Registrado em `docs/PLANO.md`.
 - **[sucesso]** S4: o código inteiro do cliente compila no Unity 6.3 com 0 erros (1.101 na etapa A). O atualizador de API resolveu os atalhos; `Compat25.cs` e 17 trocas resolveram o resto; `AnonymousMethods=false` no ilspycmd dispensou o FFSpy.
 - **[decisão]** Licença Unity Personal ativada com login do RM; termos aceitos com autorização dele.

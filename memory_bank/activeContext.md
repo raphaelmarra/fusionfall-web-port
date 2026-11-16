@@ -38,11 +38,15 @@ Plano aprovado pelo RM em 2026-11-16: `docs/PLANO.md`. Portar o cliente original
 - Licença Unity Personal ativa e termos aceitos (2026-11-16).
 - S4 passou: os três assemblies do cliente (C#, first pass e UnityScript) compilam no Unity 6.3 com 0 erros, nos alvos editor e WebGL. Caminho: `scripts/decompilar.sh` → cópia para `client/` → `tools/compat/trocas.py` → editor com `-accept-apiupdate`. Camada em `client/Assets/Plugins/FusionFall/Compat25.cs`.
 
+- S5 em andamento (`tests/bench/2026-11-16-s5-assets-reconstruidos/`): critérios 1 (bind pose) e 2 (esqueleto e animação) passaram. Tile `Map_11_09` montado com `S5.Tile` (terreno, 739 malhas, texturas, neblina pela fórmula do `cnPlayerCamera`). Suspeita aberta: chão azul pode ser camadas do terreno trocadas. Prévia A/B pouco representativa (materiais provisórios).
+- Leitor v6 do OpenFusion-Pocket (MIT) em `client/Assets/Plugins/Leitor25/`; índice de bundles por `scripts/indexar-bundles.py`.
+
 ## Próximos passos
 
-1. S5: um personagem, um tile e a cena inicial reconstruídos, com scripts ligados (decide converter ou ler em execução).
-2. S6: build Web com login, personagem e 9 tiles.
-3. Fase 1, passo 1: transporte WebSocket no lugar de `Socket`/`Thread`.
+1. Confirmar o chão do terreno (print do original pedido ao RM, ou comparar com tile de zona comum).
+2. S5 critérios 3, 5, 6 e 7: scripts ligados, tile sem descrição de tipos, cena de login, hash.
+3. S6: build Web com login, personagem e 9 tiles.
+4. Fase 1, passo 1: transporte WebSocket no lugar de `Socket`/`Thread`.
 
 Riscos registrados: 30 usos de `GameObject.active` (semântica de hierarquia mudou desde o Unity 2.x); aproximações marcadas em `Compat/Compat25.cs`.
 
