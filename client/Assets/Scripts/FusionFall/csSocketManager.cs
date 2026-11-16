@@ -162,29 +162,16 @@ public class csSocketManager
 		return Encrypt_byte_change_A(eRSize, data, size2);
 	}
 
+	// Original: Marshal.AllocHGlobal(8) a cada 8 bytes, nunca liberado (vazamento de memória).
+	// Mesmo resultado sem alocação: XOR byte a byte com a chave em little-endian.
+	// Equivalência provada em tests/bench/2026-11-16-f1-cifra-sem-vazamento/.
 	private static int Encrypt_xor_64bit(ulong key, byte[] data, int size)
 	{
-		int i = 0;
-		int num = 0;
-		for (; i + Size_Xor_Encrypt_Key_64bit <= size; i += (int)Size_Xor_Encrypt_Key_64bit)
+		for (int i = 0; i < size; i++)
 		{
-			IntPtr intPtr = Marshal.AllocHGlobal((int)Size_Xor_Encrypt_Key_64bit);
-			Marshal.Copy(data, i, intPtr, (int)Size_Xor_Encrypt_Key_64bit);
-			ulong num2 = (ulong)Marshal.PtrToStructure(intPtr, typeof(ulong));
-			num2 ^= key;
-			intPtr = Marshal.AllocHGlobal((int)Size_Xor_Encrypt_Key_64bit);
-			Marshal.StructureToPtr((object)num2, intPtr, true);
-			Marshal.Copy(intPtr, data, i, (int)Size_Xor_Encrypt_Key_64bit);
+			data[i] ^= (byte)(key >> (8 * (i & 7)));
 		}
-		num = (int)Size_Xor_Encrypt_Key_64bit - (i + (int)Size_Xor_Encrypt_Key_64bit - size);
-		IntPtr intPtr2 = Marshal.AllocHGlobal((int)Size_Xor_Encrypt_Key_64bit);
-		Marshal.Copy(data, i, intPtr2, num);
-		ulong num3 = (ulong)Marshal.PtrToStructure(intPtr2, typeof(ulong));
-		num3 ^= key;
-		intPtr2 = Marshal.AllocHGlobal((int)Size_Xor_Encrypt_Key_64bit);
-		Marshal.StructureToPtr((object)num3, intPtr2, true);
-		Marshal.Copy(intPtr2, data, i, num);
-		return i + num;
+		return size;
 	}
 
 	private static int Encrypt_byte_change_A(int ERSize, byte[] data, int size)
