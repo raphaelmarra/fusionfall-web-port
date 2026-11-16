@@ -94,6 +94,28 @@ public static class S6Converte
         AssetDatabase.CreateAsset(z, $"{Pasta}/CorDaZona.asset");
     }
 
+    // S6b: cena só com o login pela rede original, e build WebGL.
+    public static void MontaECompilaLogin()
+    {
+        int codigo = 0;
+        try
+        {
+            var cena = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            var cam = new GameObject("camera").AddComponent<Camera>();
+            cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = new Color(0.1f, 0.12f, 0.15f);
+            new GameObject("login").AddComponent<S6Login>();
+            EditorSceneManager.SaveScene(cena, "Assets/S6/S6b.unity");
+            PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Disabled;
+            PlayerSettings.WebGL.decompressionFallback = false;
+            var opcoes = new BuildPlayerOptions { scenes = new[] { "Assets/S6/S6b.unity" }, locationPathName = Path.Combine(Raiz, "derived/webgl-s6b"), target = BuildTarget.WebGL, options = BuildOptions.None };
+            var r = BuildPipeline.BuildPlayer(opcoes);
+            Debug.Log($"[S6] build S6b: {r.summary.result}; {r.summary.totalSize / 1048576} MB; {r.summary.totalTime.TotalMinutes:0.0} min; erros {r.summary.totalErrors}");
+            if (r.summary.result != UnityEditor.Build.Reporting.BuildResult.Succeeded) codigo = 1;
+        }
+        catch (Exception e) { Debug.LogError("[S6] falhou: " + e); codigo = 1; }
+        EditorApplication.Exit(codigo);
+    }
+
     // Monta a cena de teste com os 9 prefabs e gera o build WebGL.
     public static void MontaECompila()
     {

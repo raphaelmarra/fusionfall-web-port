@@ -5,6 +5,7 @@
 
 ## 2026-11-16
 
+- **[marco]** Fase 0 concluída. S6a: 9 tiles convertidos rodam a 60 FPS em 1600×900 no navegador (193 MB). S6b: o cliente original faz login no OpenFusion pelo navegador, com `csSocketManager` e estruturas originais sobre WebSocket (IL2CPP). Lista de portabilidade: 5 provados, 1 portado.
 - **[decisão]** ADR-0001 aceita pelo RM: converter os assets no editor.
 - **[fracasso]** 1º build WebGL do S6 falhou: o código original chama `UnityEditor.AssetDatabase.LoadAssetAtPath` (10 pontos), que não existe no player. Corrigido por troca para `Compat25.EditorLoadAssetAtPath`. Lição: compilar no editor não prova o build do player; o S4 só mediu o editor.
 - **[marco]** S5 fechado: 740/741 scripts ligados com campos; 40/40 texturas com hash idêntico a implementação independente; cena inicial com 8/8 scripts. Descoberta: os 32 tiles sem descrição de tipos dependem de 36 bundles ausentes da beta-20100104. ADR-0001 proposta (converter no editor).

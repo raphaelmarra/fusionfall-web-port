@@ -4,7 +4,7 @@
 > Manter curto (máx. ~30 linhas) — detalhes vão para progress.md, ADRs e postmortems.
 
 **Última atualização:** 2026-11-16
-**Versão atual:** nenhuma
+**Versão atual:** nenhuma (Fase 0 concluída em 2026-11-16)
 
 ## Foco atual
 
@@ -44,7 +44,7 @@ Plano aprovado pelo RM em 2026-11-16: `docs/PLANO.md`. Portar o cliente original
 ## Próximos passos
 
 1. RM decide os 32 tiles sem conteúdo (pendência, não bloqueia).
-2. S6a em andamento: 9 tiles (Map_04_04 a Map_06_06) convertidos em prefabs nativos por `S6Converte.Converte` (24 s, 216 MB, texturas duplicadas entre tiles); build WebGL por `S6Converte.MontaECompila` em `derived/webgl-s6`. O 1º build falhou por `UnityEditor.AssetDatabase` no código do jogo (troca nova no `trocas.py`). Depois: S6b, login de dentro do Unity Web.
+2. S6 passou: S6a (9 tiles convertidos a 60 FPS em 1600×900; 48,6 FPS em Retina) e S6b (login pelo navegador com a rede original via WebSocket; `csSocket` sobre `ITransporte`). Fase 0 concluída, salvo S2 adiado.
 3. Shader de terreno próprio (lightmap e manchas brancas), junto com o porte dos shaders.
 4. Fase 1, passo 1: transporte WebSocket no lugar de `Socket`/`Thread`.
 

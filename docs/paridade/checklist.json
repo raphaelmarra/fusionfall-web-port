@@ -1544,8 +1544,9 @@
    "sentido": "cliente->servidor",
    "servidor": "core/CNProtocol.cpp",
    "citado_no_cliente": true,
-   "estado": "pendente",
-   "prova": "Pacote enviado e resposta recebida sem erro"
+   "estado": "provado",
+   "prova": "Pacote enviado e resposta recebida sem erro",
+   "evidencia": "S6b (2026-11-16): login pelo navegador com a rede e as estruturas originais, via WebSocket; tests/bench/2026-11-16-s6-build-web/resultados.md"
   },
   {
    "id": "pacote:P_CL2LS_REQ_CHANGE_CHAR_NAME",
@@ -1598,8 +1599,9 @@
    "sentido": "cliente->servidor",
    "servidor": "servers/CNLoginServer.cpp",
    "citado_no_cliente": true,
-   "estado": "pendente",
-   "prova": "Pacote enviado e resposta recebida sem erro"
+   "estado": "provado",
+   "prova": "Pacote enviado e resposta recebida sem erro",
+   "evidencia": "S6b (2026-11-16): login pelo navegador com a rede e as estruturas originais, via WebSocket; tests/bench/2026-11-16-s6-build-web/resultados.md"
   },
   {
    "id": "pacote:P_CL2LS_REQ_PC_EXIT_DUPLICATE",
@@ -4496,8 +4498,9 @@
    "sentido": "servidor->cliente",
    "servidor": "servers/CNLoginServer.cpp",
    "citado_no_cliente": true,
-   "estado": "pendente",
-   "prova": "Pacote enviado e resposta recebida sem erro"
+   "estado": "provado",
+   "prova": "Pacote enviado e resposta recebida sem erro",
+   "evidencia": "S6b (2026-11-16): login pelo navegador com a rede e as estruturas originais, via WebSocket; tests/bench/2026-11-16-s6-build-web/resultados.md"
   },
   {
    "id": "pacote:P_LS2CL_REP_PC_EXIT_DUPLICATE",
@@ -4577,8 +4580,9 @@
    "sentido": "servidor->cliente",
    "servidor": "servers/CNLoginServer.cpp",
    "citado_no_cliente": true,
-   "estado": "pendente",
-   "prova": "Pacote enviado e resposta recebida sem erro"
+   "estado": "provado",
+   "prova": "Pacote enviado e resposta recebida sem erro",
+   "evidencia": "S6b (2026-11-16): login pelo navegador com a rede e as estruturas originais, via WebSocket; tests/bench/2026-11-16-s6-build-web/resultados.md"
   },
   {
    "id": "interface:ActorPoseGenerator",
@@ -4908,8 +4912,9 @@
    "id": "api:Socket/Thread -> WebSocket",
    "bloco": "F. Recursos do motor",
    "ocorrencias": 12,
-   "estado": "pendente",
-   "prova": "Substituto chamado em jogo, sem exceção"
+   "estado": "portado",
+   "prova": "Substituto chamado em jogo, sem exceção",
+   "evidencia": "csSocket sobre ITransporte (TCP e WebSocket); shard ainda não exercitado"
   },
   {
    "id": "api:Marshal (estruturas de pacote)",
@@ -8313,8 +8318,9 @@
   {
    "id": "infra:Ponte WSS (login e shard)",
    "bloco": "G. Infraestrutura",
-   "estado": "pendente",
-   "prova": "Peça usada no fluxo do Marco 1"
+   "estado": "provado",
+   "prova": "Peça usada no fluxo do Marco 1",
+   "evidencia": "S6b (2026-11-16): login pelo navegador com a rede e as estruturas originais, via WebSocket; tests/bench/2026-11-16-s6-build-web/resultados.md"
   },
   {
    "id": "infra:Servidor de assets com cache",

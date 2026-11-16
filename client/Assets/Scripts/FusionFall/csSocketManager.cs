@@ -99,8 +99,7 @@ public class csSocketManager
 
 	public static void Shutdown(int socType)
 	{
-		NetworkStream stream = m_Socket.GetStream();
-		stream.Close();
+		// Original: fechava o NetworkStream do TcpClient e o socket. O transporte fecha os dois.
 		m_Socket.Close();
 	}
 
