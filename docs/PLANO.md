@@ -112,7 +112,7 @@ Notas:
 - **Lista de portabilidade:** o script `gerar-checklist.py` nasce no S0, alimentado pelo cliente decompilado e pelos handlers do servidor.
 - **S1:** o CMake grava `bin/` e `version.h` dentro do código-fonte. Por isso o build roda numa cópia local (`git clone vendor/OpenFusion` para `run/openfusion`, mesmo commit), nunca dentro de `vendor/`.
 - **S3:** a página de teste vira depois o robô de protocolo dos testes automáticos.
-- **S4:** o decompilador é o FFSpy, porque o ILSpy padrão quebra as corrotinas (`yield return`) do Mono antigo.
+- **S4 (resultado de 2026-11-16):** passou com o `ilspycmd` e a configuração `AnonymousMethods=false`; o FFSpy não foi necessário. As corrotinas saem como máquinas de estado em C# válido, sem `yield return`. Os três assemblies do jogo compilam no Unity 6.3 com zero erros, também com o alvo WebGL. Caminho em `scripts/decompilar.sh` e `tools/compat/trocas.py`.
 - **S5, extrator:** o AssetRipper só declara suporte a partir do Unity 3.5, e o jogo é 2.5. O extrator principal é o UnityPackFF ou o UnityPy, com um importador nativo no editor do Unity.
 - **S5, campos dos scripts:** cenas e prefabs guardam os campos dos scripts do jogo. Antes de importar, verificar se os arquivos serializados da versão 6 trazem a descrição desses campos.
 - **S5, hash:** o hash é medido na leitura de volta, dentro do editor, sem compressão nem otimização de malha. Ele é calibrado antes num controle positivo. O hash não cobre os shaders reescritos nem o terreno; esses dois precisam de prova visual.

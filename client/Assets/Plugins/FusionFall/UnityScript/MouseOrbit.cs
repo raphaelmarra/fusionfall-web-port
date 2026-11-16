@@ -37,9 +37,9 @@ public class MouseOrbit : MonoBehaviour
 		Vector3 eulerAngles = transform.eulerAngles;
 		x = eulerAngles.y;
 		y = eulerAngles.x;
-		if ((bool)((Component)this).rigidbody)
+		if ((bool)((Component)this).GetComponent<Rigidbody>())
 		{
-			((Component)this).rigidbody.freezeRotation = true;
+			((Component)this).GetComponent<Rigidbody>().freezeRotation = true;
 		}
 	}
 

@@ -3,9 +3,9 @@
  "gerado_em": "2026-11-16",
  "medidas": {
   "cliente": {
-   "arquivos_cs": 1077,
-   "linhas": 159627,
-   "metodos_ienumerator": 129,
+   "arquivos_cs": 1085,
+   "linhas": 160150,
+   "metodos_ienumerator": 130,
    "tipos_desconhecidos_ilspy": 1
   },
   "assets": {
@@ -4921,7 +4921,7 @@
   {
    "id": "api:Atalhos de componente (.renderer etc.)",
    "bloco": "F. Recursos do motor",
-   "ocorrencias": 406,
+   "ocorrencias": 417,
    "estado": "pendente",
    "prova": "Substituto chamado em jogo, sem exceção"
   },
@@ -4984,7 +4984,7 @@
   {
    "id": "api:GUIText/GUITexture",
    "bloco": "F. Recursos do motor",
-   "ocorrencias": 1,
+   "ocorrencias": 2,
    "estado": "pendente",
    "prova": "Substituto chamado em jogo, sem exceção"
   },

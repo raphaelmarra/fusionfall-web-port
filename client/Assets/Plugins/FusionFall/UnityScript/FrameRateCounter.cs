@@ -24,7 +24,7 @@ public class FrameRateCounter : MonoBehaviour
 
 	public void Start()
 	{
-		if (!(UnityEngine.Object)(object)((Component)this).guiText)
+		if (!(UnityEngine.Object)(object)((Component)this).GetComponent<GUIText>())
 		{
 			MonoBehaviour.print("FramesPerSecond needs a GUIText component!");
 			enabled = false;
@@ -44,7 +44,7 @@ public class FrameRateCounter : MonoBehaviour
 			frames++;
 			if (!(timeleft > 0f))
 			{
-				((Component)this).guiText.text = "quality : " + QualitySettings.currentLevel.ToString() + " screen size : " + Screen.width.ToString() + "x" + Screen.height.ToString() + "  fps: " + (accum / (float)frames).ToString("f0");
+				((Component)this).GetComponent<GUIText>().text = "quality : " + QualitySettings.currentLevel.ToString() + " screen size : " + Screen.width.ToString() + "x" + Screen.height.ToString() + "  fps: " + (accum / (float)frames).ToString("f0");
 				if (bAutoQuality)
 				{
 					float num = accum / (float)frames;

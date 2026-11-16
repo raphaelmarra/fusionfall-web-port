@@ -40,6 +40,8 @@ REGRAS = [
      "Compat25.GUIClipUnclip(", "GUIClip ficou interno no Unity 6"),
     ("guiTexture", r"(\(\(Component\)[^()]+\))\.guiTexture\b", r"\1.GetComponent<GUITexture>()",
      ".GetComponent<GUITexture>()", "atalho de componente removido (GUITexture)"),
+    ("guiText", r"(\(\(Component\)[^()]+\))\.guiText\b", r"\1.GetComponent<GUIText>()",
+     ".GetComponent<GUIText>()", "atalho de componente removido (GUIText)"),
     ("WWW.movie", r"([\w.]+\.m_Download)\.(?:movie\b|GetMovieTexture\(\))", r"Compat25.MovieDeWWW(\1)",
      "Compat25.MovieDeWWW(", "MovieTexture removido; sem fonte de vídeo provada"),
     ("new Texture()", r"\bnew Texture\(\)", "new Texture2D(1, 1)", "new Texture2D(1, 1)",
@@ -56,7 +58,7 @@ def main():
     arquivos = []
     for p in PASTAS:
         arquivos += sorted(glob.glob(os.path.join(RAIZ, p, "**", "*.cs"), recursive=True))
-    arquivos = [a for a in arquivos if not a.endswith("Compat25.cs")]
+    arquivos = [a for a in arquivos if f"{os.sep}Compat{os.sep}" not in a]  # a camada não passa pelas trocas
     textos = {a: open(a, encoding="utf-8").read() for a in arquivos}
     falhas = 0
     for nome, padrao, subst, marca, motivo in REGRAS:

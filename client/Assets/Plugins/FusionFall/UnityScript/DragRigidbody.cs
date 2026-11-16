@@ -40,10 +40,10 @@ public class DragRigidbody : MonoBehaviour
 				switch (base._state)
 				{
 				default:
-					_0024oldDrag_00244 = _0024self_9.springJoint.connectedBody.drag;
-					_0024oldAngularDrag_00245 = _0024self_9.springJoint.connectedBody.angularDrag;
-					_0024self_9.springJoint.connectedBody.drag = _0024self_9.drag;
-					_0024self_9.springJoint.connectedBody.angularDrag = _0024self_9.angularDrag;
+					_0024oldDrag_00244 = _0024self_9.springJoint.connectedBody.linearDamping;
+					_0024oldAngularDrag_00245 = _0024self_9.springJoint.connectedBody.angularDamping;
+					_0024self_9.springJoint.connectedBody.linearDamping = _0024self_9.drag;
+					_0024self_9.springJoint.connectedBody.angularDamping = _0024self_9.angularDrag;
 					_0024mainCamera_00246 = _0024self_9.FindCamera();
 					goto case 2;
 				case 2:
@@ -55,8 +55,8 @@ public class DragRigidbody : MonoBehaviour
 					}
 					if ((bool)_0024self_9.springJoint.connectedBody)
 					{
-						_0024self_9.springJoint.connectedBody.drag = _0024oldDrag_00244;
-						_0024self_9.springJoint.connectedBody.angularDrag = _0024oldAngularDrag_00245;
+						_0024self_9.springJoint.connectedBody.linearDamping = _0024oldDrag_00244;
+						_0024self_9.springJoint.connectedBody.angularDamping = _0024oldAngularDrag_00245;
 						_0024self_9.springJoint.connectedBody = null;
 					}
 					((GenericGeneratorEnumerator<object>)this).Yield(1, (object)null);
@@ -122,8 +122,8 @@ public class DragRigidbody : MonoBehaviour
 			if (!springJoint)
 			{
 				GameObject gameObject = new GameObject("Rigidbody dragger");
-				object obj = gameObject.AddComponent("Rigidbody");
-				springJoint = (SpringJoint)gameObject.AddComponent("SpringJoint");
+				object obj = gameObject.AddComponent<Rigidbody>();
+				springJoint = (SpringJoint)gameObject.AddComponent<SpringJoint>();
 				RuntimeServices.SetProperty(obj, "isKinematic", (object)true);
 			}
 			springJoint.transform.position = hitInfo.point;
@@ -152,9 +152,9 @@ public class DragRigidbody : MonoBehaviour
 
 	public Camera FindCamera()
 	{
-		if ((bool)((Component)this).camera)
+		if ((bool)((Component)this).GetComponent<Camera>())
 		{
-			return ((Component)this).camera;
+			return ((Component)this).GetComponent<Camera>();
 		}
 		return Camera.main;
 	}

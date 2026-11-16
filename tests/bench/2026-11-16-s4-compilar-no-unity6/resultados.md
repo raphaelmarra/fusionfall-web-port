@@ -63,7 +63,7 @@ O Unity só compila o código principal depois que o first pass compila sem erro
 
 # S4 — Resultado final da etapa B (2026-11-16)
 
-**Veredito: PASSOU.** O código inteiro do cliente compila no editor do Unity 6.3 (`6000.3.28f1`) com zero erros.
+**Veredito: PASSOU.** Os dois assemblies C# do cliente compilam no editor do Unity 6.3 (`6000.3.28f1`) com zero erros. **Correção posterior (abaixo):** o terceiro assembly, UnityScript, ficou de fora desta medição e entrou depois.
 
 ## Caminho reproduzível
 
@@ -97,3 +97,38 @@ Prova positiva da compilação:
 - Itens marcados "APROXIMAÇÃO" em `Compat25.cs` (rolloff de áudio, `GUIClip`, `GetSubMesh` do terreno) precisam de gabarito.
 - Vídeo (`MovieTexture`), partículas legadas e `GUITexture` são só cascas que compilam; o comportamento entra nas Fases 1 e 2.
 - O build Web (IL2CPP) é o S6.
+
+# S4 — Revisão depois do advisor (2026-11-16)
+
+**Veredito revisado: PASSOU para os três assemblies, nos alvos editor e WebGL.**
+
+## Terceiro assembly (UnityScript)
+
+O `main.unity3d` traz três assemblies do jogo. O `Assembly - UnityScript - first pass.dll` (10 KB) ficou fora da medição anterior. Ele contém 7 scripts dos Standard Assets do Unity: `FrameRateCounter`, `MouseOrbit`, `SmoothFollow`, `SmoothLookAt`, `DragRigidbody`, `FPSWalker`, `TimedObjectDestructor`. Os nomes só aparecem no `main.unity3d`; não está provado se alguma cena os usa. Eles entraram em `client/Assets/Plugins/FusionFall/UnityScript/` (commit cru `b94ddb5`), com:
+
+- `Compat/Boo.cs`: runtime mínimo do Boo (`RuntimeServices.SetProperty`, `GenericGenerator<T>`, `GenericGeneratorEnumerator<T>`);
+- `Compat/GUIText.cs` e a troca `guiText`.
+
+Resultado: 0 erros (rodadas 18 e 19). As 7 classes estão no `Assembly-CSharp-firstpass.dll` compilado (421 KB, 13:21).
+
+## Alvo WebGL
+
+`Unity -batchmode -buildTarget WebGL` recompilou os scripts (`Csc ... Assembly-CSharp-firstpass.dll` e `Assembly-CSharp.dll` no log `derived/logs/unity-webgl-1.log`, com `-define:UNITY_WEBGL` no arquivo de resposta): **0 erros**. Isso não é o build Web: o IL2CPP e o empacotamento são o S6, e a `mysql.data.dll` ainda é candidata a quebrar lá.
+
+## Uma classe por arquivo
+
+As cascas `MonoBehaviour` (`ParticleEmitter`, `ParticleAnimator`, `ParticleRenderer`, `GUITexture`, `GUIText`) e a `MovieTexture` ficaram cada uma no seu arquivo em `client/Assets/Plugins/FusionFall/Compat/`. O Unity só liga um componente salvo numa cena a um script cujo arquivo tem o nome da classe; o S5 depende disso para as 682 partículas.
+
+## O que o atualizador de API não resolve ou muda
+
+| Ponto | Medida | Risco |
+|---|---|---|
+| `AddComponent(string)` sem resolução (`APIUpdaterRuntimeServices`) | 0 ocorrências | — |
+| `GameObject.active` mantido (obsoleto, compila com aviso) | 30 usos | No Unity 2.x, desativar o pai não desativava os filhos (por isso existe `SetActiveRecursively`, 13 usos). No Unity 6, desativar o pai esconde os filhos. Conferir no Marco 1 os pontos onde isso muda o que aparece na tela |
+| `Component.active` → `gameObject.activeSelf` (troca minha) | 3 usos | Mesma ressalva |
+
+## Registros corrigidos
+
+- "O cliente inteiro compila" valia só para dois assemblies; agora vale para os três.
+- O caminho reproduzível (`decompilar.sh` → cópia → `trocas.py` → atualizador) não foi rodado do zero num projeto vazio. O `decompilar.sh` reproduz o first pass byte a byte (só o `.csproj` difere).
+- A base crua do código principal redecompilado (`AnonymousMethods=false`) não tem commit próprio: entrou junto com as trocas e o atualizador em `0ca3bd2`. Ela se regenera com `scripts/decompilar.sh`.
