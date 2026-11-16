@@ -503,6 +503,10 @@ public static partial class S5
 
         public int ReferenciasPendentes;
 
+        // Entrada pública para converter um asset pelo PPtr do m_Container (Fase 1, passo 4a).
+        public UnityEngine.Object ObjetoDoConteiner(SerializedFile sf, object pptr, Type alvo) =>
+            alvo == typeof(Texture2D) ? TexturaDe(sf, pptr) : Objeto(sf, pptr, alvo);
+
         Type TipoDoScript(SerializedFile sf, Dict d)
         {
             var (ssf, so) = loja.Resolve(sf, d["m_Script"]);

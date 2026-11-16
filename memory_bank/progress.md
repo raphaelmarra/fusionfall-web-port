@@ -5,6 +5,7 @@
 
 ## 2026-11-16
 
+- **[medição]** Spike 4a, primeira rodada no navegador: bundle `CharacterCreation.resourceFile` (nome original) com dependência `rec/charactercreation` carregada pelo `WWWCached`; `Contains` e `Load` em caixa mista funcionam; textura 1020×638 e som de 1,2 s iguais ao original; `CachingManifest` gravado com 351 arquivos. Pendentes: modelo invisível na captura (diagnóstico em curso), `Thread.Sleep` mediu 0 s, e a classe `Caching` não existe no WebGL.
 - **[fracasso]** A causa da perda do manifesto no mapa estava errada (culpava o registro `Origem`). A leitura do conversor mostrou a real: `Converte` devolve nulo sem contar para campos de `ScriptableObject` e `AudioClip`. Mapa corrigido. Lição: hipótese só vira causa depois de ler o código que a confirma (regra 13).
 - **[decisão]** RM pediu um spike pequeno antes de escalar o 4a. Cenário escrito e commitado antes de rodar.
 - **[decisão]** Pausa a pedido do RM para estudar antes do passo 4. Resultado: `docs/MAPA-DO-CLIENTE.md` (inicialização, carregamento, fluxo do login ao mundo, decisões D1–D5 e plano 4a–4e com critérios). Aguarda aprovação do RM.

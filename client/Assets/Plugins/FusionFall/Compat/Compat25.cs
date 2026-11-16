@@ -31,26 +31,83 @@ public class AsynchronousOperation
 // Download de bundle com cache por versão (API própria do Unity do FusionFall).
 // No navegador o cache é o do Unity Web. A origem dos bundles (convertidos ou
 // originais lidos em execução) se decide no S5; esta classe só carrega bundles do Unity 6.
+// Decisão D2 (docs/MAPA-DO-CLIENTE.md): o código original não carrega dependências, porque os
+// bundles do Unity 2.5 eram autossuficientes. Os bundles convertidos compartilham recursos; por
+// isso o WWWCached lê o AssetBundleManifest (arquivo "bundles" na mesma pasta) e baixa as
+// dependências antes de entregar o bundle pedido. Sem o manifesto, segue sem dependências.
 public class WWWCached : IDisposable
 {
-    readonly UnityWebRequest req;
-    readonly UnityWebRequestAsyncOperation op;
+    public const string NomeDoManifesto = "bundles";
+    static readonly Dictionary<string, AssetBundleManifest> manifestos = new Dictionary<string, AssetBundleManifest>();
+    static readonly Dictionary<string, UnityWebRequest> pedidosDoManifesto = new Dictionary<string, UnityWebRequest>();
+    static readonly Dictionary<string, UnityWebRequest> dependencias = new Dictionary<string, UnityWebRequest>();
+
+    readonly string url, pasta, nome;
+    readonly uint versao;
+    UnityWebRequest req;
+    List<UnityWebRequest> minhasDependencias;
     public bool useLowPriorityDecompression;
 
     public WWWCached(string url, int version)
     {
-        req = UnityWebRequestAssetBundle.GetAssetBundle(url, (uint)Math.Max(0, version), 0);
-        op = req.SendWebRequest();
+        this.url = url;
+        versao = (uint)Math.Max(0, version);
+        int barra = url.LastIndexOf('/');
+        pasta = barra < 0 ? "" : url.Substring(0, barra + 1);
+        nome = (barra < 0 ? url : url.Substring(barra + 1)).ToLowerInvariant();
+        if (!pedidosDoManifesto.ContainsKey(pasta))
+        {
+            var m = UnityWebRequestAssetBundle.GetAssetBundle(pasta + NomeDoManifesto);
+            m.SendWebRequest();
+            pedidosDoManifesto[pasta] = m;
+        }
+        Avanca();
     }
 
-    public bool isDone => op.isDone;
-    public bool isDownloading => !op.isDone;
-    public float progress => req.downloadProgress;
-    public string error => string.IsNullOrEmpty(req.error) ? null : req.error;
-    public AssetBundle assetBundle =>
-        op.isDone && req.result == UnityWebRequest.Result.Success ? DownloadHandlerAssetBundle.GetContent(req) : null;
+    // Avança as etapas sem corrotina: manifesto → dependências → bundle pedido.
+    bool Avanca()
+    {
+        if (req != null) return req.isDone;
+        if (minhasDependencias == null)
+        {
+            UnityWebRequest m = pedidosDoManifesto[pasta];
+            if (!m.isDone) return false;
+            if (!manifestos.ContainsKey(pasta))
+            {
+                AssetBundle mb = m.result == UnityWebRequest.Result.Success ? DownloadHandlerAssetBundle.GetContent(m) : null;
+                manifestos[pasta] = mb ? mb.LoadAsset<AssetBundleManifest>("AssetBundleManifest") : null;
+            }
+            minhasDependencias = new List<UnityWebRequest>();
+            AssetBundleManifest man = manifestos[pasta];
+            if (man != null)
+            {
+                foreach (string dep in man.GetAllDependencies(nome))
+                {
+                    if (!dependencias.TryGetValue(pasta + dep, out UnityWebRequest d))
+                    {
+                        d = UnityWebRequestAssetBundle.GetAssetBundle(pasta + dep, man.GetAssetBundleHash(dep), 0);
+                        d.SendWebRequest();
+                        dependencias[pasta + dep] = d;
+                    }
+                    minhasDependencias.Add(d);
+                }
+            }
+        }
+        foreach (UnityWebRequest d in minhasDependencias) if (!d.isDone) return false;
+        foreach (UnityWebRequest d in minhasDependencias) if (d.result == UnityWebRequest.Result.Success) DownloadHandlerAssetBundle.GetContent(d);
+        req = UnityWebRequestAssetBundle.GetAssetBundle(url, versao, 0);
+        req.SendWebRequest();
+        return false;
+    }
 
-    public void Dispose() => req.Dispose();
+    public bool isDone => Avanca();
+    public bool isDownloading => !isDone;
+    public float progress => req == null ? 0f : req.downloadProgress;
+    public string error => req == null || string.IsNullOrEmpty(req.error) ? null : req.error;
+    public AssetBundle assetBundle =>
+        isDone && req.result == UnityWebRequest.Result.Success ? DownloadHandlerAssetBundle.GetContent(req) : null;
+
+    public void Dispose() => req?.Dispose();
 }
 
 public static class Compat25Extensoes
