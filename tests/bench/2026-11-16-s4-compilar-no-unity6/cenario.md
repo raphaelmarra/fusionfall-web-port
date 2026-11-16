@@ -18,4 +18,16 @@ A etapa A não prova o comportamento dentro do Unity: as regras de compilação 
 
 ## Etapa B (com licença): compilar dentro de um projeto Unity 6
 
-Fica para depois da ativação da licença pelo RM.
+Escrito antes de rodar a etapa B, em 2026-11-16, depois da ativação da licença.
+
+### Montagem
+
+- Projeto `client/` criado pelo editor em modo batch (`-createProject`), com o URP da Fase 1 ainda fora.
+- First pass em `client/Assets/Plugins/FusionFall/` (o Unity compila `Plugins/` como first pass), com `Compat25.cs` e a `mysql.data.dll` original. Código principal em `client/Assets/Scripts/FusionFall/`. Fonte: `derived/beta-20100104/src-cs9b/`.
+- Editor em modo batch com `-accept-apiupdate`, para o atualizador de API reescrever os atalhos `UnityUpgradable`.
+
+### Passa quando
+
+1. O editor abre o projeto e grava no log a lista de erros de compilação.
+2. Os grupos "atalhos `UnityUpgradable`" e "cascata" da etapa A (800 erros) caem pelo menos 90% depois do atualizador.
+3. Cada erro restante cai num dos grupos da etapa A ou ganha um grupo novo com correção mapeada.

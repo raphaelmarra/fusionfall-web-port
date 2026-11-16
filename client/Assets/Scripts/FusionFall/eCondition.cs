@@ -1,0 +1,22 @@
+public enum eCondition
+{
+	eC_None,
+	eC_Combat,
+	eC_Stun,
+	eC_Sleep,
+	eC_Poison,
+	eC_Stealth,
+	eC_Swim,
+	eC_Dead,
+	eC_BeEmpty,
+	eC_FullUI,
+	eC_Broomstick,
+	eC_PrIns,
+	eC_PuIns,
+	eC_Offine,
+	eC_Disconnect,
+	eC_Race,
+	eC_Trade,
+	eC_LogOut,
+	eC_Max
+}

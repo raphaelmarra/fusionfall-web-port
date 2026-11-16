@@ -16,3 +16,12 @@ derived/
 .venv/
 # capturas de rede dos testes (podem conter credenciais de teste)
 tests/bench/*/captura/
+# projeto Unity: só Assets, Packages e ProjectSettings vão para o git
+client/[Ll]ibrary/
+client/[Tt]emp/
+client/[Ll]ogs/
+client/[Oo]bj/
+client/[Bb]uild*/
+client/UserSettings/
+client/*.csproj
+client/*.sln

@@ -1,0 +1,22 @@
+internal enum eManager
+{
+	None,
+	Table,
+	Frame,
+	Network,
+	Npc,
+	User,
+	Bus,
+	Shiny,
+	Bullet,
+	WorldData,
+	SystemMessage,
+	InvManager,
+	Mission,
+	GroupManager,
+	BuddyManager,
+	SystemEmail,
+	FontLocal,
+	Max,
+	eGlobalManager
+}

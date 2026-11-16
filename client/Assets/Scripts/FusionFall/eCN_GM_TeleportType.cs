@@ -1,0 +1,8 @@
+public enum eCN_GM_TeleportType
+{
+	eCN_GM_TeleportMapType__XYZ,
+	eCN_GM_TeleportMapType__MapXYZ,
+	eCN_GM_TeleportMapType__MyLocation,
+	eCN_GM_TeleportMapType__SomeoneLocation,
+	eCN_GM_TeleportMapType__Unstick
+}

@@ -1,0 +1,20 @@
+using System.Runtime.InteropServices;
+
+[StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode, Pack = 4, Size = 20)]
+public struct sSkillResult_Damage
+{
+	[MarshalAs(UnmanagedType.I4)]
+	public int eCT;
+
+	[MarshalAs(UnmanagedType.I4)]
+	public int iID;
+
+	[MarshalAs(UnmanagedType.I4)]
+	public int bProtected;
+
+	[MarshalAs(UnmanagedType.I4)]
+	public int iDamage;
+
+	[MarshalAs(UnmanagedType.I4)]
+	public int iHP;
+}

@@ -1,0 +1,8 @@
+using System.Runtime.InteropServices;
+
+[StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode, Pack = 4, Size = 4)]
+public struct sP_CL2FE_REQ_NPC_UNSUMMON
+{
+	[MarshalAs(UnmanagedType.I4)]
+	public int iNPC_ID;
+}

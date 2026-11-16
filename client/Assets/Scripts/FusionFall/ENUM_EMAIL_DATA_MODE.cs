@@ -1,0 +1,7 @@
+public enum ENUM_EMAIL_DATA_MODE
+{
+	EEDM_None,
+	EEDM_MISSION,
+	EEDM_NORMAL,
+	EEDM_Max
+}

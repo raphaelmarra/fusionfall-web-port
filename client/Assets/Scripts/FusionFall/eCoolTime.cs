@@ -1,0 +1,23 @@
+public enum eCoolTime
+{
+	eCoolTime_Attack,
+	eCoolTime_SubWpn,
+	eCoolTime_ChangeWpn,
+	eCoolTime_Jump,
+	eCoolTime_DJump,
+	eCoolTime_NanoCharge,
+	eCoolTime_NanoSpecial_1,
+	eCoolTime_NanoSpecial_2,
+	eCoolTime_NanoSpecial_3,
+	eCoolTime_NanoChange,
+	eCoolTime_Vehicle,
+	eCoolTime_EpSync,
+	eCoolTime_WarpAway,
+	eCoolTime_NpcWarp,
+	eCoolTime_TrasWarp,
+	eCoolTime_BuddyWarp,
+	eCoolTime_MouseLock,
+	eCoolTime_WpnUse,
+	eCoolTime_WpnUseSub,
+	eCoolTime_Max
+}
