@@ -29,3 +29,5 @@ client/*.sln
 client/Assets/Convertido/
 client/Assets/Convertido.meta
 .DS_Store
+# arquivos pessoais do RM, fora do projeto
+CONTEUDO/
