@@ -10,7 +10,7 @@ using OpenFusion.Unity25;
 using UnityEditor;
 using UnityEngine;
 
-public static class S5
+public static partial class S5
 {
     static string Raiz => Path.GetFullPath(Path.Combine(Application.dataPath, "../.."));
     static string Assets25 => Path.Combine(Raiz, "game-assets/beta-20100104");

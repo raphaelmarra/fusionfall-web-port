@@ -1,0 +1,12 @@
+terreno: TerrainData_11_09 129x129, escala (4, 600, 4), camadas 12, alfa 3
+cena: buildplayer-map_11_09; transforms: 1763; raízes: 1
+malhas renderizadas: 739
+materiais: 62
+script de cor da zona: 1
+scripts: 34
+terrenos: 1
+textura não resolvida: 2
+texturas: 51
+shaders: ffWater, normal_blendOneOne_zwriteOff_cullOff, normal_blendSrcalphaInvsrcalpha, normal_blendSrcalphaInvsrcalpha_cullOff, normal_blendSrcalphaInvsrcalpha_vertexColorAD, normal_blendSrcalphaInvsrcalpha_zwriteOff, normal_blendSrcalphaInvsrcalphaTest, normal_blendSrcalphaInvsrcalphaTest_cullOff, normal_blendSrcalphaInvsrcalphaTest_cullOff_vertexColorAD, normal_blendSrcalphaInvsrcalphaTest_zwriteOff_cullOff
+arquivos externos faltando: nenhum
+cor da zona: céu RGBA(0.725, 0.400, 0.408, 1.000), luz RGBA(1.000, 0.882, 0.886, 1.000), neblina RGBA(0.251, 0.000, 0.000, 1.000) até 0.76

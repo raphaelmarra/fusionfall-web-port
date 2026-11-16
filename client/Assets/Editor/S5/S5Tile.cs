@@ -1,0 +1,371 @@
+// S5, passos 3 e 4: um tile do mundo com objetos, materiais, texturas, terreno e cor da zona.
+//   Unity -batchmode -projectPath client -executeMethod S5.Tile -quit   (variável S5_TILE escolhe o tile)
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Text.RegularExpressions;
+using OpenFusion.Unity25;
+using UnityEditor;
+using UnityEngine;
+using Dict = System.Collections.Generic.Dictionary<string, object>;
+
+public static partial class S5
+{
+    public static void Tile()
+    {
+        Executa(() =>
+        {
+            string tile = Environment.GetEnvironmentVariable("S5_TILE") ?? "Map_11_09";
+            var loja = new Loja(Path.Combine(Raiz, "derived/beta-20100104/indice-bundles.tsv"));
+            var mundo = new Mundo(loja);
+            GameObject raiz = mundo.InstanciaCena("buildplayer-" + tile.ToLowerInvariant());
+            mundo.AplicaCorDaZona();
+            Directory.CreateDirectory(Saida);
+            File.WriteAllText(Path.Combine(Saida, $"04-{tile}-relatorio.txt"), mundo.Relatorio.ToString());
+            FotografaTile(raiz, mundo, Path.Combine(Saida, $"04-{tile}"));
+            Debug.Log("[S5] tile " + tile + "\n" + mundo.Relatorio);
+        });
+    }
+
+    static void FotografaTile(GameObject raiz, Mundo mundo, string prefixo)
+    {
+        Bounds b = new Bounds(); bool primeiro = true;
+        foreach (Renderer r in raiz.GetComponentsInChildren<Renderer>())
+        {
+            if (r.bounds.size.magnitude > 5000f) continue;
+            if (primeiro) { b = r.bounds; primeiro = false; } else b.Encapsulate(r.bounds);
+        }
+        foreach (Terrain t in raiz.GetComponentsInChildren<Terrain>())
+        {
+            var tb = new Bounds(t.transform.position + t.terrainData.size / 2f, t.terrainData.size);
+            if (primeiro) { b = tb; primeiro = false; } else b.Encapsulate(tb);
+        }
+        var luz = new GameObject("sol").AddComponent<Light>();
+        luz.type = LightType.Directional;
+        luz.color = mundo.CorDaLuz;
+        luz.intensity = 1f;
+        luz.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
+        var cam = new GameObject("camera").AddComponent<Camera>();
+        cam.clearFlags = CameraClearFlags.SolidColor;
+        cam.backgroundColor = mundo.CorDoCeu;
+        cam.fieldOfView = 50f;
+        cam.nearClipPlane = 1f;
+        cam.farClipPlane = 50000f;
+        float r0 = b.extents.magnitude;
+        // visão geral, de cima e de lado
+        cam.transform.position = b.center + new Vector3(-0.6f, 0.75f, -0.6f).normalized * r0 * 1.6f;
+        cam.transform.LookAt(b.center);
+        Captura(cam, prefixo + "-geral.png", 1600, 900);
+        // de perto: altura de uma pessoa grande, olhando para o centro do tile
+        Vector3 alvo = b.center;
+        Vector3 olho = alvo + new Vector3(-r0 * 0.25f, 0f, -r0 * 0.25f);
+        olho.y = mundo.AlturaDoChao(olho) + 400f;
+        alvo.y = mundo.AlturaDoChao(alvo) + 200f;
+        cam.transform.position = olho;
+        cam.transform.LookAt(alvo);
+        Captura(cam, prefixo + "-perto.png", 1600, 900);
+    }
+
+    // Arquivos serializados por nome interno, carregados sob demanda pelo índice de bundles.
+    sealed class Loja
+    {
+        readonly Dictionary<string, string> indice = new Dictionary<string, string>();
+        readonly Dictionary<string, SerializedFile> arquivos = new Dictionary<string, SerializedFile>();
+        readonly Dictionary<SerializedFile, Dictionary<long, ObjectInfo>> objetos = new Dictionary<SerializedFile, Dictionary<long, ObjectInfo>>();
+        readonly Dictionary<(SerializedFile, long), Dict> lidos = new Dictionary<(SerializedFile, long), Dict>();
+        public readonly HashSet<string> Faltando = new HashSet<string>();
+
+        public Loja(string tsv)
+        {
+            foreach (string l in File.ReadAllLines(tsv))
+            {
+                string[] p = l.Split('\t');
+                if (p.Length == 2) indice[p[0]] = p[1];
+            }
+        }
+
+        public SerializedFile Arquivo(string interno)
+        {
+            interno = interno.ToLowerInvariant();
+            if (arquivos.TryGetValue(interno, out var sf)) return sf;
+            if (!indice.TryGetValue(interno, out string bundle)) { Faltando.Add(interno); return null; }
+            var b = UnityWebBundle.Parse(File.ReadAllBytes(Path.Combine(Assets25, bundle)));
+            foreach (var kv in b.Files)
+            {
+                if (kv.Key.EndsWith(".dll")) continue;
+                var novo = SerializedFile.Parse(kv.Value);
+                arquivos[kv.Key.ToLowerInvariant()] = novo;
+                objetos[novo] = novo.Objects.ToDictionary(o => o.PathId);
+            }
+            return arquivos.TryGetValue(interno, out sf) ? sf : null;
+        }
+
+        public (SerializedFile sf, ObjectInfo o) Resolve(SerializedFile dono, object pptr)
+        {
+            if (!(pptr is Dict d)) return default;
+            int fid = Convert.ToInt32(d["m_FileID"]);
+            long pid = Convert.ToInt64(d["m_PathID"]);
+            if (pid == 0) return default;
+            SerializedFile alvo = fid == 0 ? dono : (fid - 1 < dono.Externals.Count ? Arquivo(Path.GetFileName(dono.Externals[fid - 1])) : null);
+            if (alvo == null || !objetos[alvo].TryGetValue(pid, out ObjectInfo o)) return default;
+            return (alvo, o);
+        }
+
+        public Dict Le(SerializedFile sf, ObjectInfo o)
+        {
+            if (!lidos.TryGetValue((sf, o.PathId), out Dict d)) { d = sf.ReadObject(o, out _); lidos[(sf, o.PathId)] = d; }
+            return d;
+        }
+
+        public IEnumerable<ObjectInfo> Objetos(SerializedFile sf) => sf.Objects;
+    }
+
+    sealed class Mundo
+    {
+        readonly Loja loja;
+        readonly Dictionary<(SerializedFile, long), Mesh> malhas = new Dictionary<(SerializedFile, long), Mesh>();
+        readonly Dictionary<(SerializedFile, long), Material> materiais = new Dictionary<(SerializedFile, long), Material>();
+        readonly Dictionary<(SerializedFile, long), Texture2D> texturas = new Dictionary<(SerializedFile, long), Texture2D>();
+        readonly Dictionary<long, Transform> transforms = new Dictionary<long, Transform>();
+        readonly List<Terrain> terrenos = new List<Terrain>();
+        public readonly StringBuilder Relatorio = new StringBuilder();
+        readonly Dictionary<string, int> conta = new Dictionary<string, int>();
+        readonly HashSet<string> shaders = new HashSet<string>();
+        Dict corDaZona;
+        public Color CorDoCeu = new Color(0.45f, 0.6f, 0.8f), CorDaLuz = Color.white;
+
+        public Mundo(Loja loja) { this.loja = loja; }
+        void Soma(string k) { conta.TryGetValue(k, out int n); conta[k] = n + 1; }
+        static Dict O(object o) => (Dict)o;
+        static object[] A(object o) => (object[])o;
+
+        public GameObject InstanciaCena(string interno)
+        {
+            SerializedFile sf = loja.Arquivo(interno) ?? throw new Exception("arquivo da cena não encontrado: " + interno);
+            var raiz = new GameObject(interno);
+            var trs = sf.Objects.Where(o => o.ClassId == 4).ToList();
+            foreach (ObjectInfo t in trs)
+            {
+                Dict d = loja.Le(sf, t);
+                if (Convert.ToInt64(O(d["m_Father"])["m_PathID"]) == 0) CriaArvore(sf, t, raiz.transform);
+            }
+            foreach (var kv in transforms) LigaComponentes(sf, kv.Value.gameObject, loja.Le(sf, sf.Objects.First(o => o.PathId == kv.Key)));
+            Relatorio.AppendLine($"cena: {interno}; transforms: {trs.Count}; raízes: {raiz.transform.childCount}");
+            foreach (var kv in conta.OrderBy(k => k.Key)) Relatorio.AppendLine($"{kv.Key}: {kv.Value}");
+            Relatorio.AppendLine("shaders: " + string.Join(", ", shaders.OrderBy(s => s)));
+            Relatorio.AppendLine("arquivos externos faltando: " + (loja.Faltando.Count == 0 ? "nenhum" : string.Join(", ", loja.Faltando)));
+            return raiz;
+        }
+
+        void CriaArvore(SerializedFile sf, ObjectInfo t, Transform pai)
+        {
+            Dict d = loja.Le(sf, t);
+            var (gsf, go) = loja.Resolve(sf, d["m_GameObject"]);
+            Dict g = loja.Le(gsf, go);
+            var obj = new GameObject((string)g["m_Name"]);
+            obj.SetActive(Convert.ToBoolean(g["m_IsActive"]));
+            obj.transform.SetParent(pai, false);
+            obj.transform.localPosition = V3(d["m_LocalPosition"]);
+            obj.transform.localRotation = Q(d["m_LocalRotation"]);
+            obj.transform.localScale = V3(d["m_LocalScale"]);
+            transforms[t.PathId] = obj.transform;
+            foreach (object f in A(d["m_Children"]))
+            {
+                var (fsf, fo) = loja.Resolve(sf, f);
+                if (fo != null) CriaArvore(fsf, fo, obj.transform);
+            }
+        }
+
+        void LigaComponentes(SerializedFile sf, GameObject obj, Dict tr)
+        {
+            var (gsf, go) = loja.Resolve(sf, tr["m_GameObject"]);
+            Dict g = loja.Le(gsf, go);
+            Mesh malha = null; Material[] mats = null; bool temRenderer = false;
+            foreach (object c in A(g["m_Component"]))
+            {
+                var p = O(c);
+                int classe = Convert.ToInt32(p["first"]);
+                var (csf, co) = loja.Resolve(gsf, p["second"]);
+                if (co == null) { Soma("componente não resolvido"); continue; }
+                Dict d = loja.Le(csf, co);
+                switch (classe)
+                {
+                    case 33: malha = MalhaDe(csf, d["m_Mesh"]); break;
+                    case 23: temRenderer = true; mats = A(d["m_Materials"]).Select(m => MaterialDe(csf, m)).ToArray(); break;
+                    case 114: Script(csf, obj, d); break;
+                }
+            }
+            if (malha != null && temRenderer)
+            {
+                obj.AddComponent<MeshFilter>().sharedMesh = malha;
+                obj.AddComponent<MeshRenderer>().sharedMaterials = mats;
+                Soma("malhas renderizadas");
+            }
+        }
+
+        void Script(SerializedFile sf, GameObject obj, Dict d)
+        {
+            Soma("scripts");
+            if (d.ContainsKey("fogDepth")) { corDaZona = d; Soma("script de cor da zona"); }
+            else if (d.ContainsKey("m_TerrainData"))
+            {
+                var (tsf, to) = loja.Resolve(sf, d["m_TerrainData"]);
+                if (to == null) { Soma("terreno não resolvido"); return; }
+                Terreno(tsf, Terrain25.From(loja.Le(tsf, to)), obj.transform);
+            }
+        }
+
+        public void AplicaCorDaZona()
+        {
+            if (corDaZona == null) { Relatorio.AppendLine("cor da zona: não encontrada"); return; }
+            Color Cor(string k) { var c = O(corDaZona[k]); return new Color(F(c["r"]), F(c["g"]), F(c["b"]), F(c["a"])); }
+            CorDoCeu = Cor("skyColor"); CorDaLuz = Cor("lightColor");
+            RenderSettings.fog = true;
+            RenderSettings.fogMode = FogMode.Linear;
+            RenderSettings.fogColor = Cor("fogColor");
+            RenderSettings.fogStartDistance = 0f;
+            RenderSettings.fogEndDistance = F(corDaZona["fogDepth"]);
+            Relatorio.AppendLine($"cor da zona: céu {CorDoCeu}, luz {CorDaLuz}, neblina {RenderSettings.fogColor} até {RenderSettings.fogEndDistance}");
+        }
+
+        Mesh MalhaDe(SerializedFile sf, object pptr)
+        {
+            var (msf, mo) = loja.Resolve(sf, pptr);
+            if (mo == null) { Soma("malha não resolvida"); return null; }
+            if (!malhas.TryGetValue((msf, mo.PathId), out Mesh m))
+            {
+                try { m = ParaUnity(Mesh25.From(loja.Le(msf, mo))); }
+                catch (Exception e) { Soma("malha com erro: " + e.GetType().Name); m = null; }
+                malhas[(msf, mo.PathId)] = m;
+            }
+            return m;
+        }
+
+        Material MaterialDe(SerializedFile sf, object pptr)
+        {
+            var (msf, mo) = loja.Resolve(sf, pptr);
+            if (mo == null) { Soma("material não resolvido"); return null; }
+            if (materiais.TryGetValue((msf, mo.PathId), out Material mat)) return mat;
+            Dict d = loja.Le(msf, mo);
+            string shader = NomeDoShader(msf, d["m_Shader"]);
+            shaders.Add(shader);
+            Texture2D tex = null; Color cor = Color.white; Vector2 escala = Vector2.one, desloc = Vector2.zero;
+            var props = O(d["m_SavedProperties"]);
+            foreach (object par in A(props["m_TexEnvs"]))
+            {
+                var p = O(par);
+                if (NomeDaPropriedade(p["first"]) != "_MainTex") continue;
+                var env = O(p["second"]);
+                tex = TexturaDe(msf, env["m_Texture"]);
+                escala = V2(env["m_Scale"]); desloc = V2(env["m_Offset"]);
+            }
+            foreach (object par in A(props["m_Colors"]))
+            {
+                var p = O(par);
+                if (NomeDaPropriedade(p["first"]) != "_Color") continue;
+                var c = O(p["second"]); cor = new Color(F(c["r"]), F(c["g"]), F(c["b"]), F(c["a"]));
+            }
+            // Aproximação de pré-visualização: o porte fiel das 21 famílias é a Fase 1.
+            string unity = shader.Contains("Test") ? "Legacy Shaders/Transparent/Cutout/Diffuse"
+                         : shader.Contains("blend") || shader.StartsWith("particle") ? "Legacy Shaders/Transparent/Diffuse"
+                         : "Legacy Shaders/Diffuse";
+            mat = new Material(Shader.Find(unity)) { name = (string)d["m_Name"] + " [" + shader + "]", color = cor };
+            if (tex != null) { mat.mainTexture = tex; mat.mainTextureScale = escala; mat.mainTextureOffset = desloc; }
+            materiais[(msf, mo.PathId)] = mat;
+            Soma("materiais");
+            return mat;
+        }
+
+        string NomeDoShader(SerializedFile sf, object pptr)
+        {
+            var (ssf, so) = loja.Resolve(sf, pptr);
+            if (so == null) return "?";
+            Dict d = loja.Le(ssf, so);
+            string script = d.TryGetValue("m_Script", out object s) ? s as string : null;
+            Match m = Regex.Match(script ?? "", "Shader\\s+\"([^\"]+)\"");
+            return m.Success ? m.Groups[1].Value : (d.TryGetValue("m_Name", out object n) ? n as string : "?");
+        }
+
+        static string NomeDaPropriedade(object o) => o is string s ? s : (o is Dict d && d.TryGetValue("name", out object n) ? n as string : null);
+
+        Texture2D TexturaDe(SerializedFile sf, object pptr)
+        {
+            var (tsf, to) = loja.Resolve(sf, pptr);
+            if (to == null) { Soma("textura não resolvida"); return null; }
+            if (texturas.TryGetValue((tsf, to.PathId), out Texture2D t)) return t;
+            try
+            {
+                Texture25 t25 = Texture25.From(loja.Le(tsf, to));
+                t = new Texture2D(t25.Width, t25.Height, TextureFormat.RGBA32, true) { name = t25.Name };
+                t.SetPixelData(t25.ToRGBA32(), 0);
+                t.Apply(true);
+                t.wrapMode = t25.WrapMode == 1 ? TextureWrapMode.Clamp : TextureWrapMode.Repeat;
+                t.filterMode = FilterMode.Bilinear;
+                Soma("texturas");
+            }
+            catch (Exception e) { Soma("textura com erro: " + e.GetType().Name); t = null; }
+            texturas[(tsf, to.PathId)] = t;
+            return t;
+        }
+
+        void Terreno(SerializedFile sf, Terrain25 t, Transform pai)
+        {
+            var td = new TerrainData { heightmapResolution = t.Width };
+            td.size = new Vector3(t.ScaleX * (t.Width - 1), t.ScaleY, t.ScaleZ * (t.Height - 1));
+            var h = new float[t.Height, t.Width];
+            for (int x = 0; x < t.Width; x++)
+                for (int z = 0; z < t.Height; z++)
+                    h[z, x] = t.Heights[x * t.Height + z] / Terrain25.HeightDiv;
+            td.SetHeights(0, 0, h);
+            var camadas = new List<TerrainLayer>();
+            foreach (SplatLayer25 s in t.Splats)
+            {
+                var (ssf, so) = loja.Resolve(sf, PPtr(s.Texture));
+                Texture2D tex = so == null ? null : TexturaDe(ssf, PPtr(s.Texture));
+                camadas.Add(new TerrainLayer { diffuseTexture = tex, tileSize = new Vector2(s.TileX > 0 ? s.TileX : 15f, s.TileY > 0 ? s.TileY : 15f) });
+            }
+            td.terrainLayers = camadas.ToArray();
+            int res = t.AlphamapResolution;
+            if (camadas.Count > 0 && t.AlphaTextures.Count > 0 && res > 0)
+            {
+                td.alphamapResolution = res;
+                var alfa = new float[res, res, camadas.Count];
+                for (int a = 0; a < t.AlphaTextures.Count; a++)
+                {
+                    var (asf, ao) = loja.Resolve(sf, PPtr(t.AlphaTextures[a]));
+                    if (ao == null) continue;
+                    Texture25 t25 = Texture25.From(loja.Le(asf, ao));
+                    byte[] px = t25.ToRGBA32();
+                    for (int y = 0; y < res && y < t25.Height; y++)
+                        for (int x = 0; x < res && x < t25.Width; x++)
+                            for (int c = 0; c < 4 && a * 4 + c < camadas.Count; c++)
+                                alfa[y, x, a * 4 + c] = px[4 * (y * t25.Width + x) + c] / 255f;
+                }
+                td.SetAlphamaps(0, 0, alfa);
+            }
+            GameObject go = Terrain.CreateTerrainGameObject(td);
+            go.transform.SetParent(pai, false);
+            terrenos.Add(go.GetComponent<Terrain>());
+            Soma("terrenos");
+            Relatorio.AppendLine($"terreno: {t.Name} {t.Width}x{t.Height}, escala ({t.ScaleX}, {t.ScaleY}, {t.ScaleZ}), camadas {camadas.Count}, alfa {t.AlphaTextures.Count}");
+        }
+
+        public float AlturaDoChao(Vector3 p)
+        {
+            foreach (Terrain t in terrenos)
+            {
+                Vector3 l = p - t.transform.position;
+                if (l.x >= 0 && l.z >= 0 && l.x <= t.terrainData.size.x && l.z <= t.terrainData.size.z) return t.SampleHeight(p) + t.transform.position.y;
+            }
+            return p.y;
+        }
+
+        static Dict PPtr(PPtr25 p) => new Dict { ["m_FileID"] = p.FileId, ["m_PathID"] = p.PathId };
+        static float F(object o) => Convert.ToSingle(o);
+        static Vector2 V2(object o) { var d = O(o); return new Vector2(F(d["x"]), F(d["y"])); }
+        static Vector3 V3(object o) { var d = O(o); return new Vector3(F(d["x"]), F(d["y"]), F(d["z"])); }
+        static Quaternion Q(object o) { var d = O(o); return new Quaternion(F(d["x"]), F(d["y"]), F(d["z"]), F(d["w"])); }
+    }
+}

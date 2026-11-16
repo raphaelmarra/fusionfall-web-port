@@ -29,3 +29,7 @@ As peças ficam de pé com o esqueleto, sem rasgar a malha. A mochila `back_plum
 
 - Texturas e materiais (as texturas das roupas estão em outro bundle, `CharTexture`).
 - Critérios 3 a 7: scripts ligados, tile, tile sem descrição de tipos, cena de login, hash.
+
+## 4. Tile Map_11_09 (em andamento, 2026-11-16)
+
+`S5.Tile` montou o tile inteiro: 1.763 objetos, 739 malhas, 62 materiais, 51 texturas, terreno 129×129 com 12 camadas, 34 scripts e o script de cor da zona; nenhum arquivo externo faltando; 2 texturas não resolvidas. O print `prints/04-Map_11_09-geral.png` saiu só com a silhueta: a neblina cobriu tudo, porque o `fogDepth` da zona vale 0,76 e eu usei esse valor como distância. Próximo passo: descobrir no código original (`DongColorSetup`) a unidade do `fogDepth` e repetir o print.
