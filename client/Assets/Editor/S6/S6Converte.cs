@@ -94,6 +94,30 @@ public static class S6Converte
         AssetDatabase.CreateAsset(z, $"{Pasta}/CorDaZona.asset");
     }
 
+    // Fase 1: cena com F1Mundo (do login até o shard), e build WebGL.
+    public static void MontaECompilaMundo() => CompilaCena<F1Mundo>("F1Mundo", "derived/webgl-f1");
+
+    static void CompilaCena<T>(string nome, string saida) where T : Component
+    {
+        int codigo = 0;
+        try
+        {
+            var cena = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            var cam = new GameObject("camera").AddComponent<Camera>();
+            cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = new Color(0.1f, 0.12f, 0.15f);
+            new GameObject(nome).AddComponent<T>();
+            EditorSceneManager.SaveScene(cena, $"Assets/S6/{nome}.unity");
+            PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Disabled;
+            PlayerSettings.WebGL.decompressionFallback = false;
+            var opcoes = new BuildPlayerOptions { scenes = new[] { $"Assets/S6/{nome}.unity" }, locationPathName = Path.Combine(Raiz, saida), target = BuildTarget.WebGL, options = BuildOptions.None };
+            var r = BuildPipeline.BuildPlayer(opcoes);
+            Debug.Log($"[S6] build {nome}: {r.summary.result}; {r.summary.totalSize / 1048576} MB; {r.summary.totalTime.TotalMinutes:0.0} min; erros {r.summary.totalErrors}");
+            if (r.summary.result != UnityEditor.Build.Reporting.BuildResult.Succeeded) codigo = 1;
+        }
+        catch (Exception e) { Debug.LogError("[S6] falhou: " + e); codigo = 1; }
+        EditorApplication.Exit(codigo);
+    }
+
     // S6b: cena só com o login pela rede original, e build WebGL.
     public static void MontaECompilaLogin()
     {

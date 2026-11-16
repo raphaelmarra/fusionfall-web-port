@@ -644,8 +644,9 @@
    "sentido": "cliente->servidor",
    "servidor": "PlayerManager.cpp",
    "citado_no_cliente": true,
-   "estado": "pendente",
-   "prova": "Pacote enviado e resposta recebida sem erro"
+   "estado": "provado",
+   "prova": "Pacote enviado e resposta recebida sem erro",
+   "evidencia": "Fase 1 (2026-11-16): login, criação de personagem e entrada no shard pelo navegador; tests/bench/2026-11-16-f1-entrar-no-mundo/resultados.md"
   },
   {
    "id": "pacote:P_CL2FE_REQ_PC_EXIT",
@@ -1563,8 +1564,9 @@
    "sentido": "cliente->servidor",
    "servidor": "servers/CNLoginServer.cpp",
    "citado_no_cliente": true,
-   "estado": "pendente",
-   "prova": "Pacote enviado e resposta recebida sem erro"
+   "estado": "provado",
+   "prova": "Pacote enviado e resposta recebida sem erro",
+   "evidencia": "Fase 1 (2026-11-16): login, criação de personagem e entrada no shard pelo navegador; tests/bench/2026-11-16-f1-entrar-no-mundo/resultados.md"
   },
   {
    "id": "pacote:P_CL2LS_REQ_CHAR_DELETE",
@@ -1581,8 +1583,9 @@
    "sentido": "cliente->servidor",
    "servidor": "servers/CNLoginServer.cpp",
    "citado_no_cliente": true,
-   "estado": "pendente",
-   "prova": "Pacote enviado e resposta recebida sem erro"
+   "estado": "provado",
+   "prova": "Pacote enviado e resposta recebida sem erro",
+   "evidencia": "Fase 1 (2026-11-16): login, criação de personagem e entrada no shard pelo navegador; tests/bench/2026-11-16-f1-entrar-no-mundo/resultados.md"
   },
   {
    "id": "pacote:P_CL2LS_REQ_CHECK_CHAR_NAME",
@@ -1618,8 +1621,9 @@
    "sentido": "cliente->servidor",
    "servidor": "servers/CNLoginServer.cpp",
    "citado_no_cliente": true,
-   "estado": "pendente",
-   "prova": "Pacote enviado e resposta recebida sem erro"
+   "estado": "provado",
+   "prova": "Pacote enviado e resposta recebida sem erro",
+   "evidencia": "Fase 1 (2026-11-16): login, criação de personagem e entrada no shard pelo navegador; tests/bench/2026-11-16-f1-entrar-no-mundo/resultados.md"
   },
   {
    "id": "pacote:P_CL2LS_REQ_SAVE_CHAR_TUTOR",
@@ -1627,8 +1631,9 @@
    "sentido": "cliente->servidor",
    "servidor": "servers/CNLoginServer.cpp",
    "citado_no_cliente": true,
-   "estado": "pendente",
-   "prova": "Pacote enviado e resposta recebida sem erro"
+   "estado": "provado",
+   "prova": "Pacote enviado e resposta recebida sem erro",
+   "evidencia": "Fase 1 (2026-11-16): login, criação de personagem e entrada no shard pelo navegador; tests/bench/2026-11-16-f1-entrar-no-mundo/resultados.md"
   },
   {
    "id": "pacote:P_CL2LS_REQ_SERVER_SELECT",
@@ -3112,8 +3117,9 @@
    "sentido": "servidor->cliente",
    "servidor": "PlayerManager.cpp",
    "citado_no_cliente": true,
-   "estado": "pendente",
-   "prova": "Pacote enviado e resposta recebida sem erro"
+   "estado": "provado",
+   "prova": "Pacote enviado e resposta recebida sem erro",
+   "evidencia": "Fase 1 (2026-11-16): login, criação de personagem e entrada no shard pelo navegador; tests/bench/2026-11-16-f1-entrar-no-mundo/resultados.md"
   },
   {
    "id": "pacote:P_FE2CL_REP_PC_EXIT_DUPLICATE",
@@ -3661,8 +3667,9 @@
    "sentido": "servidor->cliente",
    "servidor": "Combat.cpp",
    "citado_no_cliente": true,
-   "estado": "pendente",
-   "prova": "Pacote enviado e resposta recebida sem erro"
+   "estado": "provado",
+   "prova": "Pacote enviado e resposta recebida sem erro",
+   "evidencia": "Fase 1 (2026-11-16): login, criação de personagem e entrada no shard pelo navegador; tests/bench/2026-11-16-f1-entrar-no-mundo/resultados.md"
   },
   {
    "id": "pacote:P_FE2CL_REP_PC_TRADE_CASH_REGISTER_FAIL",
@@ -4399,8 +4406,9 @@
    "sentido": "servidor->cliente",
    "servidor": "servers/CNLoginServer.cpp",
    "citado_no_cliente": true,
-   "estado": "pendente",
-   "prova": "Pacote enviado e resposta recebida sem erro"
+   "estado": "provado",
+   "prova": "Pacote enviado e resposta recebida sem erro",
+   "evidencia": "Fase 1 (2026-11-16): login, criação de personagem e entrada no shard pelo navegador; tests/bench/2026-11-16-f1-entrar-no-mundo/resultados.md"
   },
   {
    "id": "pacote:P_LS2CL_REP_CHAR_DELETE_FAIL",
@@ -4526,8 +4534,9 @@
    "sentido": "servidor->cliente",
    "servidor": "servers/CNLoginServer.cpp",
    "citado_no_cliente": true,
-   "estado": "pendente",
-   "prova": "Pacote enviado e resposta recebida sem erro"
+   "estado": "provado",
+   "prova": "Pacote enviado e resposta recebida sem erro",
+   "evidencia": "Fase 1 (2026-11-16): login, criação de personagem e entrada no shard pelo navegador; tests/bench/2026-11-16-f1-entrar-no-mundo/resultados.md"
   },
   {
    "id": "pacote:P_LS2CL_REP_SHARD_LIST_INFO_SUCC",
@@ -4553,8 +4562,9 @@
    "sentido": "servidor->cliente",
    "servidor": "servers/CNLoginServer.cpp",
    "citado_no_cliente": true,
-   "estado": "pendente",
-   "prova": "Pacote enviado e resposta recebida sem erro"
+   "estado": "provado",
+   "prova": "Pacote enviado e resposta recebida sem erro",
+   "evidencia": "Fase 1 (2026-11-16): login, criação de personagem e entrada no shard pelo navegador; tests/bench/2026-11-16-f1-entrar-no-mundo/resultados.md"
   },
   {
    "id": "pacote:P_LS2CL_REP_VERSION_CHECK_FAIL",
