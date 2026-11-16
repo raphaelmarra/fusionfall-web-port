@@ -8,3 +8,7 @@ vendor/
 __pycache__/
 # OpenFusion compilado e rodando numa cópia local (S1)
 run/
+# código de terceiros clonado só para leitura (S0)
+research/third-party/
+# dados derivados dos originais (regeneráveis por script)
+derived/

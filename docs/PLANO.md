@@ -70,7 +70,7 @@ Medição: os 384 arquivos foram lidos em memória. Os 587 arquivos serializados
 | 4 | Animação | 8.291 clipes; 24.169 componentes de animação legada | Animação legada do Unity 6 | Clipe toca; hash das curvas |
 | 5 | Texturas | 11.630 texturas (2.771 ícones, 1.810 de personagens) | Mesmos pixels; ampliação só no modo melhorado | Hash dos pixels decodificados |
 | 6 | Materiais e cores | 9.090 materiais (cor, textura e parâmetros salvos) | Material URP com os mesmos valores | Valores iguais aos do original |
-| 7 | Shaders | 188 shaders em cerca de 18 famílias: toon, toon com contorno, pele, "normal" com variações de mistura, partícula, brilho (glow), película (OilyFilm), holograma, água, sombra, estrela, minimapa, terreno | Um shader URP por família; as variações de mistura viram opção do material | A/B visual com o gabarito |
+| 7 | Shaders | 188 shaders em 21 famílias (contagem do `gerar-checklist.py`): toon, toon com contorno, pele, "normal" com variações de mistura, partícula, brilho (glow), película (OilyFilm), holograma, água, sombra, estrela, minimapa, terreno | Um shader URP por família; as variações de mistura viram opção do material | A/B visual com o gabarito |
 | 8 | Luz, cor e ambiente por cena | 203 ajustes de cena (luz ambiente, neblina com cor e densidade, skybox, halo, flare) e 203 conjuntos de lightmaps. Há só 1 luz em tempo real no jogo inteiro | No modo original, ambiente, neblina e lightmaps iguais. Sombras e luz novas só no modo melhorado | Valores conferidos por cena; A/B visual |
 | 9 | Terreno | 170 terrenos (altura, mistura de texturas, grama e detalhes, lightmap do terreno); 202 colisores de terreno | Terrain do Unity 6 | Hash da altura; A/B visual |
 | 10 | Partículas | 682 sistemas legados (emissor, animador e renderizador com animação de UV) | Conversão para `ParticleSystem` | Efeito toca; A/B lado a lado |
@@ -88,7 +88,7 @@ Na medição, nenhum asset usa projetor, lens flare, vídeo, cubemap, rastro ou 
 | Dado medido | Mudança |
 |---|---|
 | 44.708 componentes de script guardam valores nas cenas | O S0 descarta rotas por glTF como caminho principal. O S5 testa primeiro a ligação dos scripts |
-| 188 shaders se reduzem a cerca de 18 famílias | O porte dos shaders sai da Fase 3 e entra nas Fases 1 e 2 como migração base: 18 shaders URP com opções de mistura |
+| 188 shaders se reduzem a 21 famílias | O porte dos shaders sai da Fase 3 e entra nas Fases 1 e 2 como migração base: 21 shaders URP com opções de mistura |
 | 1 luz em tempo real no jogo; cor e brilho vêm de lightmaps, luz ambiente e neblina | O S5 e a Fase 1 importam esses três. Na Fase 3, a sombra nova vale só para o que se move, para não haver sombra dupla |
 | Média de 2.100 objetos e 660 renderizadores por tile | O S6 testa 9 tiles vizinhos, não 1. O agrupamento do desenho entra na Fase 1 |
 | 682 partículas, quase todas no pacote `Effects` | A conversão entra na Fase 2, junto com combate e nanos |
@@ -103,7 +103,7 @@ Na medição, nenhum asset usa projetor, lens flare, vídeo, cubemap, rastro ou 
 | S2 | O cliente original roda no Mac (Wine + ffrunner) contra o S1? | Entra no mundo; 10 telas capturadas em posições fixas | Gabarito por hash dos dados; perguntar ao RM |
 | S3 | Uma página no navegador faz login pela ponte? | Recebe a lista de personagens. Na mesma sessão, os bytes nas duas pontas da ponte são iguais. A chave deriva da hora do servidor, por isso não se compara entre sessões | Trocar o websockify pelo websocat ou por uma ponte mínima própria |
 | S4 | O C# decompilado compila no Unity 6? | Erros contados por categoria, e cada categoria tem correção na camada de compatibilidade; corrotinas conferidas entre FFSpy e ILSpy | ADR e reavaliação com o RM |
-| S5 | Um personagem, um tile e a cena inicial reconstruídos conferem com o original? | Nesta ordem: (1) os componentes de script aparecem ligados às classes recompiladas, com os campos preenchidos; (2) controle positivo (bind pose) sólido e animação tocando; (3) tile com terreno, objetos, texturas, lightmaps, luz ambiente e neblina iguais aos valores salvos; (4) as famílias de shader desse tile portadas para URP; (5) `mainData` e `sharedassets0` (43 MB, cena inicial do login) carregam; (6) hash de vértices, ossos, curvas e pixels igual ao original | Trocar o extrator ou a opção escolhida no S0 |
+| S5 | Um personagem, um tile e a cena inicial reconstruídos conferem com o original? | Nesta ordem: (1) os componentes de script aparecem ligados às classes recompiladas, com os campos preenchidos; (2) controle positivo (bind pose) sólido e animação tocando; (3) tile com terreno, objetos, texturas, lightmaps, luz ambiente e neblina iguais aos valores salvos; (4) as famílias de shader desse tile portadas para URP; (5) `mainData` e `sharedassets0` (43 MB, cena inicial do login) carregam; (6) hash de vértices, ossos, curvas e pixels igual ao original; (7) um dos 32 tiles sem descrição de tipos (`Map_16_12` a `Map_23_15`) abre com as descrições emprestadas dos outros tiles | Trocar o extrator ou a opção escolhida no S0 |
 | S6 | O build Web com login, personagem e 9 tiles vizinhos (3 × 3) roda bem? | Roda no Chrome e no Safari; ≥ 60 FPS no M5 Pro; draw calls e memória medidos e dentro do limite do navegador. Carga esperada pela média medida: cerca de 19 mil objetos e 6 mil renderizadores | Agrupar o desenho (static batching, SRP Batcher, instancing); reduzir a vizinhança carregada |
 
 Notas:
@@ -116,6 +116,7 @@ Notas:
 - **S5, extrator:** o AssetRipper só declara suporte a partir do Unity 3.5, e o jogo é 2.5. O extrator principal é o UnityPackFF ou o UnityPy, com um importador nativo no editor do Unity.
 - **S5, campos dos scripts:** cenas e prefabs guardam os campos dos scripts do jogo. Antes de importar, verificar se os arquivos serializados da versão 6 trazem a descrição desses campos.
 - **S5, hash:** o hash é medido na leitura de volta, dentro do editor, sem compressão nem otimização de malha. Ele é calibrado antes num controle positivo. O hash não cobre os shaders reescritos nem o terreno; esses dois precisam de prova visual.
+- **Resultado do S0 (2026-11-16):** escolha provisória pela leitura dos originais em execução, com o leitor v6 do OpenFusion-Pocket (MIT) como base e pré-conversão do que pesar no navegador. A lógica continua sendo o C# original. A escolha final sai das medições do S5 e do S6. Detalhes em `tests/bench/2026-11-16-s0-existente-e-decompilacao/resultados.md`.
 - **Depois da Fase 0:** a arquitetura vira a ADR-0001, e o RM aprova.
 
 ## Fase 1 — Primeiro marco (o caminho mais curto até jogar)
@@ -146,7 +147,7 @@ Passos:
 |---|---|
 | Resolução nativa, tela larga, HiDPI | Interface OnGUI escalada por matriz |
 | Luz e sombra | O jogo não tem luz em tempo real nos tiles. Entra uma luz direcional nova por zona. A sombra em tempo real vale só para o que se move (personagens, mobs, veículos), porque os lightmaps já trazem a sombra do cenário pintada; assim não há sombra dupla. Depois: oclusão de ambiente, bloom, correção de cor, antialiasing |
-| Estilo preservado | As 18 famílias de shader, já portadas nas Fases 1 e 2, ganham aqui as melhorias, sem mudar o visual cartoon |
+| Estilo preservado | As 21 famílias de shader, já portadas nas Fases 1 e 2, ganham aqui as melhorias, sem mudar o visual cartoon |
 | Texturas | Ampliação por IA local (derivada), mipmaps, filtro anisotrópico, compressão para web |
 | Distância de visão | LOD e carregamento de tiles mais distantes |
 | Efeitos | Partículas reconstruídas, céu e água novos |
