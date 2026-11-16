@@ -1,0 +1,1 @@
+Origem: github.com/rsigristc/OpenFusion-Pocket, commit 1941918, pastas Assets/Scripts/OpenFusion/Unity25 e Convert, licença MIT (LICENSE-OpenFusion-Pocket.txt). Copiado sem alteração em 2026-11-16 para o S5.
