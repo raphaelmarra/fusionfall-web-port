@@ -5,6 +5,12 @@
 
 ## 2026-11-16
 
+- **[sucesso]** S3: login pelo navegador através do websockify, com a chave nova nos dois sentidos; a gravação da ponte, decifrada à parte, bate com os logs (`tests/bench/2026-11-16-s3-ponte-login/`).
+- **[sucesso]** S1: OpenFusion compila em 5,6 s numa cópia local; escuta em 23100/23101.
+- **[fracasso]** A primeira checagem do S1 deu falso positivo: as portas 23000/23001 eram de um servidor antigo (PID 49743, de uma pasta apagada). Lição: confira o dono da porta e o log do processo, não só a porta.
+- **[fracasso]** O gerador da lista contou todos os pacotes servidor→cliente como enviados, porque `core/Packets.cpp` é uma tabela de nomes; e o `\b` não pegava `sP_..._` do `INITSTRUCT`. Corrigido e conferido contra `grep`: 188 enviados.
+- **[medição]** S0: decompilação com ilspycmd 11.2; com a referência do Unity 6, os tipos desconhecidos caem de 16.929 para 1.034. Corrotinas (129) saem como máquinas de estado, sem `yield`.
+
 - **[decisão]** Plano aprovado pelo RM (`docs/PLANO.md`): portar o cliente original para Unity 6 Web, sem reescrever; ponte WebSocket→TCP na frente do OpenFusion intacto; só servidor próprio; arte do modo melhorado = original realçado.
 - **[medição]** Cliente: `Assembly - CSharp.dll` 1,7 MB, sem ofuscação, interface OnGUI. Protocolo: 505 tipos de pacote; o servidor trata 10 no login e 115 no shard. Assets: 587 arquivos serializados (versão 6) lidos sem falha; 563.811 objetos, 188 shaders em cerca de 18 famílias, 1 luz em tempo real, 44.708 componentes de script de 147 classes. Detalhe em `docs/PLANO.md`.
 - **[pesquisa]** Não existe cliente de FusionFall no navegador. AssetRipper declara suporte só a partir do Unity 3.5. Candidatos a reaproveitar: OpenFusion-Pocket, UnityPackFF, ff-unpack, FFSpy, ffproto.

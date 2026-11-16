@@ -37,4 +37,16 @@ Leitura feita por um agente só de leitura; os pontos centrais foram conferidos 
 ## Falta no S0
 
 - `scripts/gerar-checklist.py` (a primeira lista de portabilidade).
-- Decompilar de novo com a referência do Unity 6 e medir as duas falhas outra vez.
+- Medir as corrotinas com o FFSpy (no S4).
+
+## Atualização: decompilação com a referência do Unity 6 (2026-11-16)
+
+Com a `UnityEngine.dll` do Unity 6.3 (`6000.3.28f1`) como referência (`derived/beta-20100104/src-u6/`):
+
+| Medida | Sem referência | Com referência do Unity 6 |
+|---|---|---|
+| Linhas | 177.810 | 159.866 |
+| `Unknown result type` | 16.929 | 1.034 (−94%) |
+| `goto IL_` | 313 | 309 |
+
+Os 1.034 restantes devem ser APIs que saíram do Unity moderno; o S4 mede esses casos como erros de compilação. A falha 1 (corrotinas) não muda com a referência.

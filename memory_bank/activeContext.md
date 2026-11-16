@@ -23,12 +23,21 @@ Plano aprovado pelo RM em 2026-11-16: `docs/PLANO.md`. Portar o cliente original
 - Último postmortem: nenhum
 - Última release: nenhuma
 
+## Estado da Fase 0 (2026-11-16)
+
+- S1 passou: OpenFusion em `run/openfusion`, portas 23100/23101 (as 23000/23001 estão com um servidor antigo).
+- S0 passou em parte: escolha provisória = ler os originais em execução com o leitor v6 do OpenFusion-Pocket; cliente decompilado em `derived/beta-20100104/src-u6/` (referência do Unity 6: 1.034 tipos desconhecidos).
+- S3 passou: login pelo navegador via websockify (`robo/`).
+- S2 adiado (Wine só se for realmente necessário).
+- Lista de portabilidade: `python3 -I scripts/gerar-checklist.py` → `docs/paridade/` (981 itens, 791 no teto).
+- Unity 6.3 LTS (`6000.3.28f1`) com módulo Web instalado; telemetria do CLI desligada.
+
 ## Próximos passos
 
-1. S1: OpenFusion local numa cópia em `run/openfusion`.
-2. S0: avaliar OpenFusion-Pocket, UnityPackFF, ff-unpack, FFSpy, ffproto; decompilar o cliente; nascer o `scripts/gerar-checklist.py`.
-3. S2 e S3 em paralelo; depois S4, S5 e S6.
+1. O RM ativa a licença Personal no Unity Hub.
+2. S4: compilar o C# decompilado no Unity 6 e contar os erros por categoria; comparar corrotinas com o FFSpy.
+3. S5 e S6.
 
 ## Bloqueios / dúvidas abertas
 
-Instalações e downloads pedem aprovação do RM (`docs/PENDENCIAS.md`).
+Licença do Unity e servidor antigo nas portas 23000/23001 (`docs/PENDENCIAS.md`).
