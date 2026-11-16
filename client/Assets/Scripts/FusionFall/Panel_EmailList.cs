@@ -23,6 +23,12 @@ public class Panel_EmailList : MonoBehaviour
 		internal int _003C280_003Ai_003E;
 
 		internal _003C_003Ec__CompilerGenerated59 _003C280_003Ascope60_003E;
+
+		[CompilerGenerated]
+		internal bool _003COnSub_003Ec__351<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 14 && PII.SlotID == _003C280_003Ai_003E + 1;
+		}
 	}
 
 	public GameObject mInventoryManager;

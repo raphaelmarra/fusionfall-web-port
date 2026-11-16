@@ -21,6 +21,12 @@ public class Panel_BankScript : MonoBehaviour
 		internal int _003C276_003Ai_003E;
 
 		internal _003C_003Ec__CompilerGenerated56 _003C276_003Ascope57_003E;
+
+		[CompilerGenerated]
+		internal bool _003CDrawBankItem_003Ec__344<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 3 && PII.SlotID == _003C276_003Ai_003E;
+		}
 	}
 
 	public GameObject mInventoryManager;

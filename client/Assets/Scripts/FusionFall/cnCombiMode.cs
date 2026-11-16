@@ -31,6 +31,18 @@ public class cnCombiMode : MonoBehaviour
 		{
 			_003C15_003A_003C_003ETHIS_003E = parent;
 		}
+
+		[CompilerGenerated]
+		internal bool _003CReceiveSetItemAttached_003Ec__222<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 19;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CReceiveSetItemAttached_003Ec__223<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 20;
+		}
 	}
 
 	[CompilerGenerated]
@@ -41,6 +53,18 @@ public class cnCombiMode : MonoBehaviour
 		public _003C_003Ec__CompilerGenerated15(cnCombiMode parent)
 		{
 			_003C16_003A_003C_003ETHIS_003E = parent;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CClearAll_003Ec__226<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 19;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CClearAll_003Ec__227<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 20;
 		}
 	}
 
@@ -55,6 +79,18 @@ public class cnCombiMode : MonoBehaviour
 		{
 			_003C17_003A_003C_003ETHIS_003E = parent;
 		}
+
+		[CompilerGenerated]
+		internal bool _003CCombinationSucc_003Ec__228<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 19 && PII.SlotID == _003C17_003Asucc_003E.iNewItemSlot;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CCombinationSucc_003Ec__229<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 20 && PII.SlotID == _003C17_003Asucc_003E.iStatItemSlot;
+		}
 	}
 
 	[CompilerGenerated]
@@ -65,6 +101,18 @@ public class cnCombiMode : MonoBehaviour
 		public _003C_003Ec__CompilerGenerated17(cnCombiMode parent)
 		{
 			_003C18_003A_003C_003ETHIS_003E = parent;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CCombiConfirmed_003Ec__230<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 19;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CCombiConfirmed_003Ec__231<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 20;
 		}
 	}
 
@@ -78,6 +126,12 @@ public class cnCombiMode : MonoBehaviour
 		internal InventoryManagerScript.PlayerInventoryItem _003C223_003ATempItem2_003E;
 
 		internal _003C_003Ec__CompilerGenerated14 _003C223_003Ascope15_003E;
+
+		[CompilerGenerated]
+		internal bool _003CReceiveSetItemAttached_003Ec__225<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 0 && PII.ItemType == _003C223_003ATempItem2_003E.ItemType;
+		}
 	}
 
 	private ManagerFunc[] arrayCallFunc = new ManagerFunc[5];

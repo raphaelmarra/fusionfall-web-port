@@ -32,6 +32,12 @@ public class Panel_PCStuffScript : MonoBehaviour
 		internal int _003C289_003Ai_003E;
 
 		internal _003C_003Ec__CompilerGenerated65 _003C289_003Ascope66_003E;
+
+		[CompilerGenerated]
+		internal bool _003CDoNanoTab_003Ec__369<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 5 && PII.SlotID == _003C289_003Ai_003E;
+		}
 	}
 
 	[CompilerGenerated]
@@ -40,6 +46,12 @@ public class Panel_PCStuffScript : MonoBehaviour
 		internal int _003C290_003Ai_003E;
 
 		internal _003C_003Ec__CompilerGenerated66 _003C290_003Ascope67_003E;
+
+		[CompilerGenerated]
+		internal bool _003CDoEquipmentTab_003Ec__371<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 1 && PII.SlotID == _003C290_003Ai_003E;
+		}
 	}
 
 	public GameObject mInventoryManager;

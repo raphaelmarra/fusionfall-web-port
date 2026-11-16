@@ -39,6 +39,12 @@ public class Panel_Equip : MonoBehaviour
 		internal int _003C281_003AiEquipSlot_003E;
 
 		internal _003C_003Ec__CompilerGenerated60 _003C281_003Ascope61_003E;
+
+		[CompilerGenerated]
+		internal bool _003CDoEquipPanelType_003Ec__353<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 0 && PII.IsEquipped && PII.SlotID == _003C281_003AiEquipSlot_003E;
+		}
 	}
 
 	[CompilerGenerated]
@@ -47,6 +53,12 @@ public class Panel_Equip : MonoBehaviour
 		internal int _003C282_003Ai_003E;
 
 		internal _003C_003Ec__CompilerGenerated61 _003C282_003Ascope62_003E;
+
+		[CompilerGenerated]
+		internal bool _003CDoQuick_003Ec__355<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 16 && PII.iQuickSlot == _003C282_003Ai_003E;
+		}
 	}
 
 	public GameObject mInventoryManager;

@@ -45,6 +45,12 @@ public class Panel_NewEmail : MonoBehaviour
 		internal int _003C283_003Ai_003E;
 
 		internal _003C_003Ec__CompilerGenerated62 _003C283_003Ascope63_003E;
+
+		[CompilerGenerated]
+		internal bool _003COnGUI_003Ec__357<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 15 && PII.BankSlotID == _003C283_003Ai_003E;
+		}
 	}
 
 	[CompilerGenerated]
@@ -53,6 +59,12 @@ public class Panel_NewEmail : MonoBehaviour
 		internal int _003C284_003Ai_003E;
 
 		internal _003C_003Ec__CompilerGenerated63 _003C284_003Ascope64_003E;
+
+		[CompilerGenerated]
+		internal bool _003CDoText_003Ec__359<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 15 && PII.BankSlotID == _003C284_003Ai_003E;
+		}
 	}
 
 	[CompilerGenerated]
@@ -61,6 +73,12 @@ public class Panel_NewEmail : MonoBehaviour
 		internal int _003C285_003Ai_003E;
 
 		internal _003C_003Ec__CompilerGenerated63 _003C285_003Ascope64_003E;
+
+		[CompilerGenerated]
+		internal bool _003CDoText_003Ec__361<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 15 && PII.BankSlotID == _003C285_003Ai_003E;
+		}
 	}
 
 	[CompilerGenerated]
@@ -69,6 +87,12 @@ public class Panel_NewEmail : MonoBehaviour
 		internal int _003C286_003Ai_003E;
 
 		internal _003C_003Ec__CompilerGenerated64 _003C286_003Ascope65_003E;
+
+		[CompilerGenerated]
+		internal bool _003CDoButton_003Ec__363<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 15 && PII.BankSlotID == _003C286_003Ai_003E;
+		}
 	}
 
 	[CompilerGenerated]
@@ -77,6 +101,12 @@ public class Panel_NewEmail : MonoBehaviour
 		internal int _003C287_003Ai_003E;
 
 		internal _003C_003Ec__CompilerGenerated64 _003C287_003Ascope65_003E;
+
+		[CompilerGenerated]
+		internal bool _003CDoButton_003Ec__365<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 15 && PII.BankSlotID == _003C287_003Ai_003E;
+		}
 	}
 
 	[CompilerGenerated]
@@ -85,6 +115,12 @@ public class Panel_NewEmail : MonoBehaviour
 		internal int _003C288_003Ai_003E;
 
 		internal _003C_003Ec__CompilerGenerated64 _003C288_003Ascope65_003E;
+
+		[CompilerGenerated]
+		internal bool _003CDoButton_003Ec__367<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 15 && PII.BankSlotID == _003C288_003Ai_003E;
+		}
 	}
 
 	public Rect rectEmail;

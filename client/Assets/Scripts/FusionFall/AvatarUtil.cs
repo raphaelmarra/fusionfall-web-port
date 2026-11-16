@@ -699,7 +699,7 @@ public class AvatarUtil
 	{
 		if (Event.current.type == EventType.Repaint)
 		{
-			Rect rect = UnityEngine.GUIClip.Unclip(position);
+			Rect rect = Compat25.GUIClipUnclip(position);
 			Rect pixelRect = new Rect(rect.xMin, (float)Screen.height - rect.yMax, rect.width, rect.height);
 			cam.pixelRect = pixelRect;
 			cam.Render();

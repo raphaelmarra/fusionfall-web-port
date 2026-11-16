@@ -29,6 +29,12 @@ public class cnEmailSystemManager : MonoBehaviour
 		{
 			_003C24_003A_003C_003ETHIS_003E = parent;
 		}
+
+		[CompilerGenerated]
+		internal bool _003CDelEmail_003Ec__259<T>(sEmailNode node)
+		{
+			return node.iMode == 1 && node.Mission != null && node.Mission.m_iHTaskID == _003C24_003AiTaskID_003E;
+		}
 	}
 
 	[CompilerGenerated]
@@ -44,6 +50,12 @@ public class cnEmailSystemManager : MonoBehaviour
 		{
 			_003C25_003A_003C_003ETHIS_003E = parent;
 		}
+
+		[CompilerGenerated]
+		internal bool _003CDelEmail_003Ec__260<T>(sEmailNode node)
+		{
+			return node.iMode == 2 && node.strName == _003C25_003AstrName_003E && node.strContents == _003C25_003AstrCon_003E;
+		}
 	}
 
 	[CompilerGenerated]
@@ -54,6 +66,12 @@ public class cnEmailSystemManager : MonoBehaviour
 		public _003C_003Ec__CompilerGenerated25(cnEmailSystemManager parent)
 		{
 			_003C26_003A_003C_003ETHIS_003E = parent;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CClearMissionEmail_003Ec__261<T>(sEmailNode node)
+		{
+			return node.iMode == 1 || node.iMode == 2;
 		}
 	}
 

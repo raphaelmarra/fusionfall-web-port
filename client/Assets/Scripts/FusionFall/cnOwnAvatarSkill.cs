@@ -15,6 +15,18 @@ public class cnOwnAvatarSkill : MonoBehaviour
 		{
 			_003C155_003A_003C_003ETHIS_003E = parent;
 		}
+
+		[CompilerGenerated]
+		internal bool _003CCacuSkillReady_003Ec__762<T>(ClassSkillManagerElement el)
+		{
+			return el.m_iSkillbutton == _003C155_003A_003C_003ETHIS_003E.iSkillButton && el.m_iConditionSkill == _003C155_003A_003C_003ETHIS_003E.iCurSkill && el.m_iKeyMaxtime < _003C155_003A_003C_003ETHIS_003E.time && el.m_iKeyMintime > _003C155_003A_003C_003ETHIS_003E.time;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CCacuSkillReady_003Ec__763<T>(ClassSkillManagerElement el)
+		{
+			return el.m_iSkillbutton == _003C155_003A_003C_003ETHIS_003E.iSkillButton && el.m_iConditionSkill == _003C155_003A_003C_003ETHIS_003E.iCurSkill;
+		}
 	}
 
 	public const int Max_Skill = 32;

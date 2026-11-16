@@ -21,6 +21,12 @@ public class GumPopup : BagicPopup
 		internal int _003C303_003Ai_003E;
 
 		internal _003C_003Ec__CompilerGenerated78 _003C303_003Ascope79_003E;
+
+		[CompilerGenerated]
+		internal bool _003CDrawStack_003Ec__396<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 8 && PII.SlotID == _003C303_003Ai_003E;
+		}
 	}
 
 	[CompilerGenerated]
@@ -29,6 +35,12 @@ public class GumPopup : BagicPopup
 		internal int _003C304_003Ai_003E;
 
 		internal _003C_003Ec__CompilerGenerated78 _003C304_003Ascope79_003E;
+
+		[CompilerGenerated]
+		internal bool _003CDrawStack_003Ec__398<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 17 && PII.BankSlotID == _003C304_003Ai_003E;
+		}
 	}
 
 	[CompilerGenerated]
@@ -37,6 +49,12 @@ public class GumPopup : BagicPopup
 		internal int _003C305_003Ai_003E;
 
 		internal _003C_003Ec__CompilerGenerated78 _003C305_003Ascope79_003E;
+
+		[CompilerGenerated]
+		internal bool _003CDrawStack_003Ec__400<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 17 && PII.BankSlotID == _003C305_003Ai_003E;
+		}
 	}
 
 	private Rect rectWindow;

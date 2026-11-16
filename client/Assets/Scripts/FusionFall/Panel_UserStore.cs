@@ -60,6 +60,12 @@ public class Panel_UserStore : MonoBehaviour
 		{
 			_003C74_003A_003C_003ETHIS_003E = parent;
 		}
+
+		[CompilerGenerated]
+		internal bool _003CUnregistItem_003Ec__385<T>(sRegistItem PII)
+		{
+			return PII.iListSlot == _003C74_003Asucc_003E.iItemListNum;
+		}
 	}
 
 	[CompilerGenerated]
@@ -72,6 +78,18 @@ public class Panel_UserStore : MonoBehaviour
 		public _003C_003Ec__CompilerGenerated74(Panel_UserStore parent)
 		{
 			_003C75_003A_003C_003ETHIS_003E = parent;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CSellItem_003Ec__386<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == _003C75_003A_003C_003ETHIS_003E.iSlotType && PII.SlotID == _003C75_003Aislot_003E;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CSellItem_003Ec__387<T>(sRegistItem r)
+		{
+			return r.iListSlot == _003C75_003Aislot_003E;
 		}
 	}
 
@@ -92,6 +110,12 @@ public class Panel_UserStore : MonoBehaviour
 		internal int _003C296_003Ai_003E;
 
 		internal _003C_003Ec__CompilerGenerated70 _003C296_003Ascope71_003E;
+
+		[CompilerGenerated]
+		internal bool _003CDoSlot_003Ec__380<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == _003C296_003Ascope71_003E._003C71_003A_003C_003ETHIS_003E.iSlotType && PII.BankSlotID == _003C296_003Ai_003E;
+		}
 	}
 
 	[CompilerGenerated]
@@ -100,6 +124,12 @@ public class Panel_UserStore : MonoBehaviour
 		internal int _003C297_003Ai_003E;
 
 		internal _003C_003Ec__CompilerGenerated71 _003C297_003Ascope72_003E;
+
+		[CompilerGenerated]
+		internal bool _003CSetStoreItem_003Ec__382<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 9 && PII.SlotID == _003C297_003Ai_003E;
+		}
 	}
 
 	[CompilerGenerated]
@@ -108,6 +138,12 @@ public class Panel_UserStore : MonoBehaviour
 		internal int _003C298_003Ai_003E;
 
 		internal _003C_003Ec__CompilerGenerated72 _003C298_003Ascope73_003E;
+
+		[CompilerGenerated]
+		internal bool _003COnGUI_003Ec__384<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == _003C298_003Ascope73_003E._003C73_003A_003C_003ETHIS_003E.iSlotType && PII.BankSlotID == _003C298_003Ai_003E;
+		}
 	}
 
 	[CompilerGenerated]
@@ -116,6 +152,12 @@ public class Panel_UserStore : MonoBehaviour
 		internal sRegistItem _003C299_003ArItem_003E;
 
 		internal _003C_003Ec__CompilerGenerated75 _003C299_003Ascope76_003E;
+
+		[CompilerGenerated]
+		internal bool _003CShowListItem_003Ec__389<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 18 && PII.SlotID == _003C299_003ArItem_003E.iListSlot;
+		}
 	}
 
 	public bool bSend;

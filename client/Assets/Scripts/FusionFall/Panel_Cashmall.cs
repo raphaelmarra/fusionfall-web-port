@@ -50,6 +50,12 @@ public class Panel_Cashmall : MonoBehaviour
 		internal _003C_003Ec__CompilerGenerated345 _003C278_003Ascope277_003E;
 
 		internal _003C_003Ec__CompilerGenerated57 _003C278_003Ascope58_003E;
+
+		[CompilerGenerated]
+		internal bool _003CDoSlot_003Ec__347<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == _003C278_003Ascope277_003E._003C277_003AslotType_003E && PII.SlotID == _003C278_003Ai_003E;
+		}
 	}
 
 	[CompilerGenerated]
@@ -58,6 +64,12 @@ public class Panel_Cashmall : MonoBehaviour
 		internal int _003C279_003Ai_003E;
 
 		internal _003C_003Ec__CompilerGenerated58 _003C279_003Ascope59_003E;
+
+		[CompilerGenerated]
+		internal bool _003CSetVendorItem_003Ec__349<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 9 && PII.SlotID == _003C279_003Ai_003E;
+		}
 	}
 
 	public bool bSend;

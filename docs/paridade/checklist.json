@@ -4,9 +4,9 @@
  "medidas": {
   "cliente": {
    "arquivos_cs": 1077,
-   "linhas": 178886,
+   "linhas": 159627,
    "metodos_ienumerator": 129,
-   "tipos_desconhecidos_ilspy": 16929
+   "tipos_desconhecidos_ilspy": 1
   },
   "assets": {
    "objetos": 1791372,
@@ -4977,7 +4977,7 @@
   {
    "id": "api:MovieTexture (sem vídeo nos assets)",
    "bloco": "F. Recursos do motor",
-   "ocorrencias": 4,
+   "ocorrencias": 3,
    "estado": "pendente",
    "prova": "Substituto chamado em jogo, sem exceção"
   },

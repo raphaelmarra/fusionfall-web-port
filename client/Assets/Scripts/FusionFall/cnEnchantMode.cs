@@ -27,6 +27,36 @@ public class cnEnchantMode : MonoBehaviour
 		{
 			_003C27_003A_003C_003ETHIS_003E = parent;
 		}
+
+		[CompilerGenerated]
+		internal bool _003CReceiveSetItemAttached_003Ec__262<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 21;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CReceiveSetItemAttached_003Ec__263<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 22;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CReceiveSetItemAttached_003Ec__264<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 23;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CReceiveSetItemAttached_003Ec__265<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 24;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CReceiveSetItemAttached_003Ec__266<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 25;
+		}
 	}
 
 	[CompilerGenerated]
@@ -37,6 +67,36 @@ public class cnEnchantMode : MonoBehaviour
 		public _003C_003Ec__CompilerGenerated27(cnEnchantMode parent)
 		{
 			_003C28_003A_003C_003ETHIS_003E = parent;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CClearAll_003Ec__267<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 21;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CClearAll_003Ec__268<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 22;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CClearAll_003Ec__269<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 23;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CClearAll_003Ec__270<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 24;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CClearAll_003Ec__271<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 25;
 		}
 	}
 
@@ -49,6 +109,36 @@ public class cnEnchantMode : MonoBehaviour
 		{
 			_003C29_003A_003C_003ETHIS_003E = parent;
 		}
+
+		[CompilerGenerated]
+		internal bool _003CEnchant_003Ec__272<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 21;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CEnchant_003Ec__273<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 22;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CEnchant_003Ec__274<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 23;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CEnchant_003Ec__275<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 24;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CEnchant_003Ec__276<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 25;
+		}
 	}
 
 	[CompilerGenerated]
@@ -59,6 +149,12 @@ public class cnEnchantMode : MonoBehaviour
 		public _003C_003Ec__CompilerGenerated29(cnEnchantMode parent)
 		{
 			_003C30_003A_003C_003ETHIS_003E = parent;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CPreview_003Ec__277<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 21;
 		}
 	}
 
@@ -72,6 +168,18 @@ public class cnEnchantMode : MonoBehaviour
 		public _003C_003Ec__CompilerGenerated30(cnEnchantMode parent)
 		{
 			_003C31_003A_003C_003ETHIS_003E = parent;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CEnchantSucc_003Ec__278<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 0 && PII.ItemType == (InventoryManagerScript.sItemType)_003C31_003Asucc_003E.sEnchantItem.iType;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CEnchantSucc_003Ec__279<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 21;
 		}
 	}
 

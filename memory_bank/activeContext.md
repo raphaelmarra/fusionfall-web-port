@@ -35,13 +35,13 @@ Plano aprovado pelo RM em 2026-11-16: `docs/PLANO.md`. Portar o cliente original
 - S4 etapa A passou: `dotnet build tools/s4/Tudo.csproj` → 1.101 erros, todos em grupos com correção (438 atalhos `UnityUpgradable`, 362 cascatas, 188 artefatos do decompilador, 33 carga assíncrona, 80 APIs removidas). Fonte: `derived/beta-20100104/src-cs9b/`.
 
 - Licença Unity Personal ativa e termos aceitos (2026-11-16).
-- S4 etapa B parcial: projeto `client/` (Unity 6.3) com o código decompilado; o atualizador de API levou o first pass de 371 para 78 erros (`c1a8712`). O código principal só compila depois do first pass.
+- S4 passou: o cliente inteiro compila no Unity 6.3 com 0 erros. Caminho: `scripts/decompilar.sh` → cópia para `client/` → `tools/compat/trocas.py` → editor com `-accept-apiupdate`. Camada em `client/Assets/Plugins/FusionFall/Compat25.cs`.
 
 ## Próximos passos
 
-1. Camada de compatibilidade para os 78 erros do first pass (`client/Assets/Plugins/FusionFall/Compat25.cs` e trocas locais), depois medir o código principal.
-2. Testar o FFSpy contra os 122 delegates quebrados.
-3. S5 e S6.
+1. S5: um personagem, um tile e a cena inicial reconstruídos, com scripts ligados (decide converter ou ler em execução).
+2. S6: build Web com login, personagem e 9 tiles.
+3. Fase 1, passo 1: transporte WebSocket no lugar de `Socket`/`Thread`.
 
 ## Bloqueios / dúvidas abertas
 

@@ -12,6 +12,18 @@ public class cnGuiCombi : MonoBehaviour
 		{
 			_003C19_003A_003C_003ETHIS_003E = parent;
 		}
+
+		[CompilerGenerated]
+		internal bool _003CDoCombiWnd_003Ec__232<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 19;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CDoCombiWnd_003Ec__233<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 20;
+		}
 	}
 
 	public bool bSend;

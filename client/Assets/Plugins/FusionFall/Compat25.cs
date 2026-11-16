@@ -90,8 +90,44 @@ public class ParticleRenderer : MonoBehaviour
     public Material[] materials = new Material[0];
 }
 
+// MovieTexture saiu no Unity 2019. Nos assets não há vídeo; o cnMoviePlayer também
+// baixa vídeo por URL. Sem fonte de vídeo provada, esta classe só mantém o código
+// compilando: não toca nada e informa "pronto" para o jogo seguir.
+// Como o código do jogo está no namespace global, esta classe tem prioridade sobre
+// a UnityEngine.MovieTexture obsoleta.
+public class MovieTexture : ScriptableObject
+{
+    public AudioClip audioClip;
+    public bool isPlaying { get; private set; }
+    public bool isReadyToPlay => true;
+    public bool loop;
+    public void Play() { isPlaying = false; }
+    public void Stop() { isPlaying = false; }
+    public void Pause() { isPlaying = false; }
+    public static implicit operator Texture(MovieTexture m) => null;
+}
+
+// GUITexture saiu no Unity 2019. Guarda os campos para o código compilar; o desenho
+// na tela entra na camada de interface da Fase 1.
+public class GUITexture : MonoBehaviour
+{
+    public Texture texture;
+    public Color color = Color.gray;
+    public Rect pixelInset;
+    public RectOffset border = new RectOffset();
+    public bool HitTest(Vector3 posicaoTela) => false;
+    public Rect GetScreenRect() => pixelInset;
+}
+
 public static class Compat25Extensoes
 {
+    // Material.SetTexturePivot (API do Unity do FusionFall, usada no minimapa).
+    // Guarda o pivô num vetor do material; o shader do minimapa usa na Fase 1.
+    public static void SetTexturePivot(this Material m, string propriedade, Vector2 pivo)
+    {
+        if (m != null) m.SetVector(propriedade + "_Pivot", new Vector4(pivo.x, pivo.y, 0f, 0f));
+    }
+
     // Unity 2.5: AssetBundle.LoadAsynchronous(nome, tipo, prioridade).
     public static AssetBundleRequest LoadAsynchronous(this AssetBundle b, string nome, Type tipo, int prioridade)
     {
@@ -136,8 +172,18 @@ public static class Compat25Extensoes
     }
 }
 
+// Valor de apoio para variáveis "ref" que o decompilador declarou sem valor inicial
+// (o C# exige um). O código reatribui a referência antes de usar.
+public static class RefVazio<T>
+{
+    public static T Valor;
+}
+
 public static class Compat25
 {
+    // WWW.movie: sem fonte de vídeo provada (ver MovieTexture acima).
+    public static MovieTexture MovieDeWWW(WWW www) => ScriptableObject.CreateInstance<MovieTexture>();
+
     // Lightmap de terreno do Unity 2.x (TerrainData.lightmap). O importador do S5 preenche.
     public static readonly Dictionary<TerrainData, Texture2D> LightmapsDeTerreno = new Dictionary<TerrainData, Texture2D>();
 
@@ -178,6 +224,14 @@ public static class Compat25
     public static void SetMaxVolume(AudioSource a, float volume)
     {
         if (a != null) a.volume = volume;
+    }
+
+    // UnityEngine.GUIClip ficou interno no Unity 6. APROXIMAÇÃO: converte do espaço
+    // do clip atual para o da tela pela matriz da GUI. Conferir no minimapa e nas janelas.
+    public static Rect GUIClipUnclip(Rect r)
+    {
+        Vector2 p = GUIUtility.GUIToScreenPoint(r.position);
+        return new Rect(p.x, p.y, r.width, r.height);
     }
 
     // new Material(códigoShaderLab) não existe no Unity 6. Procura o shader pelo nome

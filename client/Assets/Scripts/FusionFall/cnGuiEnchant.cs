@@ -12,6 +12,36 @@ public class cnGuiEnchant : MonoBehaviour
 		{
 			_003C32_003A_003C_003ETHIS_003E = parent;
 		}
+
+		[CompilerGenerated]
+		internal bool _003CDoEnchantWnd_003Ec__280<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 21;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CDoEnchantWnd_003Ec__281<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 22;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CDoEnchantWnd_003Ec__282<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 23;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CDoEnchantWnd_003Ec__283<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 24;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CDoEnchantWnd_003Ec__284<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 25;
+		}
 	}
 
 	public bool bSend;

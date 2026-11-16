@@ -91,6 +91,18 @@ public class MenuChatScript : MonoBehaviour
 		{
 			_003C104_003A_003C_003ETHIS_003E = parent;
 		}
+
+		[CompilerGenerated]
+		internal bool _003CUpdate_003Ec__512<T>(MenuChatItem mMCI)
+		{
+			return mMCI.Opened && mMCI.Level == 1;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CUpdate_003Ec__513<T>(MenuChatItem mMCI)
+		{
+			return mMCI.Opened && mMCI.Level == 0;
+		}
 	}
 
 	[CompilerGenerated]
@@ -104,6 +116,18 @@ public class MenuChatScript : MonoBehaviour
 		{
 			_003C105_003A_003C_003ETHIS_003E = parent;
 		}
+
+		[CompilerGenerated]
+		internal bool _003CDoCommonChat_003Ec__514<T>(MenuChatItem mMCI)
+		{
+			return mMCI.Opened && mMCI.Level == _003C105_003Alevel_003E;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CDoCommonChat_003Ec__515<T>(MenuChatItem mMCI)
+		{
+			return mMCI.Opened && mMCI.Level == _003C105_003Alevel_003E;
+		}
 	}
 
 	[CompilerGenerated]
@@ -115,6 +139,18 @@ public class MenuChatScript : MonoBehaviour
 		{
 			_003C106_003A_003C_003ETHIS_003E = parent;
 		}
+
+		[CompilerGenerated]
+		internal bool _003CDoMenuChat_003Ec__516<T>(MenuChatItem mMCI)
+		{
+			return mMCI.Opened && mMCI.Level == 0;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CDoMenuChat_003Ec__517<T>(MenuChatItem mMCI)
+		{
+			return mMCI.Opened && mMCI.Level == 1;
+		}
 	}
 
 	[CompilerGenerated]
@@ -125,6 +161,18 @@ public class MenuChatScript : MonoBehaviour
 		public _003C_003Ec__CompilerGenerated106(MenuChatScript parent)
 		{
 			_003C107_003A_003C_003ETHIS_003E = parent;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CDoEmote_003Ec__518<T>(MenuChatItem mMCI)
+		{
+			return mMCI.Opened && mMCI.Level == 0;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CDoEmote_003Ec__519<T>(MenuChatItem mMCI)
+		{
+			return mMCI.Opened && mMCI.Level == 1;
 		}
 	}
 
@@ -872,6 +920,18 @@ public class MenuChatScript : MonoBehaviour
 		{
 			_003C112_003A_003C_003ETHIS_003E = parent;
 		}
+
+		[CompilerGenerated]
+		internal bool _003CToggleSelection_003Ec__537<T>(MenuChatItem mMCI)
+		{
+			return mMCI.ItemID == _003C112_003AmChatMenuItemID_003E;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CToggleSelection_003Ec__538<T>(MenuChatItem mMCI)
+		{
+			return mMCI.ItemID == _003C112_003AmChatMenuItemID_003E;
+		}
 	}
 
 	[CompilerGenerated]
@@ -884,6 +944,12 @@ public class MenuChatScript : MonoBehaviour
 		public _003C_003Ec__CompilerGenerated112(MenuChatScript parent)
 		{
 			_003C113_003A_003C_003ETHIS_003E = parent;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CCloseMenuChat_003Ec__539<T>(MenuChatItem mMCI)
+		{
+			return mMCI.Opened && mMCI.Level == _003C113_003AmLevel_003E;
 		}
 	}
 
@@ -898,6 +964,12 @@ public class MenuChatScript : MonoBehaviour
 		{
 			_003C114_003A_003C_003ETHIS_003E = parent;
 		}
+
+		[CompilerGenerated]
+		internal bool _003CCloseEmote_003Ec__540<T>(MenuChatItem mMCI)
+		{
+			return mMCI.Opened && mMCI.Level == _003C114_003AmLevel_003E;
+		}
 	}
 
 	[CompilerGenerated]
@@ -910,6 +982,12 @@ public class MenuChatScript : MonoBehaviour
 		public _003C_003Ec__CompilerGenerated114(MenuChatScript parent)
 		{
 			_003C115_003A_003C_003ETHIS_003E = parent;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CUpdateMenuChatItem_003Ec__541<T>(MenuChatItem mMCI)
+		{
+			return mMCI.ItemID == _003C115_003AmItemID_003E;
 		}
 	}
 

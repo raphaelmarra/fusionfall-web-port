@@ -77,10 +77,10 @@ public class cnMoviePlayer : MonoBehaviour
 						_003C9_003Ascope194_003E = new _003C_003Ec__CompilerGenerated193();
 						_003C9_003Ascope194_003E._003C194_003Aurl_003E = AssetLoader.GetFullUrl("movie/" + _003C9_003A_003C_003ETHIS_003E.m_FileName);
 						_003C9_003A_003C_003ETHIS_003E.m_Download = new WWW(_003C9_003Ascope194_003E._003C194_003Aurl_003E);
-						_003C9_003A_003C_003ETHIS_003E.m_Movie = _003C9_003A_003C_003ETHIS_003E.m_Download.GetMovieTexture();
+						_003C9_003A_003C_003ETHIS_003E.m_Movie = Compat25.MovieDeWWW(_003C9_003A_003C_003ETHIS_003E.m_Download);
 						goto case 1;
 					}
-					_003C9_003A_003C_003ETHIS_003E.m_Movie = AssetLoader.Load("movie/" + _003C9_003A_003C_003ETHIS_003E.m_FileName, typeof(Texture)) as Texture;
+					_003C9_003A_003C_003ETHIS_003E.m_Movie = AssetLoader.Load("movie/" + _003C9_003A_003C_003ETHIS_003E.m_FileName, typeof(MovieTexture)) as MovieTexture;
 					goto IL_00e8;
 				case 1:
 					{
@@ -93,7 +93,7 @@ public class cnMoviePlayer : MonoBehaviour
 						goto IL_00e8;
 					}
 					IL_00e8:
-					((Component)_003C9_003A_003C_003ETHIS_003E).guiTexture.texture = _003C9_003A_003C_003ETHIS_003E.m_Movie;
+					((Component)_003C9_003A_003C_003ETHIS_003E).GetComponent<GUITexture>().texture = _003C9_003A_003C_003ETHIS_003E.m_Movie;
 					_003C9_003A_003C_003ETHIS_003E.transform.localScale = Vector3.zero;
 					transform = _003C9_003A_003C_003ETHIS_003E.transform;
 					position = new Vector3(0.5f, 0.5f, 0f);
@@ -101,11 +101,11 @@ public class cnMoviePlayer : MonoBehaviour
 					_ = 46;
 					_003C9_003Ascope195_003E = new _003C_003Ec__CompilerGenerated194();
 					_003C9_003Ascope195_003E._003C195_003AnRect_003E = default;
-					_003C9_003Ascope195_003E._003C195_003AnRect_003E.xMin = -((Component)_003C9_003A_003C_003ETHIS_003E).guiTexture.texture.width;
-					_003C9_003Ascope195_003E._003C195_003AnRect_003E.xMax = ((Component)_003C9_003A_003C_003ETHIS_003E).guiTexture.texture.width;
-					_003C9_003Ascope195_003E._003C195_003AnRect_003E.yMin = -((Component)_003C9_003A_003C_003ETHIS_003E).guiTexture.texture.height;
-					_003C9_003Ascope195_003E._003C195_003AnRect_003E.yMax = ((Component)_003C9_003A_003C_003ETHIS_003E).guiTexture.texture.height;
-					((Component)_003C9_003A_003C_003ETHIS_003E).guiTexture.pixelInset = _003C9_003Ascope195_003E._003C195_003AnRect_003E;
+					_003C9_003Ascope195_003E._003C195_003AnRect_003E.xMin = -((Component)_003C9_003A_003C_003ETHIS_003E).GetComponent<GUITexture>().texture.width;
+					_003C9_003Ascope195_003E._003C195_003AnRect_003E.xMax = ((Component)_003C9_003A_003C_003ETHIS_003E).GetComponent<GUITexture>().texture.width;
+					_003C9_003Ascope195_003E._003C195_003AnRect_003E.yMin = -((Component)_003C9_003A_003C_003ETHIS_003E).GetComponent<GUITexture>().texture.height;
+					_003C9_003Ascope195_003E._003C195_003AnRect_003E.yMax = ((Component)_003C9_003A_003C_003ETHIS_003E).GetComponent<GUITexture>().texture.height;
+					((Component)_003C9_003A_003C_003ETHIS_003E).GetComponent<GUITexture>().pixelInset = _003C9_003Ascope195_003E._003C195_003AnRect_003E;
 					((Component)_003C9_003A_003C_003ETHIS_003E).GetComponent<AudioSource>().clip = _003C9_003A_003C_003ETHIS_003E.m_Movie.audioClip;
 					_003C9_003A_003C_003ETHIS_003E.hasStartedPlayback = true;
 					_003C9_003A_003C_003ETHIS_003E.m_Movie.Play();
@@ -140,7 +140,7 @@ public class cnMoviePlayer : MonoBehaviour
 		}
 	}
 
-	private Texture m_Movie;
+	private MovieTexture m_Movie;
 
 	private WWW m_Download;
 

@@ -49,6 +49,12 @@ public class Panel_Vendor : MonoBehaviour
 		internal _003C_003Ec__CompilerGenerated390 _003C301_003Ascope300_003E;
 
 		internal _003C_003Ec__CompilerGenerated76 _003C301_003Ascope77_003E;
+
+		[CompilerGenerated]
+		internal bool _003CDoSlot_003Ec__392<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == _003C301_003Ascope300_003E._003C300_003AslotType_003E && PII.SlotID == _003C301_003Ai_003E;
+		}
 	}
 
 	[CompilerGenerated]
@@ -57,6 +63,12 @@ public class Panel_Vendor : MonoBehaviour
 		internal int _003C302_003Ai_003E;
 
 		internal _003C_003Ec__CompilerGenerated77 _003C302_003Ascope78_003E;
+
+		[CompilerGenerated]
+		internal bool _003CSetVendorItem_003Ec__394<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 9 && PII.SlotID == _003C302_003Ai_003E;
+		}
 	}
 
 	public bool bSend;

@@ -452,6 +452,12 @@ public class InventoryManagerScript : MonoBehaviour
 		{
 			_003C36_003A_003C_003ETHIS_003E = parent;
 		}
+
+		[CompilerGenerated]
+		internal bool _003CReceiveSellItem_003Ec__302<T>(PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 12 && PII.SlotID == 0;
+		}
 	}
 
 	[CompilerGenerated]
@@ -464,6 +470,12 @@ public class InventoryManagerScript : MonoBehaviour
 		public _003C_003Ec__CompilerGenerated36(InventoryManagerScript parent)
 		{
 			_003C37_003A_003C_003ETHIS_003E = parent;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CReceiveRecentItem_003Ec__305<T>(PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 12 && PII.iID == _003C37_003Aitembase_003E.iID && (sItemType)_003C37_003Aitembase_003E.iType == PII.ItemType && _003C37_003Aitembase_003E.iOpt == PII.iOpt;
 		}
 	}
 
@@ -497,6 +509,24 @@ public class InventoryManagerScript : MonoBehaviour
 		public _003C_003Ec__CompilerGenerated39(InventoryManagerScript parent)
 		{
 			_003C40_003A_003C_003ETHIS_003E = parent;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CDoUse_003Ec__313<T>(PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 0 && PII.SlotID == 0;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CDoUse_003Ec__314<T>(PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 0 && PII.SlotID == 7;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CDoUse_003Ec__315<T>(PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 0 && PII.SlotID == (int)_003C40_003A_003C_003ETHIS_003E.mClickItem.ItemType;
 		}
 	}
 
@@ -768,6 +798,12 @@ public class InventoryManagerScript : MonoBehaviour
 		{
 			_003C43_003A_003C_003ETHIS_003E = parent;
 		}
+
+		[CompilerGenerated]
+		internal bool _003CPutItemInEquipmentSlot_003Ec__320<T>(PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 1 && PII.SlotID == _003C43_003AmNewSlotID_003E;
+		}
 	}
 
 	[CompilerGenerated]
@@ -781,6 +817,12 @@ public class InventoryManagerScript : MonoBehaviour
 		{
 			_003C44_003A_003C_003ETHIS_003E = parent;
 		}
+
+		[CompilerGenerated]
+		internal bool _003CPutItemInBankSlot_003Ec__321<T>(PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 3 && PII.SlotID == _003C44_003AmNewBankSlotID_003E;
+		}
 	}
 
 	[CompilerGenerated]
@@ -793,6 +835,12 @@ public class InventoryManagerScript : MonoBehaviour
 		public _003C_003Ec__CompilerGenerated44(InventoryManagerScript parent)
 		{
 			_003C45_003A_003C_003ETHIS_003E = parent;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CPutItemInEquipSlot_003Ec__322<T>(PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 0 && PII.IsEquipped && PII.SlotID == (int)_003C45_003AmItemType_003E;
 		}
 	}
 
@@ -818,6 +866,12 @@ public class InventoryManagerScript : MonoBehaviour
 		{
 			_003C47_003A_003C_003ETHIS_003E = parent;
 		}
+
+		[CompilerGenerated]
+		internal bool _003CPutItemInEmailSlot_003Ec__325<T>(PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 15 && PII.SlotID == _003C47_003AmNewSlotID_003E;
+		}
 	}
 
 	[CompilerGenerated]
@@ -831,6 +885,12 @@ public class InventoryManagerScript : MonoBehaviour
 		{
 			_003C48_003A_003C_003ETHIS_003E = parent;
 		}
+
+		[CompilerGenerated]
+		internal bool _003CPutItemInQuickSlot_003Ec__326<T>(PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 16 && PII.iQuickSlot == _003C48_003AmNewSlotID_003E;
+		}
 	}
 
 	[CompilerGenerated]
@@ -843,6 +903,12 @@ public class InventoryManagerScript : MonoBehaviour
 		public _003C_003Ec__CompilerGenerated48(InventoryManagerScript parent)
 		{
 			_003C49_003A_003C_003ETHIS_003E = parent;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CAttachMailItem_003Ec__327<T>(PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 1 && PII.SlotID == _003C49_003AmPlayerInvItem_003E.SlotID;
 		}
 	}
 
@@ -859,6 +925,24 @@ public class InventoryManagerScript : MonoBehaviour
 		{
 			_003C50_003A_003C_003ETHIS_003E = parent;
 		}
+
+		[CompilerGenerated]
+		internal bool _003CAttachStoreItem_003Ec__328<T>(PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 1 && PII.SlotID == _003C50_003AiInvSlot_003E;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CAttachStoreItem_003Ec__329<T>(PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 1 && PII.SlotID == _003C50_003AiInvSlot_003E;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CAttachStoreItem_003Ec__330<T>(PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 17 && PII.BankSlotID == _003C50_003AiStoreSlot_003E;
+		}
 	}
 
 	[CompilerGenerated]
@@ -874,6 +958,24 @@ public class InventoryManagerScript : MonoBehaviour
 		{
 			_003C51_003A_003C_003ETHIS_003E = parent;
 		}
+
+		[CompilerGenerated]
+		internal bool _003CPutItemInCombiSlot_003Ec__333<T>(PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == _003C51_003AiSlotType_003E && PII.SlotID == _003C51_003AmNewSlotID_003E;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CPutItemInCombiSlot_003Ec__334<T>(PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == _003C51_003AiSlotType_003E && PII.SlotID == _003C51_003AmNewSlotID_003E;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CPutItemInCombiSlot_003Ec__335<T>(PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == _003C51_003AiSlotType_003E && PII.SlotID == _003C51_003AmNewSlotID_003E;
+		}
 	}
 
 	[CompilerGenerated]
@@ -886,6 +988,12 @@ public class InventoryManagerScript : MonoBehaviour
 		public _003C_003Ec__CompilerGenerated51(InventoryManagerScript parent)
 		{
 			_003C52_003A_003C_003ETHIS_003E = parent;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CAttachCombiItem_003Ec__336<T>(PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == _003C52_003AiSlotType_003E;
 		}
 	}
 
@@ -902,6 +1010,12 @@ public class InventoryManagerScript : MonoBehaviour
 		{
 			_003C53_003A_003C_003ETHIS_003E = parent;
 		}
+
+		[CompilerGenerated]
+		internal bool _003CPutItemInEnchantSlot_003Ec__337<T>(PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == _003C53_003AiSlotType_003E && PII.SlotID == _003C53_003AmNewSlotID_003E;
+		}
 	}
 
 	[CompilerGenerated]
@@ -914,6 +1028,24 @@ public class InventoryManagerScript : MonoBehaviour
 		public _003C_003Ec__CompilerGenerated53(InventoryManagerScript parent)
 		{
 			_003C54_003A_003C_003ETHIS_003E = parent;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CAttachEnchantItem_003Ec__338<T>(PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == _003C54_003AiSlotType_003E;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CAttachEnchantItem_003Ec__339<T>(PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == _003C54_003AiSlotType_003E;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CAttachEnchantItem_003Ec__340<T>(PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == _003C54_003AiSlotType_003E;
 		}
 	}
 
@@ -928,6 +1060,12 @@ public class InventoryManagerScript : MonoBehaviour
 		{
 			_003C55_003A_003C_003ETHIS_003E = parent;
 		}
+
+		[CompilerGenerated]
+		internal bool _003CDetachEnchantItem_003Ec__341<T>(PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 1 && PII.SlotID == _003C55_003AmPlayerInvItem_003E.SlotID;
+		}
 	}
 
 	[CompilerGenerated]
@@ -939,6 +1077,12 @@ public class InventoryManagerScript : MonoBehaviour
 		{
 			_003C56_003A_003C_003ETHIS_003E = parent;
 		}
+
+		[CompilerGenerated]
+		internal bool _003CReceiveCheckVehicleFirstuse_003Ec__342<T>(PlayerInventoryItem PII)
+		{
+			return PII.ItemType == sItemType.eItemType_Vehicle;
+		}
 	}
 
 	public delegate void ManagerFunc(cnEvent myevent);
@@ -949,6 +1093,12 @@ public class InventoryManagerScript : MonoBehaviour
 		internal int _003C251_003Ai_003E;
 
 		internal _003C_003Ec__CompilerGenerated33 _003C251_003Ascope34_003E;
+
+		[CompilerGenerated]
+		internal bool _003CGetEquipSlot_003Ec__288<T>(PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 16 && PII.SlotID == _003C251_003Ai_003E;
+		}
 	}
 
 	[CompilerGenerated]
@@ -957,6 +1107,12 @@ public class InventoryManagerScript : MonoBehaviour
 		internal int _003C265_003Ai_003E;
 
 		internal _003C_003Ec__CompilerGenerated35 _003C265_003Ascope36_003E;
+
+		[CompilerGenerated]
+		internal bool _003CReceiveSellItem_003Ec__304<T>(PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 12 && PII.SlotID == _003C265_003Ai_003E;
+		}
 	}
 
 	[CompilerGenerated]
@@ -965,6 +1121,12 @@ public class InventoryManagerScript : MonoBehaviour
 		internal int _003C266_003Ai_003E;
 
 		internal _003C_003Ec__CompilerGenerated36 _003C266_003Ascope37_003E;
+
+		[CompilerGenerated]
+		internal bool _003CReceiveRecentItem_003Ec__307<T>(PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 12 && PII.SlotID == _003C266_003Ai_003E;
+		}
 	}
 
 	[CompilerGenerated]
@@ -975,6 +1137,12 @@ public class InventoryManagerScript : MonoBehaviour
 		internal _003C_003Ec__CompilerGenerated37 _003C267_003Ascope38_003E;
 
 		internal _003C_003Ec__CompilerGenerated309 _003C267_003Ascope268_003E;
+
+		[CompilerGenerated]
+		internal bool _003CReceiveUnRegisterItem_003Ec__310<T>(PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == _003C267_003AiSlotType_003E && PII.SlotID == _003C267_003Ascope268_003E._003C268_003AiItemSlotNum_003E;
+		}
 	}
 
 	[CompilerGenerated]
@@ -989,6 +1157,12 @@ public class InventoryManagerScript : MonoBehaviour
 		internal int _003C269_003Ai_003E;
 
 		internal _003C_003Ec__CompilerGenerated38 _003C269_003Ascope39_003E;
+
+		[CompilerGenerated]
+		internal bool _003CDoButton_003Ec__312<T>(PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 8 && PII.SlotID == _003C269_003Ai_003E;
+		}
 	}
 
 	[CompilerGenerated]
@@ -997,6 +1171,12 @@ public class InventoryManagerScript : MonoBehaviour
 		internal int _003C274_003Ai_003E;
 
 		internal _003C_003Ec__CompilerGenerated45 _003C274_003Ascope46_003E;
+
+		[CompilerGenerated]
+		internal bool _003CPutItemInPc2pcSlot_003Ec__324<T>(PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 8 && PII.SlotID == _003C274_003Ai_003E;
+		}
 	}
 
 	[CompilerGenerated]
@@ -1005,6 +1185,12 @@ public class InventoryManagerScript : MonoBehaviour
 		internal PlayerInventoryItem _003C275_003ATempStoreItem_003E;
 
 		internal _003C_003Ec__CompilerGenerated49 _003C275_003Ascope50_003E;
+
+		[CompilerGenerated]
+		internal bool _003CAttachStoreItem_003Ec__332<T>(PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 1 && PII.SlotID == _003C275_003ATempStoreItem_003E.SlotID;
+		}
 	}
 
 	public static string OwnName = "MissionManager";

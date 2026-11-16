@@ -60,3 +60,40 @@ Os 8 restantes dos grupos 1+2 são `Component.active` (3) e `Component.particleE
 ## Por que o código principal não foi medido
 
 O Unity só compila o código principal depois que o first pass compila sem erro. Os 78 erros do first pass são o começo da camada de compatibilidade (Fase 1, passo 2). Depois dela, a etapa B mede o código principal.
+
+# S4 — Resultado final da etapa B (2026-11-16)
+
+**Veredito: PASSOU.** O código inteiro do cliente compila no editor do Unity 6.3 (`6000.3.28f1`) com zero erros.
+
+## Caminho reproduzível
+
+1. `python3 -I scripts/extrair-main.py` → DLLs originais em `derived/beta-20100104/main/`.
+2. `scripts/decompilar.sh` → `derived/beta-20100104/decompilado/` (C# 9; referência do Unity 6; first pass pelo nome real; código principal com `AnonymousMethods=false`).
+3. Cópia para `client/Assets/Plugins/FusionFall/` (first pass) e `client/Assets/Scripts/FusionFall/` (principal).
+4. `python3 -I tools/compat/trocas.py` → 17 regras conferidas por contagem.
+5. Editor em modo batch com `-accept-apiupdate` até o atualizador parar (2 rodadas por assembly).
+
+## Medição
+
+| Etapa | Erros |
+|---|---|
+| Etapa A, `dotnet build` | 1.101 |
+| First pass depois do atualizador | 78 → 0 com a camada `Compat25` e as trocas |
+| Código principal depois do atualizador, decompilação antiga | 152 (122 delegates anônimos) |
+| Código principal com `AnonymousMethods=false` | 14 → 0 com 4 regras novas |
+| **Final** | **0** (rodadas 12 e 13: `derived/logs/unity-s4b-12.log` e `-13.log`) |
+
+Prova positiva da compilação:
+
+- `Library/ScriptAssemblies/Assembly-CSharp.dll` (1,73 MB; o original tem 1,71 MB) e `Assembly-CSharp-firstpass.dll` (413 KB; o original tem 387 KB), gravados às 13:15.
+- Contagem de classes pelo `ilspycmd -l c`, sem as geradas pelo compilador: first pass 217 no original e 228 no compilado (+11 da camada de compatibilidade); principal 202 no original e 203 no compilado.
+- O FFSpy não foi necessário: a configuração `AnonymousMethods=false` do ilspycmd resolveu os 122 delegates.
+- Tipos desconhecidos do decompilador: 16.929 → 1.034 → 1.
+
+## O que "compila" ainda não prova
+
+- O jogo ainda não roda. `Socket` e `Thread` compilam no editor, mas não rodam no navegador; o transporte WebSocket é a Fase 1, passo 1.
+- `WWWCached` só carrega bundles do Unity 6. A origem dos bundles se decide no S5.
+- Itens marcados "APROXIMAÇÃO" em `Compat25.cs` (rolloff de áudio, `GUIClip`, `GetSubMesh` do terreno) precisam de gabarito.
+- Vídeo (`MovieTexture`), partículas legadas e `GUITexture` são só cascas que compilam; o comportamento entra nas Fases 1 e 2.
+- O build Web (IL2CPP) é o S6.

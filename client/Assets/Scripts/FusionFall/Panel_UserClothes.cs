@@ -1087,7 +1087,7 @@ public class Panel_UserClothes : MonoBehaviour
 		cnAvatarAnimation cnAvatarAnimation2 = player.GetComponent(typeof(cnAvatarAnimation)) as cnAvatarAnimation;
 		for (int i = 0; i < 3; i++)
 		{
-			texSkillIcon[i] = new Texture();
+			texSkillIcon[i] = new Texture2D(1, 1);
 			if (ownStatus.iNanoSlot[i] > 0)
 			{
 				int num = 1;

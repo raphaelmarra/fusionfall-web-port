@@ -14,6 +14,12 @@ public class EquipPopup : BagicPopup
 		{
 			_003C80_003A_003C_003ETHIS_003E = parent;
 		}
+
+		[CompilerGenerated]
+		internal bool _003CValueColor_003Ec__401<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 0 && PII.SlotID == (int)_003C80_003A_003C_003ETHIS_003E.mClickItem.ItemType;
+		}
 	}
 
 	[CompilerGenerated]
@@ -24,6 +30,42 @@ public class EquipPopup : BagicPopup
 		public _003C_003Ec__CompilerGenerated80(EquipPopup parent)
 		{
 			_003C81_003A_003C_003ETHIS_003E = parent;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CShowPopup_003Ec__404<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 0 && PII.IsEquipped && PII.SlotID == (int)_003C81_003A_003C_003ETHIS_003E.mClickItem.ItemType;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CShowPopup_003Ec__405<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 0 && PII.IsEquipped && PII.SlotID == 7;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CShowPopup_003Ec__406<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 0 && PII.IsEquipped && PII.SlotID == (int)_003C81_003A_003C_003ETHIS_003E.mClickItem.ItemType;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CShowPopup_003Ec__407<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 0 && PII.IsEquipped && PII.SlotID == 7;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CShowPopup_003Ec__408<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 0 && PII.IsEquipped && PII.SlotID == (int)_003C81_003A_003C_003ETHIS_003E.mClickItem.ItemType;
+		}
+
+		[CompilerGenerated]
+		internal bool _003CShowPopup_003Ec__411<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 0 && PII.IsEquipped && PII.SlotID == (int)_003C81_003A_003C_003ETHIS_003E.mClickItem.ItemType;
 		}
 	}
 
@@ -44,6 +86,12 @@ public class EquipPopup : BagicPopup
 		internal int _003C306_003Aslot_003E;
 
 		internal _003C_003Ec__CompilerGenerated80 _003C306_003Ascope81_003E;
+
+		[CompilerGenerated]
+		internal bool _003CShowPopup_003Ec__403<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 0 && PII.IsEquipped && PII.SlotID == _003C306_003Aslot_003E;
+		}
 	}
 
 	[CompilerGenerated]
@@ -52,6 +100,12 @@ public class EquipPopup : BagicPopup
 		internal int _003C307_003Aslot_003E;
 
 		internal _003C_003Ec__CompilerGenerated80 _003C307_003Ascope81_003E;
+
+		[CompilerGenerated]
+		internal bool _003CShowPopup_003Ec__410<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 0 && PII.IsEquipped && PII.SlotID == _003C307_003Aslot_003E;
+		}
 	}
 
 	[CompilerGenerated]
@@ -60,6 +114,12 @@ public class EquipPopup : BagicPopup
 		internal int _003C308_003Ai_003E;
 
 		internal _003C_003Ec__CompilerGenerated81 _003C308_003Ascope82_003E;
+
+		[CompilerGenerated]
+		internal bool _003CUpdateBut_003Ec__413<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 8 && PII.SlotID == _003C308_003Ai_003E;
+		}
 	}
 
 	[CompilerGenerated]
@@ -68,6 +128,12 @@ public class EquipPopup : BagicPopup
 		internal int _003C309_003Ai_003E;
 
 		internal _003C_003Ec__CompilerGenerated81 _003C309_003Ascope82_003E;
+
+		[CompilerGenerated]
+		internal bool _003CUpdateBut_003Ec__415<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 17 && PII.BankSlotID == _003C309_003Ai_003E;
+		}
 	}
 
 	public GUISkin skin;

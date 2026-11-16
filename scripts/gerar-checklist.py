@@ -18,7 +18,7 @@ import unity25  # noqa: E402
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VER = sys.argv[1] if len(sys.argv) > 1 else "beta-20100104"
 SRV = f"{RAIZ}/vendor/OpenFusion/src"
-CLI = f"{RAIZ}/derived/{VER}/src-ilspy"
+CLI = f"{RAIZ}/derived/{VER}/decompilado"
 ASSETS = f"{RAIZ}/game-assets/{VER}"
 SAIDA = f"{RAIZ}/docs/paridade"
 

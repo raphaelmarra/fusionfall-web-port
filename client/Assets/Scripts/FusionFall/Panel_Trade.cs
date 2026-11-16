@@ -42,6 +42,12 @@ public class Panel_Trade : MonoBehaviour
 		internal int _003C291_003Ai_003E;
 
 		internal _003C_003Ec__CompilerGenerated67 _003C291_003Ascope68_003E;
+
+		[CompilerGenerated]
+		internal bool _003CRenderOwnTrade_003Ec__373<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 8 && PII.SlotID == _003C291_003Ai_003E;
+		}
 	}
 
 	[CompilerGenerated]
@@ -50,6 +56,12 @@ public class Panel_Trade : MonoBehaviour
 		internal int _003C292_003Ai_003E;
 
 		internal _003C_003Ec__CompilerGenerated68 _003C292_003Ascope69_003E;
+
+		[CompilerGenerated]
+		internal bool _003CRenderOtherTrade_003Ec__375<T>(InventoryManagerScript.PlayerInventoryItem PII)
+		{
+			return PII.iSlotType == 13 && PII.SlotID == _003C292_003Ai_003E;
+		}
 	}
 
 	public GameObject mInventoryManager;

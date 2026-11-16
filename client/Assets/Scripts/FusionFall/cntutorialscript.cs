@@ -919,7 +919,7 @@ public class cntutorialscript : MonoBehaviour
 		{
 			try
 			{
-				ref Vector3 kCTargetPosition;
+				ref Vector3 kCTargetPosition = ref RefVazio<Vector3>.Valor;
 				cntutorialscript cntutorialscript6;
 				Vector3 kCTargetPosition2;
 				Vector3 vector;
@@ -936,7 +936,7 @@ public class cntutorialscript : MonoBehaviour
 				Vector3 position4;
 				Transform transform6;
 				Vector3 position5;
-				ref Vector3 kCTargetPosition6;
+				ref Vector3 kCTargetPosition6 = ref RefVazio<Vector3>.Valor;
 				switch (_0024PC)
 				{
 				case 0:
@@ -3970,7 +3970,7 @@ public class cntutorialscript : MonoBehaviour
 			try
 			{
 				Vector3 position;
-				ref Vector3 kNewTargetPosition2;
+				ref Vector3 kNewTargetPosition2 = ref RefVazio<Vector3>.Valor;
 				switch (_0024PC)
 				{
 				case 0:
@@ -5345,7 +5345,7 @@ public class cntutorialscript : MonoBehaviour
 				Vector3 position2;
 				GameObject myuser;
 				Vector3 vector;
-				ref Vector3 reference;
+				ref Vector3 reference = ref RefVazio<Vector3>.Valor;
 				cntutorialscript cntutorialscript2;
 				Vector3 kPos;
 				cntutorialscript cntutorialscript3;
@@ -5354,8 +5354,8 @@ public class cntutorialscript : MonoBehaviour
 				Vector3 kPos3;
 				cntutorialscript cntutorialscript5;
 				Vector3 kPos4;
-				ref Vector3 reference2;
-				ref Vector3 reference3;
+				ref Vector3 reference2 = ref RefVazio<Vector3>.Valor;
+				ref Vector3 reference3 = ref RefVazio<Vector3>.Valor;
 				_003C_003Ec__CompilerGenerated704 obj2;
 				Vector3 position6;
 				_003C_003Ec__CompilerGenerated706 obj3;
