@@ -55,3 +55,9 @@ Controle: a depuração listou o nome do objeto de cada camada em cada um dos 5 
 Prints: `04-Map_05_05-geral-sem-neblina.png` (parque com grama, morros, ruas), `04-Map_11_09-medio.png` (cânion de rocha clara).
 
 Diferenças ainda abertas: lightmap do terreno não aplicado (chão claro demais); manchas brancas em caminhos de `Map_05_05` (camada a investigar).
+
+### Terreno: shader difuso, lightmap e manchas brancas (2026-11-16)
+
+- O shader padrão do terreno (Unity 6) lê o alfa da textura como brilho especular; trocado pelo `Nature/Terrain/Diffuse`, que ignora o alfa como o Unity 2.5. A grama e a rocha ganharam cor natural (prints `04-Map_05_05-*` e `04-Map_11_09-*` regenerados nesse modo).
+- **Lightmap do terreno: pendente.** Aplicado pelo caminho de lightmap do Unity, estourou o tile em branco: o alvo WebGL usa codificação de alta faixa, e a API para forçar a codificação baixa não é pública. Vai para o shader de terreno próprio (Fase 1), que multiplica as camadas pelo lightmap — o OpenFusion-Pocket faz isso no `OpenFusion/TerrainBaked`.
+- **Manchas brancas: pendente, com causa provável.** Não é decodificação (as 12 camadas são DXT1, mesmo caminho) nem textura branca (a mais clara tem média 151/255). As manchas têm a forma da máscara de uma camada: hipótese de falha nos passes adicionais do shader legado com mais de 4 camadas. Resolve no mesmo shader de terreno próprio.

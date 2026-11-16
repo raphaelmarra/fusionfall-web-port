@@ -11,7 +11,7 @@ externos do arquivo do terreno: 1=customassetbundle-b4f543c102ded400fbc6f1da25d9
   camada -> FileID 2 PathID 306
   camada -> FileID 1 PathID 137
   camada -> FileID 0 PathID 25
-camadas usadas: 12 de 12: Tile_grass_01, WD_natureTile_08, DT_SDAT_arboretum_tile_06, WD_natureTile_16, DT_SDAT_arboretum_tile_07, WD_ground_tile_01, ruins_ston, EP_swamp01, Tile_Road_Basic_02, Surface_f_05D, Surface_01D_D1, tile_dt_10
+camadas usadas: 12 de 12: Tile_grass_01#f10(média 114,129,59), WD_natureTile_08#f10(média 108,112,37), DT_SDAT_arboretum_tile_06#f10(média 71,67,9), WD_natureTile_16#f10(média 118,100,42), DT_SDAT_arboretum_tile_07#f10(média 86,74,21), WD_ground_tile_01#f10(média 115,80,24), ruins_ston#f10(média 136,120,82), EP_swamp01#f10(média 51,66,17), Tile_Road_Basic_02#f10(média 60,57,57), Surface_f_05D#f10(média 151,150,144), Surface_01D_D1#f10(média 99,107,111), tile_dt_10#f10(média 106,84,76)
 terreno: TerrainData_05_05 129x129, escala (4, 600, 4), camadas 12, alfa 3
 cena: buildplayer-map_05_05; transforms: 9439; raízes: 1
 malhas renderizadas: 1932

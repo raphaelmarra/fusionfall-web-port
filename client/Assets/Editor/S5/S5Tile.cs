@@ -324,7 +324,7 @@ public static partial class S5
             try
             {
                 Texture25 t25 = Texture25.From(loja.Le(tsf, to));
-                t = new Texture2D(t25.Width, t25.Height, TextureFormat.RGBA32, true) { name = t25.Name };
+                t = new Texture2D(t25.Width, t25.Height, TextureFormat.RGBA32, true) { name = t25.Name + "#f" + t25.Format };
                 t.SetPixelData(t25.ToRGBA32(), 0);
                 t.Apply(true);
                 t.wrapMode = t25.WrapMode == 1 ? TextureWrapMode.Clamp : TextureWrapMode.Repeat;
@@ -392,11 +392,27 @@ public static partial class S5
                         alfa[y, x, 0] = sobra;
                     }
                 td.SetAlphamaps(0, 0, alfa);
-                Relatorio.AppendLine($"camadas usadas: {usa.Count(u => u)} de {nl}: " + string.Join(", ", camadas.Select(c => c.diffuseTexture ? c.diffuseTexture.name : "-")));
+                Relatorio.AppendLine($"camadas usadas: {usa.Count(u => u)} de {nl}: " + string.Join(", ", camadas.Select(c => c.diffuseTexture ? c.diffuseTexture.name + Media(c.diffuseTexture) : "-")));
             }
             GameObject go = Terrain.CreateTerrainGameObject(td);
             go.transform.SetParent(pai, false);
-            terrenos.Add(go.GetComponent<Terrain>());
+            Terrain ter = go.GetComponent<Terrain>();
+            // O shader padrão lê o alfa da textura como brilho especular; as texturas de 2010
+            // guardam outra coisa no alfa. O difuso legado ignora o alfa, como o Unity 2.5.
+            string modo = Environment.GetEnvironmentVariable("S5_TERRENO") ?? "difuso";
+            if (modo != "padrao") ter.materialTemplate = new Material(Shader.Find("Nature/Terrain/Diffuse"));
+            // Lightmap do terreno do Unity 2.x. Pelo caminho de lightmap do Unity ele estoura (codificação de alta\n            // faixa no alvo WebGL). Fica para o shader de terreno próprio da Fase 1; modo "difuso+lightmap" só para teste.
+            Texture2D lm = (modo == "difuso+lightmap") ? TexturaDe(sf, PPtr(t.Lightmap)) : null;
+            if (lm != null)
+            {
+                var lista = LightmapSettings.lightmaps.ToList();
+                lista.Add(new LightmapData { lightmapColor = lm });
+                LightmapSettings.lightmaps = lista.ToArray();
+                ter.lightmapIndex = lista.Count - 1;
+                ter.lightmapScaleOffset = new Vector4(1f, 1f, 0f, 0f);
+                Relatorio.AppendLine($"lightmap do terreno: {lm.name} {lm.width}x{lm.height}");
+            }
+            terrenos.Add(ter);
             Soma("terrenos");
             Relatorio.AppendLine($"terreno: {t.Name} {t.Width}x{t.Height}, escala ({t.ScaleX}, {t.ScaleY}, {t.ScaleZ}), camadas {camadas.Count}, alfa {t.AlphaTextures.Count}");
         }
@@ -409,6 +425,13 @@ public static partial class S5
                 if (l.x >= 0 && l.z >= 0 && l.x <= t.terrainData.size.x && l.z <= t.terrainData.size.z) return t.SampleHeight(p) + t.transform.position.y;
             }
             return p.y;
+        }
+
+        static string Media(Texture2D t)
+        {
+            Color32[] px = t.GetPixels32(); long r = 0, g = 0, b = 0;
+            foreach (Color32 c in px) { r += c.r; g += c.g; b += c.b; }
+            return $"(média {r / px.Length},{g / px.Length},{b / px.Length})";
         }
 
         static Dict PPtr(PPtr25 p) => new Dict { ["m_FileID"] = p.FileId, ["m_PathID"] = p.PathId };
