@@ -46,7 +46,7 @@ public class EnvironmentCollision
 
 	public cnBusMoveController currentBus;
 
-	private static int terrainLayer = LayerMask.NameToLayer("Terrain");
+	private static int terrainLayer => LayerMask.NameToLayer("Terrain");
 
 	public bool HandleSurfaceSliding(CharacterController controller, float slideAngleLimit, float slideSpeedModifier, ref Vector3 kMovement)
 	{

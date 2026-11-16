@@ -104,7 +104,7 @@ public class BulletContainer : MonoBehaviour
 			Transform tOwner = (Transform)myevent[0];
 			int iType = (int)myevent[1];
 			int iValue = (int)myevent[2];
-			FloatingPoint floatingPoint = new FloatingPoint();
+			FloatingPoint floatingPoint = ScriptableObject.CreateInstance<FloatingPoint>();
 			if (floatingPoint.Create(tOwner, iType, iValue))
 			{
 				FPointList.Add(floatingPoint);
@@ -153,7 +153,7 @@ public class BulletContainer : MonoBehaviour
 		}
 		if (cnOption.displayOption.bFloatNumber)
 		{
-			FloatingPoint floatingPoint = new FloatingPoint();
+			FloatingPoint floatingPoint = ScriptableObject.CreateInstance<FloatingPoint>();
 			floatingPoint.Create(Data.pDstObject, Data.m_iDamageType, Data.m_iDamageValue);
 			FPointList.Add(floatingPoint);
 		}

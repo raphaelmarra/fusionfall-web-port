@@ -160,6 +160,83 @@ public static class ConverteMundo
         EditorUtility.CompressTexture(t, alfa ? TextureFormat.DXT5 : TextureFormat.DXT1, TextureCompressionQuality.Normal);
     }
 
+    // Fase 1, passo 4: cena inicial do jogo (mainData) com scripts, referências e prefabs do sharedassets0.
+    public static void ConverteInicio()
+    {
+        int codigo = 0;
+        try
+        {
+            var cena = UnityEditor.SceneManagement.EditorSceneManager.NewScene(UnityEditor.SceneManagement.NewSceneSetup.EmptyScene, UnityEditor.SceneManagement.NewSceneMode.Single);
+            S5.Mundo.LimpaCaches();
+            var loja = new S5.Loja(Path.Combine(Raiz, "derived/beta-20100104/indice-bundles.tsv"));
+            ConfiguraTagsECamadas(loja);
+            var mundo = new S5.Mundo(loja) { LigarScripts = true };
+            GameObject raiz = mundo.InstanciaCena("maindata");
+            mundo.ResolvePendentes();
+            // a raiz "maindata" sai da frente: os objetos da cena original ficam na raiz da cena
+            foreach (Transform t in raiz.transform.Cast<Transform>().ToList()) t.SetParent(null, true);
+            UnityEngine.Object.DestroyImmediate(raiz);
+            int salvos = 0;
+            Directory.CreateDirectory(Path.Combine(Application.dataPath, "Convertido/Recursos"));
+            foreach (var kv in S5.Mundo.Origem.ToList())
+            {
+                if (kv.Key == null || AssetDatabase.Contains(kv.Key)) continue;
+                if (kv.Key is Texture2D t) Comprime(t);
+                if (kv.Key is Mesh m) m.UploadMeshData(false);
+                AssetDatabase.AddObjectToAsset(kv.Key, Conteiner(kv.Value, PastaRecursos)); salvos++;
+            }
+            AssetDatabase.SaveAssets();
+            UnityEditor.SceneManagement.EditorSceneManager.SaveScene(cena, $"{Pasta}/Inicio.unity");
+            var rel = new StringBuilder();
+            rel.AppendLine(mundo.Relatorio.ToString());
+            rel.AppendLine($"referências: ligadas {mundo.RefsLigadas}, nulas no original {mundo.RefsNulas}, sem alvo {mundo.RefsSemAlvo}");
+            foreach (var kv in mundo.SemAlvoPorTipo.OrderByDescending(k => k.Value)) rel.AppendLine($"  sem alvo — {kv.Key}: {kv.Value}");
+            rel.AppendLine($"hierarquias criadas como prefab: {mundo.PrefabsCriados}; assets gravados: {salvos}");
+            Directory.CreateDirectory(Path.Combine(Raiz, "tests/bench/2026-11-16-f1-jogo-real"));
+            File.WriteAllText(Path.Combine(Raiz, "tests/bench/2026-11-16-f1-jogo-real/inicio-relatorio.txt"), rel.ToString());
+            Debug.Log("[F1] início:\n" + rel);
+        }
+        catch (Exception e) { Debug.LogError("[F1] falhou: " + e); codigo = 1; }
+        EditorApplication.Exit(codigo);
+    }
+
+    // Tags e camadas do projeto original (TagManager do mainData) gravadas nas configurações do projeto.
+    static void ConfiguraTagsECamadas(S5.Loja loja)
+    {
+        var sf = loja.Arquivo("maindata");
+        var o = sf.Objects.First(x => x.ClassId == 78);
+        var d = loja.Le(sf, o);
+        var tags = ((object[])d["tags"]).Select(t => t as string).Where(t => !string.IsNullOrEmpty(t)).ToArray();
+        S5.Mundo.TagsDoProjeto = ((object[])d["tags"]).Select(t => t as string).ToArray();
+        var tm = new SerializedObject(AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/TagManager.asset")[0]);
+        var pt = tm.FindProperty("tags");
+        pt.ClearArray();
+        for (int i = 0; i < tags.Length; i++) { pt.InsertArrayElementAtIndex(i); pt.GetArrayElementAtIndex(i).stringValue = tags[i]; }
+        var pl = tm.FindProperty("layers");
+        for (int i = 8; i < 32; i++)
+            if (d.TryGetValue("User Layer " + i, out object n) && n is string s && s.Length > 0) pl.GetArrayElementAtIndex(i).stringValue = s;
+        tm.ApplyModifiedProperties();
+        Debug.Log($"[F1] tags: {tags.Length}; camadas definidas: {string.Join(", ", Enumerable.Range(8, 24).Select(i => LayerMask.LayerToName(i)).Where(x => x.Length > 0))}");
+    }
+
+    // Build Web da cena inicial original (Inicio.unity), com o manifesto dos bundles para não remover classes.
+    public static void CompilaInicio()
+    {
+        int codigo = 0;
+        try
+        {
+            PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Disabled;
+            PlayerSettings.WebGL.decompressionFallback = false;
+            string saida = Path.Combine(Raiz, "derived/webgl-inicio");
+            string manifesto = Path.Combine(Raiz, "derived/bundles-webgl/bundles-webgl.manifest");
+            var r = BuildPipeline.BuildPlayer(new BuildPlayerOptions { scenes = new[] { $"{Pasta}/Inicio.unity" }, locationPathName = saida, target = BuildTarget.WebGL, assetBundleManifestPath = manifesto });
+            Debug.Log($"[F1] build início: {r.summary.result}; {r.summary.totalSize / 1048576} MB; erros {r.summary.totalErrors}");
+            if (r.summary.result != UnityEditor.Build.Reporting.BuildResult.Succeeded) codigo = 1;
+        }
+        catch (Exception e) { Debug.LogError("[F1] falhou: " + e); codigo = 1; }
+        EditorApplication.Exit(codigo);
+    }
+
     // Build Web do teste de voo: câmera com F1Voo (que cria o CarregadorDeTiles), luz e neblina.
     public static void CompilaVoo()
     {

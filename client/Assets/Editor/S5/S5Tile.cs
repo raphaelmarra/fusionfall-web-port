@@ -210,7 +210,7 @@ public static partial class S5
         static readonly Dictionary<(SerializedFile, long), Material> materiais = new Dictionary<(SerializedFile, long), Material>();
         static readonly Dictionary<(SerializedFile, long), Texture2D> texturas = new Dictionary<(SerializedFile, long), Texture2D>();
         public static readonly Dictionary<UnityEngine.Object, string> Origem = new Dictionary<UnityEngine.Object, string>();
-        public static void LimpaCaches() { malhas.Clear(); materiais.Clear(); texturas.Clear(); Origem.Clear(); }
+        public static void LimpaCaches() { malhas.Clear(); materiais.Clear(); texturas.Clear(); Origem.Clear(); assetsExtras.Clear(); }
         readonly Dictionary<long, Transform> transforms = new Dictionary<long, Transform>();
         readonly List<Terrain> terrenos = new List<Terrain>();
         public readonly StringBuilder Relatorio = new StringBuilder();
@@ -229,12 +229,13 @@ public static partial class S5
             SerializedFile sf = loja.Arquivo(interno) ?? throw new Exception("arquivo da cena não encontrado: " + interno);
             var raiz = new GameObject(interno);
             var trs = sf.Objects.Where(o => o.ClassId == 4).ToList();
+            var criadosAgora = new List<(SerializedFile, ObjectInfo)>();
             foreach (ObjectInfo t in trs)
             {
                 Dict d = loja.Le(sf, t);
-                if (Convert.ToInt64(O(d["m_Father"])["m_PathID"]) == 0) CriaArvore(sf, t, raiz.transform);
+                if (Convert.ToInt64(O(d["m_Father"])["m_PathID"]) == 0) CriaArvore(sf, t, raiz.transform, criadosAgora);
             }
-            foreach (var kv in transforms) LigaComponentes(sf, kv.Value.gameObject, loja.Le(sf, sf.Objects.First(o => o.PathId == kv.Key)));
+            foreach (var (tsf, t) in criadosAgora) LigaComponentes(tsf, ((Transform)criados[(tsf, t.PathId)]).gameObject, loja.Le(tsf, t));
             Relatorio.AppendLine($"cena: {interno}; transforms: {trs.Count}; raízes: {raiz.transform.childCount}");
             foreach (var kv in conta.OrderBy(k => k.Key)) Relatorio.AppendLine($"{kv.Key}: {kv.Value}");
             Relatorio.AppendLine("shaders: " + string.Join(", ", shaders.OrderBy(s => s)));
@@ -245,22 +246,30 @@ public static partial class S5
             return raiz;
         }
 
-        void CriaArvore(SerializedFile sf, ObjectInfo t, Transform pai)
+        // Objetos criados por (arquivo, id): GameObject, Transform e componentes.
+        readonly Dictionary<(SerializedFile, long), UnityEngine.Object> criados = new Dictionary<(SerializedFile, long), UnityEngine.Object>();
+
+        void CriaArvore(SerializedFile sf, ObjectInfo t, Transform pai, List<(SerializedFile, ObjectInfo)> lista)
         {
             Dict d = loja.Le(sf, t);
             var (gsf, go) = loja.Resolve(sf, d["m_GameObject"]);
             Dict g = loja.Le(gsf, go);
             var obj = new GameObject((string)g["m_Name"]);
             obj.SetActive(Convert.ToBoolean(g["m_IsActive"]));
+            if (g.TryGetValue("m_Layer", out object ly)) { int camada = Convert.ToInt32(ly); if (camada >= 0 && camada < 32) obj.layer = camada; }
+            if (g.TryGetValue("m_Tag", out object tg)) { string tag = NomeDaTag(Convert.ToInt32(tg)); if (tag != null) try { obj.tag = tag; } catch (UnityException) { Soma("tag sem cadastro: " + tag); } }
             obj.transform.SetParent(pai, false);
             obj.transform.localPosition = V3(d["m_LocalPosition"]);
             obj.transform.localRotation = Q(d["m_LocalRotation"]);
             obj.transform.localScale = V3(d["m_LocalScale"]);
             transforms[t.PathId] = obj.transform;
+            criados[(sf, t.PathId)] = obj.transform;
+            criados[(gsf, go.PathId)] = obj;
+            lista.Add((sf, t));
             foreach (object f in A(d["m_Children"]))
             {
                 var (fsf, fo) = loja.Resolve(sf, f);
-                if (fo != null) CriaArvore(fsf, fo, obj.transform);
+                if (fo != null) CriaArvore(fsf, fo, obj.transform, lista);
             }
         }
 
@@ -280,14 +289,77 @@ public static partial class S5
                 {
                     case 33: malha = MalhaDe(csf, d["m_Mesh"]); break;
                     case 23: temRenderer = true; mats = A(d["m_Materials"]).Select(m => MaterialDe(csf, m)).ToArray(); break;
-                    case 114: Script(csf, obj, d); break;
+                    case 114: { var comp = Script(csf, obj, d); if (comp != null) criados[(csf, co.PathId)] = comp; } break;
+                    default: { var comp = Nativo(classe, csf, obj, d); if (comp != null) criados[(csf, co.PathId)] = comp; } break;
                 }
             }
             if (malha != null && temRenderer)
             {
                 obj.AddComponent<MeshFilter>().sharedMesh = malha;
                 obj.AddComponent<MeshRenderer>().sharedMaterials = mats;
+                foreach (object c in A(g["m_Component"]))
+                {
+                    var p = O(c); int classe = Convert.ToInt32(p["first"]);
+                    var (csf, co) = loja.Resolve(gsf, p["second"]);
+                    if (co == null) continue;
+                    if (classe == 33) criados[(csf, co.PathId)] = obj.GetComponent<MeshFilter>();
+                    if (classe == 23) criados[(csf, co.PathId)] = obj.GetComponent<MeshRenderer>();
+                }
                 Soma("malhas renderizadas");
+            }
+        }
+
+        // Componentes nativos do motor usados pela cena inicial e pelos prefabs do jogo.
+        Component Nativo(int classe, SerializedFile sf, GameObject obj, Dict d)
+        {
+            bool Ativo() => !d.TryGetValue("m_Enabled", out object e) || Convert.ToBoolean(e);
+            float Fl(string k, float padrao = 0f) => d.TryGetValue(k, out object v) ? F(v) : padrao;
+            Color Co(string k) { var c = O(d[k]); return new Color(F(c["r"]), F(c["g"]), F(c["b"]), F(c["a"])); }
+            switch (classe)
+            {
+                case 20:
+                {
+                    var c = obj.AddComponent<Camera>();
+                    int cf = Convert.ToInt32(d["m_ClearFlags"]);
+                    c.clearFlags = cf == 1 ? CameraClearFlags.Skybox : cf == 2 ? CameraClearFlags.SolidColor : cf == 3 ? CameraClearFlags.Depth : CameraClearFlags.Nothing;
+                    c.backgroundColor = Co("m_BackGroundColor");
+                    var vp = O(d["m_NormalizedViewPortRect"]); c.rect = new Rect(F(vp["x"]), F(vp["y"]), F(vp["width"]), F(vp["height"]));
+                    c.nearClipPlane = Mathf.Max(0.01f, Fl("near clip plane", 0.3f)); c.farClipPlane = Fl("far clip plane", 1000f);
+                    c.fieldOfView = Fl("field of view", 60f); c.orthographic = Convert.ToBoolean(d["orthographic"]); c.orthographicSize = Fl("orthographic size", 5f);
+                    c.depth = Fl("m_Depth"); c.cullingMask = unchecked((int)Convert.ToUInt32(O(d["m_CullingMask"])["m_Bits"]));
+                    c.enabled = Ativo(); Soma("nativo Camera"); return c;
+                }
+                case 108:
+                {
+                    var l = obj.AddComponent<Light>();
+                    int t = Convert.ToInt32(d["m_Type"]); l.type = t == 0 ? LightType.Spot : t == 1 ? LightType.Directional : LightType.Point;
+                    l.color = Co("m_Color"); l.intensity = Fl("m_Intensity", 1f); l.range = Fl("m_Range", 10f); l.spotAngle = Fl("m_SpotAngle", 30f);
+                    l.enabled = Ativo(); Soma("nativo Light"); return l;
+                }
+                case 82:
+                {
+                    var a = obj.AddComponent<AudioSource>();
+                    a.playOnAwake = d.TryGetValue("m_PlayOnAwake", out object pa) && Convert.ToBoolean(pa);
+                    a.volume = Fl("m_Volume", 1f); a.pitch = Fl("m_Pitch", 1f); a.loop = d.TryGetValue("Loop", out object lp) && Convert.ToBoolean(lp);
+                    Compat25.SetRolloffFactor(a, Fl("m_RolloffFactor", 0.1f));
+                    a.enabled = Ativo(); Soma("nativo AudioSource (sem clipe: áudio ainda não convertido)"); return a;
+                }
+                case 81: { var a = obj.AddComponent<AudioListener>(); a.enabled = Ativo(); Soma("nativo AudioListener"); return a; }
+                case 143:
+                {
+                    var c = obj.AddComponent<CharacterController>();
+                    c.height = Fl("m_Height", 2f); c.radius = Fl("m_Radius", 0.5f); c.slopeLimit = Fl("m_SlopeLimit", 45f);
+                    c.stepOffset = Fl("m_StepOffset", 0.3f); c.skinWidth = Mathf.Max(0.0001f, Fl("m_SkinWidth", 0.08f)); c.minMoveDistance = Fl("m_MinMoveDistance");
+                    c.center = V3(d["m_Center"]); Soma("nativo CharacterController"); return c;
+                }
+                case 54: { var rb = obj.AddComponent<Rigidbody>(); rb.mass = Fl("m_Mass", 1f); rb.isKinematic = d.TryGetValue("m_IsKinematic", out object k) && Convert.ToBoolean(k); rb.useGravity = !d.TryGetValue("m_UseGravity", out object ug) || Convert.ToBoolean(ug); Soma("nativo Rigidbody"); return rb; }
+                case 65: { var b = obj.AddComponent<BoxCollider>(); if (d.TryGetValue("m_Size", out object sz)) b.size = V3(sz); if (d.TryGetValue("m_Center", out object ce)) b.center = V3(ce); b.isTrigger = d.TryGetValue("m_IsTrigger", out object it) && Convert.ToBoolean(it); Soma("nativo BoxCollider"); return b; }
+                case 135: { var c = obj.AddComponent<SphereCollider>(); c.radius = Fl("m_Radius", 0.5f); if (d.TryGetValue("m_Center", out object ce)) c.center = V3(ce); c.isTrigger = d.TryGetValue("m_IsTrigger", out object it) && Convert.ToBoolean(it); Soma("nativo SphereCollider"); return c; }
+                case 136: { var c = obj.AddComponent<CapsuleCollider>(); c.radius = Fl("m_Radius", 0.5f); c.height = Fl("m_Height", 2f); if (d.TryGetValue("m_Center", out object ce)) c.center = V3(ce); c.isTrigger = d.TryGetValue("m_IsTrigger", out object it) && Convert.ToBoolean(it); Soma("nativo CapsuleCollider"); return c; }
+                case 131: { var g = obj.AddComponent<GUITexture>(); if (d.TryGetValue("m_Texture", out object tx)) g.texture = TexturaDe(sf, tx); if (d.TryGetValue("m_Color", out _)) g.color = Co("m_Color"); Soma("nativo GUITexture (compat)"); return g; }
+                case 132: { var g = obj.AddComponent<GUIText>(); if (d.TryGetValue("m_Text", out object tx)) g.text = tx as string; if (d.TryGetValue("m_Font", out object fo)) g.font = FonteDe(sf, fo); Soma("nativo GUIText (compat)"); return g; }
+                case 4: case 33: case 23: return null;
+                default: Soma("nativo não convertido: classe " + classe); return null;
             }
         }
 
@@ -295,7 +367,7 @@ public static partial class S5
         public readonly Dictionary<string, (int componentes, int campos, int preenchidos)> Ligacao = new Dictionary<string, (int, int, int)>();
         static readonly HashSet<string> camposDoMotor = new HashSet<string> { "m_GameObject", "m_Enabled", "m_Script", "m_Name", "m_ObjectHideFlags" };
 
-        void LigaScript(SerializedFile sf, GameObject obj, Dict d)
+        Component LigaScript(SerializedFile sf, GameObject obj, Dict d)
         {
             var (ssf, so) = loja.Resolve(sf, d["m_Script"]);
             string classe = so == null ? "?" : (loja.Le(ssf, so).TryGetValue("m_ClassName", out object c) ? c as string : "?");
@@ -303,10 +375,10 @@ public static partial class S5
                 .Where(a => a.GetName().Name.StartsWith("Assembly-CSharp"))
                 .Select(a => a.GetType(classe ?? "")).FirstOrDefault(t => t != null);
             Ligacao.TryGetValue(classe ?? "?", out var cont);
-            if (tipo == null || !typeof(MonoBehaviour).IsAssignableFrom(tipo)) { Ligacao[classe ?? "?"] = (cont.componentes + 1, cont.campos, cont.preenchidos); Soma("script sem classe"); return; }
+            if (tipo == null || !typeof(MonoBehaviour).IsAssignableFrom(tipo)) { Ligacao[classe ?? "?"] = (cont.componentes + 1, cont.campos, cont.preenchidos); Soma("script sem classe"); return null; }
             Component comp;
             try { comp = obj.AddComponent(tipo); } catch (Exception) { comp = null; }
-            if (comp == null) { Soma("script não anexado"); return; }
+            if (comp == null) { Soma("script não anexado"); return null; }
             if (d.TryGetValue("m_Enabled", out object en)) ((Behaviour)comp).enabled = Convert.ToBoolean(en);
             int campos = 0, ok = 0, refs = 0;
             foreach (var kv in d)
@@ -315,16 +387,251 @@ public static partial class S5
                 campos++;
                 var f = tipo.GetField(kv.Key, System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic);
                 if (f == null) continue;
-                if (ReferenciaDeCena(kv.Value, f.FieldType)) { refs++; continue; }
+                if (ReferenciaDeCena(kv.Value, f.FieldType)) { refs++; pendentes.Add((comp, f, kv.Value, sf)); continue; }
                 try { object v = Converte(sf, kv.Value, f.FieldType); if (v != null || !f.FieldType.IsValueType) { f.SetValue(comp, v); ok++; } }
                 catch (Exception) { }
             }
             Ligacao[classe] = (cont.componentes + 1, cont.campos + campos, cont.preenchidos + ok);
             ReferenciasPendentes += refs;
             Soma("scripts ligados");
+            return comp;
+        }
+
+        // Segundo passe: referências a objetos (GameObject, Transform, componentes). Alvo ainda não
+        // criado (ex.: prefab no sharedassets0) vira uma hierarquia embaixo de um objeto desativado da
+        // cena; o Instantiate do jogo copia esse objeto como copiaria um prefab.
+        readonly List<(Component comp, System.Reflection.FieldInfo campo, object valor, SerializedFile sf)> pendentes = new List<(Component, System.Reflection.FieldInfo, object, SerializedFile)>();
+        GameObject guarda;
+        public int RefsLigadas, RefsNulas, RefsSemAlvo, PrefabsCriados;
+        public readonly Dictionary<string, int> SemAlvoPorTipo = new Dictionary<string, int>();
+
+        public void ResolvePendentes()
+        {
+            while (pendentes.Count > 0)
+            {
+                var lote = pendentes.ToList(); pendentes.Clear();
+                foreach (var (comp, campo, valor, sf) in lote)
+                {
+                    Type alvo = campo.FieldType;
+                    if (alvo.IsArray && valor is object[] arr)
+                    {
+                        Type el = alvo.GetElementType();
+                        Array r = Array.CreateInstance(el, arr.Length);
+                        for (int i = 0; i < arr.Length; i++) r.SetValue(Objeto(sf, arr[i], el), i);
+                        campo.SetValue(comp, r);
+                    }
+                    else campo.SetValue(comp, Objeto(sf, valor, alvo));
+                }
+                // os objetos criados agora podem ter novas pendências: o laço continua
+            }
+        }
+
+        UnityEngine.Object Objeto(SerializedFile sf, object pptr, Type alvo)
+        {
+            if (!(pptr is Dict d) || Convert.ToInt64(d["m_PathID"]) == 0) { RefsNulas++; return null; }
+            var (tsf, to) = loja.Resolve(sf, d);
+            if (to == null) { RefsSemAlvo++; Conta(SemAlvoPorTipo, "arquivo ausente"); return null; }
+            if (!criados.TryGetValue((tsf, to.PathId), out UnityEngine.Object obj))
+            {
+                Dict td = loja.Le(tsf, to);
+                bool solto = to.ClassId == 114 && (!td.TryGetValue("m_GameObject", out object tg) || Convert.ToInt64(O(tg)["m_PathID"]) == 0);
+                if (solto)
+                {
+                    // MonoBehaviour guardado como asset (Unity 2.5): hospeda num objeto oculto
+                    if (guarda == null) { guarda = new GameObject("Prefabs (originais desativados)"); guarda.SetActive(false); }
+                    Type tipoSo = TipoDoScript(tsf, td);
+                    if (tipoSo != null && typeof(ScriptableObject).IsAssignableFrom(tipoSo))
+                    {
+                        var so = ScriptableObject.CreateInstance(tipoSo);
+                        so.name = td.TryGetValue("m_Name", out object nso) ? nso as string : tipoSo.Name;
+                        PreencheCampos(tsf, so, tipoSo, td);
+                        criados[(tsf, to.PathId)] = so; Origem[so] = loja.NomeDe(tsf); Soma("ScriptableObject soltos");
+                    }
+                    else
+                    {
+                        var host = new GameObject("asset: " + (td.TryGetValue("m_Name", out object nm) ? nm : "?"));
+                        host.transform.SetParent(guarda.transform, false);
+                        var comp = LigarScripts ? LigaScript(tsf, host, td) : null;
+                        if (comp != null) criados[(tsf, to.PathId)] = comp;
+                    }
+                }
+                else CriaHierarquiaDe(tsf, to);
+                criados.TryGetValue((tsf, to.PathId), out obj);
+            }
+            if (obj == null) { RefsSemAlvo++; Conta(SemAlvoPorTipo, "classe " + to.ClassId); return null; }
+            if (alvo.IsInstanceOfType(obj)) { RefsLigadas++; return obj; }
+            GameObject go = obj is GameObject g ? g : (obj as Component)?.gameObject;
+            if (go != null && alvo == typeof(GameObject)) { RefsLigadas++; return go; }
+            if (go != null && typeof(Component).IsAssignableFrom(alvo)) { var c = go.GetComponent(alvo); if (c) { RefsLigadas++; return c; } }
+            RefsSemAlvo++; Conta(SemAlvoPorTipo, "tipo " + alvo.Name); return null;
+        }
+
+        static void Conta(Dictionary<string, int> d, string k) { d.TryGetValue(k, out int n); d[k] = n + 1; }
+
+        // Cria a hierarquia inteira (a partir da raiz) que contém o objeto (arquivo, id).
+        void CriaHierarquiaDe(SerializedFile sf, ObjectInfo o)
+        {
+            Dict d = loja.Le(sf, o);
+            ObjectInfo tr = null; SerializedFile trsf = sf;
+            if (o.ClassId == 4) tr = o;
+            else
+            {
+                var (gsf, go) = o.ClassId == 1 ? (sf, o) : loja.Resolve(sf, d.TryGetValue("m_GameObject", out object gp) ? gp : null);
+                if (go == null) return;
+                foreach (object c in A(loja.Le(gsf, go)["m_Component"]))
+                {
+                    var p = O(c);
+                    if (Convert.ToInt32(p["first"]) != 4) continue;
+                    (trsf, tr) = loja.Resolve(gsf, p["second"]);
+                    break;
+                }
+            }
+            if (tr == null) return;
+            while (true)
+            {
+                var (psf, po) = loja.Resolve(trsf, loja.Le(trsf, tr)["m_Father"]);
+                if (po == null) break;
+                (trsf, tr) = (psf, po);
+            }
+            if (criados.ContainsKey((trsf, tr.PathId))) return;
+            if (guarda == null) { guarda = new GameObject("Prefabs (originais desativados)"); guarda.SetActive(false); }
+            var lista = new List<(SerializedFile, ObjectInfo)>();
+            CriaArvore(trsf, tr, guarda.transform, lista);
+            foreach (var (tsf, t) in lista) LigaComponentes(tsf, ((Transform)criados[(tsf, t.PathId)]).gameObject, loja.Le(tsf, t));
+            PrefabsCriados++;
         }
 
         public int ReferenciasPendentes;
+
+        Type TipoDoScript(SerializedFile sf, Dict d)
+        {
+            var (ssf, so) = loja.Resolve(sf, d["m_Script"]);
+            string classe = so == null ? null : (loja.Le(ssf, so).TryGetValue("m_ClassName", out object c) ? c as string : null);
+            if (classe == null) return null;
+            return AppDomain.CurrentDomain.GetAssemblies().Where(a => a.GetName().Name.StartsWith("Assembly-CSharp"))
+                .Select(a => a.GetType(classe)).FirstOrDefault(t => t != null);
+        }
+
+        // Preenche os campos salvos de um objeto (MonoBehaviour ou ScriptableObject); referências de cena vão para o segundo passe.
+        void PreencheCampos(SerializedFile sf, UnityEngine.Object alvoObj, Type tipo, Dict d)
+        {
+            foreach (var kv in d)
+            {
+                if (camposDoMotor.Contains(kv.Key)) continue;
+                var f = tipo.GetField(kv.Key, System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic);
+                if (f == null) continue;
+                if (ReferenciaDeCena(kv.Value, f.FieldType) && alvoObj is Component c) { pendentes.Add((c, f, kv.Value, sf)); continue; }
+                try { object v = Converte(sf, kv.Value, f.FieldType); if (v != null || !f.FieldType.IsValueType) f.SetValue(alvoObj, v); }
+                catch (Exception) { }
+            }
+        }
+
+        // Tags do Unity 2.x: 0 Untagged, 1 Respawn, 2 Finish, 3 EditorOnly, 5 MainCamera, 6 Player, 7 GameController; 20000+i = tag i do projeto.
+        public static string[] TagsDoProjeto = new string[0];
+        static string NomeDaTag(int t)
+        {
+            switch (t) { case 0: return null; case 1: return "Respawn"; case 2: return "Finish"; case 3: return "EditorOnly"; case 5: return "MainCamera"; case 6: return "Player"; case 7: return "GameController"; }
+            int i = t - 20000;
+            return i >= 0 && i < TagsDoProjeto.Length ? TagsDoProjeto[i] : null;
+        }
+
+        static readonly Dictionary<(SerializedFile, long), UnityEngine.Object> assetsExtras = new Dictionary<(SerializedFile, long), UnityEngine.Object>();
+
+        // Fonte do Unity 2.5: atlas + retângulos de caractere -> Font do Unity 6 (fonte de bitmap).
+        Font FonteDe(SerializedFile sf, object pptr)
+        {
+            var (fsf, fo) = loja.Resolve(sf, pptr);
+            if (fo == null) return null;
+            if (assetsExtras.TryGetValue((fsf, fo.PathId), out var ja)) return ja as Font;
+            Dict d = loja.Le(fsf, fo);
+            var f = new Font((string)d["m_Name"]);
+            Texture2D atlas = TexturaDe(fsf, d["m_Texture"]);
+            f.material = new Material(Shader.Find("GUI/Text Shader")) { name = f.name, mainTexture = atlas };
+            var infos = new List<CharacterInfo>();
+            foreach (object o in A(d["m_CharacterRects"]))
+            {
+                var c = O(o); var uv = O(c["uv"]); var vt = O(c["vert"]);
+#pragma warning disable 618
+                infos.Add(new CharacterInfo { index = Convert.ToInt32(c["index"]),
+                    uv = new Rect(F(uv["x"]), F(uv["y"]), F(uv["width"]), F(uv["height"])),
+                    vert = new Rect(F(vt["x"]), F(vt["y"]), F(vt["width"]), F(vt["height"])),
+                    width = F(c["width"]) });
+#pragma warning restore 618
+            }
+            f.characterInfo = infos.ToArray();
+            assetsExtras[(fsf, fo.PathId)] = f; Origem[f] = loja.NomeDe(fsf); Origem[f.material] = loja.NomeDe(fsf);
+            Soma("fontes");
+            return f;
+        }
+
+        TextAsset TextoDe(SerializedFile sf, object pptr)
+        {
+            var (tsf, to) = loja.Resolve(sf, pptr);
+            if (to == null) return null;
+            if (assetsExtras.TryGetValue((tsf, to.PathId), out var ja)) return ja as TextAsset;
+            Dict d = loja.Le(tsf, to);
+            var t = new TextAsset(d.TryGetValue("m_Script", out object sc) ? sc as string ?? "" : "") { name = (string)d["m_Name"] };
+            assetsExtras[(tsf, to.PathId)] = t; Origem[t] = loja.NomeDe(tsf); Soma("textos");
+            return t;
+        }
+
+        // GUISkin do Unity 2.5 (MonoBehaviour interno do motor) -> GUISkin do Unity 6.
+        GUISkin SkinDe(SerializedFile sf, object pptr)
+        {
+            var (ssf, so) = loja.Resolve(sf, pptr);
+            if (so == null) return null;
+            if (assetsExtras.TryGetValue((ssf, so.PathId), out var ja)) return ja as GUISkin;
+            Dict d = loja.Le(ssf, so);
+            var skin = ScriptableObject.CreateInstance<GUISkin>();
+            skin.name = (string)d["m_Name"];
+            assetsExtras[(ssf, so.PathId)] = skin; Origem[skin] = loja.NomeDe(ssf);
+            if (d.TryGetValue("m_Font", out object fo)) skin.font = FonteDe(ssf, fo);
+            var mapa = new Dictionary<string, string> { ["m_box"] = "box", ["m_button"] = "button", ["m_toggle"] = "toggle", ["m_label"] = "label",
+                ["m_textField"] = "textField", ["m_textArea"] = "textArea", ["m_window"] = "window", ["m_horizontalSlider"] = "horizontalSlider",
+                ["m_horizontalSliderThumb"] = "horizontalSliderThumb", ["m_verticalSlider"] = "verticalSlider", ["m_verticalSliderThumb"] = "verticalSliderThumb",
+                ["m_horizontalScrollbar"] = "horizontalScrollbar", ["m_horizontalScrollbarThumb"] = "horizontalScrollbarThumb",
+                ["m_horizontalScrollbarLeftButton"] = "horizontalScrollbarLeftButton", ["m_horizontalScrollbarRightButton"] = "horizontalScrollbarRightButton",
+                ["m_verticalScrollbar"] = "verticalScrollbar", ["m_verticalScrollbarThumb"] = "verticalScrollbarThumb",
+                ["m_verticalScrollbarUpButton"] = "verticalScrollbarUpButton", ["m_verticalScrollbarDownButton"] = "verticalScrollbarDownButton", ["m_ScrollView"] = "scrollView" };
+            var customs = new List<GUIStyle>();
+            foreach (var kv in d)
+            {
+                if (!(kv.Value is Dict st) || !st.ContainsKey("m_Normal")) continue;
+                GUIStyle g = Estilo(ssf, st);
+                if (mapa.TryGetValue(kv.Key, out string prop)) typeof(GUISkin).GetProperty(prop).SetValue(skin, g);
+                else customs.Add(g);
+            }
+            if (d.TryGetValue("m_CustomStyles", out object cs) && cs is object[] arr) customs.AddRange(arr.OfType<Dict>().Select(st => Estilo(ssf, st)));
+            skin.customStyles = customs.ToArray();
+            Soma("skins");
+            return skin;
+        }
+
+        GUIStyle Estilo(SerializedFile sf, Dict st)
+        {
+            var g = new GUIStyle { name = st.TryGetValue("m_Name", out object n) ? n as string ?? "" : "" };
+            void Estado(string k, GUIStyleState e)
+            {
+                if (!st.TryGetValue(k, out object v) || !(v is Dict s)) return;
+                if (s.TryGetValue("m_Background", out object bg)) e.background = TexturaDe(sf, bg);
+                if (s.TryGetValue("m_TextColor", out object tc) && tc is Dict c) e.textColor = new Color(F(c["r"]), F(c["g"]), F(c["b"]), F(c["a"]));
+            }
+            Estado("m_Normal", g.normal); Estado("m_Hover", g.hover); Estado("m_Active", g.active); Estado("m_Focused", g.focused);
+            Estado("m_OnNormal", g.onNormal); Estado("m_OnHover", g.onHover); Estado("m_OnActive", g.onActive); Estado("m_OnFocused", g.onFocused);
+            RectOffset Ro(string k) { if (!st.TryGetValue(k, out object v) || !(v is Dict r)) return new RectOffset(); return new RectOffset(Convert.ToInt32(r["m_Left"]), Convert.ToInt32(r["m_Right"]), Convert.ToInt32(r["m_Top"]), Convert.ToInt32(r["m_Bottom"])); }
+            g.border = Ro("m_Border"); g.padding = Ro("m_Padding"); g.margin = Ro("m_Margin"); g.overflow = Ro("m_Overflow");
+            if (st.TryGetValue("m_Font", out object fo)) g.font = FonteDe(sf, fo);
+            if (st.TryGetValue("m_ImagePosition", out object ip)) g.imagePosition = (ImagePosition)Convert.ToInt32(ip);
+            if (st.TryGetValue("m_Alignment", out object al)) g.alignment = (TextAnchor)Convert.ToInt32(al);
+            if (st.TryGetValue("m_WordWrap", out object ww)) g.wordWrap = Convert.ToBoolean(ww);
+            if (st.TryGetValue("m_TextClipping", out object tcl)) g.clipping = (TextClipping)Convert.ToInt32(tcl);
+            if (st.TryGetValue("m_ContentOffset", out object co)) g.contentOffset = V2(co);
+            if (st.TryGetValue("m_FixedWidth", out object fw)) g.fixedWidth = F(fw);
+            if (st.TryGetValue("m_FixedHeight", out object fh)) g.fixedHeight = F(fh);
+            if (st.TryGetValue("m_StretchWidth", out object sw)) g.stretchWidth = Convert.ToBoolean(sw);
+            if (st.TryGetValue("m_StretchHeight", out object sh)) g.stretchHeight = Convert.ToBoolean(sh);
+            return g;
+        }
 
         // Referência a objeto da cena (Transform, GameObject, componente), sozinha ou em lista: liga num segundo passe.
         static bool ReferenciaDeCena(object v, Type alvo)
@@ -356,6 +663,9 @@ public static partial class S5
                     if (alvo == typeof(Texture2D) || alvo == typeof(Texture)) return TexturaDe(sf, dd);
                     if (alvo == typeof(Material)) return MaterialDe(sf, dd);
                     if (alvo == typeof(Mesh)) return MalhaDe(sf, dd);
+                    if (alvo == typeof(Font)) return FonteDe(sf, dd);
+                    if (alvo == typeof(GUISkin)) return SkinDe(sf, dd);
+                    if (alvo == typeof(TextAsset)) return TextoDe(sf, dd);
                     if (alvo == typeof(Transform) || alvo == typeof(GameObject)) return null; // ligado num segundo passe (fora do S5)
                     return null;
                 }
@@ -373,17 +683,18 @@ public static partial class S5
 
         public bool LigarScripts = true;   // o S6a mede só desenho e memória
 
-        void Script(SerializedFile sf, GameObject obj, Dict d)
+        Component Script(SerializedFile sf, GameObject obj, Dict d)
         {
             Soma("scripts");
-            if (LigarScripts) LigaScript(sf, obj, d);
+            Component comp = LigarScripts ? LigaScript(sf, obj, d) : null;
             if (d.ContainsKey("fogDepth")) { corDaZona = d; Soma("script de cor da zona"); }
             else if (d.ContainsKey("m_TerrainData"))
             {
                 var (tsf, to) = loja.Resolve(sf, d["m_TerrainData"]);
-                if (to == null) { Soma("terreno não resolvido"); return; }
+                if (to == null) { Soma("terreno não resolvido"); return comp; }
                 Terreno(tsf, Terrain25.From(loja.Le(tsf, to)), obj.transform);
             }
+            return comp;
         }
 
         public void AplicaCorDaZona()

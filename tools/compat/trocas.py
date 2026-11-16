@@ -50,6 +50,13 @@ REGRAS = [
      "= ref RefVazio<", "artefato do decompilador: variável ref sem valor inicial"),
     ("AssetDatabase do editor", r"\bUnityEditor\.AssetDatabase\.LoadAssetAtPath\(", "Compat25.EditorLoadAssetAtPath(",
      "Compat25.EditorLoadAssetAtPath(", "API do editor no código do jogo; no build devolve null"),
+    ("ScriptableObject em inicializador de campo",
+     r"^([ \t]*(?:public|private|protected|internal)[^=;(\n]*\b(BulletTableScript|CachingManifest|DongAssets|EnviroSoundScript|FloatingPoint|GUILanguageXdtTableScript|HNpcTableScript|MiniMapNpc|MusicDataStorage|WorldNameScript|XdtTableScript|bsddata) \w+) = new \2\(\);",
+     r"\1 = null;", None, "Unity 6 proíbe criar ScriptableObject no construtor de MonoBehaviour; o valor salvo vem na conversão"),
+    ("new de ScriptableObject", r"\bnew (BulletTableScript|CachingManifest|DongAssets|EnviroSoundScript|FloatingPoint|GUILanguageXdtTableScript|HNpcTableScript|MiniMapNpc|MusicDataStorage|WorldNameScript|XdtTableScript|bsddata)\(\)", r"ScriptableObject.CreateInstance<\1>()",
+     "ScriptableObject.CreateInstance<", "no Unity 6 ScriptableObject se cria com CreateInstance"),
+    ("NameToLayer estático", r"\bstatic int (\w+) = LayerMask\.NameToLayer\((\"[^\"]+\")\);",
+     r"static int \1 => LayerMask.NameToLayer(\2);", "LayerMask.NameToLayer(", "Unity 6 proíbe NameToLayer em inicializador estático de MonoBehaviour"),
     ("TerrainData.lightmap", r"\bterrainData\.lightmap\b", "Compat25.GetTerrainLightmap(terrainData)",
      "Compat25.GetTerrainLightmap(", "lightmap de terreno do Unity 2.x"),
 ]

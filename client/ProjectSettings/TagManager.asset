@@ -3,7 +3,32 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 3
-  tags: []
+  tags:
+  - UpperBody
+  - User
+  - Npc
+  - Bullet
+  - FloatingNumber
+  - GlobalManager
+  - Manager
+  - Bus
+  - Shiny
+  - WarHead
+  - Lightmap
+  - EpPlatformTrigger
+  - Water
+  - EpLauncherTrigger
+  - EpJumppadTrigger
+  - EpRingTrigger
+  - EpZiplineTrigger
+  - EpSwitchTrigger
+  - EpSlopeTrigger
+  - EnviroSound
+  - SFXSound
+  - VoiceSound
+  - GameFrame
+  - EpRopeTrigger
+  - EpBeltTrigger
   layers:
   - Default
   - TransparentFX
@@ -13,15 +38,15 @@ TagManager:
   - UI
   - 
   - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
+  - OwnUser
+  - User
+  - Npc
+  - EpElement
+  - SmallStuff
+  - Terrain
+  - Nano
+  - BigStuff
+  - TinyStuff
   - 
   - 
   - 

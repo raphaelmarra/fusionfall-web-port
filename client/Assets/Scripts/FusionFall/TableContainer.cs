@@ -60,9 +60,9 @@ public class TableContainer : MonoBehaviour
 
 	public delegate void ManagerFunc(cnEvent myevent);
 
-	public XdtTableScript m_pUsTables = new XdtTableScript();
+	public XdtTableScript m_pUsTables = null;
 
-	public GUILanguageXdtTableScript m_pGUITable = new GUILanguageXdtTableScript();
+	public GUILanguageXdtTableScript m_pGUITable = null;
 
 	private XdtTableScript m_pDefaultTables;
 

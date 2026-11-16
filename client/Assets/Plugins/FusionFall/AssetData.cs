@@ -279,7 +279,7 @@ public class AssetData
 
 	protected static XdtTableScript LoadData(SortedDictionary<string, Reader> xdtlist)
 	{
-		XdtTableScript xdtTableScript = new XdtTableScript();
+		XdtTableScript xdtTableScript = ScriptableObject.CreateInstance<XdtTableScript>();
 		xdtTableScript.m_pNpcTable = new NpcTableScript();
 		CreateNpc(xdtTableScript.m_pNpcTable, xdtlist["NpcTable"], xdtlist["NpcString"], xdtlist["NpcIcon"], xdtlist["BarkerTable"], xdtlist["NpcMesh"], xdtlist["NpcGroup"], xdtlist["ServiceString"]);
 		xdtTableScript.m_pBackItemTable = new EquipmentItemTableScript();
