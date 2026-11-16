@@ -92,7 +92,7 @@ public static partial class S5
     }
 
     // Arquivos serializados por nome interno, carregados sob demanda pelo índice de bundles.
-    sealed class Loja
+    internal sealed class Loja
     {
         readonly Dictionary<string, string> indice = new Dictionary<string, string>();
         readonly Dictionary<string, SerializedFile> arquivos = new Dictionary<string, SerializedFile>();
@@ -197,7 +197,7 @@ public static partial class S5
         public IEnumerable<ObjectInfo> Objetos(SerializedFile sf) => sf.Objects;
     }
 
-    sealed class Mundo
+    internal sealed class Mundo
     {
         readonly Loja loja;
         readonly Dictionary<(SerializedFile, long), Mesh> malhas = new Dictionary<(SerializedFile, long), Mesh>();
@@ -208,7 +208,7 @@ public static partial class S5
         public readonly StringBuilder Relatorio = new StringBuilder();
         readonly Dictionary<string, int> conta = new Dictionary<string, int>();
         readonly HashSet<string> shaders = new HashSet<string>();
-        Dict corDaZona;
+        public Dict corDaZona;
         public Color CorDoCeu = new Color(0.45f, 0.6f, 0.8f), CorDaLuz = Color.white;
 
         public Mundo(Loja loja) { this.loja = loja; }
@@ -363,10 +363,12 @@ public static partial class S5
             return null;
         }
 
+        public bool LigarScripts = true;   // o S6a mede só desenho e memória
+
         void Script(SerializedFile sf, GameObject obj, Dict d)
         {
             Soma("scripts");
-            LigaScript(sf, obj, d);
+            if (LigarScripts) LigaScript(sf, obj, d);
             if (d.ContainsKey("fogDepth")) { corDaZona = d; Soma("script de cor da zona"); }
             else if (d.ContainsKey("m_TerrainData"))
             {

@@ -25,3 +25,6 @@ client/[Bb]uild*/
 client/UserSettings/
 client/*.csproj
 client/*.sln
+# tiles convertidos pelo conversor (regeneráveis)
+client/Assets/Convertido/
+client/Assets/Convertido.meta
