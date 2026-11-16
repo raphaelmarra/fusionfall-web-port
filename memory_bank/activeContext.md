@@ -26,7 +26,7 @@ Plano aprovado pelo RM em 2026-11-16: `docs/PLANO.md`. Portar o cliente original
 ## Estado da Fase 0 (2026-11-16)
 
 - S1 passou: OpenFusion em `run/openfusion`, portas 23100/23101 (as 23000/23001 estão com um servidor antigo).
-- S0 passou em parte: escolha provisória = ler os originais em execução com o leitor v6 do OpenFusion-Pocket; cliente decompilado em `derived/beta-20100104/src-u6/` (referência do Unity 6: 1.034 tipos desconhecidos).
+- S0 passou em parte: leitor v6 do OpenFusion-Pocket reaproveitável; escolha entre converter e ler em execução aberta até o S5; cliente decompilado em `derived/beta-20100104/src-u6/` (referência do Unity 6: 1.034 tipos desconhecidos).
 - S3 passou: login pelo navegador via websockify (`robo/`).
 - S2 adiado (Wine só se for realmente necessário).
 - Lista de portabilidade: `python3 -I scripts/gerar-checklist.py` → `docs/paridade/` (981 itens, 791 no teto).

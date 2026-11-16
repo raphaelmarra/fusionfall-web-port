@@ -15,7 +15,7 @@ Leitura feita por um agente só de leitura; os pontos centrais foram conferidos 
 | FFSpy | CLI `ICSharpCode.Decompiler.Console` (net6.0) | O clone raso não mostra o que mudou em relação ao ILSpy |
 | ffrunner (MIT) | Responde `loginInfo.php` e `assetInfo.php` com argumentos da linha de comando (`requests.c:47-50`) | — |
 
-**Escolha provisória:** ler os originais em execução (opção b), com o leitor v6 do OpenFusion-Pocket como base, e pré-converter o que pesar demais no navegador. A lógica do jogo continua sendo o C# original. A escolha final sai das medições de memória e tempo no S5 e no S6.
+**Escolha em aberto até o S5.** O leitor v6 do OpenFusion-Pocket é reaproveitável nas duas opções. Mas o Pocket trata só cerca de 10 tipos de script e ignora o resto, e o critério do plano exige preservar os componentes de script com os campos. O código original pede assets por `AssetBundle` (145 ocorrências) e `LoadLevel` (8). A restrição que decide: qual opção faz essas chamadas devolverem objetos com os scripts ligados. Isso só se mede no S5.
 
 **Risco novo:** 32 tiles (`Map_16_12` a `Map_23_15`) não trazem a descrição de tipos; o ff-unpack não lê esses tiles. A minha leitura abriu a tabela de objetos deles sem falha. Hipótese a provar no S5: os mesmos tipos e scripts têm a descrição nos outros 170 tiles, e essa descrição serve para ler os 32.
 

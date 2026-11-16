@@ -14,3 +14,5 @@ research/third-party/
 derived/
 # ambiente Python das ferramentas (uv)
 .venv/
+# capturas de rede dos testes (podem conter credenciais de teste)
+tests/bench/*/captura/

@@ -116,7 +116,7 @@ Notas:
 - **S5, extrator:** o AssetRipper só declara suporte a partir do Unity 3.5, e o jogo é 2.5. O extrator principal é o UnityPackFF ou o UnityPy, com um importador nativo no editor do Unity.
 - **S5, campos dos scripts:** cenas e prefabs guardam os campos dos scripts do jogo. Antes de importar, verificar se os arquivos serializados da versão 6 trazem a descrição desses campos.
 - **S5, hash:** o hash é medido na leitura de volta, dentro do editor, sem compressão nem otimização de malha. Ele é calibrado antes num controle positivo. O hash não cobre os shaders reescritos nem o terreno; esses dois precisam de prova visual.
-- **Resultado do S0 (2026-11-16):** escolha provisória pela leitura dos originais em execução, com o leitor v6 do OpenFusion-Pocket (MIT) como base e pré-conversão do que pesar no navegador. A lógica continua sendo o C# original. A escolha final sai das medições do S5 e do S6. Detalhes em `tests/bench/2026-11-16-s0-existente-e-decompilacao/resultados.md`.
+- **Resultado do S0 (2026-11-16):** o leitor v6 do OpenFusion-Pocket (MIT) é reaproveitável nas duas opções. A escolha entre converter e ler em execução fica aberta até o S5. Critério que decide: qual opção faz as chamadas `AssetBundle` e `LoadLevel` do código original devolverem objetos com os scripts ligados. Detalhes em `tests/bench/2026-11-16-s0-existente-e-decompilacao/resultados.md`.
 - **Depois da Fase 0:** a arquitetura vira a ADR-0001, e o RM aprova.
 
 ## Fase 1 — Primeiro marco (o caminho mais curto até jogar)

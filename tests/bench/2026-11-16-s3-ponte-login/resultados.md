@@ -13,7 +13,7 @@
 
 - Servidor: `run/openfusion`, login em 23100, `verbosity=3`.
 - Ponte: `.venv/bin/websockify --web robo --record <captura> 127.0.0.1:23200 127.0.0.1:23100`.
-- Página: `http://127.0.0.1:23200/s3-login.html`, no navegador embutido. Conta de teste com nome e senha aleatórios, criada pelo servidor no primeiro login; nenhuma credencial fica gravada.
+- Página: `http://127.0.0.1:23200/s3-login.html`, no navegador embutido. Conta de teste com nome e senha aleatórios, criada pelo servidor local no primeiro login. **Correção:** a gravação `captura/sessao.3` contém esse login e essa senha de teste, porque o primeiro pacote usa a chave padrão, que é pública. A conta só existe no banco local de `run/openfusion`. Capturas novas ficam fora do git (`.gitignore`).
 
 ## Notas
 
