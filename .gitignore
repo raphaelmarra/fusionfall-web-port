@@ -6,3 +6,5 @@ game-assets/
 # repositórios oficiais clonados, sem alteração
 vendor/
 __pycache__/
+# OpenFusion compilado e rodando numa cópia local (S1)
+run/

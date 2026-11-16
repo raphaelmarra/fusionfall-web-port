@@ -8,11 +8,11 @@ FusionFall jogável no navegador, ligado a um servidor OpenFusion e montado sobr
 
 ## Pronto quando
 
-A confirmar com o RM. O critério precisa ser verificável por observação no navegador.
+Os 7 critérios de sucesso de `docs/PLANO.md` passam no navegador, com prova (decidido pelo RM em 2026-11-16).
 
 ## Fora do escopo
 
-A confirmar. Não reaproveitar código, conversores, auditor nem anotações do projeto anterior `fusionfall-web` (apagado em 2026-11-16).
+Servidores públicos, versão Academy, mudança no OpenFusion ou nos arquivos originais, conteúdo novo, publicação na VPS sem nova decisão do RM (2026-11-16). Não reaproveitar código, conversores, auditor nem anotações do projeto anterior `fusionfall-web` (apagado em 2026-11-16).
 
 ## Restrições duras
 
@@ -27,8 +27,8 @@ A confirmar. Não reaproveitar código, conversores, auditor nem anotações do 
 
 ## Primeiro marco e quem decide
 
-A confirmar. O RM decide.
+Marco 1: no navegador, criar conta, criar personagem, passar pelo tutorial, entrar no mundo e andar por vários tiles, com o OpenFusion intacto. O RM decide.
 
 ## Estado atual
 
-Ideia. Estrutura aberta, assets e repositórios oficiais baixados.
+Plano aprovado em 2026-11-16; Fase 0 em execução.
