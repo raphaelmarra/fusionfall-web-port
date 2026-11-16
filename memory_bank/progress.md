@@ -5,6 +5,7 @@
 
 ## 2026-11-16
 
+- **[sucesso]** Spike 4a passou na rodada 4: com o `Load` do Compat devolvendo o componente da raiz, a Computress aparece no navegador com textura e pele com ossos, ao lado do fundo original, 0 exceções. Animação ainda não provada.
 - **[decisão]** RM liberou a rodada 4 do spike 4a: o `Load` do Compat devolve o componente da raiz quando o tipo pedido é componente.
 - **[medição]** Spike 4a fechado no limite de 3 rodadas: 7 de 11 critérios passaram; o caminho dos modelos não (Unity 6 devolve nulo em `LoadAsset` com tipo de componente; o original pede `typeof(Transform)`). `Thread.Sleep` não espera no WebGL; a classe `Caching` não existe no WebGL, mas o cache funciona (0 pedidos na recarga).
 - **[medição]** Spike 4a, rodadas 2 e 3: o conversor geral não tratava `SkinnedMeshRenderer` (137) nem `Animation` (111); trazidos do S5 (Computress: 1 pele com ossos, 9 clipes). Todo GameObject de bundle de recursos é salvo inativo no original (88.765 de 88.765); nas cenas de tile, todos ativos. Regra: asset convertido de bundle de recursos é gravado ativo. O código original pede modelos com `typeof(Transform)`.

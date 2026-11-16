@@ -49,3 +49,21 @@ O caminho dos modelos ainda não passou. Por isso o spike fica INCONCLUSIVO para
   - `Load(..., typeof(Transform))` devolve o Transform;
   - a captura mostra a Computress animada ao lado do fundo;
   - o console mostra 0 exceções.
+
+## Rodada 4 (aprovada pelo RM)
+
+Variável única: o `Load` do Compat devolve o componente da raiz quando o tipo pedido é um componente (commit `3a32395`). Bundles iguais aos da rodada 3; só a cena de teste foi recompilada.
+
+| Critério | Resultado | Evidência |
+|---|---|---|
+| `Load(..., typeof(Transform))` devolve o Transform | PASSOU | `c7 Load("Mob/npc_computress.kfm", typeof(Transform)): Transform da raiz 'npc_computress'` |
+| A captura mostra a Computress ao lado do fundo | PASSOU | `rodada4-captura.jpg`: fundo original à esquerda; Computress com textura e pele com ossos à direita. Os 2 renderizadores estão ativos, sem `SetActive` no teste |
+| A Computress está animada | NÃO PROVADO | O clipe padrão é `nif-default` (9 clipes no total). Duas capturas com 2 s de intervalo mostram a mesma pose de bind. O jogo toca `stand1` pelo `NpcAnimation`, e o teste não toca. Fica para o 4b |
+| 0 exceções no console | PASSOU | `c11 exceções e erros no console: 0`; filtro de erros vazio |
+
+**Veredito do spike, depois da rodada 4:** PASSOU para escalar o 4a. Carregar por caminho original funciona no navegador para textura, áudio, modelo com ossos e dependência, com a API do código original. A animação dos modelos não está provada e entra como critério do 4b.
+
+Pendências levadas para o 4a:
+
+- `LoadAsynchronous` com tipo de componente ainda devolve nulo. Esse caminho precisa de um invólucro do `AssetBundleRequest` (troca em `tools/compat/trocas.py`).
+- O conversor anula em silêncio os campos de `ScriptableObject` e `AudioClip`.
