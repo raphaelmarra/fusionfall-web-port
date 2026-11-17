@@ -5,6 +5,7 @@
 
 ## 2026-11-17
 
+- **[medição]** Inventário em 4 subagentes (assets, motor, jornada, build). Jornada pronta (`tests/bench/2026-11-17-inventario/jornada.md`): 80 de 351 arquivos do manifesto servidos (zona paga 0 de 271); tutorial roda para personagem novo (mapa estava errado); criação e tutorial só provados pelo arnês.
 - **[medição]** Escala das partículas: 682 de 682 emissores convertidos, build ok. No navegador o RM viu área rosa e câmera errada. Diagnóstico: os 170 terrenos têm shader válido; 44.989 renderizadores sem material nos prefabs dos tiles (causa em medição); `cnPlayerCamera.LateUpdate` dá NullReferenceException a cada quadro (provável: `Skybox`, classe 45, sem conversor). O RM pediu inventário e plano consolidado só da migração; auditoria de conservação em `tests/bench/2026-11-17-inventario/`.
 - **[fracasso→correção]** Escala das partículas, 1ª conversão completa: build ok (184 bundles, 0 erros), mas só 38 de 682 emissores convertidos. Causa: referência a objeto dentro de classe aninhada (`EffectEmitterController.EffectKey.particlePrefab`) ficava nula. Correção em `S5Tile.cs`: entra no segundo passe. 2ª conversão em andamento.
 - **[medição]** Spike de partículas fechado no limite de 3 rodadas: conversão dos dados provada (8 de 8, valores iguais ao original); `Emit` manual sem efeito no editor fora do modo de jogo e simulação não medida (amostra toda desligada). A prova em execução fica para o navegador.
