@@ -35,6 +35,16 @@ public static class ConversorDeBundles
         public string Falha;
     }
 
+    // Reconverte só a cena inicial e recompila, com os bundles já gerados.
+    public static void InicioECompila()
+    {
+        int codigo = 0;
+        try { ConverteMundo.MontaInicio(); ConfereValores(); Compila(); }
+        catch (Exception e) { R("FALHOU: " + e); codigo = 1; }
+        File.AppendAllText(Path.Combine(Relatorio, "conversao.txt"), rel.ToString());
+        EditorApplication.Exit(codigo);
+    }
+
     // Só confere os valores e recompila a cena com os bundles já gerados.
     public static void SoCompila()
     {
@@ -262,11 +272,18 @@ public static class ConversorDeBundles
     {
         PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Disabled;
         PlayerSettings.WebGL.decompressionFallback = false;
+        // FF_DEV=1: build de desenvolvimento com símbolos embutidos (nomes de função na pilha de erro).
+        bool dev = Environment.GetEnvironmentVariable("FF_DEV") == "1";
+        PlayerSettings.WebGL.debugSymbolMode = dev ? WebGLDebugSymbolMode.Embedded : WebGLDebugSymbolMode.Off;
+        PlayerSettings.SetStackTraceLogType(LogType.Exception, dev ? StackTraceLogType.Full : StackTraceLogType.ScriptOnly);
+        PlayerSettings.SetStackTraceLogType(LogType.Error, dev ? StackTraceLogType.Full : StackTraceLogType.ScriptOnly);
         var r = BuildPipeline.BuildPlayer(new BuildPlayerOptions
         {
             scenes = new[] { "Assets/Convertido/Inicio.unity" }, locationPathName = Saida, target = BuildTarget.WebGL,
             assetBundleManifestPath = Path.Combine(Saida, "bundles/bundles.manifest"),
+            options = dev ? BuildOptions.Development : BuildOptions.None,
         });
+        R($"build {(dev ? "de desenvolvimento" : "final")}");
         R($"build do Inicio: {r.summary.result}; {r.summary.totalSize / 1048576} MB; erros {r.summary.totalErrors}");
         if (r.summary.result != UnityEditor.Build.Reporting.BuildResult.Succeeded) throw new Exception("build falhou");
         // Arquivos da página (D5). O transporte soma 100 à porta: 23100 vira o WebSocket 23200.

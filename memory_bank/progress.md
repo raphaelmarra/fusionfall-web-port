@@ -5,6 +5,9 @@
 
 ## 2026-11-16
 
+- **[marco]** O cliente original roda no navegador: inicia, lê o manifesto, baixa os bundles convertidos e desenha a arte original da tela de login (`tests/bench/2026-11-16-f1-4a-login/primeira-tela.jpg`). Falta: escala da tela, formulário, grupo Tutorial (404) e shaders.
+- **[sucesso]** Causa da queda `null function` provada pela build de desenvolvimento: o prefab do `GameFrame` nascia inativo (os 90 GameObjects do `sharedassets0` são salvos inativos), o `Awake` não rodava e a tabela de eventos ficava vazia. Regra no conversor: só arquivo de cena usa o flag; arquivo de assets nasce ativo.
+- **[sucesso]** Achado por leitura do Unity 6 decompilado: `WebRequestUtils.MakeInitialUrl` trata `nome.ext` como domínio; os 5 literais de URL do original passaram a `./nome.ext`.
 - **[fracasso]** Falso positivo no critério 2 do spike 4a: a leitura de volta do manifesto contou chaves (`fileName:`), não valores, e os 351 itens estavam vazios. O conversor não tratava classe serializável aninhada; o mesmo defeito esvaziou `guixdtdatas` e `TableData` (6 MB → 26 KB). Lição: leitura de volta confere valores, nunca só a presença das chaves.
 - **[medição]** 4a, primeira execução do motor: 8.149 de 8.149 caminhos com asset (6.321 texturas, 697 áudios, 1.127 modelos, 4 tabelas); 10 bundles, 115 MB; build de 46 MB.
 - **[decisão]** Motor genérico de conversão por caminho (`ConversorDeBundles`, lista de bundles por variável): roda nos 6 bundles do login e depois nos 351 do manifesto, com o mesmo código. `LoadAsynchronous` devolve `PedidoDeAsset` (pronto na hora, componente da raiz), porque o `AssetLoader.Load` síncrono do original confere `isDone` logo depois de pedir. Bundles pedidos sempre em minúsculas.

@@ -36,3 +36,34 @@ tabela clientnpc.asset.asset: 188 KB
 tabela worldname.asset.asset: 14 KB
 tabela xdtdatas.asset.asset: 21844 KB
 build do Inicio: Succeeded; 46 MB; erros 0
+CRITÉRIO 5 (valores): 351 nomes de arquivo preenchidos, 351 versões maiores que 0; primeiro: LobbyMusic.resourceFile
+guixdtdatas: 556 entradas; 22 KB (original 13,9 KB binário)
+tabela all_hnpc.asset.asset: 120 KB
+tabela clientnpc.asset.asset: 188 KB
+tabela worldname.asset.asset: 14 KB
+tabela xdtdatas.asset.asset: 21844 KB
+build do Inicio: Succeeded; 46 MB; erros 0
+CRITÉRIO 5 (valores): 351 nomes de arquivo preenchidos, 351 versões maiores que 0; primeiro: LobbyMusic.resourceFile
+guixdtdatas: 556 entradas; 22 KB (original 13,9 KB binário)
+tabela all_hnpc.asset.asset: 120 KB
+tabela clientnpc.asset.asset: 188 KB
+tabela worldname.asset.asset: 14 KB
+tabela xdtdatas.asset.asset: 21844 KB
+build de desenvolvimento
+build do Inicio: Succeeded; 65 MB; erros 0
+CRITÉRIO 5 (valores): 351 nomes de arquivo preenchidos, 351 versões maiores que 0; primeiro: LobbyMusic.resourceFile
+guixdtdatas: 556 entradas; 22 KB (original 13,9 KB binário)
+tabela all_hnpc.asset.asset: 120 KB
+tabela clientnpc.asset.asset: 188 KB
+tabela worldname.asset.asset: 14 KB
+tabela xdtdatas.asset.asset: 21844 KB
+build de desenvolvimento
+build do Inicio: Succeeded; 65 MB; erros 0
+CRITÉRIO 5 (valores): 351 nomes de arquivo preenchidos, 351 versões maiores que 0; primeiro: LobbyMusic.resourceFile
+guixdtdatas: 556 entradas; 22 KB (original 13,9 KB binário)
+tabela all_hnpc.asset.asset: 120 KB
+tabela clientnpc.asset.asset: 188 KB
+tabela worldname.asset.asset: 14 KB
+tabela xdtdatas.asset.asset: 21844 KB
+build de desenvolvimento
+build do Inicio: Succeeded; 65 MB; erros 0

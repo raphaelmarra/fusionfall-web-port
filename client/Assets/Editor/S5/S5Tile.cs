@@ -255,7 +255,13 @@ public static partial class S5
             var (gsf, go) = loja.Resolve(sf, d["m_GameObject"]);
             Dict g = loja.Le(gsf, go);
             var obj = new GameObject((string)g["m_Name"]);
-            obj.SetActive(Convert.ToBoolean(g["m_IsActive"]));
+            // Unity 2.5 grava como inativo todo GameObject de arquivo de assets (sharedassets0: 90 de 90;
+            // bundles de recursos: 88.765 de 88.765) e o Instantiate ativava a cópia. Só arquivo de cena
+            // (maindata, buildplayer-*) traz o flag real. Sem esta regra, o prefab do GameFrame nasce
+            // inativo, o Awake não roda e o GlobalManager chama uma tabela de eventos vazia (passo 4a).
+            string arqNome = loja.NomeDe(gsf);
+            bool deCena = arqNome == "maindata" || arqNome.StartsWith("buildplayer-");
+            obj.SetActive(!deCena || Convert.ToBoolean(g["m_IsActive"]));
             if (g.TryGetValue("m_Layer", out object ly)) { int camada = Convert.ToInt32(ly); if (camada >= 0 && camada < 32) obj.layer = camada; }
             if (g.TryGetValue("m_Tag", out object tg)) { string tag = NomeDaTag(Convert.ToInt32(tg)); if (tag != null) try { obj.tag = tag; } catch (UnityException) { Soma("tag sem cadastro: " + tag); } }
             obj.transform.SetParent(pai, false);
