@@ -1,0 +1,4 @@
+[build] System.Exception: build falhou
+  at ConversorDeBundles.Compila () [0x00320] in /Users/rm/Projects/fusionfall/client/Assets/Editor/Fase1/ConversorDeBundles.cs:426 
+  at Migracao.Executa (System.String fase, System.String pasta) [0x0018d] in /Users/rm/Projects/fusionfall/client/Assets/Editor/Migracao/Migracao.cs:107 
+  at Migracao.Rodada () [0x00223] in /Users/rm/Projects/fusionfall/client/Assets/Editor/Migracao/Migracao.cs:49 

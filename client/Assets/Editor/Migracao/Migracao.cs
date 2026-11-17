@@ -124,6 +124,13 @@ public static class Migracao
         UnityEngine.Object gs = AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/GraphicsSettings.asset")[0];
         var so = new SerializedObject(gs);
         SerializedProperty lista = so.FindProperty("m_AlwaysIncludedShaders");
+        // Recurso interno do editor ("Library/unity default resources") não pode ir para o build.
+        bool DoEditor(UnityEngine.Object o) => AssetDatabase.GetAssetPath(o) == "Library/unity default resources";
+        for (int i = lista.arraySize - 1; i >= 0; i--)
+        {
+            var o = lista.GetArrayElementAtIndex(i).objectReferenceValue;
+            if (o != null && DoEditor(o)) { lista.GetArrayElementAtIndex(i).objectReferenceValue = null; lista.DeleteArrayElementAtIndex(i); }
+        }
         var ja = new HashSet<Shader>();
         for (int i = 0; i < lista.arraySize; i++) if (lista.GetArrayElementAtIndex(i).objectReferenceValue is Shader s0) ja.Add(s0);
         var faltam = new List<string>();
@@ -132,6 +139,7 @@ public static class Migracao
         {
             Shader s = Shader.Find(n);
             if (s == null) { faltam.Add(n); continue; }
+            if (DoEditor(s)) continue;   // shader interno do motor: o player já tem o próprio
             if (!ja.Add(s)) continue;
             lista.InsertArrayElementAtIndex(lista.arraySize);
             lista.GetArrayElementAtIndex(lista.arraySize - 1).objectReferenceValue = s;

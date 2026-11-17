@@ -1,0 +1,50 @@
+Robô L01 — http://127.0.0.1:23310/?auto=1
+Início 2026-11-17T20:10:10.228Z  duração 36.5 s  GPU padrao (ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version))  janela 1020x638x1
+Espera: servidor:P_CL2FE_REQ_PC_LOADING_COMPLETE  →  alcançado aos 15.5 s  fim: página estável + 20 s
+P3: evento=true captura_nao_preta=true erros_novos=sem base passou=sem base
+
+A página levou 0.8 s para ficar estável depois do evento.
+FPS na janela 16.3–36.5 s (depois que a página ficou estável após o evento (30 quadros seguidos abaixo de 100 ms)): 1194 quadros em 20.2 s, FPS mediano 59.9, médio 59, p95 16.8 ms, máx 50.1 ms, travadas (>100 ms) 0 somando 0 s
+FPS na rodada inteira: 1999 quadros em 36.5 s, FPS mediano 59.9, médio 54.7, p95 16.8 ms, máx 849.9 ms, travadas (>100 ms) 6 somando 2.4 s
+Maiores travadas: 849.9 ms aos 10.5 s; 616.6 ms aos 11.8 s; 350 ms aos 1.7 s; 300 ms aos 15.2 s; 166.7 ms aos 4.1 s; 133.4 ms aos 9 s
+
+Servidor (linhas novas: 18): P_CL2LS 2, P_CL2FE 3, entradas 1, pedidos de login 1 (página enviou 1), recusas de login 0
+       1  P_CL2LS_REQ_LOGIN
+       1  P_CL2LS_REQ_CHAR_SELECT
+       1  P_CL2FE_REQ_PC_ENTER
+       1  P_CL2FE_REQ_PC_LOADING_COMPLETE
+       1  P_CL2FE_REQ_PC_STOP
+  eventos:
+       1  New login connection! 127.0.0.1
+       1  Login Server: Login success. Welcome ffteste44809d [4]
+       1  Login Server: Loaded 1 character
+       1  Login Server: Selected character [1]
+       1  Connecting to shard server
+       1  Login Server: Account [4] disconnected from login server
+       1  New shard connection! 127.0.0.1
+       1  (GM) Testeqok Webzrbn [1] has joined!
+       1  1 players
+       1  [INFO] Saving 1 players to DB...
+       1  [INFO] Done.
+
+Capturas:
+  evento pedida aos 16.3 s, pronta aos 16.5 s: captura-01-evento.png  canvas visível 850x638, claros 0.881, cores 57041, não preta=true
+  fim pedida aos 36.5 s, pronta aos 36.7 s: captura-02-fim.png  canvas visível 850x638, claros 0.915, cores 56414, não preta=true
+
+Console: 8 erros em 2 grupos, 39908 avisos em 9 grupos, 39961 logs em 154 grupos
+window.ffLog (contagem da página): log 38223 em 154 chaves, warn 38075 em 7 chaves, error 8 em 2 chaves
+ERROS (2 grupos):
+       4  [14.3 s] NullReferenceException: Object reference not set to an instance of an object.
+          ↳ at MapAttributeTable.OnEnable ()
+       4  [14.3 s] TerrainData not found -
+          ↳ TerrainDetailManager_SetupRenderOptions
+AVISOS (9 grupos):
+   35024  [4.2 s] Unable to load font face for [ChaletBook-Regular Small]. Make sure "Include Font Data" is enabled in the Font Import Settings.
+    2939  [4.2 s] Unable to load font face for [JEFFE___14]. Make sure "Include Font Data" is enabled in the Font Import Settings.
+    1342  [4.2 s] Unable to load font face for [ChaletBook-Regular]. Make sure "Include Font Data" is enabled in the Font Import Settings.
+     390  [10 s] Unable to load font face for [JEFFE___16]. Make sure "Include Font Data" is enabled in the Font Import Settings.
+     101  [10.1 s] Unable to load font face for [ChaletBook-Regular Small 1]. Make sure "Include Font Data" is enabled in the Font Import Settings.
+      89  [2.2 s] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://127.0.0.1:23310/Build/webgl-trabalho.framework.js)
+      13  [4.2 s] Can't Generate Mesh, No Font Asset has been assigned.
+       6  [1.7 s] WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://127.0.0.1:23310/Build/webgl-trabalho.framework.js)
+       4  [14.3 s] Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name:

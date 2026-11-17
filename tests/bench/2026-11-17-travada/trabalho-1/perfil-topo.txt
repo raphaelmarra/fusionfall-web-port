@@ -1,0 +1,145 @@
+perfil: 29785 amostras, 36.8 s
+
+TEMPO PRÓPRIO (ms, função):
+    10743  (idle)
+     6662  console.<computed> @autologin.js
+     5966  wasm-to-js
+     1080  (anônima) @webgl-trabalho.framework.js
+      633  (program)
+      584  CalculateGlobalMatrix(TransformAccessReadOnly) @webgl-trabalho.wasm
+      285  assert @webgl-trabalho.framework.js
+      243  getProgramParameter
+      213  UNITY_LZ4_decompress_safe @webgl-trabalho.wasm
+      203  js-to-wasm::i
+      143  getShaderParameter
+      124  dynCall_v @webgl-trabalho.wasm
+      111  bufferSubData
+      102  invoke_v @webgl-trabalho.framework.js
+      100  il2cpp::vm::StackTrace::PushFrame(Il2CppStackFrameInfo&) @webgl-trabalho.wasm
+       95  _emscripten_memcpy_big @webgl-trabalho.framework.js
+       92  void SkinVerticesGenericCPU<(BonesPerVertex)2, true, false>(float const*, float*, int, int, void const*, void const*) @webgl-trabalho.wasm
+       91  SetLocalR(TransformAccess, math::_float4 const&, unsigned long long) @webgl-trabalho.wasm
+       85  js-to-wasm:i:
+       76  std::__2::pair<std::__2::__tree_iterator<std::__2::__value_type<SerializedObjectIdentifier, EntityId>, std::__2::__tree_node<std::__2::__value_type<SerializedObjectIdentifier, EntityId>, void*>*, long>, bool> std::__2::__tree<std::__2::__value_type<SerializedObjectIdentifier, EntityId>, std::__2::__map_value_compare<SerializedObjectIdentifier, std::__2::__value_type<SerializedObjectIdentifier, EntityId>, std::__2::less<SerializedObjectIdentifier>, true>, dynamic_stl_allocator<std::__2::__value_type<SerializedObjectIdentifier, EntityId>, 16>>::__emplace_unique_key_args<SerializedObjectIdentifier, std::__2::pair<SerializedObjectIdentifier, EntityId>>(SerializedObjectIdentifier const&, std::__2::pair<SerializedObjectIdentifier, EntityId>&&) @webgl-trabalho.wasm
+       74  std::__2::__tree_iterator<std::__2::__value_type<core::basic_string<char, core::StringStorageDefault<char>>, AssetBundle::AssetInfo>, std::__2::__tree_node<std::__2::__value_type<core::basic_string<char, core::StringStorageDefault<char>>, AssetBundle::AssetInfo>, void*>*, long> std::__2::__tree<std::__2::__value_type<core::basic_string<char, core::StringStorageDefault<char>>, AssetBundle::AssetInfo>, std::__2::__map_value_compare<core::basic_string<char, core::StringStorageDefault<char>>, std::__2::__value_type<core::basic_string<char, core::StringStorageDefault<char>>, AssetBundle::AssetInfo>, std::__2::less<core::basic_string<char, core::StringStorageDefault<char>>>, true>, std::__2::allocator<std::__2::__value_type<core::basic_string<char, core::StringStorageDefault<char>>, AssetBundle::AssetInfo>>>::__emplace_multi<std::__2::pair<core::basic_string<char, core::StringStorageDefault<char>>, AssetBundle::AssetInfo>>(std::__2::pair<core::basic_string<char, core::StringStorageDefault<char>>, AssetBundle::AssetInfo>&&) @webgl-trabalho.wasm
+       73  dynCall_iii @webgl-trabalho.wasm
+       72  texSubImage2D
+       59  CalculateGlobalPositionAndRotation(TransformAccessReadOnly, math::_float3 const&, math::_float4 const&) @webgl-trabalho.wasm
+       57  dlmalloc @webgl-trabalho.wasm
+       56  TransformChangeDispatch::ScanAndHandleChangesJob(TransformChangeDispatch::JobData*, unsigned int) @webgl-trabalho.wasm
+       55  SkinnedMeshRendererManager::CalculateAnimatedPoses(SkinnedMeshRenderer&, Matrix4x4f*, unsigned long) @webgl-trabalho.wasm
+       54  __memcpy @webgl-trabalho.wasm
+       53  Animation::UpdateAnimation(double) @webgl-trabalho.wasm
+       52  (anônima) @webgl-trabalho.loader.js
+       49  stackSave @webgl-trabalho.wasm
+       49  il2cpp::vm::LivenessState::TraverseArray(Il2CppArray*, il2cpp::vm::LivenessState*) @webgl-trabalho.wasm
+       47  UTF8ArrayToString @webgl-trabalho.framework.js
+       47  bindBuffer
+       47  MultiplyMatrices4x4REF(Matrix4x4f const*, Matrix4x4f const*, Matrix4x4f*) @webgl-trabalho.wasm
+       46  js-to-wasm:iii:i
+       46  __memset @webgl-trabalho.wasm
+       46  Unmarshal_UnmarshalUnityObject_TisRuntimeObject_m2B04FEB8E4BB254DD6F827F3111C91F2AF16D04A_gshared_inline(long, MethodInfo const*) @webgl-trabalho.wasm
+       45  Animation::BlendOptimized() @webgl-trabalho.wasm
+       43  MemoryManager::Allocate(unsigned long, unsigned long, MemLabelId, AllocateOptions, char const*, int) @webgl-trabalho.wasm
+       41  il2cpp::vm::LivenessState::AddProcessObject(Il2CppObject*, il2cpp::vm::LivenessState*) @webgl-trabalho.wasm
+       41  uniform4fv
+       40  (garbage collector)
+       39  dynCall_ii @webgl-trabalho.wasm
+       39  dynCall_viii @webgl-trabalho.wasm
+       34  il2cpp_codegen_stacktrace_pop_frame() @webgl-trabalho.wasm
+       34  physx::Gu::AABBTreeRaycast<false, physx::Sq::AABBTree, physx::Sq::AABBTreeRuntimeNode, physx::Sq::PrunerPayload, physx::Sq::PrunerCallback>::operator()(physx::Sq::PrunerPayload const*, physx::PxBounds3 const*, physx::Sq::AABBTree const&, physx::PxVec3 const&, physx::PxVec3 const&, float&, physx::PxVec3 const&, physx::Sq::PrunerCallback&) @webgl-trabalho.wasm
+       34  invoke_iii @webgl-trabalho.framework.js
+       34  Object_CompareBaseObjects_m0686B5F55766F49B84E0AE0D4F70DFB9BEA3861C @webgl-trabalho.wasm
+       32  MemoryManager::TryDeallocateWithLabel(void*, MemLabelId, char const*, int) @webgl-trabalho.wasm
+       32  Buffer_Memcpy_m87345ACEE449F8CEA42341BC9F4AFC3743EF96D1 @webgl-trabalho.wasm
+       31  invoke_iiii @webgl-trabalho.framework.js
+       31  BufferManagerGLES::AcquireBuffer(unsigned long, DataBufferGLES::BufferUsage, GfxBuffer*, bool) @webgl-trabalho.wasm
+       30  AnimationCurveTpl<Quaternionf>::EvaluateClamp(float, AnimationCurveTpl<Quaternionf>::Cache*) const @webgl-trabalho.wasm
+       29  dynCall_iiii @webgl-trabalho.wasm
+       29  GC_mark_from @webgl-trabalho.wasm
+       29  readBody @webgl-trabalho.loader.js
+       29  cnMissionManager_TaskBindWithNPC_mBBE03D2F3F77E0DB5E5574EF0AA251BBBA8D9046 @webgl-trabalho.wasm
+       29  String_wstrcpy_m7F8C35DCD0E2D5AAC35B153EF73E6B0F1501406B @webgl-trabalho.wasm
+       29  strcmp @webgl-trabalho.wasm
+
+TEMPO INCLUSIVO (ms, função):
+    36751  (root)
+    24721  (anônima) @webgl-trabalho.framework.js
+    24527  wasm-to-js
+    24224  js-to-wasm:i:
+    24218  Browser_mainLoop_runner @webgl-trabalho.framework.js
+    24218  dynCall_v @webgl-trabalho.wasm
+    24208  runIter @webgl-trabalho.framework.js
+    24207  callUserCallback @webgl-trabalho.framework.js
+    24205  browserIterationFunc @webgl-trabalho.framework.js
+    24204  UpdateUnityFrame() @webgl-trabalho.wasm
+    24203  _JS_CallAsLongAsNoExceptionsSeen @webgl-trabalho.framework.js
+    24203  MainLoop() @webgl-trabalho.wasm
+    24078  PlayerLoop() @webgl-trabalho.wasm
+    24063  ExecutePlayerLoop(NativePlayerLoopSystem*) @webgl-trabalho.wasm
+    20502  il2cpp::vm::Runtime::Invoke(MethodInfo const*, void*, void**, Il2CppException**) @webgl-trabalho.wasm
+    20486  ScriptingInvocation::Invoke(ScriptingExceptionPtr*, bool) @webgl-trabalho.wasm
+    20421  invoke_iiii @webgl-trabalho.framework.js
+    20384  js-to-wasm:iiii:i
+    20367  dynCall_iiii @webgl-trabalho.wasm
+    20355  il2cpp::vm::Runtime::InvokeWithThrow(MethodInfo const*, void*, void**) @webgl-trabalho.wasm
+    15770  InitPlayerLoopCallbacks()::PostLateUpdateFinishFrameRenderingRegistrator::Forward() @webgl-trabalho.wasm
+    15768  PlayerRender(bool) @webgl-trabalho.wasm
+    14262  invoke_iii @webgl-trabalho.framework.js
+    14146  js-to-wasm:iii:i
+    13989  dynCall_iii @webgl-trabalho.wasm
+    13670  GUIManager::InitGUIManager()::UIEventsIMGUIRenderOverlaysRegistrator::Forward(int) @webgl-trabalho.wasm
+    13670  PlayerRenderLowLevelOverlays(int) @webgl-trabalho.wasm
+    13665  GUIManager::DoGUIEvent(InputEvent&, bool) @webgl-trabalho.wasm
+    12345  GUIManager::GUIObjectWrapper::DoGUI(MonoBehaviour::GUILayoutType, int, int) const @webgl-trabalho.wasm
+    12165  invoke_vii @webgl-trabalho.framework.js
+    12150  js-to-wasm:iii:
+    12116  dynCall_vii @webgl-trabalho.wasm
+    12106  RuntimeInvoker_TrueVoid_t4861ACF8F4594C3437BB48B6E56783494B843915(void (*)(), MethodInfo const*, void*, void**, void*) @webgl-trabalho.wasm
+    11128  invoke_viii @webgl-trabalho.framework.js
+    11096  js-to-wasm:iiii:
+    11009  dynCall_viii @webgl-trabalho.wasm
+    10778  invoke_viiiii @webgl-trabalho.framework.js
+    10768  js-to-wasm:iiiiii:
+    10764  dynCall_viiiii @webgl-trabalho.wasm
+    10743  (idle)
+    10552  invoke_viiii @webgl-trabalho.framework.js
+    10540  js-to-wasm:iiiii:
+    10500  dynCall_viiii @webgl-trabalho.wasm
+     9337  dynCall_viiiiii @webgl-trabalho.wasm
+     9323  js-to-wasm:iiiiiii:
+     9213  invoke_viiiiii @webgl-trabalho.framework.js
+     8954  IMGUITextHandle_ConvertGUIStyleToGenerationSettings_m97024F83D0248CA86E198DEF2E5C0A97A422B6DA @webgl-trabalho.wasm
+     8622  TextSettings_GetCachedFontAsset_m3A6C16689BD25200D42E97C4FF2F21184F33C8B2 @webgl-trabalho.wasm
+     8591  invoke_iiiiiiiiii @webgl-trabalho.framework.js
+     8583  dynCall_iiiiiiiiii @webgl-trabalho.wasm
+     8559  invoke_iiiiiiiiiii @webgl-trabalho.framework.js
+     8557  dynCall_iiiiiiiiiii @webgl-trabalho.wasm
+     8548  FontAssetFactory_ConvertFontToFontAsset_m79B58CDAE1A5B8866A38F5696705D9DFCDDF427C @webgl-trabalho.wasm
+     8507  FontAsset_CreateFontAsset_mEFD731F35B521BB833F532C0EE7637F97647E650 @webgl-trabalho.wasm
+     8495  FontAsset_CreateFontAsset_mF5E82AB887021B02F7DA71E36328A9D1C943F1B5 @webgl-trabalho.wasm
+     8411  js-to-wasm:iiiiiiiiiii:i
+     8406  js-to-wasm:iiiiiiiiii:i
+     7623  void ScriptingInvocation::Invoke<void>(ScriptingExceptionPtr*, bool) @webgl-trabalho.wasm
+     7489  DebugLogHandler_LogFormat_m216B169EF9B669F2ED4C59F6B9F326D4EBBDF821 @webgl-trabalho.wasm
+     7479  MonoBehaviour::DoGUI(MonoBehaviour::GUILayoutType, int, int) @webgl-trabalho.wasm
+     7474  MonoBehaviourDoGUI(int, ObjectGUIState&, MonoBehaviour::GUILayoutType, int, ScriptingMethodPtr, PPtr<MonoBehaviour>) @webgl-trabalho.wasm
+     7446  invoke_iiiii @webgl-trabalho.framework.js
+     7438  js-to-wasm:iiiii:i
+     7413  dynCall_iiiii @webgl-trabalho.wasm
+     7024  invoke_iiiiiii @webgl-trabalho.framework.js
+     7019  dynCall_iiiiiii @webgl-trabalho.wasm
+     7003  GUIStyle::DrawContent(GUIState&, RectT<float> const&, GUIContent&, GUIStyleState const*) const @webgl-trabalho.wasm
+     6933  js-to-wasm:iiiiiii:i
+     6926  Scripting::UnityEngine::GUIStyleProxy::GetMeshInfo(ScriptingObjectPtr, Scripting::UnityEngine::ColorProxy*, core::basic_string_ref<char>, Scripting::UnityEngine::RectProxy*, void const*, void const*, int*, ScriptingExceptionPtr*) @webgl-trabalho.wasm
+     6873  RuntimeInvoker_FalseVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_RuntimeObject_Color_tD001788D726C3A7F1379BEED0260B9591F440C1F_RuntimeObject_Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965(void (*)(), MethodInfo const*, void*, void**, void*) @webgl-trabalho.wasm
+     6872  DebugLogHandler_Internal_Log_m20852F18A88BB18425BA07260545E3968F7EA76C @webgl-trabalho.wasm
+     6868  GUIStyle_GetMeshInfo_m79641B3D54BC4C9CC558A05802241D596284C872 @webgl-trabalho.wasm
+     6826  DebugLogHandler_Internal_Log_Injected_m7095BFADABF4616EBF37AB65AD4DA2B66DC6F416 @webgl-trabalho.wasm
+     6805  DebugLogHandler_CUSTOM_Internal_Log(LogType, LogOption, BindingsManagedSpan*, void*) @webgl-trabalho.wasm
+     6797  DebugStringToFile(DebugStringToFileData const&) @webgl-trabalho.wasm
+     6793  DebugStringToFilePostprocessedStacktrace(DebugStringToFileData const&) @webgl-trabalho.wasm
+     6758  printf_consolev(LogType, char const*, void*, bool, LineEndInfoHint) @webgl-trabalho.wasm
+     6734  _JS_Log_Dump @webgl-trabalho.framework.js
+     6662  console.<computed> @autologin.js
+     6573  IMGUITextHandle_GetTextHandle_m6328A1878F88DC4310AA86B2588578487FA04E83 @webgl-trabalho.wasm
