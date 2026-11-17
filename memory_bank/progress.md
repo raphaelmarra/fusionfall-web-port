@@ -5,6 +5,8 @@
 
 ## 2026-11-16
 
+- **[decisão]** RM: pular a tela de login e focar no mundo. Login automático usa o caminho do site original (cookie login, `iLoginType = 2`), que o OpenFusion aceita com a senha como token para conta existente.
+- **[medição]** Validador por amostragem (semente 1): modelos 30/30, texturas 30/30 (pixels iguais; o primeiro 0/30 era erro do validador, ordem de canais), áudio 30/30, tabelas 14/14; materiais com validador ainda em ajuste.
 - **[sucesso]** Tela de login original completa no navegador (`tests/bench/2026-11-16-f1-4a-login/tela-de-login.jpg`); o "zoom" era o CSS do canvas (1600×900 do S6), não o jogo.
 - **[medição]** Motor em 9 bundles + 9 tiles como cena: 10.628 caminhos, 0 sem asset real (66 entradas repetidas no `m_Container` original; 39 fora do passo: scripts, shaders, TerrainData); 41 bundles, 208 MB.
 - **[decisão]** Shaders do brilho e do cinza portados dos programas ARB originais (`Assets/Resources/ShadersPortados`); conversor liga campos `Shader` pelo nome. Validador por amostragem (`ValidaAmostra`) a pedido do RM.

@@ -109,9 +109,13 @@ public static class ValidaAmostra
                 try
                 {
                     if (t.width != t25.Width || t.height != t25.Height) return $"tamanho {t.width}x{t.height} contra {t25.Width}x{t25.Height}";
-                    byte[] conv = t.GetRawTextureData();
-                    int dif = 0; for (int i = 0; i < orig.Length && i < conv.Length; i++) if (orig[i] != conv[i]) dif++;
-                    return dif == 0 && orig.Length == conv.Length ? "ok" : $"{dif} bytes de pixel diferentes de {orig.Length}";
+                    // GetPixels32 não depende do formato que o LoadImage escolhe (RGBA32 ou ARGB32)
+                    Color32[] conv = t.GetPixels32();
+                    if (conv.Length * 4 != orig.Length) return $"{conv.Length} pixels contra {orig.Length / 4}";
+                    int dif = 0;
+                    for (int i = 0; i < conv.Length; i++)
+                        if (conv[i].r != orig[4 * i] || conv[i].g != orig[4 * i + 1] || conv[i].b != orig[4 * i + 2] || conv[i].a != orig[4 * i + 3]) dif++;
+                    return dif == 0 ? "ok" : $"{dif} pixels diferentes de {conv.Length}";
                 }
                 finally { UnityEngine.Object.DestroyImmediate(t); }
             }
@@ -137,7 +141,21 @@ public static class ValidaAmostra
             {
                 var m = AssetDatabase.LoadAssetAtPath<Material>(ArquivoDe(bundle, caminho, ".mat"));
                 if (m == null) return "material ausente";
-                return m.name == (string)d["m_Name"] ? "ok" : $"nome {m.name} contra {d["m_Name"]}";
+                // o Unity renomeia o asset principal com o nome do arquivo; compara a textura principal
+                string origTex = null;
+                foreach (object par in (object[])((Dict)d["m_SavedProperties"])["m_TexEnvs"])
+                {
+                    var pd = (Dict)par;
+                    // no Unity 2.5 a chave é um FastPropertyName (Dict com "name"), não um texto
+                    object chave = pd["first"];
+                    string nomeProp = chave as string ?? (chave is Dict cd && cd.TryGetValue("name", out object nn) ? nn as string : null);
+                    if (nomeProp != "_MainTex") continue;
+                    var (tsf, to) = loja.Resolve(sf, ((Dict)pd["second"])["m_Texture"]);
+                    if (to != null) origTex = (string)loja.Le(tsf, to)["m_Name"];
+                }
+                string convTex = m.mainTexture ? m.mainTexture.name : null;
+                string Sem(string x) => x == null ? null : Path.GetFileNameWithoutExtension(x).ToLowerInvariant();
+                return Sem(convTex) == Sem(origTex) ? "ok" : $"textura principal {convTex ?? "-"} contra {origTex ?? "-"}";
             }
             case 114:  // tabela: tamanho de cada lista de primeiro nível igual ao original
             {
