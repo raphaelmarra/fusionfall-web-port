@@ -1,0 +1,81 @@
+# Riscos do porte Unity 2.5 → Unity 6 WebGL (levantamento antes da execução)
+
+Pedido do RM em 2026-11-17: antecipar o que pode dar errado, em vez de descobrir depois. Este documento junta duas pesquisas de fontes técnicas e duas varreduras automáticas do projeto.
+
+## Método
+
+1. **Pesquisa A — guias de upgrade da Unity (3.0 a 6.3):** 38 mudanças de comportamento com fonte oficial.
+2. **Pesquisa B — Mono antigo contra IL2CPP e WebGL:** 31 diferenças, mais as lições dos projetos de FusionFall (OpenFusion, OpenFusion-Pocket, UnityPackFF, ff-unpack).
+3. **Varredura do código:** `python3 -I tools/varredura/riscos.py` conta cada padrão de risco nos 1.083 arquivos do cliente.
+4. **Inventário dos dados:** `python3 -I tools/varredura/inventario_dados.py` conta cada classe de objeto nos 384 arquivos originais (1.791.372 objetos em 63 classes) e marca o que o conversor trata.
+
+Os números abaixo são de 2026-11-17. Os scripts são a fonte. Para atualizar, rode os scripts de novo.
+
+## 1. Lacunas nos dados (o conversor ainda não trata)
+
+| Classe | Objetos | Efeito se ficar assim | Ação |
+|---|---|---|---|
+| MeshCollider (64) | 64.878 em 287 arquivos | **Sem colisão no cenário.** O personagem atravessa paredes e objetos. Raycasts de chão, mira e NPC não acham nada | Conversor de colisor. Regra do PhysX 3: MeshCollider côncavo só em objeto sem Rigidbody não cinemático, e trigger só convexo (pesquisa A, item 12) |
+| TerrainCollider (154) | 202 | **Sem chão** no terreno | Conversor cria `TerrainCollider` com o `TerrainData` do tile |
+| Partículas legadas (12, 15 e 26) | 682 de cada | Efeitos não aparecem | Conversor para `ParticleSystem` (M4) |
+| Shader (48) | 274 objetos, 188 nomes | Área rosa e materiais toon errados | Tradutor ARB→HLSL (M3). O Unity 5.3 removeu o suporte a shader pré-compilado (pesquisa A, item 2) |
+| Classes de cena 7, 29, 31, 35, 46, 63 e HaloLayer (127) | 203 de cada, uma por cena | A identificar: são configurações por cena | Identificar pelo typetree e decidir |
+| Classe 1029 | 43 em 1 arquivo | A identificar | Identificar pelo typetree |
+| GUILayer, FlareLayer, Skybox, RenderTexture | 1 de cada (cena inicial) | GUILayer foi removido no 2019.3. O Skybox e a RenderTexture do minimapa ficam sem conversão | Skybox e RenderTexture no conversor. GUILayer descartado |
+
+## 2. Riscos no código (contagens da varredura)
+
+Só os riscos com ocorrências. Ids: R vem da pesquisa B, U da pesquisa A e P das lições do FusionFall.
+
+| Id | Risco | Ocorrências | O que pode acontecer | Ação preventiva |
+|---|---|---|---|---|
+| R07 | Layout de struct no `Marshal` | 975 em 594 arquivos | Pacote com tamanho ou deslocamento diferente do servidor, sem erro nenhum. O Pocket achou deslocamentos errados no `sPCStyle` | **Teste automático:** `SizeOf` e `OffsetOf` de cada struct de pacote no build WebGL, comparados com as structs C++ de `vendor/OpenFusion/src/structs/0104.hpp` |
+| R08 | `ByValTStr` e `CharSet` | 92 em 63 arquivos | Texto cortado no último caractere, ou com codificação errada | O mesmo teste do R07, mais uma conferência de nome com tamanho cheio |
+| R09 | `Encoding.Default` | 10 em 7 arquivos (4 no `XDB.cs`, que lê tabelas) | Texto errado ou exceção na carga de tabela | Codificação explícita nas 10 chamadas, com teste de leitura de tabela |
+| R06a | Texto de buffer fixo com `\0` no fim | 7 | Comparação e conversão falham (o caso do IP do shard) | Corte no primeiro `\0` nas 7 chamadas |
+| R14, R19 | Cultura em número e comparação | 73 e 87 | Ponto ou vírgula trocados, comparação errada | Cultura invariante no boot, numa só linha da camada de compatibilidade |
+| R12 | `WWW` e espera por `isDone` | 74 em 27 arquivos | Travada ou URL errada | Revisar os 27 arquivos. As URLs relativas já estão resolvidas |
+| R13 | APIs do Web Player | 23 em 11 arquivos | Caminho do editor seguido por engano | Revisar os 11 arquivos |
+| R03 | `Thread.Sleep` e espera bloqueante | 8 | Espera que não espera | Revisar as 8 chamadas |
+| U07 | `active` | 43 em 14 arquivos | Lógica que espera filho ativo sob pai inativo | Revisar os 14 arquivos |
+| U13 | Áudio atribuído em execução | 41 em 11 arquivos | Todo som vira 2D | O conversor grava `spatialBlend` a partir da flag 3D do clip original |
+| U05 | Partículas legadas no código | 35 em 4 arquivos | O código não acha o componente | Depende do conversor de partículas (M4) |
+| U12 e U23 | Trigger, colisão e raycast | 10 e 17 | Não disparam sem colisores | Depende do conversor de colisores |
+| U06 | GUIText e GUITexture | 10 em 2 arquivos | Componente removido no 2019.3 | A camada de compatibilidade já tem substitutos. Conferir o desenho |
+| U16 | `Instantiate` | 78 | Clone inativo não roda `Awake` | Resolvido para assets (regra de ativo do conversor). Conferir os prefabs da cena |
+| U17 | Carga de cena | 8 (`DongLoader`) | Cena aditiva separada, e `Destroy` não descarrega | Já está no M5 (`UnloadDong`) |
+| U32 | Resolução e tela cheia | 98 | Tela cheia exige gesto do usuário | Revisar na rodada R1 |
+| U36 | `PlayerPrefs` | 22 | Limite de 1 MB no navegador | Medir o tamanho |
+
+## 3. Já resolvido (achado em execução e coberto por regra)
+
+| Problema | Regra |
+|---|---|
+| Array de `ByValArray` menor que o `SizeConst` | `trocas.py`. A varredura de todas as structs achou só o caso do cookie |
+| IP do shard com `\0` no fim | `trocas.py` (`csSocketManager.cs:83`) |
+| GameObject de arquivo de assets salvo inativo | Conversor: só arquivo de cena usa o flag |
+| `AssetBundle.Load` com tipo de componente | Camada de compatibilidade (`Load` e `PedidoDeAsset`) |
+| URL relativa tratada como domínio | `trocas.py` (`./`) |
+| Classe `Caching` ausente no WebGL | Não é usada pelo código (varredura: 0) |
+| Clipes de animação legada | O conversor grava `legacy = true` |
+| Camadas de terreno | O conversor cria `TerrainLayer` |
+
+## 4. Configurações do projeto a conferir antes da execução
+
+- **Suporte a exceções no WebGL:** "Full Without Stacktrace" durante o porte. Com "Explicitly Thrown Exceptions Only", uma `NullReferenceException` derruba o jogo (pesquisa B, item 10).
+- **`m_AutoSyncTransforms`:** ligado, como no Unity antigo (pesquisa A, item 21).
+- **`m_ReuseCollisionCallbacks`:** desligado (pesquisa A, item 22).
+- **`m_UsePhysicalKeys`:** teclas pelo layout, e não pela posição física (pesquisa A, item 33).
+- **Espaço de cor:** Gamma. Já está em Gamma, como recomenda o Pocket.
+
+## 5. Ordem das ações preventivas
+
+1. **Configurações do projeto** (seção 4). Barato, e evita uma classe inteira de falhas.
+2. **Teste de layout das structs** (R07, R08). Um teste automático cobre os 975 usos.
+3. **Conversor de colisores** (MeshCollider e TerrainCollider). É a maior lacuna de dados.
+4. **Correções de texto e cultura** (R06a, R09, R14, R19). São regras pequenas e localizadas.
+5. **Som 3D** (U13) no conversor de áudio.
+6. **Identificar as classes de cena** sem nome (7, 29, 31, 35, 46, 63 e 1029).
+7. Depois, o comando único com o tradutor de shaders (M3) e o conversor de partículas (M4).
+
+As fontes de cada item estão nos relatórios das duas pesquisas, resumidos aqui. Inferências sem fonte não viraram ação.

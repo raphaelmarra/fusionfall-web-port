@@ -5,6 +5,8 @@
 
 ## 2026-11-17
 
+- **[decisão]** RM aprovou a estratégia "comando único + fila de erros", com levantamento gerado por script e riscos antecipados. Pesquisa em duas frentes (guias de upgrade 3.0→6.3; Mono antigo × IL2CPP/WebGL) virou `docs/RISCOS-DO-PORTE.md` e duas varreduras (`tools/varredura/riscos.py`, `inventario_dados.py`).
+- **[medição]** Inventário dos dados: 1.791.372 objetos em 63 classes. Maior lacuna: 64.878 MeshCollider e 202 TerrainCollider sem conversor (sem colisão no mundo). Código: 975 usos de Marshal de layout (teste automático de structs contra o servidor), 43 de `active`, 41 de áudio em execução.
 - **[marco]** Marco A: o cliente original entra no mundo pelo navegador (tile 12_03), o servidor registra `LOADING_COMPLETE` e `PC_MOVE`. Correções no caminho: cookie de 255 bytes, IP do shard sem zeros finais, conta de teste criada pelo servidor (`robo/cria-conta.mjs`), nome `CharSelectionMode(Clone)`.
 - **[medição]** M1, primeira execução: o login web parou em `ArgumentException` de empacotamento: o original cria `szCookie_authid` com 64 bytes e a estrutura declara 255 (o Mono do 2.5 aceitava; o IL2CPP não). Varredura de todas as estruturas: só esses 2 casos. Corrigido por regra em `trocas.py`. O erro de shader a cada quadro sumiu (0 ocorrências). Achado aberto: milhares de avisos "Unable to load font face" nas fontes convertidas.
 - **[decisão]** Plano revisto a pedido do RM ("estamos perdidos"): três partes separadas (migração, catálogo de melhorias, plano de melhoramento), com regra de foco: melhorias só depois do Marco B. Medido: 188 shaders em 18 famílias; 2 portados.
