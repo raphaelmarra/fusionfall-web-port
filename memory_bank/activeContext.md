@@ -55,7 +55,7 @@ Plano revisto em 2026-11-17 (`docs/PLANO.md`): Parte 1 migração (M1 a M8, marc
 
 Riscos registrados: aproximações do Compat (M5); prévia do Melhorado mostrou só clareamento (A/B passa a ter exposição igual).
 
-**Contrato de execução (2026-11-17, aprovado):** `docs/CONTRATO.md` manda na migração. U01 PASSOU (`scripts/migrar.sh [perfil] [fases]`). Em paralelo: L01–L04 por subagentes. Meta do RM (/goal): jogo 100% funcional no navegador, migrado do original sem melhorias, ligado ao OpenFusion. Rodada completa da zona livre em andamento com a correção da travada (contêineres de 64 objetos). Próximo: robô no build de trabalho (porta 23310), fontes (TextCore), depois perfil completo (zona paga).
+**Contrato de execução (2026-11-17, aprovado):** `docs/CONTRATO.md` manda na migração. U01 PASSOU (`scripts/migrar.sh [perfil] [fases]`). Em paralelo: L01–L04 por subagentes. Meta do RM (/goal): jogo 100% no navegador, migrado sem melhorias. Build jogável publicado: http://127.0.0.1:23311/?auto=1 (serviços: `python3 -I tools/infra/infra.py subir --so openfusion,pontes` e `--so paginas --pagina derived/webgl-rm:23311`). Em andamento: rodada completa da zona livre com terreno e fontes; depois `scripts/publica-rm.sh`, robô com captura, e rodada do perfil `completo` (zona paga).
 
 ## Bloqueios / dúvidas abertas
 
