@@ -85,8 +85,19 @@ def compara(servidor, cliente):
     return iguais, div, so_srv
 
 
+def grava_texto(structs, lay, destino):
+    """Formato para o teste dentro do navegador: nome;tamanho;campo,tipo,n,deslocamento;..."""
+    with open(destino, "w") as f:
+        for nome, (_, campos) in structs.items():
+            partes = [f"{c},{t},{n},{lay[nome]['campos'][c]}" for t, c, n in campos]
+            f.write(f"{nome};{lay[nome]['tamanho']};" + ";".join(partes) + "\n")
+
+
 if __name__ == "__main__":
-    srv = layout(le_servidor())
+    est = le_servidor()
+    srv = layout(est)
+    if "--texto" in sys.argv:
+        grava_texto(est, srv, sys.argv[sys.argv.index("--texto") + 1]); print("texto gravado"); sys.exit(0)
     arq = sys.argv[1] if len(sys.argv) > 1 else os.path.join(RAIZ, "derived/layout/cliente-editor.json")
     cli = {k: v for k, v in json.load(open(arq)).items() if not k.startswith("_")}
     iguais, div, so_srv = compara(srv, cli)

@@ -5,6 +5,7 @@
 
 ## 2026-11-17
 
+- **[medição]** Layout das structs dentro do IL2CPP: `Marshal.OffsetOf` informa deslocamentos errados em 69 de 566 (texto como 1 byte por caractere, arrays com tamanho zero); tamanhos totais iguais em 566 de 566. O jogo não usa `OffsetOf`. Teste do empacotamento real (`PtrToStructure` com marcadores nos deslocamentos do servidor, `?layout=2`) em curso.
 - **[sucesso]** Ações preventivas 1 e 2: configurações do projeto (exceções Full no WebGL, AutoSyncTransforms ligado, ReuseCollisionCallbacks desligado, teclas pelo layout); layout das structs no editor igual ao servidor em 566 de 566 (as 20 diferenças são o campo vazio UNUSED). Medição dentro do WebGL (IL2CPP) em curso, com `?layout=1`.
 - **[decisão]** RM aprovou a estratégia "comando único + fila de erros", com levantamento gerado por script e riscos antecipados. Pesquisa em duas frentes (guias de upgrade 3.0→6.3; Mono antigo × IL2CPP/WebGL) virou `docs/RISCOS-DO-PORTE.md` e duas varreduras (`tools/varredura/riscos.py`, `inventario_dados.py`).
 - **[medição]** Inventário dos dados: 1.791.372 objetos em 63 classes. Maior lacuna: 64.878 MeshCollider e 202 TerrainCollider sem conversor (sem colisão no mundo). Código: 975 usos de Marshal de layout (teste automático de structs contra o servidor), 43 de `active`, 41 de áudio em execução.
