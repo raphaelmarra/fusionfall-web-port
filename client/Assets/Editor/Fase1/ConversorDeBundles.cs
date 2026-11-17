@@ -342,6 +342,9 @@ public static class ConversorDeBundles
         // FF_DEV=1: build de desenvolvimento com símbolos embutidos (nomes de função na pilha de erro).
         bool dev = Environment.GetEnvironmentVariable("FF_DEV") == "1";
         PlayerSettings.WebGL.debugSymbolMode = dev ? WebGLDebugSymbolMode.Embedded : WebGLDebugSymbolMode.Off;
+        // Com "ExplicitlyThrownExceptionsOnly", uma NullReferenceException derruba o jogo no WebGL
+        // (docs/RISCOS-DO-PORTE.md, seção 4). O código de 2009 conta com exceções capturáveis.
+        PlayerSettings.WebGL.exceptionSupport = dev ? WebGLExceptionSupport.FullWithStacktrace : WebGLExceptionSupport.FullWithoutStacktrace;
         PlayerSettings.SetStackTraceLogType(LogType.Exception, dev ? StackTraceLogType.Full : StackTraceLogType.ScriptOnly);
         PlayerSettings.SetStackTraceLogType(LogType.Error, dev ? StackTraceLogType.Full : StackTraceLogType.ScriptOnly);
         var r = BuildPipeline.BuildPlayer(new BuildPlayerOptions
