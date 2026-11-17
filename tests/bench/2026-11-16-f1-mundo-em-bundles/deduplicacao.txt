@@ -1,3 +1,3 @@
-tiles: 170
-texturas únicas gravadas: 4114
-soma das texturas usadas por tile (com repetição): 10957
+tiles: 1
+texturas únicas gravadas: 173
+soma das texturas usadas por tile (com repetição): 173
