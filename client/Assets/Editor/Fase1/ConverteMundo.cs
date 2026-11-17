@@ -53,6 +53,7 @@ public static class ConverteMundo
             Directory.CreateDirectory(Path.Combine(Application.dataPath, "Convertido/Recursos"));
             S5.Mundo.LimpaCaches();
             jaSalvos.Clear();
+            partes.Clear();
             ExternosGravados = ReferenciasTrocadas = ReferenciasSemPrefab = 0;
             AssetDatabase.DeleteAsset(PastaExternos);   // rodada completa: os prefabs externos nascem de novo
             var loja = new S5.Loja(Path.Combine(Raiz, "derived/beta-20100104/indice-bundles.tsv"));
@@ -112,9 +113,18 @@ public static class ConverteMundo
     static readonly Dictionary<string, ConteinerDeTile> conteineres = new Dictionary<string, ConteinerDeTile>();
     static readonly HashSet<UnityEngine.Object> jaSalvos = new HashSet<UnityEngine.Object>();
 
+    // Contêiner em partes de 64 objetos: no Unity 6, carregar um asset carrega a lista de pré-carga do
+    // ARQUIVO inteiro de que ele depende; um contêiner com dezenas de milhares de objetos travava a página
+    // 67 s (perfil em tests/bench/2026-11-17-travada). As partes do mesmo arquivo de origem vão para um bundle só.
+    internal const int ObjetosPorParte = 64;
+    static readonly Dictionary<string, (int parte, int n)> partes = new Dictionary<string, (int, int)>();
     static string Conteiner(string nome, string pasta)
     {
-        string caminho = $"{pasta}/{nome}.asset";
+        string chave = pasta + "/" + nome;
+        partes.TryGetValue(chave, out var p);
+        if (p.n >= ObjetosPorParte) { p.parte++; p.n = 0; }
+        p.n++; partes[chave] = p;
+        string caminho = $"{pasta}/{nome}__p{p.parte}.asset";
         if (!conteineres.ContainsKey(caminho))
         {
             AssetDatabase.DeleteAsset(caminho);

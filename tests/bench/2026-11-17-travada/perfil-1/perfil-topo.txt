@@ -1,0 +1,145 @@
+perfil: 188920 amostras, 240.8 s
+
+TEMPO PRÓPRIO (ms, função):
+    69643  (idle)
+    54117  std::__2::pair<std::__2::__tree_iterator<EntityId, std::__2::__tree_node<EntityId, void*>*, long>, bool> std::__2::__tree<EntityId, std::__2::less<void>, stl_allocator<EntityId, (MemLabelIdentifier)1, 16>>::__emplace_unique_key_args<EntityId, EntityId const&>(EntityId const&, EntityId const&) @webgl-login.wasm
+    34230  wasm-to-js
+    14892  console.<computed> @autologin.js
+    12700  AssetBundle::GetPreloadData(EntityId, core::vector<EntityId, core::allocator<EntityId, 0ul>>&) const @webgl-login.wasm
+     5279  (anônima) @webgl-login.framework.js
+     3035  (program)
+     1531  assert @webgl-login.framework.js
+     1178  getProgramParameter
+     1081  InsertIDsToSearchList(core::vector<EntityId, core::allocator<EntityId, 0ul>> const&, AssetBundle const*, core::vector<ConstantString, core::allocator<ConstantString, 0ul>> const&, core::vector<SearchEntry, core::allocator<SearchEntry, 0ul>>&, std::__2::set<EntityId, std::__2::less<void>, stl_allocator<EntityId, (MemLabelIdentifier)1, 16>>&) @webgl-login.wasm
+      776  js-to-wasm::i
+      480  dynCall_v @webgl-login.wasm
+      451  __memcpy @webgl-login.wasm
+      434  bufferSubData
+      429  __memset @webgl-login.wasm
+      411  GC_build_fl @webgl-login.wasm
+      407  js-to-wasm:i:
+      406  il2cpp::icalls::mscorlib::System::RuntimeType::get_Name(Il2CppReflectionRuntimeType*) @webgl-login.wasm
+      401  il2cpp::vm::StackTrace::PushFrame(Il2CppStackFrameInfo&) @webgl-login.wasm
+      398  invoke_v @webgl-login.framework.js
+      389  il2cpp::vm::Array::NewSpecific(Il2CppClass*, unsigned long) @webgl-login.wasm
+      389  UTF8ArrayToString @webgl-login.framework.js
+      384  StringBuilder_Append_m08904D74E0C78E5F36DCD9C9303BDD07886D9F7D @webgl-login.wasm
+      364  std::__2::back_insert_iterator<std::__2::basic_string<char16_t, std::__2::char_traits<char16_t>, std::__2::allocator<char16_t>>> utf8::unchecked::utf8to16<std::__2::back_insert_iterator<std::__2::basic_string<char16_t, std::__2::char_traits<char16_t>, std::__2::allocator<char16_t>>>, char const*>(char const*, char const*, std::__2::back_insert_iterator<std::__2::basic_string<char16_t, std::__2::char_traits<char16_t>, std::__2::allocator<char16_t>>>) @webgl-login.wasm
+      354  StackTraceUtility_ExtractFormattedStackTrace_m3857524451432DB6A0A5445E57B3DFC30369B0BB @webgl-login.wasm
+      294  Buffer_Memcpy_m87345ACEE449F8CEA42341BC9F4AFC3743EF96D1 @webgl-login.wasm
+      292  Buffer_Memmove_mAA31A45BF1B1FA6490F0913B7FB59537767E5EF3 @webgl-login.wasm
+      288  String_wstrcpy_m7F8C35DCD0E2D5AAC35B153EF73E6B0F1501406B @webgl-login.wasm
+      275  getShaderParameter
+      274  GC_mark_from @webgl-login.wasm
+      264  il2cpp::vm::String::NewSize(int) @webgl-login.wasm
+      258  js-to-wasm:iiii:i
+      250  dynCall_iii @webgl-login.wasm
+      232  RuntimeHelpers_get_OffsetToStringData_m90A5D27EF88BE9432BF7093B7D7E7A0ACB0A8FBD @webgl-login.wasm
+      226  bindBuffer
+      221  String_get_Chars_mC49DF0CD2D3BE7BE97B3AD9C995BE3094F8E36D3 @webgl-login.wasm
+      215  stackSave @webgl-login.wasm
+      214  il2cpp::icalls::mscorlib::System::Diagnostics::StackFrame::get_frame_info(int, bool, Il2CppReflectionMethod**, int*, int*, Il2CppString**, int*, int*) @webgl-login.wasm
+      213  MemoryManager::Allocate(unsigned long, unsigned long, MemLabelId, AllocateOptions, char const*, int) @webgl-login.wasm
+      212  _emscripten_memcpy_big @webgl-login.framework.js
+      209  js-to-wasm:iii:i
+      205  il2cpp::vm::Object::AllocatePtrFree(unsigned long, Il2CppClass*) @webgl-login.wasm
+      197  dynCall_iiii @webgl-login.wasm
+      187  invoke_iii @webgl-login.framework.js
+      180  void SkinVerticesGenericCPU<(BonesPerVertex)2, true, false>(float const*, float*, int, int, void const*, void const*) @webgl-login.wasm
+      178  (garbage collector)
+      176  MemoryManager::TryDeallocateWithLabel(void*, MemLabelId, char const*, int) @webgl-login.wasm
+      172  dynCall_viiii @webgl-login.wasm
+      168  Buffer_memcpy4_m2003EA216B7F3A174D6724F06E64E3D7F55A5CF4 @webgl-login.wasm
+      167  RuntimeType_get_Name_mA4246301BC9F381F50A9D752495614E8990E6DFC @webgl-login.wasm
+      164  js-to-wasm:iiiii:
+      162  UNITY_LZ4_decompress_safe @webgl-login.wasm
+      162  std::__2::basic_string<char16_t, std::__2::char_traits<char16_t>, std::__2::allocator<char16_t>>::__shrink_or_extend(unsigned long) @webgl-login.wasm
+      161  uniform4fv
+      161  Buffer_memcpy2_m9C9B0B08B9FE366BE13C48578BF5130ACC622FC5 @webgl-login.wasm
+      160  invoke_iiii @webgl-login.framework.js
+      153  dlmalloc @webgl-login.wasm
+      152  strlen @webgl-login.wasm
+      152  _emscripten_sample_gamepad_data @webgl-login.framework.js
+      151  il2cpp_codegen_stacktrace_pop_frame() @webgl-login.wasm
+
+TEMPO INCLUSIVO (ms, função):
+   240804  (root)
+   164347  (anônima) @webgl-login.framework.js
+   164030  wasm-to-js
+   163390  Browser_mainLoop_runner @webgl-login.framework.js
+   163334  dynCall_v @webgl-login.wasm
+   163299  runIter @webgl-login.framework.js
+   163295  callUserCallback @webgl-login.framework.js
+   163291  browserIterationFunc @webgl-login.framework.js
+   163286  js-to-wasm:i:
+   163228  UpdateUnityFrame() @webgl-login.wasm
+   163213  _JS_CallAsLongAsNoExceptionsSeen @webgl-login.framework.js
+   163193  MainLoop() @webgl-login.wasm
+   161970  PlayerLoop() @webgl-login.wasm
+   161841  ExecutePlayerLoop(NativePlayerLoopSystem*) @webgl-login.wasm
+   152466  il2cpp::vm::Runtime::Invoke(MethodInfo const*, void*, void**, Il2CppException**) @webgl-login.wasm
+   152446  ScriptingInvocation::Invoke(ScriptingExceptionPtr*, bool) @webgl-login.wasm
+   152280  invoke_iiii @webgl-login.framework.js
+   152195  js-to-wasm:iiii:i
+   152160  dynCall_iiii @webgl-login.wasm
+   152082  il2cpp::vm::Runtime::InvokeWithThrow(MethodInfo const*, void*, void**) @webgl-login.wasm
+   141363  invoke_vii @webgl-login.framework.js
+   141318  js-to-wasm:iii:
+   141189  dynCall_vii @webgl-login.wasm
+   139815  RuntimeInvoker_TrueVoid_t4861ACF8F4594C3437BB48B6E56783494B843915(void (*)(), MethodInfo const*, void*, void**, void*) @webgl-login.wasm
+   134939  invoke_viiii @webgl-login.framework.js
+   134899  js-to-wasm:iiiii:
+   134811  dynCall_viiii @webgl-login.wasm
+   119366  invoke_viii @webgl-login.framework.js
+   119275  js-to-wasm:iiii:
+   119063  dynCall_viii @webgl-login.wasm
+   118437  invoke_iiiii @webgl-login.framework.js
+   118406  js-to-wasm:iiiii:i
+   118343  dynCall_iiiii @webgl-login.wasm
+    85226  InitPlayerLoopCallbacks()::PostLateUpdateFinishFrameRenderingRegistrator::Forward() @webgl-login.wasm
+    85203  PlayerRender(bool) @webgl-login.wasm
+    77459  il2cpp_runtime_invoke @webgl-login.wasm
+    74080  PlayerRenderLowLevelOverlays(int) @webgl-login.wasm
+    74071  GUIManager::InitGUIManager()::UIEventsIMGUIRenderOverlaysRegistrator::Forward(int) @webgl-login.wasm
+    74045  GUIManager::DoGUIEvent(InputEvent&, bool) @webgl-login.wasm
+    73928  MonoBehaviour::DoGUI(MonoBehaviour::GUILayoutType, int, int) @webgl-login.wasm
+    73907  MonoBehaviourDoGUI(int, ObjectGUIState&, MonoBehaviour::GUILayoutType, int, ScriptingMethodPtr, PPtr<MonoBehaviour>) @webgl-login.wasm
+    72031  scripting_method_invoke(ScriptingMethodPtr, ScriptingObjectPtr, ScriptingArguments&, ScriptingExceptionPtr*, bool) @webgl-login.wasm
+    70823  MonoBehaviour::CallUpdateMethod(int) @webgl-login.wasm
+    70250  InitPlayerLoopCallbacks()::UpdateScriptRunBehaviourUpdateRegistrator::Forward() @webgl-login.wasm
+    70241  BehaviourManager::Update() @webgl-login.wasm
+    70240  void BaseBehaviourManager::CommonUpdate<BehaviourManager>() @webgl-login.wasm
+    69643  (idle)
+    68745  cnEvent_SendEvent_m3A66ABA04878426EA69066F41E3699388C0C7D53 @webgl-login.wasm
+    68681  MonoBehaviour::Update() @webgl-login.wasm
+    68677  invoke_iii @webgl-login.framework.js
+    68671  GlobalManager_ReceiveEvent_m36185C5C2C9E85DEF2AF6B90EF87AB7611B6394E @webgl-login.wasm
+    68571  cnNetworkManager_Update_m6D748A033A61CAC0ABBBC0EF2CBD19F9C85CA03E @webgl-login.wasm
+    68547  GameFrame_ReceiveEvent_m6A73289FCB8BA7E40E17C2E7C2C19783E51BA6BC @webgl-login.wasm
+    68536  GameFrame_ReceivePacket_m875D43F3AA7B470975975B1539394185D66DF119 @webgl-login.wasm
+    68533  GameFrame_ReceivePacketToMode_m6F81BDADC24CA5BE2E692937E75607D0D7D2AFFC @webgl-login.wasm
+    68465  js-to-wasm:iii:i
+    68075  dynCall_iii @webgl-login.wasm
+    67930  invoke_vi @webgl-login.framework.js
+    67858  js-to-wasm:ii:
+    67788  GUIManager::GUIObjectWrapper::DoGUI(MonoBehaviour::GUILayoutType, int, int) const @webgl-login.wasm
+    67646  dynCall_vi @webgl-login.wasm
+    67341  AssetLoader_Load_m5AF45473B52CD974C7068FEAFE9336FECC4EE5DB @webgl-login.wasm
+    67321  AssetBundle_LoadAsset_Internal_mD096392756815901FE982C1AF64DDF0846551433 @webgl-login.wasm
+    67321  AssetBundle_LoadAsset_m021FE0B52DD660E54AE4C225D9AE66147902B8FE @webgl-login.wasm
+    67320  Compat25Extensoes_Load_mC17E4F1A493D9DFB35AD91FB471C58094F266D8B @webgl-login.wasm
+    67320  ProcessAssetBundleEntries(AssetBundle&, std::__2::pair<std::__2::__map_const_iterator<std::__2::__tree_const_iterator<std::__2::__value_type<core::basic_string<char, core::StringStorageDefault<char>>, AssetBundle::AssetInfo>, std::__2::__tree_node<std::__2::__value_type<core::basic_string<char, core::StringStorageDefault<char>>, AssetBundle::AssetInfo>, void*>*, long>>, std::__2::__map_const_iterator<std::__2::__tree_const_iterator<std::__2::__value_type<core::basic_string<char, core::StringStorageDefault<char>>, AssetBundle::AssetInfo>, std::__2::__tree_node<std::__2::__value_type<core::basic_string<char, core::StringStorageDefault<char>>, AssetBundle::AssetInfo>, void*>*, long>>> const&, ScriptingClassPtr const&, core::vector<Object*, core::allocator<Object*, 0ul>>&, bool) @webgl-login.wasm
+    67320  LoadNamedObjectFromAssetBundle(AssetBundle&, core::basic_string<char, core::StringStorageDefault<char>> const&, ScriptingClassPtr const&) @webgl-login.wasm
+    67320  AssetBundle::LoadAsset_Internal(core::basic_string<char, core::StringStorageDefault<char>>, ScriptingClassPtr, ScriptingExceptionPtr*) @webgl-login.wasm
+    67320  AssetBundle_CUSTOM_LoadAsset_Internal(void*, BindingsManagedSpan*, Il2CppObject*) @webgl-login.wasm
+    67320  AssetBundle_LoadAsset_Internal_Injected_m56FFF045DB5ADFCD3A678282E82E8D8099678C66 @webgl-login.wasm
+    67318  PreloadScriptsThenObjects(AssetBundle&, core::vector<EntityId, core::allocator<EntityId, 0ul>>&) @webgl-login.wasm
+    67071  CnCharSelectionMode_SetCharacterInfo_mF6B9A2918E1D9A390570EF0AD7C2272E599E31AA @webgl-login.wasm
+    67071  CnCharSelectionMode_ReceivePacket_m0F5F68CA9C9771468A74D96778FB33FAF9BA700D @webgl-login.wasm
+    67070  CnCharSelectionMode_SetCharacter3D_mA266893D05DE3AAAA4EC267595E98BCFF1C78A4E @webgl-login.wasm
+    67069  CnCharSelectionMode_DressupAvatars_m3088E1E189D82F3D7C16910C0DB1050F757A27D1 @webgl-login.wasm
+    67066  cnAvatarStatus_SetLook_m9B84F140798F2D761336ECA5C34A424BB1C4B86B @webgl-login.wasm
+    67066  cnAvatarStatus_SetLook_mE4A7BB57F7F3CDF12D909638A03DBD749C653E66 @webgl-login.wasm
+    66425  AssetBundleManager::CollectPreloadDataDependencies(AssetBundle const*, core::vector<ConstantString, core::allocator<ConstantString, 0ul>> const&, core::vector<EntityId, core::allocator<EntityId, 0ul>>&, bool) @webgl-login.wasm
+    66413  AssetBundleManager::CollectPreloadDataRecursively(AssetBundle const*, core::vector<ConstantString, core::allocator<ConstantString, 0ul>> const&, core::vector<EntityId, core::allocator<EntityId, 0ul>>&, bool) @webgl-login.wasm
+    65908  invoke_viiiii @webgl-login.framework.js

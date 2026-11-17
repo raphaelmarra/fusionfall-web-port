@@ -225,18 +225,24 @@ public static class ConversorDeBundles
         }
         int recursos = 0;
         var conteineres = new Dictionary<string, string>();
+        var partesRec = new Dictionary<string, (int parte, int n)>();
         foreach (var kv in S5.Mundo.Origem.ToList())
         {
             if (kv.Key == null || AssetDatabase.Contains(kv.Key)) continue;
             if (kv.Key is Mesh m) m.UploadMeshData(false);
             if (kv.Key is Texture2D t && t.width % 4 == 0 && t.height % 4 == 0 && t.format == TextureFormat.RGBA32)
                 EditorUtility.CompressTexture(t, t.GetPixels32().Any(c => c.a < 250) ? TextureFormat.DXT5 : TextureFormat.DXT1, TextureCompressionQuality.Normal);
-            if (!conteineres.TryGetValue(kv.Value, out string cont))
+            // partes de 64 objetos (ver ConverteMundo.Conteiner): a pré-carga é por arquivo
+            partesRec.TryGetValue(kv.Value, out var pr);
+            if (pr.n >= ConverteMundo.ObjetosPorParte) { pr.parte++; pr.n = 0; }
+            pr.n++; partesRec[kv.Value] = pr;
+            string chaveParte = $"{kv.Value}__p{pr.parte}";
+            if (!conteineres.TryGetValue(chaveParte, out string cont))
             {
-                cont = $"{Pasta}/rec/{kv.Value}.asset";
+                cont = $"{Pasta}/rec/{chaveParte}.asset";
                 Directory.CreateDirectory(Path.GetDirectoryName(Disco(cont)));
                 AssetDatabase.CreateAsset(ScriptableObject.CreateInstance<ConteinerDeTile>(), cont);
-                conteineres[kv.Value] = cont;
+                conteineres[chaveParte] = cont;
             }
             AssetDatabase.AddObjectToAsset(kv.Key, cont); recursos++;
         }
@@ -322,11 +328,13 @@ public static class ConversorDeBundles
             foreach (string dep in AssetDatabase.GetDependencies(caminhoCena, true))
                 if (dep.EndsWith(".asset") && dep.StartsWith("Assets/Convertido/") && !dep.StartsWith(Pasta + "/")) doMundo.Add(dep);
         }
-        foreach (string dep in doMundo)
-            builds.Add(new AssetBundleBuild { assetBundleName = "mundo/" + Path.GetFileNameWithoutExtension(dep).ToLowerInvariant(), assetNames = new[] { dep } });
+        // as partes de um mesmo arquivo de origem formam um bundle só
+        string SemParte(string arq) => System.Text.RegularExpressions.Regex.Replace(Path.GetFileNameWithoutExtension(arq), "__p\\d+$", "").ToLowerInvariant();
+        foreach (var g in doMundo.GroupBy(SemParte))
+            builds.Add(new AssetBundleBuild { assetBundleName = "mundo/" + g.Key, assetNames = g.OrderBy(x => x, StringComparer.Ordinal).ToArray() });
         R($"tiles como cena: {tiles.Length}; contêineres do mundo usados: {doMundo.Count}");
-        foreach (string c in Directory.GetFiles(Path.Combine(Raiz, "client", Pasta, "rec"), "*.asset"))
-            builds.Add(new AssetBundleBuild { assetBundleName = "rec/" + Path.GetFileNameWithoutExtension(c).ToLowerInvariant(), assetNames = new[] { $"{Pasta}/rec/{Path.GetFileName(c)}" } });
+        foreach (var g in Directory.GetFiles(Path.Combine(Raiz, "client", Pasta, "rec"), "*.asset").GroupBy(SemParte))
+            builds.Add(new AssetBundleBuild { assetBundleName = "rec/" + g.Key, assetNames = g.Select(c => $"{Pasta}/rec/{Path.GetFileName(c)}").OrderBy(x => x, StringComparer.Ordinal).ToArray() });
         var m = BuildPipeline.BuildAssetBundles(pasta, builds.ToArray(), BuildAssetBundleOptions.ChunkBasedCompression, BuildTarget.WebGL);
         if (m == null) throw new Exception("BuildAssetBundles falhou");
         foreach (string b in m.GetAllAssetBundles().Where(b => !b.StartsWith("rec/") && !b.StartsWith("mundo/")))
@@ -378,6 +386,9 @@ public static class ConversorDeBundles
         // (docs/RISCOS-DO-PORTE.md, seção 4). O código de 2009 conta com exceções capturáveis.
         PlayerSettings.WebGL.exceptionSupport = dev ? WebGLExceptionSupport.FullWithStacktrace : WebGLExceptionSupport.FullWithoutStacktrace;
         PlayerSettings.SetStackTraceLogType(LogType.Exception, dev ? StackTraceLogType.Full : StackTraceLogType.ScriptOnly);
+        // Log e aviso sem pilha: a pilha de milhares de avisos custava ~50 s de CPU no login (perfil da travada)
+        PlayerSettings.SetStackTraceLogType(LogType.Log, StackTraceLogType.None);
+        PlayerSettings.SetStackTraceLogType(LogType.Warning, StackTraceLogType.None);
         PlayerSettings.SetStackTraceLogType(LogType.Error, dev ? StackTraceLogType.Full : StackTraceLogType.ScriptOnly);
         var r = BuildPipeline.BuildPlayer(new BuildPlayerOptions
         {
