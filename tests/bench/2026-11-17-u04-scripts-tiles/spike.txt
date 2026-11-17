@@ -1,0 +1,103 @@
+== Map_12_03: montagem 4.3 s; scripts originais 112, anexados 112, divergência por classe 0
+   referências de objeto dos scripts: nulas 450, dentro do tile 723, FORA do tile 81, assets 0
+   pendências do conversor: ligadas 694, nulas 114, sem alvo 0 (), prefabs criados 31
+   script de cor da zona: 1
+   script sem classe: 1
+   scripts: 144
+   scripts ligados: 143
+   ligação EffectEmitterController: 32 componentes, 320 campos, 256 preenchidos
+   ligação ParticleEmitterController: 27 componentes, 513 campos, 513 preenchidos
+   ligação EPElementController: 22 componentes, 22 campos, 22 preenchidos
+   ligação BillboardNode: 16 componentes, 16 campos, 16 preenchidos
+   ligação VisibleSwitch: 16 componentes, 16 campos, 0 preenchidos
+   ligação EpRingTrigger: 14 componentes, 98 campos, 98 preenchidos
+   ligação EpJumppadTrigger: 7 componentes, 49 campos, 49 preenchidos
+   ligação Combiner: 4 componentes, 4 campos, 4 preenchidos
+   ligação DongColorSetup: 1 componentes, 6 campos, 6 preenchidos
+   ligação EpSynchronizer: 1 componentes, 0 campos, 0 preenchidos
+   ligação EpPlatformTrigger: 1 componentes, 16 campos, 13 preenchidos
+   ligação ?: 1 componentes, 0 campos, 0 preenchidos
+   ligação TerrainDetailManager: 1 componentes, 0 campos, 0 preenchidos
+   ligação MapAttributeTable: 1 componentes, 1 campos, 1 preenchidos
+   fora: 9× EffectEmitterController.nifObject → Prefabs (originais desativados)/EPbarrier1
+   fora: 9× EffectEmitterController.particles → Prefabs (originais desativados)/PS[550]
+   fora: 6× EffectEmitterController.particles → Prefabs (originais desativados)/PS[120]
+   fora: 6× EffectEmitterController.particles → Prefabs (originais desativados)/PS[121]
+   fora: 6× EffectEmitterController.particles → Prefabs (originais desativados)/PS[122]
+   fora: 5× EffectEmitterController.nifObject → Prefabs (originais desativados)/SB_SBKN_tower_hologram
+   fora: 5× EffectEmitterController.particles → Prefabs (originais desativados)/PS[265]
+   fora: 5× EffectEmitterController.particles → Prefabs (originais desativados)/PS[266]
+   fora: 2× EffectEmitterController.particles → Prefabs (originais desativados)/PS[293]
+   fora: 2× EffectEmitterController.nifObject → Prefabs (originais desativados)/x_com_gg
+   fora: 2× EffectEmitterController.particles → Prefabs (originais desativados)/PS[300]
+   fora: 2× EffectEmitterController.particles → Prefabs (originais desativados)/PS[301]
+   fora: 2× EffectEmitterController.particles → Prefabs (originais desativados)/PS[327]
+   fora: 2× EffectEmitterController.particles → Prefabs (originais desativados)/PS[328]
+   fora: 2× EffectEmitterController.particles → Prefabs (originais desativados)/PS[329]
+   fora: 1× EffectEmitterController.particles → Prefabs (originais desativados)/PS[87]
+   fora: 1× EffectEmitterController.particles → Prefabs (originais desativados)/PS[250]
+   fora: 1× EffectEmitterController.particles → Prefabs (originais desativados)/PS[267]
+   fora: 1× EffectEmitterController.particles → Prefabs (originais desativados)/PS[269]
+   fora: 1× EffectEmitterController.particles → Prefabs (originais desativados)/PS[264]
+== Map_05_05: montagem 2.2 s; scripts originais 740, anexados 740, divergência por classe 0
+   referências de objeto dos scripts: nulas 2439, dentro do tile 1313, FORA do tile 66, assets 0
+   pendências do conversor: ligadas 639, nulas 219, sem alvo 0 (), prefabs criados 11
+   script de cor da zona: 1
+   script sem classe: 1
+   scripts: 750
+   scripts ligados: 749
+   ligação EPElementController: 205 componentes, 205 campos, 205 preenchidos
+   ligação BillboardNode: 132 componentes, 132 campos, 132 preenchidos
+   ligação VisibleSwitch: 132 componentes, 132 campos, 0 preenchidos
+   ligação EpRingTrigger: 123 componentes, 861 campos, 861 preenchidos
+   ligação EpPlatformTrigger: 49 componentes, 784 campos, 637 preenchidos
+   ligação EffectEmitterController: 31 componentes, 310 campos, 248 preenchidos
+   ligação Waypoint: 26 componentes, 78 campos, 26 preenchidos
+   ligação EpJumppadTrigger: 24 componentes, 168 campos, 168 preenchidos
+   ligação ParticleEmitterController: 9 componentes, 171 campos, 171 preenchidos
+   ligação EpZiplineTrigger: 7 componentes, 63 campos, 63 preenchidos
+   ligação Combiner: 4 componentes, 4 campos, 4 preenchidos
+   ligação DongColorSetup: 1 componentes, 6 campos, 6 preenchidos
+   ligação EpSynchronizer: 1 componentes, 0 campos, 0 preenchidos
+   ligação EpLauncherTrigger: 1 componentes, 10 campos, 10 preenchidos
+   ligação CombineChildren: 1 componentes, 1 campos, 0 preenchidos
+   ligação EpSlopeTrigger: 1 componentes, 10 campos, 8 preenchidos
+   ligação ?: 1 componentes, 0 campos, 0 preenchidos
+   ligação TerrainDetailManager: 1 componentes, 0 campos, 0 preenchidos
+   ligação MapAttributeTable: 1 componentes, 1 campos, 1 preenchidos
+   fora: 27× EffectEmitterController.nifObject → Prefabs (originais desativados)/EPbarrier1
+   fora: 27× EffectEmitterController.particles → Prefabs (originais desativados)/PS[550]
+   fora: 2× EffectEmitterController.nifObject → Prefabs (originais desativados)/x_com_gg
+   fora: 2× EffectEmitterController.particles → Prefabs (originais desativados)/PS[300]
+   fora: 2× EffectEmitterController.particles → Prefabs (originais desativados)/PS[301]
+   fora: 1× EffectEmitterController.particles → Prefabs (originais desativados)/PS[299]
+   fora: 1× EffectEmitterController.particles → Prefabs (originais desativados)/PS[298]
+   fora: 1× EffectEmitterController.particles → Prefabs (originais desativados)/PS[302]
+   fora: 1× EffectEmitterController.particles → Prefabs (originais desativados)/PS[295]
+   fora: 1× EffectEmitterController.particles → Prefabs (originais desativados)/PS[297]
+   fora: 1× EffectEmitterController.particles → Prefabs (originais desativados)/PS[293]
+== Map_01_01: montagem 0.4 s; scripts originais 32, anexados 32, divergência por classe 0
+   referências de objeto dos scripts: nulas 163, dentro do tile 203, FORA do tile 33, assets 0
+   pendências do conversor: ligadas 204, nulas 67, sem alvo 0 (), prefabs criados 9
+   script de cor da zona: 1
+   script sem classe: 1
+   scripts: 40
+   scripts ligados: 39
+   ligação EffectEmitterController: 24 componentes, 240 campos, 192 preenchidos
+   ligação ParticleEmitterController: 7 componentes, 133 campos, 133 preenchidos
+   ligação Combiner: 4 componentes, 4 campos, 4 preenchidos
+   ligação DongColorSetup: 1 componentes, 6 campos, 6 preenchidos
+   ligação ?: 1 componentes, 0 campos, 0 preenchidos
+   ligação TerrainDetailManager: 1 componentes, 0 campos, 0 preenchidos
+   ligação MapAttributeTable: 1 componentes, 1 campos, 1 preenchidos
+   ligação EpSynchronizer: 1 componentes, 0 campos, 0 preenchidos
+   fora: 12× EffectEmitterController.particles → Prefabs (originais desativados)/PS[717]
+   fora: 6× EffectEmitterController.nifObject → Prefabs (originais desativados)/EPbarrier1
+   fora: 6× EffectEmitterController.particles → Prefabs (originais desativados)/PS[550]
+   fora: 3× EffectEmitterController.particles → Prefabs (originais desativados)/PS[338]
+   fora: 2× EffectEmitterController.particles → Prefabs (originais desativados)/PS[530]
+   fora: 1× EffectEmitterController.nifObject → Prefabs (originais desativados)/SB_SBKN_tower_hologram
+   fora: 1× EffectEmitterController.particles → Prefabs (originais desativados)/PS[267]
+   fora: 1× EffectEmitterController.particles → Prefabs (originais desativados)/PS[265]
+   fora: 1× EffectEmitterController.particles → Prefabs (originais desativados)/PS[266]
+erros e exceções no console durante o spike: 0

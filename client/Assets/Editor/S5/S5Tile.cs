@@ -387,6 +387,13 @@ public static partial class S5
                 c.SetCurve(sc.Path, typeof(Transform), sc.Property, new AnimationCurve(keys));
             }
             c.EnsureQuaternionContinuity();
+            if (c25.Events.Count > 0)
+            {
+                // P01/A20: o evento "end" encadeia as animações (AnimationEventHandler); "sound" e "particle" tocam efeitos
+                UnityEditor.AnimationUtility.SetAnimationEvents(c, c25.Events
+                    .Select(e => new AnimationEvent { time = e.Time, functionName = e.Func, stringParameter = e.Data ?? "" }).ToArray());
+                foreach (var _ in c25.Events) Soma("eventos de animação");
+            }
             clipes[(csf, co.PathId)] = c;
             Origem[c] = loja.NomeDe(csf);
             Soma("clipes de animação");
@@ -613,6 +620,15 @@ public static partial class S5
                 case 136: { var c = obj.AddComponent<CapsuleCollider>(); c.radius = Fl("m_Radius", 0.5f); c.height = Fl("m_Height", 2f); if (d.TryGetValue("m_Center", out object ce)) c.center = V3(ce); c.isTrigger = d.TryGetValue("m_IsTrigger", out object it) && Convert.ToBoolean(it); Soma("nativo CapsuleCollider"); return c; }
                 case 131: { var g = obj.AddComponent<GUITexture>(); if (d.TryGetValue("m_Texture", out object tx)) g.texture = TexturaDe(sf, tx); if (d.TryGetValue("m_Color", out _)) g.color = Co("m_Color"); Soma("nativo GUITexture (compat)"); return g; }
                 case 132: { var g = obj.AddComponent<GUIText>(); if (d.TryGetValue("m_Text", out object tx)) g.text = tx as string; if (d.TryGetValue("m_Font", out object fo)) g.font = FonteDe(sf, fo); Soma("nativo GUIText (compat)"); return g; }
+                case 45:
+                {
+                    // C01/A16: o cnPlayerCamera usa o Skybox da câmera a cada quadro
+                    var sk = obj.AddComponent<Skybox>();
+                    if (d.TryGetValue("m_CustomSkybox", out object cm)) sk.material = MaterialDe(sf, cm);
+                    sk.enabled = Ativo(); Soma("nativo Skybox"); return sk;
+                }
+                case 124: { var fl = obj.AddComponent<FlareLayer>(); fl.enabled = Ativo(); Soma("nativo FlareLayer"); return fl; }
+                case 92: Soma("GUILayer descartado (não existe no Unity 6)"); return null;
                 case 4: case 33: case 23: return null;
                 case 15: return Emissor(obj, d, Ativo());
                 case 12: return Animador(obj, d);
@@ -623,7 +639,7 @@ public static partial class S5
 
         // Critério 3 do S5: liga o componente à classe recompilada e preenche os campos salvos.
         public readonly Dictionary<string, (int componentes, int campos, int preenchidos)> Ligacao = new Dictionary<string, (int, int, int)>();
-        static readonly HashSet<string> camposDoMotor = new HashSet<string> { "m_GameObject", "m_Enabled", "m_Script", "m_Name", "m_ObjectHideFlags" };
+        public static readonly HashSet<string> camposDoMotor = new HashSet<string> { "m_GameObject", "m_Enabled", "m_Script", "m_Name", "m_ObjectHideFlags" };
 
         Component LigaScript(SerializedFile sf, GameObject obj, Dict d)
         {
@@ -661,6 +677,8 @@ public static partial class S5
         // dono: componente, ScriptableObject ou instância de classe aninhada (ex.: EffectEmitterController.EffectKey).
         readonly List<(object comp, System.Reflection.FieldInfo campo, object valor, SerializedFile sf)> pendentes = new List<(object, System.Reflection.FieldInfo, object, SerializedFile)>();
         GameObject guarda;
+        // Hierarquias de outros arquivos que os scripts referenciam (efeitos, modelos); o U04 grava como prefabs.
+        public GameObject Guarda => guarda;
         public int RefsLigadas, RefsNulas, RefsSemAlvo, PrefabsCriados;
         public readonly Dictionary<string, int> SemAlvoPorTipo = new Dictionary<string, int>();
 
@@ -915,7 +933,9 @@ public static partial class S5
                 if (mapa.TryGetValue(kv.Key, out string prop)) typeof(GUISkin).GetProperty(prop).SetValue(skin, g);
                 else customs.Add(g);
             }
-            if (d.TryGetValue("m_CustomStyles", out object cs) && cs is object[] arr) customs.AddRange(arr.OfType<Dict>().Select(st => Estilo(ssf, st)));
+            // C07: no Unity 2.5 a lista se chama "customStyles" (o nome antigo nunca existiu no arquivo)
+            foreach (string chave in new[] { "customStyles", "m_CustomStyles" })
+                if (d.TryGetValue(chave, out object cs) && cs is object[] arr) customs.AddRange(arr.OfType<Dict>().Select(st => Estilo(ssf, st)));
             skin.customStyles = customs.ToArray();
             Soma("skins");
             return skin;

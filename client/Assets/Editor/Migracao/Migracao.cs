@@ -99,11 +99,50 @@ public static class Migracao
                     return d == 0 ? "ok" : d < 0 ? "FALHOU: exceção no validador (amostra.txt)" : $"FALHOU: {d} amostras divergentes (amostra.txt)";
                 }
             case "build":
+                {
+                    string p2 = IncluiShadersPedidos(pasta);
+                    if (p2 != "ok") return p2;
+                }
                 ConversorDeBundles.rel.Clear();
                 ConversorDeBundles.Compila();
                 File.WriteAllText(Path.Combine(pasta, "conversao-build.txt"), ConversorDeBundles.rel.ToString());
                 return "ok";
         }
         throw new ArgumentException("fase desconhecida: " + fase);
+    }
+
+    // U07 (portão P2): todo shader que o código pede por nome (Shader.Find("...")) entra na lista
+    // "sempre incluído"; sem isso o build não leva o shader e o Find devolve nulo no navegador.
+    // Os shaders de terreno do 2.x (Hidden/TerrainEngine/...) são pendência conhecida do U13 (A14).
+    static string IncluiShadersPedidos(string pasta)
+    {
+        var nomes = new SortedSet<string>(StringComparer.Ordinal);
+        foreach (string dir in new[] { "Scripts", "Plugins/FusionFall" })
+            foreach (string f in Directory.GetFiles(Path.Combine(Application.dataPath, dir), "*.cs", SearchOption.AllDirectories))
+                foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(File.ReadAllText(f), "Shader\\.Find\\(\"([^\"]+)\"\\)"))
+                    nomes.Add(m.Groups[1].Value);
+        UnityEngine.Object gs = AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/GraphicsSettings.asset")[0];
+        var so = new SerializedObject(gs);
+        SerializedProperty lista = so.FindProperty("m_AlwaysIncludedShaders");
+        var ja = new HashSet<Shader>();
+        for (int i = 0; i < lista.arraySize; i++) if (lista.GetArrayElementAtIndex(i).objectReferenceValue is Shader s0) ja.Add(s0);
+        var faltam = new List<string>();
+        int incluidos = 0;
+        foreach (string n in nomes)
+        {
+            Shader s = Shader.Find(n);
+            if (s == null) { faltam.Add(n); continue; }
+            if (!ja.Add(s)) continue;
+            lista.InsertArrayElementAtIndex(lista.arraySize);
+            lista.GetArrayElementAtIndex(lista.arraySize - 1).objectReferenceValue = s;
+            incluidos++;
+        }
+        so.ApplyModifiedPropertiesWithoutUndo();
+        AssetDatabase.SaveAssets();
+        var bloqueiam = faltam.Where(n => !n.StartsWith("Hidden/TerrainEngine/")).ToList();
+        File.WriteAllText(Path.Combine(pasta, "shaders-pedidos.txt"),
+            $"pedidos por nome: {nomes.Count}; incluídos nesta rodada: {incluidos}; sem shader no projeto: {faltam.Count}\n" +
+            string.Join("\n", faltam.Select(n => "  " + n + (bloqueiam.Contains(n) ? "" : "  (pendência do U13)"))) + "\n");
+        return bloqueiam.Count == 0 ? "ok" : "FALHOU (P2): shader pedido por nome sem shader no projeto: " + string.Join(", ", bloqueiam);
     }
 }

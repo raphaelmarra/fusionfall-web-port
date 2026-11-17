@@ -43,7 +43,8 @@ public static class AuditoriaConservacao
     internal static int Audita(string pasta)
     {
         var loja = new S5.Loja(Path.Combine(Raiz, "derived/beta-20100104/indice-bundles.tsv"));
-        var nomes = new List<string> { "renderers", "slots", "slots_nulos", "renderers_sem_malha", "colisor_malha_nula", "pele_malha_nula", "clipes", "terreno" };
+        refsO.Clear(); refsC.Clear();
+        var nomes = new List<string> { "renderers", "slots", "slots_nulos", "renderers_sem_malha", "colisor_malha_nula", "pele_malha_nula", "clipes", "terreno", "refs_scripts" };
         nomes.AddRange(Componentes.Select(c => c.nome));
         var totO = nomes.ToDictionary(n => n, n => 0L); var totC = nomes.ToDictionary(n => n, n => 0L);
         var div = nomes.ToDictionary(n => n, n => 0L); var tilesDiv = nomes.ToDictionary(n => n, n => 0);
@@ -86,6 +87,9 @@ public static class AuditoriaConservacao
         r.AppendLine("\nscripts por classe (original / convertido), só os divergentes:");
         foreach (string k in scriptsO.Keys.Union(scriptsC.Keys).OrderByDescending(k => Valor(scriptsO, k)))
             if (Valor(scriptsO, k) != Valor(scriptsC, k)) r.AppendLine($"  {k}\t{Valor(scriptsO, k)}\t{Valor(scriptsC, k)}");
+        r.AppendLine("\nreferências de objeto dos scripts por campo (original / convertido), só os divergentes:");
+        foreach (string k in refsO.Keys.Union(refsC.Keys).OrderByDescending(k => Math.Abs(Valor(refsO, k) - Valor(refsC, k))).Take(40))
+            if (Valor(refsO, k) != Valor(refsC, k)) r.AppendLine($"  {k}\t{Valor(refsO, k)}\t{Valor(refsC, k)}");
         Directory.CreateDirectory(pasta);
         File.WriteAllText(Path.Combine(pasta, "auditoria-tiles.tsv"), tsv.ToString());
         File.WriteAllText(Path.Combine(pasta, "auditoria-resumo.txt"), r.ToString());
@@ -127,7 +131,10 @@ public static class AuditoriaConservacao
                         }
                         // o script de terreno do 2.x (nos recursos internos do motor, sem nome resolvível) tem
                         // m_TerrainData e vira o componente Terrain nativo (contado em "terreno")
-                        if (d.ContainsKey("m_TerrainData")) o["terreno"]++; else Soma(scripts, nome, 1);
+                        if (d.ContainsKey("m_TerrainData")) { o["terreno"]++; break; }
+                        Soma(scripts, nome, 1);
+                        foreach (var kv in d)
+                            if (!S5.Mundo.camposDoMotor.Contains(kv.Key)) { long n = RefsNaoNulas(kv.Value); o["refs_scripts"] += n; Soma(refsO, nome + "." + kv.Key, n); }
                         break;
                     }
             }
@@ -149,8 +156,32 @@ public static class AuditoriaConservacao
         c["clipes"] = pf.GetComponentsInChildren<Animation>(true).Sum(a => AnimationUtility.GetAnimationClips(a.gameObject).Count(x => x != null));
         c["terreno"] = pf.GetComponentsInChildren<Terrain>(true).Length;
         foreach (MonoBehaviour mb in pf.GetComponentsInChildren<MonoBehaviour>(true))
+        {
             Soma(scripts, mb == null ? "(script ausente)" : mb.GetType().Name, 1);
+            if (mb == null) continue;
+            var it = new SerializedObject(mb).GetIterator();
+            while (it.Next(true))
+                if (it.propertyType == SerializedPropertyType.ObjectReference && !CamposDoMotor6.Contains(it.propertyPath.Split('.')[0]) && it.objectReferenceValue != null)
+                { c["refs_scripts"]++; Soma(refsC, mb.GetType().Name + "." + it.propertyPath.Split('.')[0], 1); }
+        }
     }
+
+    // Referências não nulas (PPtr com m_PathID diferente de zero) dentro de um valor lido do original.
+    static long RefsNaoNulas(object v)
+    {
+        if (v is Dict d)
+        {
+            if (d.ContainsKey("m_PathID") && d.ContainsKey("m_FileID")) return Convert.ToInt64(d["m_PathID"]) != 0 ? 1 : 0;
+            return d.Values.Sum(RefsNaoNulas);
+        }
+        if (v is object[] a) return a.Sum(RefsNaoNulas);
+        return 0;
+    }
+
+    // Campos que o Unity 6 grava em todo componente (não são campos do script).
+    static readonly HashSet<string> CamposDoMotor6 = new HashSet<string> { "m_ObjectHideFlags", "m_CorrespondingSourceObject",
+        "m_PrefabInstance", "m_PrefabAsset", "m_GameObject", "m_Enabled", "m_EditorHideFlags", "m_Script", "m_Name", "m_EditorClassIdentifier" };
+    static readonly Dictionary<string, long> refsO = new Dictionary<string, long>(), refsC = new Dictionary<string, long>();
 
     static void Soma(Dictionary<string, long> d, string k, long v) { d.TryGetValue(k, out long n); d[k] = n + v; }
     static long Valor(Dictionary<string, long> d, string k) => d.TryGetValue(k, out long n) ? n : 0;

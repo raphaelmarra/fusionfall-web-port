@@ -55,7 +55,7 @@ Plano revisto em 2026-11-17 (`docs/PLANO.md`): Parte 1 migração (M1 a M8, marc
 
 Riscos registrados: aproximações do Compat (M5); prévia do Melhorado mostrou só clareamento (A/B passa a ter exposição igual).
 
-**Contrato de execução (2026-11-17, aprovado):** `docs/CONTRATO.md` manda na migração. U01 PASSOU (`scripts/migrar.sh [perfil] [fases]`). Em paralelo: L01–L04 por subagentes. U02 PASSOU (divergência só de scripts: 35.879). L02 pronto (reinício dos serviços espera janela do RM). Em andamento: L01 e L03/L04 (subagentes). Próximo na trilha U: U03 (diagnóstico do rosa) e U04 (scripts nos tiles). Regra: um Unity, um projeto, sem cópias.
+**Contrato de execução (2026-11-17, aprovado):** `docs/CONTRATO.md` manda na migração. U01 PASSOU (`scripts/migrar.sh [perfil] [fases]`). Em paralelo: L01–L04 por subagentes. U01, U02, U04 PASSARAM (auditoria 0). U05 parcial, U07, U09 e A30 aplicados; rodada completa (tiles→bundles→auditoria→amostra→build) em andamento para o build de trabalho em derived/webgl-trabalho. L02, L03, L04 prontos; L01 (robô) em andamento. RM pediu: simplificar e fazer dar certo. Regra: um Unity, um projeto, sem cópias.
 
 ## Bloqueios / dúvidas abertas
 

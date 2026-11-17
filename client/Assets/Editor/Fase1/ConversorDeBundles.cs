@@ -130,7 +130,7 @@ public static class ConversorDeBundles
                     Texture25 t25 = Texture25.From(loja.Le(e.Sf, e.O));
                     var t = new Texture2D(t25.Width, t25.Height, TextureFormat.RGBA32, false);
                     t.SetPixelData(t25.ToRGBA32(), 0); t.Apply(false);
-                    e.Arquivo = ArquivoDe(e, ".png");
+                    e.Arquivo = ArquivoDaTextura(e.Bundle, e.Caminho, (string)loja.Le(e.Sf, e.O)["m_Name"]);
                     Directory.CreateDirectory(Path.GetDirectoryName(Disco(e.Arquivo)));
                     File.WriteAllBytes(Disco(e.Arquivo), t.EncodeToPNG());
                     UnityEngine.Object.DestroyImmediate(t);
@@ -335,11 +335,42 @@ public static class ConversorDeBundles
         R($"bundles: {m.GetAllAssetBundles().Length}; total {total / 1048576} MB");
     }
 
+    // U09: a página escala o canvas para caber na janela, com a proporção do próprio canvas (faixas pretas
+    // nas sobras), sem rodapé e sem multiplicar pela densidade da tela (B01, B03, B05, C08).
+    static string Troca(string pagina, string de, string para)
+    {
+        if (!pagina.Contains(de)) throw new Exception("modelo da página mudou; não achei: " + de);
+        return pagina.Replace(de, para);
+    }
+
+    static string AjustaPagina(string pagina)
+    {
+        pagina = Troca(pagina, "width=1020 height=638", "width=1020 height=638");
+        pagina = Troca(pagina, "canvas.style.width = \"1020px\";", "ffAjusta();");
+        pagina = Troca(pagina, "canvas.style.height = \"638px\";", "");
+        pagina = Troca(pagina, "createUnityInstance(canvas, config,",
+            "config.matchWebGLToCanvasSize = false; config.devicePixelRatio = 1; config.autoSyncPersistentDataPath = true;\n        createUnityInstance(canvas, config,");
+        pagina = Troca(pagina, "</head>",
+            "<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}" +
+            "#unity-container.unity-desktop{position:fixed;left:0;top:0;right:0;bottom:0;transform:none;display:flex;align-items:center;justify-content:center}" +
+            "#unity-footer{display:none}</style>\n" +
+            "<script>function ffAjusta(){var c=document.querySelector('#unity-canvas');if(!c)return;var w=c.width||1020,h=c.height||638;" +
+            "var s=Math.min(innerWidth/w,innerHeight/h);c.style.width=Math.floor(w*s)+'px';c.style.height=Math.floor(h*s)+'px';}" +
+            "addEventListener('resize',ffAjusta);setInterval(ffAjusta,500);</script>\n</head>");
+        return pagina;
+    }
+
+    static string Limpo(string s, string permitidos) => new string(s.Select(c => char.IsLetterOrDigit(c) || permitidos.IndexOf(c) >= 0 ? c : '_').ToArray());
+
+    // A30: pasta = caminho original (com "_" no fim, para a pasta não terminar em extensão); arquivo = nome original.
+    internal static string ArquivoDaTextura(string bundle, string caminho, string nomeOriginal) =>
+        $"{Pasta}/{bundle}/{Limpo(caminho, " _-./")}_/{Limpo(string.IsNullOrEmpty(nomeOriginal) ? "textura" : nomeOriginal, " _-.")}.png";
+
     internal static void Compila()
     {
         PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Disabled;
         PlayerSettings.WebGL.decompressionFallback = false;
-        PlayerSettings.defaultWebScreenWidth = 1024; PlayerSettings.defaultWebScreenHeight = 768;   // resolução que o jogo pede (cnOption.Apply)
+        PlayerSettings.defaultWebScreenWidth = 1020; PlayerSettings.defaultWebScreenHeight = 638;   // B02: tamanho Web do original (PlayerSettings do mainData)
         // FF_DEV=1: build de desenvolvimento com símbolos embutidos (nomes de função na pilha de erro).
         bool dev = Environment.GetEnvironmentVariable("FF_DEV") == "1";
         PlayerSettings.WebGL.debugSymbolMode = dev ? WebGLDebugSymbolMode.Embedded : WebGLDebugSymbolMode.Off;
@@ -369,6 +400,7 @@ public static class ConversorDeBundles
         string pagina = File.ReadAllText(html).Replace("<body>", "<body>\n    " + stubs + "\n    <script src=\"autologin.js\"></script>");
         // a instância do Unity fica acessível para o login automático da página
         pagina = pagina.Replace(".then((unityInstance) => {", ".then((unityInstance) => { window.ffUnity = unityInstance;");
+        pagina = AjustaPagina(pagina);
         File.WriteAllText(html, pagina);
         // Login automático (?auto=1), só para teste local: usa o login web do site original
         // (GlobalManager.SetTEGid/SetAuthid/DoAuth) e o Play da seleção. Credencial de teste em

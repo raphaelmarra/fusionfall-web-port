@@ -53,15 +53,20 @@ public static class ConverteMundo
             Directory.CreateDirectory(Path.Combine(Application.dataPath, "Convertido/Recursos"));
             S5.Mundo.LimpaCaches();
             jaSalvos.Clear();
+            ExternosGravados = ReferenciasTrocadas = ReferenciasSemPrefab = 0;
+            AssetDatabase.DeleteAsset(PastaExternos);   // rodada completa: os prefabs externos nascem de novo
             var loja = new S5.Loja(Path.Combine(Raiz, "derived/beta-20100104/indice-bundles.tsv"));
             bool primeiro = true;
             foreach (string tile in tiles)
             {
                 float t0 = Time.realtimeSinceStartup;
-                var mundo = new S5.Mundo(loja) { LigarScripts = false };
+                // U04: scripts ligados, com as referências resolvidas num segundo passe
+                var mundo = new S5.Mundo(loja) { LigarScripts = true };
                 GameObject raiz = mundo.InstanciaCena("buildplayer-" + tile.ToLowerInvariant());
+                mundo.ResolvePendentes();
                 raiz.name = tile;
-                var (objs, m, ma, tx, te, usadas) = Salva(raiz, tile);
+                var (objs, m, ma, tx, te, usadas) = Salva(raiz, tile, mundo);
+                if (mundo.Guarda != null) UnityEngine.Object.DestroyImmediate(mundo.Guarda);
                 Bounds b = Limites(raiz);
                 totalTex += tx; somaPorTile += usadas;
                 UnityEngine.Object.DestroyImmediate(raiz);
@@ -83,6 +88,8 @@ public static class ConverteMundo
             File.WriteAllText(Path.Combine(pasta, "deduplicacao.txt"),
                 $"tiles: {tiles.Count}\ntexturas únicas gravadas: {totalTex}\nsoma das texturas usadas por tile (com repetição): {somaPorTile}\n");
             Debug.Log($"[F1] conversão: {tiles.Count} tiles; texturas únicas {totalTex}; usadas por tile (soma) {somaPorTile}");
+            File.AppendAllText(Path.Combine(pasta, "deduplicacao.txt"),
+                $"prefabs externos (U04): {ExternosGravados}; referências trocadas para o prefab: {ReferenciasTrocadas}; sem prefab: {ReferenciasSemPrefab}\n");
         }
     }
 
@@ -119,7 +126,7 @@ public static class ConverteMundo
     }
 
     // Malha, material e textura vão para o contêiner do arquivo de origem; terreno e prefab, para o do tile.
-    static (int, int, int, int, int, int) Salva(GameObject raiz, string tile)
+    static (int, int, int, int, int, int) Salva(GameObject raiz, string tile, S5.Mundo mundo)
     {
         var malhas = new HashSet<Mesh>(); var mats = new HashSet<Material>(); var texs = new HashSet<Texture2D>();
         foreach (MeshFilter f in raiz.GetComponentsInChildren<MeshFilter>(true)) if (f.sharedMesh) malhas.Add(f.sharedMesh);
@@ -175,9 +182,51 @@ public static class ConverteMundo
             if (!AssetDatabase.Contains(td)) AssetDatabase.AddObjectToAsset(td, doTile);
             if (ter.materialTemplate && !AssetDatabase.Contains(ter.materialTemplate)) { ter.materialTemplate.name = $"{tile}_terreno_mat"; AssetDatabase.AddObjectToAsset(ter.materialTemplate, doTile); }
         }
+        GuardaExternos(mundo, raiz, tile);
         PrefabUtility.SaveAsPrefabAsset(raiz, $"{Pasta}/{tile}.prefab");
         int objs = raiz.GetComponentsInChildren<Transform>(true).Length;
         return (objs, novasM, novosMa, novasT, terrenos, usadas);
+    }
+
+    const string PastaExternos = "Assets/Convertido/Externos";
+
+    // U04: os scripts do tile referenciam hierarquias de outros arquivos (efeitos PS[n], modelos). No 2.5 elas
+    // eram objetos de outro bundle; aqui cada uma vira um prefab ligado à instância, e a referência do script
+    // passa a apontar para o objeto correspondente no prefab. O jogo usa Instantiate, que aceita prefab.
+    static readonly HashSet<string> referenciasExternas = new HashSet<string>();
+    internal static int ExternosGravados, ReferenciasTrocadas, ReferenciasSemPrefab;
+    static void GuardaExternos(S5.Mundo mundo, GameObject raiz, string tile)
+    {
+        GameObject guarda = mundo.Guarda;
+        if (guarda == null || guarda.transform.childCount == 0) return;
+        string pasta = $"{PastaExternos}/{tile}";
+        Directory.CreateDirectory(Path.Combine(Application.dataPath, "..", pasta));
+        int i = 0;
+        foreach (Transform f in guarda.transform.Cast<Transform>().ToList())
+        {
+            string limpo = new string(f.name.Select(c => char.IsLetterOrDigit(c) || "_-".IndexOf(c) >= 0 ? c : '_').ToArray());
+            PrefabUtility.SaveAsPrefabAssetAndConnect(f.gameObject, $"{pasta}/{limpo}_{i++}.prefab", InteractionMode.AutomatedAction);
+            ExternosGravados++;
+        }
+        foreach (MonoBehaviour mb in raiz.GetComponentsInChildren<MonoBehaviour>(true))
+        {
+            if (mb == null) continue;
+            var so = new SerializedObject(mb);
+            var it = so.GetIterator();
+            bool mudou = false;
+            while (it.Next(true))
+            {
+                if (it.propertyType != SerializedPropertyType.ObjectReference || it.name == "m_Script") continue;
+                UnityEngine.Object alvo = it.objectReferenceValue;
+                if (alvo == null) continue;
+                GameObject go = alvo as GameObject ?? (alvo as Component)?.gameObject;
+                if (go == null || go.transform.root == raiz.transform) continue;
+                UnityEngine.Object noPrefab = PrefabUtility.GetCorrespondingObjectFromSource(alvo);
+                if (noPrefab != null) { it.objectReferenceValue = noPrefab; mudou = true; ReferenciasTrocadas++; }
+                else ReferenciasSemPrefab++;
+            }
+            if (mudou) so.ApplyModifiedPropertiesWithoutUndo();
+        }
     }
 
     static string OrigemDe(UnityEngine.Object o) => S5.Mundo.Origem.TryGetValue(o, out string n) ? n : "sem-origem";
