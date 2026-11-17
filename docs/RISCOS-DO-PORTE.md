@@ -29,7 +29,7 @@ Só os riscos com ocorrências. Ids: R vem da pesquisa B, U da pesquisa A e P da
 
 | Id | Risco | Ocorrências | O que pode acontecer | Ação preventiva |
 |---|---|---|---|---|
-| R07 | Layout de struct no `Marshal` | 975 em 594 arquivos | Pacote com tamanho ou deslocamento diferente do servidor, sem erro nenhum. O Pocket achou deslocamentos errados no `sPCStyle` | **Teste automático:** `SizeOf` e `OffsetOf` de cada struct de pacote no build WebGL, comparados com as structs C++ de `vendor/OpenFusion/src/structs/0104.hpp` |
+| R07 | Layout de struct no `Marshal` | 975 em 594 arquivos | **Resolvido por prova (2026-11-17).** No IL2CPP, a decodificação real (`PtrToStructure`, com marcadores nos deslocamentos do servidor) acerta 566 de 566 structs. O `Marshal.OffsetOf` informa errado em 69 delas, mas o jogo não usa essa função. Residual: o envio (`StructureToPtr`) não foi medido em separado | Testes: `LayoutDasStructs.cs` (editor), `VerificaEmpacotamento.cs` (`?layout=2`), `tools/varredura/layout_servidor.py` |
 | R08 | `ByValTStr` e `CharSet` | 92 em 63 arquivos | Texto cortado no último caractere, ou com codificação errada | O mesmo teste do R07, mais uma conferência de nome com tamanho cheio |
 | R09 | `Encoding.Default` | 10 em 7 arquivos (4 no `XDB.cs`, que lê tabelas) | Texto errado ou exceção na carga de tabela | Codificação explícita nas 10 chamadas, com teste de leitura de tabela |
 | R06a | Texto de buffer fixo com `\0` no fim | 7 | Comparação e conversão falham (o caso do IP do shard) | Corte no primeiro `\0` nas 7 chamadas |

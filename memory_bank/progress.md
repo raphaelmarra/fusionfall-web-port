@@ -5,6 +5,7 @@
 
 ## 2026-11-17
 
+- **[sucesso]** Ação preventiva 2 concluída: no IL2CPP, a decodificação real das structs acerta 566 de 566 (`?layout=2`). O `OffsetOf` errado não afeta o jogo. Lição: medir o caminho que o código usa, não a função de diagnóstico.
 - **[medição]** Layout das structs dentro do IL2CPP: `Marshal.OffsetOf` informa deslocamentos errados em 69 de 566 (texto como 1 byte por caractere, arrays com tamanho zero); tamanhos totais iguais em 566 de 566. O jogo não usa `OffsetOf`. Teste do empacotamento real (`PtrToStructure` com marcadores nos deslocamentos do servidor, `?layout=2`) em curso.
 - **[sucesso]** Ações preventivas 1 e 2: configurações do projeto (exceções Full no WebGL, AutoSyncTransforms ligado, ReuseCollisionCallbacks desligado, teclas pelo layout); layout das structs no editor igual ao servidor em 566 de 566 (as 20 diferenças são o campo vazio UNUSED). Medição dentro do WebGL (IL2CPP) em curso, com `?layout=1`.
 - **[decisão]** RM aprovou a estratégia "comando único + fila de erros", com levantamento gerado por script e riscos antecipados. Pesquisa em duas frentes (guias de upgrade 3.0→6.3; Mono antigo × IL2CPP/WebGL) virou `docs/RISCOS-DO-PORTE.md` e duas varreduras (`tools/varredura/riscos.py`, `inventario_dados.py`).
