@@ -46,7 +46,7 @@ Plano aprovado pelo RM em 2026-11-16: `docs/PLANO.md`. Portar o cliente original
 
 ## Próximos passos
 
-1. **Foco mudou (RM, 2026-11-16): pular o login e ir para o mundo.** Em curso: motor converte os grupos FreeZone e FreeZoneComplete (51 bundles + 38 tiles como cena); login automático pela página com o login web do site original (`GlobalManager.SetTEGid/SetAuthid/DoAuth`) e `Play` na seleção (`derived/pendente/autologin.patch`, aplicar quando o Unity terminar). Credencial de teste em `~/.credentials/fusionfall-teste.env` (conta f1690356, personagem no tile 12_03). Servidor local e pontes 23200/23201 rodando. Meta: entrar no tile 12_03 e andar.
+1. **Foco mudou (RM, 2026-11-16): pular o login e ir para o mundo.** Em curso: motor converte os grupos FreeZone e FreeZoneComplete (51 bundles + 38 tiles como cena); login automático pela página com o login web do site original (`GlobalManager.SetTEGid/SetAuthid/DoAuth`) e `Play` na seleção (`derived/pendente/autologin.patch`, aplicar quando o Unity terminar). Credencial de teste em `~/.credentials/fusionfall-teste.env` (conta f1690356, personagem no tile 12_03). Servidor local e pontes 23200/23201 rodando. Meta: entrar no tile 12_03 e andar. Antes disso, prévia do modo Melhorado (Map_05_05). Depois: conversão incremental e importação paralela (o motor usa 1 de 18 núcleos).
 2. Passo 4a: tela de login original no navegador (objetos soltos e `Resources`, 6 bundles por caminho original, arquivos `loginInfo.php`/`assetInfo.php`/`rankurl.txt`).
 3. Depois: 4b seleção, 4c mundo e movimento, 4d criação, 4e tutorial; passo 5 (shaders).
 

@@ -5,6 +5,8 @@
 
 ## 2026-11-16
 
+- **[decisão]** RM pediu a prévia do modo Melhorado antes da entrada no mundo: um tile (Map_05_05) com o Dexter, original contra melhorado nos mesmos pontos (código pronto em `derived/pendente/Fase3`, roda quando o Unity terminar).
+- **[medição]** O motor usa 1 de 18 núcleos (Unity em batch, código sequencial) e reconverte tudo a cada rodada (zona livre: cerca de 20 min). Próximo: conversão incremental e importação paralela.
 - **[fracasso]** Primeira conversão da zona livre: build dos bundles falhou porque o mesmo objeto original (ex.: `mob/npc_dexter.kfm`) é listado no índice de mais de um bundle e o Unity 6 não aceita um asset em dois bundles. Regra nova: cópia própria por bundle (prefab, material, tabela).
 - **[decisão]** RM: pular a tela de login e focar no mundo. Login automático usa o caminho do site original (cookie login, `iLoginType = 2`), que o OpenFusion aceita com a senha como token para conta existente.
 - **[medição]** Validador por amostragem (semente 1): modelos 30/30, texturas 30/30 (pixels iguais; o primeiro 0/30 era erro do validador, ordem de canais), áudio 30/30, tabelas 14/14; materiais com validador ainda em ajuste.
