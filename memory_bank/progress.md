@@ -3,6 +3,11 @@
 > Registro cronológico de tudo que aconteceu: sucessos, fracassos, versões, decisões.
 > Novas entradas NO TOPO. Nunca apagar entradas — a história é o ativo.
 
+## 2026-11-17
+
+- **[decisão]** Plano revisto a pedido do RM ("estamos perdidos"): três partes separadas (migração, catálogo de melhorias, plano de melhoramento), com regra de foco: melhorias só depois do Marco B. Medido: 188 shaders em 18 famílias; 2 portados.
+- **[fracasso]** A prévia do Melhorado (tile 05_05) mostrou principalmente clareamento; o RM percebeu. Lição: A/B com a mesma exposição e cor de zona nos dois lados.
+
 ## 2026-11-16
 
 - **[sucesso]** Zona livre convertida pelo motor: 22.234 caminhos, 0 sem asset (621 fora do passo), 185 bundles, 520 MB; build de 65 MB.

@@ -46,11 +46,13 @@ Plano aprovado pelo RM em 2026-11-16: `docs/PLANO.md`. Portar o cliente original
 
 ## Próximos passos
 
-1. **Foco mudou (RM, 2026-11-16): pular o login e ir para o mundo.** Em curso: motor converte os grupos FreeZone e FreeZoneComplete (51 bundles + 38 tiles como cena); login automático pela página com o login web do site original (`GlobalManager.SetTEGid/SetAuthid/DoAuth`) e `Play` na seleção (`derived/pendente/autologin.patch`, aplicar quando o Unity terminar). Credencial de teste em `~/.credentials/fusionfall-teste.env` (conta f1690356, personagem no tile 12_03). Servidor local e pontes 23200/23201 rodando. Meta: entrar no tile 12_03 e andar. Antes disso, prévia do modo Melhorado (Map_05_05). Depois: conversão incremental e importação paralela (o motor usa 1 de 18 núcleos).
-2. Passo 4a: tela de login original no navegador (objetos soltos e `Resources`, 6 bundles por caminho original, arquivos `loginInfo.php`/`assetInfo.php`/`rankurl.txt`).
-3. Depois: 4b seleção, 4c mundo e movimento, 4d criação, 4e tutorial; passo 5 (shaders).
+Plano revisto em 2026-11-17 (`docs/PLANO.md`): Parte 1 migração (M1 a M8, marcos A, B e C), Parte 2 catálogo de 18 melhorias, Parte 3 rodadas R1 a R8. Regra de foco: melhorias só depois do Marco B, salvo pedido do RM.
 
-Riscos registrados: 30 usos de `GameObject.active` (semântica de hierarquia mudou desde o Unity 2.x); aproximações marcadas em `Compat/Compat25.cs`.
+1. M1: entrar no tile 12_03 com o login automático e andar (zona livre já convertida; servidor e pontes locais).
+2. M2: motor nos grupos PaidZone.
+3. M3: portar as 18 famílias de shader (2 de 188 feitos), com o gabarito que o RM escolher.
+
+Riscos registrados: aproximações do Compat (M5); prévia do Melhorado mostrou só clareamento (A/B passa a ter exposição igual).
 
 ## Bloqueios / dúvidas abertas
 
