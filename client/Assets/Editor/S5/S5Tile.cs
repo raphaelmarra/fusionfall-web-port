@@ -645,7 +645,8 @@ public static partial class S5
         // Segundo passe: referências a objetos (GameObject, Transform, componentes). Alvo ainda não
         // criado (ex.: prefab no sharedassets0) vira uma hierarquia embaixo de um objeto desativado da
         // cena; o Instantiate do jogo copia esse objeto como copiaria um prefab.
-        readonly List<(Component comp, System.Reflection.FieldInfo campo, object valor, SerializedFile sf)> pendentes = new List<(Component, System.Reflection.FieldInfo, object, SerializedFile)>();
+        // dono: componente, ScriptableObject ou instância de classe aninhada (ex.: EffectEmitterController.EffectKey).
+        readonly List<(object comp, System.Reflection.FieldInfo campo, object valor, SerializedFile sf)> pendentes = new List<(object, System.Reflection.FieldInfo, object, SerializedFile)>();
         GameObject guarda;
         public int RefsLigadas, RefsNulas, RefsSemAlvo, PrefabsCriados;
         public readonly Dictionary<string, int> SemAlvoPorTipo = new Dictionary<string, int>();
@@ -820,7 +821,7 @@ public static partial class S5
                 if (camposDoMotor.Contains(kv.Key)) continue;
                 var f = tipo.GetField(kv.Key, System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic);
                 if (f == null) continue;
-                if (ReferenciaDeCena(kv.Value, f.FieldType) && alvoObj is Component c) { pendentes.Add((c, f, kv.Value, sf)); continue; }
+                if (ReferenciaDeCena(kv.Value, f.FieldType)) { pendentes.Add((alvoObj, f, kv.Value, sf)); continue; }
                 try { object v = Converte(sf, kv.Value, f.FieldType); if (v != null || !f.FieldType.IsValueType) f.SetValue(alvoObj, v); }
                 catch (Exception) { }
             }
@@ -967,6 +968,9 @@ public static partial class S5
                     {
                         var f = alvo.GetField(kv.Key, System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic);
                         if (f == null) continue;
+                        // Referência a objeto dentro da classe aninhada: entra no segundo passe, como no componente.
+                        // Antes ficava nula (os 644 emissores do Effects ligados por EffectKey.particlePrefab).
+                        if (!alvo.IsValueType && ReferenciaDeCena(kv.Value, f.FieldType)) { pendentes.Add((inst, f, kv.Value, sf)); Soma("referências em classe aninhada"); continue; }
                         try { object val = Converte(sf, kv.Value, f.FieldType); if (val != null || !f.FieldType.IsValueType) f.SetValue(inst, val); }
                         catch (Exception) { Soma("campo aninhado com erro: " + alvo.Name + "." + kv.Key); }
                     }

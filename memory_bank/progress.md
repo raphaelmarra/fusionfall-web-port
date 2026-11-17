@@ -5,6 +5,7 @@
 
 ## 2026-11-17
 
+- **[fracasso→correção]** Escala das partículas, 1ª conversão completa: build ok (184 bundles, 0 erros), mas só 38 de 682 emissores convertidos. Causa: referência a objeto dentro de classe aninhada (`EffectEmitterController.EffectKey.particlePrefab`) ficava nula. Correção em `S5Tile.cs`: entra no segundo passe. 2ª conversão em andamento.
 - **[medição]** Spike de partículas fechado no limite de 3 rodadas: conversão dos dados provada (8 de 8, valores iguais ao original); `Emit` manual sem efeito no editor fora do modo de jogo e simulação não medida (amostra toda desligada). A prova em execução fica para o navegador.
 - **[medição]** Spike de partículas, rodada 2: os 675 emissores são raízes próprias (PS[n]), fora do índice do bundle; os efeitos ES[n] apontam para eles. Contagem e valores (vida, taxa, forma, gradiente) iguais ao original em 3 de 3; Emit manual falhou no teste por falta de passo de simulação no editor (rodada 3 em curso, 8 emissores).
 - **[decisão]** Conversor de partículas legadas: o conversor cria o ParticleSystem com os dados do original (emissor, animador, renderizador) e mantém os componentes de compatibilidade com os nomes antigos, que repassam `emit`, `Emit(...)`, `ClearParticles()` e energia. Spike com 3 efeitos em execução (só dados, sem imagem).
