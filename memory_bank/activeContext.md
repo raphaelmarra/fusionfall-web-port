@@ -55,7 +55,7 @@ Plano revisto em 2026-11-17 (`docs/PLANO.md`): Parte 1 migração (M1 a M8, marc
 
 Riscos registrados: aproximações do Compat (M5); prévia do Melhorado mostrou só clareamento (A/B passa a ter exposição igual).
 
-**Contrato de execução (2026-11-17, aprovado):** `docs/CONTRATO.md` manda na migração. U01 PASSOU (`scripts/migrar.sh [perfil] [fases]`). Em paralelo: L01–L04 por subagentes. U01, U02, U04 PASSARAM (auditoria 0). U05 parcial, U07, U09 e A30 aplicados; rodada completa (tiles→bundles→auditoria→amostra→build) em andamento para o build de trabalho em derived/webgl-trabalho. L02, L03, L04 prontos; L01 (robô) em andamento. RM pediu: simplificar e fazer dar certo. Regra: um Unity, um projeto, sem cópias.
+**Contrato de execução (2026-11-17, aprovado):** `docs/CONTRATO.md` manda na migração. U01 PASSOU (`scripts/migrar.sh [perfil] [fases]`). Em paralelo: L01–L04 por subagentes. U01, U02, U04 PASSARAM (auditoria 0). U05 parcial, U07, U09 e A30 aplicados. Rodada completa retomada da fase bundles (a sessão anterior foi interrompida depois dos tiles). Serviços sobem por `python3 -I tools/infra/infra.py subir --so openfusion,pontes` (log do servidor: run/infra/openfusion.log). Próximo: servir derived/webgl-trabalho na 23310, rodar `node robo/robo.mjs --perfil` e atacar a travada síncrona do login (U12, emenda E4).
 
 ## Bloqueios / dúvidas abertas
 
