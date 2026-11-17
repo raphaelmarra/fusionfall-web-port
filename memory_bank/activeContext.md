@@ -55,6 +55,8 @@ Plano revisto em 2026-11-17 (`docs/PLANO.md`): Parte 1 migração (M1 a M8, marc
 
 Riscos registrados: aproximações do Compat (M5); prévia do Melhorado mostrou só clareamento (A/B passa a ter exposição igual).
 
+**Em andamento (2026-11-17):** inventário de problemas e plano consolidado da migração, pedido pelo RM. Auditoria de conservação por tile (`AuditoriaConservacao.Roda`) → `tests/bench/2026-11-17-inventario/`. Depois: atualizar `docs/PLANO.md` e apresentar.
+
 ## Bloqueios / dúvidas abertas
 
 Licença do Unity e servidor antigo nas portas 23000/23001 (`docs/PENDENCIAS.md`).

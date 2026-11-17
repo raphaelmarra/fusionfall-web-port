@@ -5,6 +5,7 @@
 
 ## 2026-11-17
 
+- **[medição]** Escala das partículas: 682 de 682 emissores convertidos, build ok. No navegador o RM viu área rosa e câmera errada. Diagnóstico: os 170 terrenos têm shader válido; 44.989 renderizadores sem material nos prefabs dos tiles (causa em medição); `cnPlayerCamera.LateUpdate` dá NullReferenceException a cada quadro (provável: `Skybox`, classe 45, sem conversor). O RM pediu inventário e plano consolidado só da migração; auditoria de conservação em `tests/bench/2026-11-17-inventario/`.
 - **[fracasso→correção]** Escala das partículas, 1ª conversão completa: build ok (184 bundles, 0 erros), mas só 38 de 682 emissores convertidos. Causa: referência a objeto dentro de classe aninhada (`EffectEmitterController.EffectKey.particlePrefab`) ficava nula. Correção em `S5Tile.cs`: entra no segundo passe. 2ª conversão em andamento.
 - **[medição]** Spike de partículas fechado no limite de 3 rodadas: conversão dos dados provada (8 de 8, valores iguais ao original); `Emit` manual sem efeito no editor fora do modo de jogo e simulação não medida (amostra toda desligada). A prova em execução fica para o navegador.
 - **[medição]** Spike de partículas, rodada 2: os 675 emissores são raízes próprias (PS[n]), fora do índice do bundle; os efeitos ES[n] apontam para eles. Contagem e valores (vida, taxa, forma, gradiente) iguais ao original em 3 de 3; Emit manual falhou no teste por falta de passo de simulação no editor (rodada 3 em curso, 8 emissores).
