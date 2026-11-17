@@ -38,7 +38,7 @@ public class EPElementController : MonoBehaviour
 		[CompilerGenerated]
 		public class _003C_003Ec__CompilerGenerated124
 		{
-			internal AssetBundleRequest _003C125_003Arequest_003E;
+			internal PedidoDeAsset _003C125_003Arequest_003E;
 		}
 
 		[CompilerGenerated]

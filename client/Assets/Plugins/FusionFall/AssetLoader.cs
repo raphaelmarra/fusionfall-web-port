@@ -60,7 +60,7 @@ public class AssetLoader : MonoBehaviour
 		[CompilerGenerated]
 		public class _003C_003Ec__CompilerGenerated48
 		{
-			internal AssetBundleRequest _003C49_003Arequest_003E;
+			internal PedidoDeAsset _003C49_003Arequest_003E;
 		}
 
 		internal string _003C5_003Apath_003E;
@@ -1601,7 +1601,7 @@ public class AssetLoader : MonoBehaviour
 			UnityEngine.Object obj = null;
 			if (kThreadedLoading)
 			{
-				AssetBundleRequest assetBundleRequest = assetBundle.LoadAsynchronous(resourceName, t, 0);
+				PedidoDeAsset assetBundleRequest = assetBundle.LoadAsynchronous(resourceName, t, 0);
 				if (((AsynchronousOperation)assetBundleRequest).isDone)
 				{
 					return assetBundleRequest.asset;
@@ -1712,7 +1712,7 @@ public class AssetLoader : MonoBehaviour
 		return null;
 	}
 
-	public static AssetBundleRequest RequestPreload(string path, Type t)
+	public static PedidoDeAsset RequestPreload(string path, Type t)
 	{
 		if (UseWWW())
 		{

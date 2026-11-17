@@ -44,7 +44,7 @@ public class UserMoveController : MonoBehaviour
 
 		internal int _003C150_003AiNum_003E;
 
-		internal AssetBundleRequest _003C150_003Arequest_003E;
+		internal PedidoDeAsset _003C150_003Arequest_003E;
 
 		internal Vector3 _003C150_003Apos_003E;
 

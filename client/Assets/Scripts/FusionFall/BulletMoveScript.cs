@@ -17,7 +17,7 @@ public class BulletMoveScript : MonoBehaviour
 
 		internal int _003C10_003Aid_003E;
 
-		internal AssetBundleRequest _003C10_003Arequest_003E;
+		internal PedidoDeAsset _003C10_003Arequest_003E;
 
 		internal Vector3 _003C10_003AvPos_003E;
 
@@ -135,7 +135,7 @@ public class BulletMoveScript : MonoBehaviour
 
 		internal int _003C11_003Aid_003E;
 
-		internal AssetBundleRequest _003C11_003Arequest_003E;
+		internal PedidoDeAsset _003C11_003Arequest_003E;
 
 		internal Transform _003C11_003ApRoot_003E;
 

@@ -17,7 +17,7 @@ public class OniMoveScript : MonoBehaviour
 
 		internal OniMoveScript _003C13_003A_003C_003ETHIS_003E;
 
-		internal AssetBundleRequest _003C13_003Arequest_003E;
+		internal PedidoDeAsset _003C13_003Arequest_003E;
 
 		internal int _0024PC;
 

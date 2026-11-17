@@ -24,7 +24,7 @@ public class NanoFreeTuningMode : MonoBehaviour
 		[CompilerGenerated]
 		public class _003C_003Ec__CompilerGenerated416
 		{
-			internal AssetBundleRequest _003C310_003Arequest_003E;
+			internal PedidoDeAsset _003C310_003Arequest_003E;
 		}
 
 		internal NanoFreeTuningMode _003C83_003A_003C_003ETHIS_003E;

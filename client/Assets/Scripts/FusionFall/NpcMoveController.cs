@@ -1000,7 +1000,7 @@ public class NpcMoveController : MonoBehaviour
 		[CompilerGenerated]
 		public class _003C_003Ec__CompilerGenerated499
 		{
-			internal AssetBundleRequest _003C393_003Arequest_003E;
+			internal PedidoDeAsset _003C393_003Arequest_003E;
 		}
 
 		[CompilerGenerated]
@@ -1187,7 +1187,7 @@ public class NpcMoveController : MonoBehaviour
 
 		internal int _003C98_003AiNum_003E;
 
-		internal AssetBundleRequest _003C98_003Arequest_003E;
+		internal PedidoDeAsset _003C98_003Arequest_003E;
 
 		internal Vector3 _003C98_003Apos_003E;
 
@@ -1304,7 +1304,7 @@ public class NpcMoveController : MonoBehaviour
 		[CompilerGenerated]
 		public class _003C_003Ec__CompilerGenerated502
 		{
-			internal AssetBundleRequest _003C396_003Arequest_003E;
+			internal PedidoDeAsset _003C396_003Arequest_003E;
 		}
 
 		internal NpcMoveController _003C99_003A_003C_003ETHIS_003E;
@@ -1430,7 +1430,7 @@ public class NpcMoveController : MonoBehaviour
 		[CompilerGenerated]
 		public class _003C_003Ec__CompilerGenerated503
 		{
-			internal AssetBundleRequest _003C397_003Arequest_003E;
+			internal PedidoDeAsset _003C397_003Arequest_003E;
 		}
 
 		internal NpcMoveController _003C100_003A_003C_003ETHIS_003E;
@@ -1561,7 +1561,7 @@ public class NpcMoveController : MonoBehaviour
 
 		internal int _003C101_003AiNum_003E;
 
-		internal AssetBundleRequest _003C101_003Arequest_003E;
+		internal PedidoDeAsset _003C101_003Arequest_003E;
 
 		internal Vector3 _003C101_003Apos_003E;
 

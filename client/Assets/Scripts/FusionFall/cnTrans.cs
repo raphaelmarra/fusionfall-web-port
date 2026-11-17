@@ -43,7 +43,7 @@ internal class cnTrans : MonoBehaviour
 			internal GameObject _003C328_003AGO_003E;
 		}
 
-		internal AssetBundleRequest _003C89_003Arequest_003E;
+		internal PedidoDeAsset _003C89_003Arequest_003E;
 
 		internal Transform _003C89_003Amyuser_003E;
 

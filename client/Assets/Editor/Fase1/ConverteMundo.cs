@@ -164,40 +164,74 @@ public static class ConverteMundo
     public static void ConverteInicio()
     {
         int codigo = 0;
-        try
-        {
-            var cena = UnityEditor.SceneManagement.EditorSceneManager.NewScene(UnityEditor.SceneManagement.NewSceneSetup.EmptyScene, UnityEditor.SceneManagement.NewSceneMode.Single);
-            S5.Mundo.LimpaCaches();
-            var loja = new S5.Loja(Path.Combine(Raiz, "derived/beta-20100104/indice-bundles.tsv"));
-            ConfiguraTagsECamadas(loja);
-            var mundo = new S5.Mundo(loja) { LigarScripts = true };
-            GameObject raiz = mundo.InstanciaCena("maindata");
-            mundo.ResolvePendentes();
-            // a raiz "maindata" sai da frente: os objetos da cena original ficam na raiz da cena
-            foreach (Transform t in raiz.transform.Cast<Transform>().ToList()) t.SetParent(null, true);
-            UnityEngine.Object.DestroyImmediate(raiz);
-            int salvos = 0;
-            Directory.CreateDirectory(Path.Combine(Application.dataPath, "Convertido/Recursos"));
-            foreach (var kv in S5.Mundo.Origem.ToList())
-            {
-                if (kv.Key == null || AssetDatabase.Contains(kv.Key)) continue;
-                if (kv.Key is Texture2D t) Comprime(t);
-                if (kv.Key is Mesh m) m.UploadMeshData(false);
-                AssetDatabase.AddObjectToAsset(kv.Key, Conteiner(kv.Value, PastaRecursos)); salvos++;
-            }
-            AssetDatabase.SaveAssets();
-            UnityEditor.SceneManagement.EditorSceneManager.SaveScene(cena, $"{Pasta}/Inicio.unity");
-            var rel = new StringBuilder();
-            rel.AppendLine(mundo.Relatorio.ToString());
-            rel.AppendLine($"referências: ligadas {mundo.RefsLigadas}, nulas no original {mundo.RefsNulas}, sem alvo {mundo.RefsSemAlvo}");
-            foreach (var kv in mundo.SemAlvoPorTipo.OrderByDescending(k => k.Value)) rel.AppendLine($"  sem alvo — {kv.Key}: {kv.Value}");
-            rel.AppendLine($"hierarquias criadas como prefab: {mundo.PrefabsCriados}; assets gravados: {salvos}");
-            Directory.CreateDirectory(Path.Combine(Raiz, "tests/bench/2026-11-16-f1-jogo-real"));
-            File.WriteAllText(Path.Combine(Raiz, "tests/bench/2026-11-16-f1-jogo-real/inicio-relatorio.txt"), rel.ToString());
-            Debug.Log("[F1] início:\n" + rel);
-        }
+        try { MontaInicio(); }
         catch (Exception e) { Debug.LogError("[F1] falhou: " + e); codigo = 1; }
         EditorApplication.Exit(codigo);
+    }
+
+    // Cena inicial: objetos do mainData, referências e prefabs do sharedassets0, e a pasta Resources
+    // com as entradas do ResourceManager original que não são shader (guixdtdatas, GameTips).
+    public static void MontaInicio()
+    {
+        conteineres.Clear();
+        var cena = UnityEditor.SceneManagement.EditorSceneManager.NewScene(UnityEditor.SceneManagement.NewSceneSetup.EmptyScene, UnityEditor.SceneManagement.NewSceneMode.Single);
+        S5.Mundo.LimpaCaches();
+        var loja = new S5.Loja(Path.Combine(Raiz, "derived/beta-20100104/indice-bundles.tsv"));
+        ConfiguraTagsECamadas(loja);
+        var mundo = new S5.Mundo(loja) { LigarScripts = true };
+        GameObject raiz = mundo.InstanciaCena("maindata");
+        mundo.ResolvePendentes();
+        // a raiz "maindata" sai da frente: os objetos da cena original ficam na raiz da cena
+        foreach (Transform t in raiz.transform.Cast<Transform>().ToList()) t.SetParent(null, true);
+        UnityEngine.Object.DestroyImmediate(raiz);
+        int recursos = PastaResources(loja, mundo);
+        int salvos = 0;
+        Directory.CreateDirectory(Path.Combine(Application.dataPath, "Convertido/Recursos"));
+        foreach (var kv in S5.Mundo.Origem.ToList())
+        {
+            if (kv.Key == null || AssetDatabase.Contains(kv.Key)) continue;
+            if (kv.Key is Texture2D t) Comprime(t);
+            if (kv.Key is Mesh m) m.UploadMeshData(false);
+            AssetDatabase.AddObjectToAsset(kv.Key, Conteiner(kv.Value, PastaRecursos)); salvos++;
+        }
+        AssetDatabase.SaveAssets();
+        UnityEditor.SceneManagement.EditorSceneManager.SaveScene(cena, $"{Pasta}/Inicio.unity");
+        var rel = new StringBuilder();
+        rel.AppendLine(mundo.Relatorio.ToString());
+        rel.AppendLine($"referências: ligadas {mundo.RefsLigadas}, nulas no original {mundo.RefsNulas}, sem alvo {mundo.RefsSemAlvo}");
+        foreach (var kv in mundo.SemAlvoPorTipo.OrderByDescending(k => k.Value)) rel.AppendLine($"  sem alvo — {kv.Key}: {kv.Value}");
+        rel.AppendLine($"hierarquias criadas como prefab: {mundo.PrefabsCriados}; assets gravados: {salvos}; Resources: {recursos}");
+        foreach (var kv in mundo.Contadores.Where(k => k.Key.StartsWith("campo sem conversão") || k.Key.StartsWith("áudio") || k.Key.StartsWith("ScriptableObject"))) rel.AppendLine($"  {kv.Key}: {kv.Value}");
+        Directory.CreateDirectory(Path.Combine(Raiz, "tests/bench/2026-11-16-f1-4a-login"));
+        File.WriteAllText(Path.Combine(Raiz, "tests/bench/2026-11-16-f1-4a-login/inicio-relatorio.txt"), rel.ToString());
+        Debug.Log("[F1] início:\n" + rel);
+    }
+
+    // Entradas do ResourceManager do mainData (Resources.Load do código original), menos shaders e
+    // texturas de terreno, que entram no passo 5.
+    static int PastaResources(S5.Loja loja, S5.Mundo mundo)
+    {
+        var sf = loja.Arquivo("maindata");
+        var rm = sf.Objects.First(x => x.ClassId == 147);
+        var d = loja.Le(sf, rm);
+        string pasta = "Assets/Resources";
+        Directory.CreateDirectory(Path.Combine(Application.dataPath, "Resources"));
+        int n = 0;
+        foreach (object item in (object[])d["m_Container"])
+        {
+            var par = (Dictionary<string, object>)item;
+            string nome = (string)par["first"];
+            if (nome.StartsWith("shaders/") || nome.StartsWith("splats/") || nome.StartsWith("water/") || nome.StartsWith("details/")) continue;
+            var (tsf, to) = loja.Resolve(sf, par["second"]);
+            if (to == null) { Debug.LogWarning("[F1] Resources sem alvo: " + nome); continue; }
+            if (to.ClassId == 114 && mundo.ObjetoDoConteiner(sf, par["second"], typeof(ScriptableObject)) is ScriptableObject so)
+            { AssetDatabase.DeleteAsset($"{pasta}/{nome}.asset"); AssetDatabase.CreateAsset(so, $"{pasta}/{nome}.asset"); n++; }
+            else if (to.ClassId == 49 && mundo.ObjetoDoConteiner(sf, par["second"], typeof(TextAsset)) is TextAsset ta)
+            { File.WriteAllText(Path.Combine(Application.dataPath, "Resources", (string.IsNullOrEmpty(ta.name) ? nome : ta.name) + ".txt"), ta.text); n++; }
+            else Debug.LogWarning($"[F1] Resources sem conversão: {nome} (classe {to.ClassId})");
+        }
+        AssetDatabase.Refresh();
+        return n;
     }
 
     // Tags e camadas do projeto original (TagManager do mainData) gravadas nas configurações do projeto.

@@ -17,7 +17,7 @@ public class NanoContainer : MonoBehaviour
 
 		internal int _003C145_003AiNum_003E;
 
-		internal AssetBundleRequest _003C145_003Arequest_003E;
+		internal PedidoDeAsset _003C145_003Arequest_003E;
 
 		internal Vector3 _003C145_003Apos_003E;
 
@@ -127,7 +127,7 @@ public class NanoContainer : MonoBehaviour
 
 		internal int _003C146_003AiNum_003E;
 
-		internal AssetBundleRequest _003C146_003Arequest_003E;
+		internal PedidoDeAsset _003C146_003Arequest_003E;
 
 		internal Vector3 _003C146_003Apos_003E;
 

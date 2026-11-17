@@ -5,6 +5,7 @@
 
 ## 2026-11-16
 
+- **[decisão]** Motor genérico de conversão por caminho (`ConversorDeBundles`, lista de bundles por variável): roda nos 6 bundles do login e depois nos 351 do manifesto, com o mesmo código. `LoadAsynchronous` devolve `PedidoDeAsset` (pronto na hora, componente da raiz), porque o `AssetLoader.Load` síncrono do original confere `isDone` logo depois de pedir. Bundles pedidos sempre em minúsculas.
 - **[sucesso]** Spike 4a passou na rodada 4: com o `Load` do Compat devolvendo o componente da raiz, a Computress aparece no navegador com textura e pele com ossos, ao lado do fundo original, 0 exceções. Animação ainda não provada.
 - **[decisão]** RM liberou a rodada 4 do spike 4a: o `Load` do Compat devolve o componente da raiz quando o tipo pedido é componente.
 - **[medição]** Spike 4a fechado no limite de 3 rodadas: 7 de 11 critérios passaram; o caminho dos modelos não (Unity 6 devolve nulo em `LoadAsset` com tipo de componente; o original pede `typeof(Transform)`). `Thread.Sleep` não espera no WebGL; a classe `Caching` não existe no WebGL, mas o cache funciona (0 pedidos na recarga).

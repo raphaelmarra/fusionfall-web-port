@@ -30,7 +30,7 @@ public class NanoMoveController : MonoBehaviour
 
 		internal int _003C118_003AiNum_003E;
 
-		internal AssetBundleRequest _003C118_003Arequest_003E;
+		internal PedidoDeAsset _003C118_003Arequest_003E;
 
 		internal Vector3 _003C118_003Apos_003E;
 
@@ -152,7 +152,7 @@ public class NanoMoveController : MonoBehaviour
 
 		internal int _003C119_003AiNum_003E;
 
-		internal AssetBundleRequest _003C119_003Arequest_003E;
+		internal PedidoDeAsset _003C119_003Arequest_003E;
 
 		internal Vector3 _003C119_003Apos_003E;
 

@@ -1,0 +1,267 @@
+// Motor de conversão por caminho original (Fase 1, passo 4a; decisões D1, D2 e D4 de docs/MAPA-DO-CLIENTE.md).
+// Para cada bundle original, cada caminho do m_Container vira um arquivo do projeto, e o caminho original
+// vira o nome de carga no AssetBundle convertido. O código original pede os assets por esse caminho.
+//   Unity -batchmode -projectPath client -executeMethod ConversorDeBundles.Tudo -quit
+// Variável FF_BUNDLES (opcional): lista de bundles originais separada por vírgula.
+// Padrão: os 6 bundles dos grupos CharacterCreation e CharacterSelection do manifesto (tela de login).
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
+using OpenFusion.Unity25;
+using UnityEditor;
+using UnityEngine;
+using Dict = System.Collections.Generic.Dictionary<string, object>;
+
+public static class ConversorDeBundles
+{
+    const string Pasta = "Assets/Convertido/PorCaminho";
+    static readonly string[] Padrao = { "LobbyMusic.resourceFile", "CharacterCreation.resourceFile", "TableData.resourceFile", "CharTexture.resourceFile", "CharacterSelection.resourceFile", "Icons.resourceFile" };
+    static string Raiz => Path.GetFullPath(Path.Combine(Application.dataPath, "../.."));
+    static string Saida => Path.Combine(Raiz, "derived/webgl-login");
+    static string Relatorio => Path.Combine(Raiz, "tests/bench/2026-11-16-f1-4a-login");
+    static readonly StringBuilder rel = new StringBuilder();
+    static void R(string s) { rel.AppendLine(s); Debug.Log("[4a] " + s); }
+
+    // Ajustes de importação das texturas gravadas em PNG (lidos pelo AssetPostprocessor abaixo).
+    internal static readonly Dictionary<string, Texture25> ajustes = new Dictionary<string, Texture25>();
+
+    sealed class Entrada
+    {
+        public string Bundle, Caminho, Arquivo;
+        public SerializedFile Sf; public ObjectInfo O;   // objeto original do caminho
+        public object PPtr; public SerializedFile Dono;  // PPtr do m_Container e o arquivo que o contém
+        public string Falha;
+    }
+
+    public static void Tudo()
+    {
+        int codigo = 0;
+        try
+        {
+            var entradas = Converte();
+            ConverteMundo.MontaInicio();
+            GeraBundles(entradas);
+            Compila();
+        }
+        catch (Exception e) { R("FALHOU: " + e); codigo = 1; }
+        Directory.CreateDirectory(Relatorio);
+        File.WriteAllText(Path.Combine(Relatorio, "conversao.txt"), rel.ToString());
+        EditorApplication.Exit(codigo);
+    }
+
+    static List<Entrada> Converte()
+    {
+        string env = Environment.GetEnvironmentVariable("FF_BUNDLES");
+        string[] bundles = string.IsNullOrEmpty(env) ? Padrao : env.Split(',').Select(b => b.Trim()).ToArray();
+        string tsv = Path.Combine(Raiz, "derived/beta-20100104/indice-bundles.tsv");
+        var internos = File.ReadAllLines(tsv).Select(l => l.Split('\t')).Where(p => p.Length == 2)
+            .GroupBy(p => p[1]).ToDictionary(g => g.Key, g => g.Select(p => p[0]).ToList());
+
+        AssetDatabase.DeleteAsset(Pasta);
+        S5.Mundo.LimpaCaches();
+        var loja = new S5.Loja(tsv);
+        var mundo = new S5.Mundo(loja) { LigarScripts = true };
+
+        // 1. Índice: caminho original → objeto original
+        var entradas = new List<Entrada>();
+        foreach (string b in bundles)
+            foreach (string interno in internos.TryGetValue(b, out var l) ? l : new List<string>())
+            {
+                SerializedFile sf = loja.Arquivo(interno);
+                if (sf == null) continue;
+                foreach (ObjectInfo ab in loja.Objetos(sf).Where(o => o.ClassId == 142))
+                    foreach (object item in (object[])loja.Le(sf, ab)["m_Container"])
+                    {
+                        var par = (Dict)item;
+                        object pptr = ((Dict)par["second"])["asset"];
+                        var (tsf, to) = loja.Resolve(sf, pptr);
+                        entradas.Add(new Entrada { Bundle = b, Caminho = (string)par["first"], Sf = tsf, O = to, PPtr = pptr, Dono = sf, Falha = to == null ? "não resolvido" : null });
+                    }
+            }
+        R($"caminhos: {entradas.Count} em {bundles.Length} bundles");
+        foreach (var g in entradas.GroupBy(e => e.Bundle)) R($"  {g.Key}: {g.Count()} ({string.Join(", ", g.Where(e => e.O != null).GroupBy(e => e.O.ClassId).Select(c => $"classe {c.Key}: {c.Count()}"))})");
+
+        string ArquivoDe(Entrada e, string ext)
+        {
+            string limpo = new string(e.Caminho.Select(c => char.IsLetterOrDigit(c) || " _-./".IndexOf(c) >= 0 ? c : '_').ToArray());
+            return $"{Pasta}/{e.Bundle}/{limpo}{ext}";
+        }
+        string Disco(string projeto) => Path.Combine(Raiz, "client", projeto);
+
+        // 2. Texturas em PNG, importadas de uma vez; o cache do conversor passa a usar o asset importado
+        var texs = entradas.Where(e => e.Falha == null && e.O.ClassId == 28).ToList();
+        AssetDatabase.StartAssetEditing();
+        try
+        {
+            foreach (var e in texs)
+            {
+                try
+                {
+                    Texture25 t25 = Texture25.From(loja.Le(e.Sf, e.O));
+                    var t = new Texture2D(t25.Width, t25.Height, TextureFormat.RGBA32, false);
+                    t.SetPixelData(t25.ToRGBA32(), 0); t.Apply(false);
+                    e.Arquivo = ArquivoDe(e, ".png");
+                    Directory.CreateDirectory(Path.GetDirectoryName(Disco(e.Arquivo)));
+                    File.WriteAllBytes(Disco(e.Arquivo), t.EncodeToPNG());
+                    UnityEngine.Object.DestroyImmediate(t);
+                    ajustes[e.Arquivo] = t25;
+                }
+                catch (Exception x) { e.Falha = "textura: " + x.GetType().Name; }
+            }
+        }
+        finally { AssetDatabase.StopAssetEditing(); }
+        AssetDatabase.Refresh();
+        foreach (var e in texs.Where(e => e.Falha == null))
+        {
+            var t = AssetDatabase.LoadAssetAtPath<Texture2D>(e.Arquivo);
+            if (t == null) e.Falha = "textura não importou"; else S5.Mundo.UsaTextura(e.Sf, e.O.PathId, t);
+        }
+        R($"texturas: {texs.Count(e => e.Falha == null)} de {texs.Count}");
+
+        // 3. Áudio Ogg Vorbis em .ogg, importado de uma vez
+        var sons = entradas.Where(e => e.Falha == null && e.O.ClassId == 83).ToList();
+        AssetDatabase.StartAssetEditing();
+        try { foreach (var e in sons) { e.Arquivo = mundo.GravaOgg(e.Sf, e.O, ArquivoDe(e, ".ogg")); if (e.Arquivo == null) e.Falha = "áudio fora do formato Ogg"; } }
+        finally { AssetDatabase.StopAssetEditing(); }
+        AssetDatabase.Refresh();
+        foreach (var e in sons.Where(e => e.Falha == null))
+        {
+            var c = AssetDatabase.LoadAssetAtPath<AudioClip>(e.Arquivo);
+            if (c == null) e.Falha = "áudio não importou"; else S5.Mundo.UsaAudio(e.Sf, e.O.PathId, c);
+        }
+        R($"áudios: {sons.Count(e => e.Falha == null)} de {sons.Count}");
+
+        // 4. Tabelas (ScriptableObject) e modelos (hierarquias)
+        var tabelas = new List<(Entrada e, ScriptableObject so)>();
+        var raizes = new Dictionary<GameObject, Entrada>();
+        foreach (var e in entradas.Where(e => e.Falha == null && (e.O.ClassId == 114 || e.O.ClassId == 1 || e.O.ClassId == 4)))
+        {
+            try
+            {
+                if (e.O.ClassId == 114)
+                {
+                    var o = mundo.ObjetoDoConteiner(e.Dono, e.PPtr, typeof(ScriptableObject)) as ScriptableObject;
+                    if (o == null) e.Falha = "tabela não convertida"; else tabelas.Add((e, o));
+                    continue;
+                }
+                var go = mundo.ObjetoDoConteiner(e.Dono, e.PPtr, typeof(GameObject)) as GameObject;
+                if (go == null) { e.Falha = "modelo não convertido"; continue; }
+                while (go.transform.parent != null && go.transform.parent.name != "Prefabs (originais desativados)") go = go.transform.parent.gameObject;
+                if (raizes.ContainsKey(go)) { e.Falha = "mesma raiz de outro caminho: " + raizes[go].Caminho; continue; }
+                raizes[go] = e;
+            }
+            catch (Exception x) { e.Falha = "objeto: " + x.GetType().Name + " " + x.Message; }
+        }
+        mundo.ResolvePendentes();
+        foreach (var e in entradas.Where(e => e.Falha == null && e.O.ClassId != 28 && e.O.ClassId != 83 && e.O.ClassId != 114 && e.O.ClassId != 1 && e.O.ClassId != 4))
+            e.Falha = "classe sem conversão por caminho: " + e.O.ClassId;
+
+        // 5. Tabelas como assets próprios; recursos internos em rec/<arquivo de origem>
+        foreach (var (e, so) in tabelas)
+        {
+            e.Arquivo = ArquivoDe(e, ".asset");
+            Directory.CreateDirectory(Path.GetDirectoryName(Disco(e.Arquivo)));
+            AssetDatabase.CreateAsset(so, e.Arquivo);
+        }
+        int recursos = 0;
+        var conteineres = new Dictionary<string, string>();
+        foreach (var kv in S5.Mundo.Origem.ToList())
+        {
+            if (kv.Key == null || AssetDatabase.Contains(kv.Key)) continue;
+            if (kv.Key is Mesh m) m.UploadMeshData(false);
+            if (kv.Key is Texture2D t && t.width % 4 == 0 && t.height % 4 == 0 && t.format == TextureFormat.RGBA32)
+                EditorUtility.CompressTexture(t, t.GetPixels32().Any(c => c.a < 250) ? TextureFormat.DXT5 : TextureFormat.DXT1, TextureCompressionQuality.Normal);
+            if (!conteineres.TryGetValue(kv.Value, out string cont))
+            {
+                cont = $"{Pasta}/rec/{kv.Value}.asset";
+                Directory.CreateDirectory(Path.GetDirectoryName(Disco(cont)));
+                AssetDatabase.CreateAsset(ScriptableObject.CreateInstance<ConteinerDeTile>(), cont);
+                conteineres[kv.Value] = cont;
+            }
+            AssetDatabase.AddObjectToAsset(kv.Key, cont); recursos++;
+        }
+        AssetDatabase.SaveAssets();
+        R($"tabelas: {tabelas.Count}; recursos internos gravados: {recursos} em {conteineres.Count} contêineres");
+
+        // 6. Modelos como prefabs. Unity 2.5 grava todo GameObject de bundle de recursos inativo
+        // (88.765 de 88.765 medidos) e o Instantiate ativa a cópia; aqui o prefab é gravado ativo.
+        foreach (var kv in raizes)
+        {
+            var e = kv.Value; GameObject go = kv.Key;
+            go.transform.SetParent(null, false);
+            foreach (Transform t in go.GetComponentsInChildren<Transform>(true)) t.gameObject.SetActive(true);
+            e.Arquivo = ArquivoDe(e, ".prefab");
+            Directory.CreateDirectory(Path.GetDirectoryName(Disco(e.Arquivo)));
+            PrefabUtility.SaveAsPrefabAsset(go, e.Arquivo, out bool ok);
+            if (!ok) e.Falha = "prefab não gravou";
+            UnityEngine.Object.DestroyImmediate(go);
+        }
+        R($"modelos: {raizes.Count(kv => kv.Value.Falha == null)} de {raizes.Count}");
+
+        // Relatório: critério 1 do cenário
+        int sem = entradas.Count(e => e.Falha != null || e.Arquivo == null);
+        R($"CRITÉRIO 1: {entradas.Count} caminhos, {entradas.Count - sem} com asset, {sem} sem asset");
+        foreach (var g in entradas.Where(e => e.Falha != null || e.Arquivo == null).GroupBy(e => e.Falha ?? "sem arquivo"))
+            R($"  sem asset — {g.Key}: {g.Count()} (ex.: {g.First().Bundle} {g.First().Caminho})");
+        R("contadores do conversor:");
+        foreach (var kv in mundo.Contadores.OrderBy(k => k.Key)) R($"  {kv.Key}: {kv.Value}");
+        return entradas;
+    }
+
+    static void GeraBundles(List<Entrada> entradas)
+    {
+        string pasta = Path.Combine(Saida, "bundles");
+        if (Directory.Exists(pasta)) Directory.Delete(pasta, true);
+        Directory.CreateDirectory(pasta);
+        var builds = new List<AssetBundleBuild>();
+        foreach (var g in entradas.Where(e => e.Falha == null && e.Arquivo != null).GroupBy(e => e.Bundle))
+        {
+            var unicas = g.GroupBy(e => e.Arquivo).Select(x => x.First()).ToList();
+            builds.Add(new AssetBundleBuild { assetBundleName = g.Key.ToLowerInvariant(), assetNames = unicas.Select(e => e.Arquivo).ToArray(), addressableNames = unicas.Select(e => e.Caminho).ToArray() });
+        }
+        foreach (string c in Directory.GetFiles(Path.Combine(Raiz, "client", Pasta, "rec"), "*.asset"))
+            builds.Add(new AssetBundleBuild { assetBundleName = "rec/" + Path.GetFileNameWithoutExtension(c).ToLowerInvariant(), assetNames = new[] { $"{Pasta}/rec/{Path.GetFileName(c)}" } });
+        var m = BuildPipeline.BuildAssetBundles(pasta, builds.ToArray(), BuildAssetBundleOptions.ChunkBasedCompression, BuildTarget.WebGL);
+        if (m == null) throw new Exception("BuildAssetBundles falhou");
+        foreach (string b in m.GetAllAssetBundles().Where(b => !b.StartsWith("rec/")))
+            R($"bundle {b}: {new FileInfo(Path.Combine(pasta, b)).Length / 1024} KB; dependências: {string.Join(", ", m.GetAllDependencies(b))}");
+        long total = Directory.GetFiles(pasta, "*", SearchOption.AllDirectories).Where(f => !f.EndsWith(".manifest")).Sum(f => new FileInfo(f).Length);
+        R($"bundles: {m.GetAllAssetBundles().Length}; total {total / 1048576} MB");
+    }
+
+    static void Compila()
+    {
+        PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Disabled;
+        PlayerSettings.WebGL.decompressionFallback = false;
+        var r = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+        {
+            scenes = new[] { "Assets/Convertido/Inicio.unity" }, locationPathName = Saida, target = BuildTarget.WebGL,
+            assetBundleManifestPath = Path.Combine(Saida, "bundles/bundles.manifest"),
+        });
+        R($"build do Inicio: {r.summary.result}; {r.summary.totalSize / 1048576} MB; erros {r.summary.totalErrors}");
+        if (r.summary.result != UnityEditor.Build.Reporting.BuildResult.Succeeded) throw new Exception("build falhou");
+        // Arquivos da página (D5). O transporte soma 100 à porta: 23100 vira o WebSocket 23200.
+        File.WriteAllText(Path.Combine(Saida, "loginInfo.php"), "127.0.0.1:23100");
+        File.WriteAllText(Path.Combine(Saida, "assetInfo.php"), "bundles/");
+        File.WriteAllText(Path.Combine(Saida, "rankurl.txt"), "rank/");
+    }
+}
+
+// Importação das texturas convertidas: sem arredondar para potência de 2, com os ajustes do original.
+public class ConversorDeBundlesImportacao : AssetPostprocessor
+{
+    void OnPreprocessTexture()
+    {
+        if (!ConversorDeBundles.ajustes.TryGetValue(assetPath, out Texture25 t)) return;
+        var ti = (TextureImporter)assetImporter;
+        ti.npotScale = TextureImporterNPOTScale.None;
+        ti.mipmapEnabled = t.MipMap;
+        ti.wrapMode = t.WrapMode == 1 ? TextureWrapMode.Clamp : TextureWrapMode.Repeat;
+        ti.filterMode = (FilterMode)Mathf.Clamp(t.FilterMode, 0, 2);
+        ti.alphaIsTransparency = false;
+        ti.maxTextureSize = 4096;
+        ti.isReadable = false;
+    }
+}

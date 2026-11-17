@@ -44,7 +44,7 @@ public class cnOwnAvatarStatus : MonoBehaviour
 			internal GameObject _003C643_003ANanoTimeEffect_003E;
 		}
 
-		internal AssetBundleRequest _003C156_003Arequest_003E;
+		internal PedidoDeAsset _003C156_003Arequest_003E;
 
 		internal cnOwnAvatarStatus _003C156_003A_003C_003ETHIS_003E;
 

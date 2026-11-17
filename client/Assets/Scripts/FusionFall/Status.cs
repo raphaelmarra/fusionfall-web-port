@@ -47,7 +47,7 @@ public class Status : MonoBehaviour
 
 		internal int _003C103_003AiNum_003E;
 
-		internal AssetBundleRequest _003C103_003Arequest_003E;
+		internal PedidoDeAsset _003C103_003Arequest_003E;
 
 		internal int _003C103_003AiBuffNumber_003E;
 

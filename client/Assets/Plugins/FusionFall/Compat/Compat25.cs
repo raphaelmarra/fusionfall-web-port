@@ -40,17 +40,19 @@ public class WWWCached : IDisposable
     public const string NomeDoManifesto = "bundles";
     static readonly Dictionary<string, AssetBundleManifest> manifestos = new Dictionary<string, AssetBundleManifest>();
     static readonly Dictionary<string, UnityWebRequest> pedidosDoManifesto = new Dictionary<string, UnityWebRequest>();
-    static readonly Dictionary<string, UnityWebRequest> dependencias = new Dictionary<string, UnityWebRequest>();
+    // Um pedido por arquivo de bundle: o mesmo bundle pode chegar como dependência e depois como pedido principal.
+    static readonly Dictionary<string, UnityWebRequest> pedidos = new Dictionary<string, UnityWebRequest>();
 
-    readonly string url, pasta, nome;
+    readonly string pasta, nome;
     readonly uint versao;
     UnityWebRequest req;
     List<UnityWebRequest> minhasDependencias;
     public bool useLowPriorityDecompression;
 
+    // O build do Unity grava os bundles em minúsculas; o código original pede o nome com maiúsculas
+    // (ex.: CharacterCreation.resourceFile). O arquivo pedido ao servidor é sempre o nome em minúsculas.
     public WWWCached(string url, int version)
     {
-        this.url = url;
         versao = (uint)Math.Max(0, version);
         int barra = url.LastIndexOf('/');
         pasta = barra < 0 ? "" : url.Substring(0, barra + 1);
@@ -64,6 +66,17 @@ public class WWWCached : IDisposable
         Avanca();
     }
 
+    static UnityWebRequest Pede(string url, Func<UnityWebRequest> cria)
+    {
+        // um pedido que falhou é refeito: o AssetLoader original tenta de novo até 20 vezes
+        if (!pedidos.TryGetValue(url, out UnityWebRequest r) || (r.isDone && r.result != UnityWebRequest.Result.Success))
+        { r = cria(); r.SendWebRequest(); pedidos[url] = r; }
+        return r;
+    }
+
+    static AssetBundle Conteudo(UnityWebRequest r) =>
+        r.result == UnityWebRequest.Result.Success ? ((DownloadHandlerAssetBundle)r.downloadHandler).assetBundle : null;
+
     // Avança as etapas sem corrotina: manifesto → dependências → bundle pedido.
     bool Avanca()
     {
@@ -74,29 +87,22 @@ public class WWWCached : IDisposable
             if (!m.isDone) return false;
             if (!manifestos.ContainsKey(pasta))
             {
-                AssetBundle mb = m.result == UnityWebRequest.Result.Success ? DownloadHandlerAssetBundle.GetContent(m) : null;
+                AssetBundle mb = Conteudo(m);
                 manifestos[pasta] = mb ? mb.LoadAsset<AssetBundleManifest>("AssetBundleManifest") : null;
             }
             minhasDependencias = new List<UnityWebRequest>();
             AssetBundleManifest man = manifestos[pasta];
             if (man != null)
-            {
                 foreach (string dep in man.GetAllDependencies(nome))
                 {
-                    if (!dependencias.TryGetValue(pasta + dep, out UnityWebRequest d))
-                    {
-                        d = UnityWebRequestAssetBundle.GetAssetBundle(pasta + dep, man.GetAssetBundleHash(dep), 0);
-                        d.SendWebRequest();
-                        dependencias[pasta + dep] = d;
-                    }
-                    minhasDependencias.Add(d);
+                    if (dep == nome) continue;
+                    Hash128 h = man.GetAssetBundleHash(dep);
+                    minhasDependencias.Add(Pede(pasta + dep, () => UnityWebRequestAssetBundle.GetAssetBundle(pasta + dep, h, 0)));
                 }
-            }
         }
         foreach (UnityWebRequest d in minhasDependencias) if (!d.isDone) return false;
-        foreach (UnityWebRequest d in minhasDependencias) if (d.result == UnityWebRequest.Result.Success) DownloadHandlerAssetBundle.GetContent(d);
-        req = UnityWebRequestAssetBundle.GetAssetBundle(url, versao, 0);
-        req.SendWebRequest();
+        foreach (UnityWebRequest d in minhasDependencias) Conteudo(d);
+        req = Pede(pasta + nome, () => UnityWebRequestAssetBundle.GetAssetBundle(pasta + nome, versao, 0));
         return false;
     }
 
@@ -104,10 +110,34 @@ public class WWWCached : IDisposable
     public bool isDownloading => !isDone;
     public float progress => req == null ? 0f : req.downloadProgress;
     public string error => req == null || string.IsNullOrEmpty(req.error) ? null : req.error;
-    public AssetBundle assetBundle =>
-        isDone && req.result == UnityWebRequest.Result.Success ? DownloadHandlerAssetBundle.GetContent(req) : null;
+    public AssetBundle assetBundle => isDone ? Conteudo(req) : null;
 
-    public void Dispose() => req?.Dispose();
+    // O pedido fica no cache estático: outro WWWCached pode reaproveitar o mesmo bundle.
+    public void Dispose() { }
+}
+
+// Unity 2.5: AssetBundle.LoadAsynchronous devolvia um pedido que o código original trata como
+// pronto na hora (AssetLoader.Load síncrono confere isDone logo depois de pedir). Este invólucro
+// termina a carga na criação e, se o tipo pedido é componente, devolve o componente da raiz.
+// APROXIMAÇÃO: a carga deixa de ser assíncrona; medir travadas antes de valer como fiel.
+public class PedidoDeAsset
+{
+    public readonly AssetBundleRequest pedido;
+    public readonly UnityEngine.Object asset;
+    public int priority { get; set; }
+
+    public PedidoDeAsset(AssetBundle b, string nome, Type tipo)
+    {
+        bool componente = tipo != null && typeof(Component).IsAssignableFrom(tipo);
+        pedido = b.LoadAssetAsync(nome, componente ? typeof(GameObject) : tipo);
+        UnityEngine.Object o = pedido.asset;   // acessar asset termina a carga agora
+        asset = componente ? (o is GameObject g ? g.GetComponent(tipo) : null) : o;
+    }
+
+    public bool isDone => true;
+    public float progress => 1f;
+    public UnityEngine.Object[] allAssets => asset ? new[] { asset } : new UnityEngine.Object[0];
+    public static implicit operator AsynchronousOperation(PedidoDeAsset p) => p == null ? null : new AsynchronousOperation(p.pedido);
 }
 
 public static class Compat25Extensoes
@@ -120,12 +150,8 @@ public static class Compat25Extensoes
     }
 
     // Unity 2.5: AssetBundle.LoadAsynchronous(nome, tipo, prioridade).
-    public static AssetBundleRequest LoadAsynchronous(this AssetBundle b, string nome, Type tipo, int prioridade)
-    {
-        AssetBundleRequest r = b.LoadAssetAsync(nome, tipo);
-        r.priority = prioridade;
-        return r;
-    }
+    public static PedidoDeAsset LoadAsynchronous(this AssetBundle b, string nome, Type tipo, int prioridade) =>
+        new PedidoDeAsset(b, nome, tipo) { priority = prioridade };
 
     // Unity 2.5: AssetBundle.Load(nome, tipo).
     // No Unity 2.5, pedir um tipo de componente (ex.: typeof(Transform)) devolvia o componente da

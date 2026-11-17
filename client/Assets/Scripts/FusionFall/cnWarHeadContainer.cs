@@ -17,7 +17,7 @@ public class cnWarHeadContainer : MonoBehaviour
 
 		internal int _003C158_003AiNum_003E;
 
-		internal AssetBundleRequest _003C158_003Arequest_003E;
+		internal PedidoDeAsset _003C158_003Arequest_003E;
 
 		internal Vector3 _003C158_003Apos_003E;
 

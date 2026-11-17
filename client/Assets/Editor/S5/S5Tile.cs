@@ -210,7 +210,7 @@ public static partial class S5
         static readonly Dictionary<(SerializedFile, long), Material> materiais = new Dictionary<(SerializedFile, long), Material>();
         static readonly Dictionary<(SerializedFile, long), Texture2D> texturas = new Dictionary<(SerializedFile, long), Texture2D>();
         public static readonly Dictionary<UnityEngine.Object, string> Origem = new Dictionary<UnityEngine.Object, string>();
-        public static void LimpaCaches() { malhasComPele.Clear(); clipes.Clear(); malhas.Clear(); materiais.Clear(); texturas.Clear(); Origem.Clear(); assetsExtras.Clear(); }
+        public static void LimpaCaches() { audios.Clear(); malhasComPele.Clear(); clipes.Clear(); malhas.Clear(); materiais.Clear(); texturas.Clear(); Origem.Clear(); assetsExtras.Clear(); }
         readonly Dictionary<long, Transform> transforms = new Dictionary<long, Transform>();
         readonly List<Terrain> terrenos = new List<Terrain>();
         public readonly StringBuilder Relatorio = new StringBuilder();
@@ -577,9 +577,45 @@ public static partial class S5
 
         public int ReferenciasPendentes;
 
+        // AudioClip (classe 83): os bytes são Ogg Vorbis (m_Format 5); vira um arquivo .ogg importado.
+        public const string PastaAudio = "Assets/Convertido/Audio";
+        static readonly Dictionary<(SerializedFile, long), AudioClip> audios = new Dictionary<(SerializedFile, long), AudioClip>();
+        public AudioClip AudioDe(SerializedFile sf, object pptr)
+        {
+            var (asf, ao) = loja.Resolve(sf, pptr);
+            if (ao == null) { Soma("áudio não resolvido"); return null; }
+            if (audios.TryGetValue((asf, ao.PathId), out AudioClip c)) return c;
+            string arq = GravaOgg(asf, ao, $"{PastaAudio}/{loja.NomeDe(asf)}/{ao.PathId}.ogg");
+            if (arq == null) return null;
+            AssetDatabase.ImportAsset(arq);
+            c = AssetDatabase.LoadAssetAtPath<AudioClip>(arq);
+            audios[(asf, ao.PathId)] = c;
+            Soma("áudios");
+            return c;
+        }
+
+        // Grava os bytes Ogg de um AudioClip original no caminho do projeto; devolve o caminho ou null.
+        public string GravaOgg(SerializedFile sf, ObjectInfo o, string caminho)
+        {
+            Dict d = loja.Le(sf, o);
+            if (Convert.ToInt32(d["m_Format"]) != 5 || !(d["audio data"] is byte[] b) || b.Length < 4 || b[0] != 'O' || b[1] != 'g' || b[2] != 'g' || b[3] != 'S')
+            { Soma("áudio fora do formato Ogg"); return null; }
+            string disco = Path.Combine(Path.GetDirectoryName(Application.dataPath), caminho);
+            Directory.CreateDirectory(Path.GetDirectoryName(disco));
+            File.WriteAllBytes(disco, b);
+            return caminho;
+        }
+
+        // A conversão por caminho grava texturas e áudios como arquivos importados; o cache passa a apontar
+        // para o asset importado, e materiais e campos que usam o mesmo objeto original o reaproveitam.
+        public static void UsaTextura(SerializedFile sf, long pid, Texture2D t) => texturas[(sf, pid)] = t;
+        public static void UsaAudio(SerializedFile sf, long pid, AudioClip c) => audios[(sf, pid)] = c;
+        public Texture2D TexturaPublica(SerializedFile sf, object pptr) => TexturaDe(sf, pptr);
+
         // Entrada pública para converter um asset pelo PPtr do m_Container (Fase 1, passo 4a).
         public UnityEngine.Object ObjetoDoConteiner(SerializedFile sf, object pptr, Type alvo) =>
-            alvo == typeof(Texture2D) ? TexturaDe(sf, pptr) : Objeto(sf, pptr, alvo);
+            alvo == typeof(Texture2D) ? TexturaDe(sf, pptr) : alvo == typeof(TextAsset) ? TextoDe(sf, pptr) : Objeto(sf, pptr, alvo);
+        public IEnumerable<KeyValuePair<string, int>> Contadores => conta;
 
         Type TipoDoScript(SerializedFile sf, Dict d)
         {
@@ -745,6 +781,10 @@ public static partial class S5
                     if (alvo == typeof(GUISkin)) return SkinDe(sf, dd);
                     if (alvo == typeof(TextAsset)) return TextoDe(sf, dd);
                     if (alvo == typeof(Transform) || alvo == typeof(GameObject)) return null; // ligado num segundo passe (fora do S5)
+                    // Fase 1, passo 4a: antes estes tipos ficavam nulos sem contagem (ex.: o CachingManifest da cena inicial).
+                    if (typeof(ScriptableObject).IsAssignableFrom(alvo)) return Objeto(sf, dd, alvo);
+                    if (alvo == typeof(AudioClip)) return AudioDe(sf, dd);
+                    Soma("campo sem conversão: " + alvo.Name);
                     return null;
                 }
             }

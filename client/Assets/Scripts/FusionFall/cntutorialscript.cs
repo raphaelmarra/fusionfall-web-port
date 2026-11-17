@@ -1628,7 +1628,7 @@ public class cntutorialscript : MonoBehaviour
 		[CompilerGenerated]
 		public class _003C_003Ec__CompilerGenerated628
 		{
-			internal AssetBundleRequest _003C509_003Arequest_003E;
+			internal PedidoDeAsset _003C509_003Arequest_003E;
 		}
 
 		[CompilerGenerated]

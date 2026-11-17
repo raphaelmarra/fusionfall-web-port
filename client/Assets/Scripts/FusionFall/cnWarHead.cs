@@ -18,7 +18,7 @@ public class cnWarHead : MonoBehaviour
 
 		internal int _003C157_003AiNum_003E;
 
-		internal AssetBundleRequest _003C157_003Arequest_003E;
+		internal PedidoDeAsset _003C157_003Arequest_003E;
 
 		internal cnWarHead _003C157_003A_003C_003ETHIS_003E;
 

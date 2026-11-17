@@ -33,7 +33,7 @@ public class EffectController : MonoBehaviour
 		return InstantiateEffect(index, _position, _rotation, priority);
 	}
 
-	public static AssetBundleRequest PreloadEffect(int index)
+	public static PedidoDeAsset PreloadEffect(int index)
 	{
 		return AssetLoader.RequestPreload("Prefabs/Particle/EffectScripts/ES[" + index + "].prefab", typeof(GameObject));
 	}

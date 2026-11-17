@@ -66,7 +66,7 @@ public class NpcIconMode : MonoBehaviour
 			internal GameObject _003C311_003AGO_003E;
 		}
 
-		internal AssetBundleRequest _003C84_003Arequest_003E;
+		internal PedidoDeAsset _003C84_003Arequest_003E;
 
 		internal Transform _003C84_003Amyuser_003E;
 

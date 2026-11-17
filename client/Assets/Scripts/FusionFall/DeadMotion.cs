@@ -36,7 +36,7 @@ public class DeadMotion : MonoBehaviour
 
 		internal int _003C92_003AiNum_003E;
 
-		internal AssetBundleRequest _003C92_003Arequest_003E;
+		internal PedidoDeAsset _003C92_003Arequest_003E;
 
 		internal Transform _003C92_003Atr_003E;
 

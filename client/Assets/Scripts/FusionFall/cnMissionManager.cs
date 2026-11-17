@@ -146,7 +146,7 @@ public class cnMissionManager : MonoBehaviour
 			internal int _003C330_003Aicount_003E;
 		}
 
-		internal AssetBundleRequest _003C91_003Arequest_003E;
+		internal PedidoDeAsset _003C91_003Arequest_003E;
 
 		internal cnMissionManager _003C91_003A_003C_003ETHIS_003E;
 

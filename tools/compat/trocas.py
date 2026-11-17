@@ -36,6 +36,8 @@ REGRAS = [
      "Compat25.LoadLevelAdditiveAsynchronous(", "Compat25.LoadLevelAdditiveAsynchronous(", "API própria do Unity do FusionFall"),
     ("GarbageCollectAssets", r"\bResources\.GarbageCollectAssets\(", "Compat25.GarbageCollectAssets(",
      "Compat25.GarbageCollectAssets(", "API própria do Unity do FusionFall"),
+    ("AssetBundleRequest", r"\bAssetBundleRequest\b", "PedidoDeAsset", "PedidoDeAsset",
+     "LoadAsynchronous devolve PedidoDeAsset (pronto na hora; componente da raiz), como no Unity 2.5"),
     ("GUIClip.Unclip", r"\bUnityEngine\.GUIClip\.Unclip\(", "Compat25.GUIClipUnclip(",
      "Compat25.GUIClipUnclip(", "GUIClip ficou interno no Unity 6"),
     ("guiTexture", r"(\(\(Component\)[^()]+\))\.guiTexture\b", r"\1.GetComponent<GUITexture>()",

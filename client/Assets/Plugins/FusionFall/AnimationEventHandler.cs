@@ -17,7 +17,7 @@ public class AnimationEventHandler : MonoBehaviour
 
 		internal int _003C2_003Aid_003E;
 
-		internal AssetBundleRequest _003C2_003Arequest_003E;
+		internal PedidoDeAsset _003C2_003Arequest_003E;
 
 		internal Transform _003C2_003ApRoot_003E;
 

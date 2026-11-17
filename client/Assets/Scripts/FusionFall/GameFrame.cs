@@ -191,7 +191,7 @@ public class GameFrame : MonoBehaviour
 	[CompilerGenerated]
 	private class _003C_003Ec__CompilerGenerated20 : IEnumerator, IDisposable, IEnumerator<object>
 	{
-		internal AssetBundleRequest _003C21_003Arequest_003E;
+		internal PedidoDeAsset _003C21_003Arequest_003E;
 
 		internal int _0024PC;
 
@@ -377,7 +377,7 @@ public class GameFrame : MonoBehaviour
 		[CompilerGenerated]
 		public class _003C_003Ec__CompilerGenerated250
 		{
-			internal AssetBundleRequest _003C240_003Arequest_003E;
+			internal PedidoDeAsset _003C240_003Arequest_003E;
 		}
 
 		[CompilerGenerated]

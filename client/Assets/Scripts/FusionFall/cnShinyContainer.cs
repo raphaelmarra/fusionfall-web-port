@@ -27,7 +27,7 @@ public class cnShinyContainer : MonoBehaviour
 
 		internal int _003C122_003AiNum_003E;
 
-		internal AssetBundleRequest _003C122_003Arequest_003E;
+		internal PedidoDeAsset _003C122_003Arequest_003E;
 
 		internal Vector3 _003C122_003Apos_003E;
 
