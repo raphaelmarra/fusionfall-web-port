@@ -31,9 +31,9 @@ Só os riscos com ocorrências. Ids: R vem da pesquisa B, U da pesquisa A e P da
 |---|---|---|---|---|
 | R07 | Layout de struct no `Marshal` | 975 em 594 arquivos | **Resolvido por prova (2026-11-17).** No IL2CPP, a decodificação real (`PtrToStructure`, com marcadores nos deslocamentos do servidor) acerta 566 de 566 structs. O `Marshal.OffsetOf` informa errado em 69 delas, mas o jogo não usa essa função. Residual: o envio (`StructureToPtr`) não foi medido em separado | Testes: `LayoutDasStructs.cs` (editor), `VerificaEmpacotamento.cs` (`?layout=2`), `tools/varredura/layout_servidor.py` |
 | R08 | `ByValTStr` e `CharSet` | 92 em 63 arquivos | Texto cortado no último caractere, ou com codificação errada | O mesmo teste do R07, mais uma conferência de nome com tamanho cheio |
-| R09 | `Encoding.Default` | 10 em 7 arquivos (4 no `XDB.cs`, que lê tabelas) | Texto errado ou exceção na carga de tabela | Codificação explícita nas 10 chamadas, com teste de leitura de tabela |
+| R09 | `Encoding.Default` | 10 em 7 arquivos | **Sem efeito (2026-11-17):** 5 decodificam só o IP (dígitos), 4 usam ASCII para gravar exportação, e os leitores `XDT`/`XDB` não têm chamador no jogo | Nenhuma |
 | R06a | Texto de buffer fixo com `\0` no fim | 7 | Comparação e conversão falham (o caso do IP do shard) | Corte no primeiro `\0` nas 7 chamadas |
-| R14, R19 | Cultura em número e comparação | 73 e 87 | Ponto ou vírgula trocados, comparação errada | Cultura invariante no boot, numa só linha da camada de compatibilidade |
+| R14, R19 | Cultura em número e comparação | 73 e 87 | **Resolvido (2026-11-17):** cultura invariante antes da primeira cena (`Compat/CulturaInvariante.cs`) | — |
 | R12 | `WWW` e espera por `isDone` | 74 em 27 arquivos | Travada ou URL errada | Revisar os 27 arquivos. As URLs relativas já estão resolvidas |
 | R13 | APIs do Web Player | 23 em 11 arquivos | Caminho do editor seguido por engano | Revisar os 11 arquivos |
 | R03 | `Thread.Sleep` e espera bloqueante | 8 | Espera que não espera | Revisar as 8 chamadas |

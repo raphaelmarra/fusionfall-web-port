@@ -5,6 +5,7 @@
 
 ## 2026-11-17
 
+- **[sucesso]** Ação preventiva 4: cultura invariante no boot (R14/R19); codificação de texto (R09) sem efeito, provado por busca (leitores XDT/XDB sem chamador; demais pontos só decodificam IP ou exportam ASCII).
 - **[sucesso]** Ação preventiva 3: conversor de MeshCollider (regras do PhysX 3); amostra Map_12_03 com 825 de 825 colisores e 1 de 1 terreno. O TerrainCollider já vinha do `CreateTerrainGameObject`.
 - **[sucesso]** Ação preventiva 2 concluída: no IL2CPP, a decodificação real das structs acerta 566 de 566 (`?layout=2`). O `OffsetOf` errado não afeta o jogo. Lição: medir o caminho que o código usa, não a função de diagnóstico.
 - **[medição]** Layout das structs dentro do IL2CPP: `Marshal.OffsetOf` informa deslocamentos errados em 69 de 566 (texto como 1 byte por caractere, arrays com tamanho zero); tamanhos totais iguais em 566 de 566. O jogo não usa `OffsetOf`. Teste do empacotamento real (`PtrToStructure` com marcadores nos deslocamentos do servidor, `?layout=2`) em curso.
