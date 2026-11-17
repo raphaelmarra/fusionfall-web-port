@@ -175,6 +175,7 @@ public static class ConversorDeBundles
         var tabelas = new List<(Entrada e, ScriptableObject so)>();
         var raizes = new Dictionary<GameObject, Entrada>();
         var repetidos = new List<(Entrada e, Entrada primeira)>();
+        var copias = new List<(Entrada e, Entrada primeira)>();
         foreach (var e in entradas.Where(e => e.Falha == null && (e.O.ClassId == 114 || e.O.ClassId == 1 || e.O.ClassId == 4)))
         {
             try
@@ -191,8 +192,11 @@ public static class ConversorDeBundles
                 if (raizes.ContainsKey(go))
                 {
                     // o m_Container original repete o mesmo caminho para a mesma raiz: a entrada usa o mesmo prefab
-                    if (raizes[go].Caminho == e.Caminho) repetidos.Add((e, raizes[go]));
-                    else e.Falha = "mesma raiz de outro caminho: " + raizes[go].Caminho;
+                    // mesmo bundle e mesmo caminho: reaproveita o prefab. Outro bundle ou outro caminho:
+                    // cópia própria, porque no Unity 6 um asset só pode estar em um bundle e o
+                    // ResourceLocator original procura o caminho no índice de cada bundle.
+                    if (raizes[go].Caminho == e.Caminho && raizes[go].Bundle == e.Bundle) repetidos.Add((e, raizes[go]));
+                    else copias.Add((e, raizes[go]));
                     continue;
                 }
                 raizes[go] = e;
@@ -208,14 +212,15 @@ public static class ConversorDeBundles
         {
             e.Arquivo = ArquivoDe(e, ".asset");
             Directory.CreateDirectory(Path.GetDirectoryName(Disco(e.Arquivo)));
-            AssetDatabase.CreateAsset(so, e.Arquivo);
+            if (AssetDatabase.Contains(so)) AssetDatabase.CopyAsset(AssetDatabase.GetAssetPath(so), e.Arquivo);
+            else AssetDatabase.CreateAsset(so, e.Arquivo);
         }
         foreach (var (e, m) in materiaisPorCaminho)
         {
             e.Arquivo = ArquivoDe(e, ".mat");
             Directory.CreateDirectory(Path.GetDirectoryName(Disco(e.Arquivo)));
-            if (AssetDatabase.Contains(m)) { e.Falha = "material já gravado por outro caminho"; continue; }
-            AssetDatabase.CreateAsset(m, e.Arquivo);
+            // o mesmo material listado em outro bundle ou caminho ganha uma cópia própria
+            AssetDatabase.CreateAsset(AssetDatabase.Contains(m) ? new Material(m) { name = m.name } : m, e.Arquivo);
         }
         int recursos = 0;
         var conteineres = new Dictionary<string, string>();
@@ -251,7 +256,14 @@ public static class ConversorDeBundles
             UnityEngine.Object.DestroyImmediate(go);
         }
         foreach (var (e, primeira) in repetidos) e.Arquivo = primeira.Arquivo;
-        R($"modelos: {raizes.Count(kv => kv.Value.Falha == null)} de {raizes.Count}; caminhos repetidos no m_Container original: {repetidos.Count}");
+        foreach (var (e, primeira) in copias)
+        {
+            if (primeira.Arquivo == null || primeira.Falha != null) { e.Falha = "cópia sem original: " + primeira.Caminho; continue; }
+            e.Arquivo = ArquivoDe(e, ".prefab");
+            Directory.CreateDirectory(Path.GetDirectoryName(Disco(e.Arquivo)));
+            if (!AssetDatabase.CopyAsset(primeira.Arquivo, e.Arquivo)) e.Falha = "cópia do prefab falhou";
+        }
+        R($"modelos: {raizes.Count(kv => kv.Value.Falha == null)} de {raizes.Count}; caminhos repetidos no m_Container original: {repetidos.Count}; cópias para outro bundle ou caminho: {copias.Count}");
 
         // Relatório: critério 1 do cenário
         int fora = entradas.Count(e => e.Falha != null && e.Falha.StartsWith("fora do passo"));
@@ -350,7 +362,20 @@ public static class ConversorDeBundles
         string html = Path.Combine(Saida, "index.html");
         string stubs = "<script>['MarkProgress','authDoCallback','HomePage','PageOut','PayPage','downloadTrackingStarted']" +
             ".forEach(function(n){window[n]=function(){console.log('[pagina] '+n,[].slice.call(arguments).join(','));};});</script>";
-        File.WriteAllText(html, File.ReadAllText(html).Replace("<body>", "<body>\n    " + stubs));
+        string pagina = File.ReadAllText(html).Replace("<body>", "<body>\n    " + stubs + "\n    <script src=\"autologin.js\"></script>");
+        // a instância do Unity fica acessível para o login automático da página
+        pagina = pagina.Replace(".then((unityInstance) => {", ".then((unityInstance) => { window.ffUnity = unityInstance;");
+        File.WriteAllText(html, pagina);
+        // Login automático (?auto=1), só para teste local: usa o login web do site original
+        // (GlobalManager.SetTEGid/SetAuthid/DoAuth) e o Play da seleção. Credencial de teste em
+        // ~/.credentials/fusionfall-teste.env (regra 9); o arquivo gerado fica em derived/, fora do git.
+        string cred = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".credentials/fusionfall-teste.env");
+        if (File.Exists(cred))
+        {
+            var kv = File.ReadAllLines(cred).Where(l => l.Contains("=")).ToDictionary(l => l.Substring(0, l.IndexOf('=')), l => l.Substring(l.IndexOf('=') + 1));
+            File.WriteAllText(Path.Combine(Saida, "autologin.json"), $"{{\"login\":\"{kv["FF_LOGIN"]}\",\"senha\":\"{kv["FF_SENHA"]}\"}}");
+        }
+        File.Copy(Path.Combine(Raiz, "client/Assets/Editor/Fase1/autologin.js.txt"), Path.Combine(Saida, "autologin.js"), true);
     }
 }
 

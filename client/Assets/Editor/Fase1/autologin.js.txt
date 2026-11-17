@@ -1,0 +1,37 @@
+// Login automático para teste local (?auto=1). Usa só caminhos do jogo original:
+// 1) login web do site original: GlobalManager.SetTEGid, SetAuthid e DoAuth;
+// 2) depois do LOGIN_SUCC (Debug.Log do original), chama Play na seleção de personagem
+//    até o jogo abrir o WebSocket do shard (porta 23201).
+(function () {
+  if (!/[?&]auto=1/.test(location.search)) return;
+  var shard = false, loginOk = false;
+  var WS = window.WebSocket;
+  window.WebSocket = function (url, p) {
+    if (/:23201\//.test(url)) { shard = true; console.log('[pagina] conexão ao shard aberta'); }
+    return p === undefined ? new WS(url) : new WS(url, p);
+  };
+  window.WebSocket.prototype = WS.prototype;
+  ['CONNECTING', 'OPEN', 'CLOSING', 'CLOSED'].forEach(function (k) { window.WebSocket[k] = WS[k]; });
+  var log = console.log;
+  console.log = function () {
+    var t = [].join.call(arguments, ' ');
+    if (!loginOk && t.indexOf('LOGIN_SUCC') >= 0) { loginOk = true; log.call(console, '[pagina] login aceito'); }
+    return log.apply(console, arguments);
+  };
+  fetch('autologin.json').then(function (r) { return r.json(); }).then(function (c) {
+    var espera = setInterval(function () {
+      var u = window.ffUnity;
+      if (!u) return;
+      clearInterval(espera);
+      u.SendMessage('GlobalManager', 'SetTEGid', c.login);
+      u.SendMessage('GlobalManager', 'SetAuthid', c.senha);
+      u.SendMessage('GlobalManager', 'DoAuth', 0);
+      log.call(console, '[pagina] login automático enviado');
+      var n = 0;
+      var jogar = setInterval(function () {
+        if (shard || ++n > 60) { clearInterval(jogar); return; }
+        if (loginOk) { u.SendMessage('CharSelectionMode', 'Play'); log.call(console, '[pagina] Play'); }
+      }, 3000);
+    }, 500);
+  });
+})();
