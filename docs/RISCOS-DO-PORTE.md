@@ -38,7 +38,7 @@ Só os riscos com ocorrências. Ids: R vem da pesquisa B, U da pesquisa A e P da
 | R13 | APIs do Web Player | 23 em 11 arquivos | Caminho do editor seguido por engano | Revisar os 11 arquivos |
 | R03 | `Thread.Sleep` e espera bloqueante | 8 | Espera que não espera | Revisar as 8 chamadas |
 | U07 | `active` | 43 em 14 arquivos | Lógica que espera filho ativo sob pai inativo | Revisar os 14 arquivos |
-| U13 | Áudio atribuído em execução | 41 em 11 arquivos | Todo som vira 2D | O conversor grava `spatialBlend` a partir da flag 3D do clip original |
+| U13 | Áudio | 41 em 11 arquivos | **Resolvido (2026-11-17):** no 2.5 o `AudioClip` não tem flag 3D (lido no typetree); o 3D vem do `m_RolloffFactor` da fonte, que o Compat já converte em `spatialBlend` em 17 dos 19 `AudioSource` criados em código. O conversor passou a ligar o clipe das fontes de som das cenas, que antes ficavam mudas | — |
 | U05 | Partículas legadas no código | 35 em 4 arquivos | O código não acha o componente | Depende do conversor de partículas (M4) |
 | U12 e U23 | Trigger, colisão e raycast | 10 e 17 | Não disparam sem colisores | Depende do conversor de colisores |
 | U06 | GUIText e GUITexture | 10 em 2 arquivos | Componente removido no 2019.3 | A camada de compatibilidade já tem substitutos. Conferir o desenho |

@@ -426,7 +426,10 @@ public static partial class S5
                     a.playOnAwake = d.TryGetValue("m_PlayOnAwake", out object pa) && Convert.ToBoolean(pa);
                     a.volume = Fl("m_Volume", 1f); a.pitch = Fl("m_Pitch", 1f); a.loop = d.TryGetValue("Loop", out object lp) && Convert.ToBoolean(lp);
                     Compat25.SetRolloffFactor(a, Fl("m_RolloffFactor", 0.1f));
-                    a.enabled = Ativo(); Soma("nativo AudioSource (sem clipe: áudio ainda não convertido)"); return a;
+                    if (d.ContainsKey("m_MaxVolume")) Compat25.SetMaxVolume(a, Fl("m_MaxVolume", 1f));
+                    // O AudioClip do 2.5 não tem flag 3D: o som 3D vem do rolloff da fonte (acima).
+                    if (d.TryGetValue("m_audioClip", out object clip)) a.clip = AudioDe(sf, clip);
+                    a.enabled = Ativo(); Soma(a.clip != null ? "nativo AudioSource com clipe" : "nativo AudioSource sem clipe"); return a;
                 }
                 case 81: { var a = obj.AddComponent<AudioListener>(); a.enabled = Ativo(); Soma("nativo AudioListener"); return a; }
                 case 143:
