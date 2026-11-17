@@ -5,6 +5,7 @@
 
 ## 2026-11-17
 
+- **[medição]** M1, primeira execução: o login web parou em `ArgumentException` de empacotamento: o original cria `szCookie_authid` com 64 bytes e a estrutura declara 255 (o Mono do 2.5 aceitava; o IL2CPP não). Varredura de todas as estruturas: só esses 2 casos. Corrigido por regra em `trocas.py`. O erro de shader a cada quadro sumiu (0 ocorrências). Achado aberto: milhares de avisos "Unable to load font face" nas fontes convertidas.
 - **[decisão]** Plano revisto a pedido do RM ("estamos perdidos"): três partes separadas (migração, catálogo de melhorias, plano de melhoramento), com regra de foco: melhorias só depois do Marco B. Medido: 188 shaders em 18 famílias; 2 portados.
 - **[fracasso]** A prévia do Melhorado (tile 05_05) mostrou principalmente clareamento; o RM percebeu. Lição: A/B com a mesma exposição e cor de zona nos dois lados.
 

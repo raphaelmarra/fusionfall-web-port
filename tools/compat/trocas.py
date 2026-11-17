@@ -40,6 +40,8 @@ REGRAS = [
      "LoadAsynchronous devolve PedidoDeAsset (pronto na hora; componente da raiz), como no Unity 2.5"),
     ("URL relativa com ponto", r'"((?:assetInfo|loginInfo|local)\.php|rankurl\.txt)"', r'"./\1"', '"./',
      "Unity 6 trata 'nome.ext' como domínio (WebRequestUtils.MakeInitialUrl); com './' resolve relativo à página"),
+    ("cookie de 255 bytes", r"szCookie_authid = new byte\[64\]", "szCookie_authid = new byte[255]", "szCookie_authid = new byte[255]",
+     "a estrutura declara SizeConst 255; o Mono do Unity 2.5 aceitava 64, o IL2CPP recusa o empacotamento"),
     ("GUIClip.Unclip", r"\bUnityEngine\.GUIClip\.Unclip\(", "Compat25.GUIClipUnclip(",
      "Compat25.GUIClipUnclip(", "GUIClip ficou interno no Unity 6"),
     ("guiTexture", r"(\(\(Component\)[^()]+\))\.guiTexture\b", r"\1.GetComponent<GUITexture>()",
