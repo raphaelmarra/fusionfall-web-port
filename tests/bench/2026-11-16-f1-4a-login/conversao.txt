@@ -1,0 +1,31 @@
+caminhos: 8149 em 6 bundles
+  LobbyMusic.resourceFile: 1 (classe 83: 1)
+  CharacterCreation.resourceFile: 599 (classe 83: 472, classe 28: 124, classe 1: 3)
+  TableData.resourceFile: 4 (classe 114: 4)
+  CharTexture.resourceFile: 3423 (classe 28: 3423)
+  CharacterSelection.resourceFile: 1350 (classe 1: 1124, classe 83: 224, classe 28: 2)
+  Icons.resourceFile: 2772 (classe 28: 2772)
+texturas: 6321 de 6321
+áudios: 697 de 697
+tabelas: 4; recursos internos gravados: 36139 em 4 contêineres
+modelos: 1127 de 1127
+CRITÉRIO 1: 8149 caminhos, 8149 com asset, 0 sem asset
+contadores do conversor:
+  clipes de animação: 538
+  malhas renderizadas: 855
+  materiais: 1419
+  pele sem malha: 4
+  peles com ossos: 934
+  ScriptableObject soltos: 4
+  scripts: 2058
+  scripts ligados: 2058
+  textura não resolvida: 888
+  texturas: 63
+bundle charactercreation.resourcefile: 31540 KB; dependências: rec/customassetbundle-bd5f53480423447d7bcaed95cb2a96c8
+bundle characterselection.resourcefile: 16076 KB; dependências: charactercreation.resourcefile, chartexture.resourcefile, rec/customassetbundle-bd5f53480423447d7bcaed95cb2a96c8, rec/customassetbundle-ce09c4c9be8a046ca92e0044f22d1b99, rec/customassetbundle-d304c52c4bae348e38c743762c1bd818, rec/customassetbundle-fa9dbcf4604f64024b06ff1d5e375918
+bundle chartexture.resourcefile: 26379 KB; dependências: 
+bundle icons.resourcefile: 11536 KB; dependências: 
+bundle lobbymusic.resourcefile: 3822 KB; dependências: 
+bundle tabledata.resourcefile: 26 KB; dependências: 
+bundles: 10; total 115 MB
+build do Inicio: Succeeded; 46 MB; erros 0

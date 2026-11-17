@@ -43,6 +43,7 @@ public static class ConversorDeBundles
             var entradas = Converte();
             ConverteMundo.MontaInicio();
             GeraBundles(entradas);
+            ConfereValores();
             Compila();
         }
         catch (Exception e) { R("FALHOU: " + e); codigo = 1; }
@@ -208,6 +209,19 @@ public static class ConversorDeBundles
         R("contadores do conversor:");
         foreach (var kv in mundo.Contadores.OrderBy(k => k.Key)) R($"  {kv.Key}: {kv.Value}");
         return entradas;
+    }
+
+    // Lê de volta, do disco, os valores (não só as chaves) do manifesto e das tabelas de texto.
+    static void ConfereValores()
+    {
+        string ini = File.ReadAllText(Path.Combine(Raiz, "client/Assets/Convertido/Recursos/sharedassets0.assets.asset"));
+        var nomes = System.Text.RegularExpressions.Regex.Matches(ini, @"^\s+fileName: (\S.*)$", System.Text.RegularExpressions.RegexOptions.Multiline);
+        var versoes = System.Text.RegularExpressions.Regex.Matches(ini, @"^\s+- version: ([1-9]\d*)$", System.Text.RegularExpressions.RegexOptions.Multiline);
+        R($"CRITÉRIO 5 (valores): {nomes.Count} nomes de arquivo preenchidos, {versoes.Count} versões maiores que 0; primeiro: {(nomes.Count > 0 ? nomes[0].Groups[1].Value : "-")}");
+        string gui = File.ReadAllText(Path.Combine(Raiz, "client/Assets/Resources/guixdtdatas.asset"));
+        R($"guixdtdatas: {System.Text.RegularExpressions.Regex.Matches(gui, @"^\s+- m_String:", System.Text.RegularExpressions.RegexOptions.Multiline).Count} entradas; {new FileInfo(Path.Combine(Raiz, "client/Assets/Resources/guixdtdatas.asset")).Length / 1024} KB (original 13,9 KB binário)");
+        foreach (string f in Directory.GetFiles(Path.Combine(Raiz, "client", Pasta, "TableData.resourceFile"), "*.asset"))
+            R($"tabela {Path.GetFileName(f)}: {new FileInfo(f).Length / 1024} KB");
     }
 
     static void GeraBundles(List<Entrada> entradas)

@@ -67,3 +67,7 @@ Pendências levadas para o 4a:
 
 - `LoadAsynchronous` com tipo de componente ainda devolve nulo. Esse caminho precisa de um invólucro do `AssetBundleRequest` (troca em `tools/compat/trocas.py`).
 - O conversor anula em silêncio os campos de `ScriptableObject` e `AudioClip`.
+
+## Correção posterior (passo 4a, 2026-11-16)
+
+O critério 2 deu **falso positivo**. A leitura de volta contou 351 linhas `fileName:`, mas todos os valores estavam vazios. O conversor não tratava classe serializável aninhada (`CachingManifest.Data`): cada item virava nulo, e o Unity gravava um item vazio. O mesmo defeito esvaziou o `guixdtdatas` e as tabelas de `TableData`. A correção e a conferência dos valores estão no passo 4a (`tests/bench/2026-11-16-f1-4a-login/`).

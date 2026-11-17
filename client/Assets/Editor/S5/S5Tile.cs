@@ -770,6 +770,23 @@ public static partial class S5
                 if (alvo == typeof(Vector3)) return V3(v);
                 if (alvo == typeof(Quaternion)) return Q(v);
                 if (alvo == typeof(Rect)) return new Rect(F(dd["x"]), F(dd["y"]), F(dd["width"]), F(dd["height"]));
+                // Classe serializável aninhada (ex.: CachingManifest.Data, GUILanguageElement, linhas das tabelas):
+                // antes virava nulo, e o Unity gravava o item vazio (achado do passo 4a).
+                if (!dd.ContainsKey("m_PathID") && !typeof(UnityEngine.Object).IsAssignableFrom(alvo) && !alvo.IsArray && alvo != typeof(string))
+                {
+                    object inst;
+                    try { inst = Activator.CreateInstance(alvo); }
+                    catch (Exception) { inst = System.Runtime.Serialization.FormatterServices.GetUninitializedObject(alvo); }
+                    foreach (var kv in dd)
+                    {
+                        var f = alvo.GetField(kv.Key, System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic);
+                        if (f == null) continue;
+                        try { object val = Converte(sf, kv.Value, f.FieldType); if (val != null || !f.FieldType.IsValueType) f.SetValue(inst, val); }
+                        catch (Exception) { Soma("campo aninhado com erro: " + alvo.Name + "." + kv.Key); }
+                    }
+                    Soma("classes aninhadas");
+                    return inst;
+                }
                 if (dd.ContainsKey("m_PathID") && typeof(UnityEngine.Object).IsAssignableFrom(alvo))
                 {
                     var (osf, oo) = loja.Resolve(sf, dd);

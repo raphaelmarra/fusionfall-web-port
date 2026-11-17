@@ -5,6 +5,8 @@
 
 ## 2026-11-16
 
+- **[fracasso]** Falso positivo no critério 2 do spike 4a: a leitura de volta do manifesto contou chaves (`fileName:`), não valores, e os 351 itens estavam vazios. O conversor não tratava classe serializável aninhada; o mesmo defeito esvaziou `guixdtdatas` e `TableData` (6 MB → 26 KB). Lição: leitura de volta confere valores, nunca só a presença das chaves.
+- **[medição]** 4a, primeira execução do motor: 8.149 de 8.149 caminhos com asset (6.321 texturas, 697 áudios, 1.127 modelos, 4 tabelas); 10 bundles, 115 MB; build de 46 MB.
 - **[decisão]** Motor genérico de conversão por caminho (`ConversorDeBundles`, lista de bundles por variável): roda nos 6 bundles do login e depois nos 351 do manifesto, com o mesmo código. `LoadAsynchronous` devolve `PedidoDeAsset` (pronto na hora, componente da raiz), porque o `AssetLoader.Load` síncrono do original confere `isDone` logo depois de pedir. Bundles pedidos sempre em minúsculas.
 - **[sucesso]** Spike 4a passou na rodada 4: com o `Load` do Compat devolvendo o componente da raiz, a Computress aparece no navegador com textura e pele com ossos, ao lado do fundo original, 0 exceções. Animação ainda não provada.
 - **[decisão]** RM liberou a rodada 4 do spike 4a: o `Load` do Compat devolve o componente da raiz quando o tipo pedido é componente.
