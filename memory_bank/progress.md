@@ -5,6 +5,7 @@
 
 ## 2026-11-17
 
+- **[sucesso]** Ação preventiva 6: todas as classes sem nome identificadas pelo typetree (estado interno de cena, configurações globais, um NamedObject). Três configurações de física diferiam do original e foram ajustadas: passo fixo 0,0334 s, raycast sem trigger, velocidade angular máxima 7. As 6 ações preventivas estão concluídas.
 - **[sucesso]** Ação preventiva 5: a premissa da pesquisa (flag 3D no clip) não vale no 2.5; o 3D vem do rolloff da fonte, já tratado. Lacuna real achada e corrigida: as fontes de som das cenas eram convertidas sem clipe.
 - **[sucesso]** Ação preventiva 4: cultura invariante no boot (R14/R19); codificação de texto (R09) sem efeito, provado por busca (leitores XDT/XDB sem chamador; demais pontos só decodificam IP ou exportam ASCII).
 - **[sucesso]** Ação preventiva 3: conversor de MeshCollider (regras do PhysX 3); amostra Map_12_03 com 825 de 825 colisores e 1 de 1 terreno. O TerrainCollider já vinha do `CreateTerrainGameObject`.

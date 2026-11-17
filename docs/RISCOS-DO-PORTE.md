@@ -19,8 +19,9 @@ Os números abaixo são de 2026-11-17. Os scripts são a fonte. Para atualizar, 
 | TerrainCollider (154) | 202 | — | **Já coberto:** `Terrain.CreateTerrainGameObject` cria o colisor do terreno. Amostra Map_12_03: 1 de 1 |
 | Partículas legadas (12, 15 e 26) | 682 de cada | Efeitos não aparecem | Conversor para `ParticleSystem` (M4) |
 | Shader (48) | 274 objetos, 188 nomes | Área rosa e materiais toon errados | Tradutor ARB→HLSL (M3). O Unity 5.3 removeu o suporte a shader pré-compilado (pesquisa A, item 2) |
-| Classes de cena 7, 29, 31, 35, 46, 63 e HaloLayer (127) | 203 de cada, uma por cena | A identificar: são configurações por cena | Identificar pelo typetree e decidir |
-| Classe 1029 | 43 em 1 arquivo | A identificar | Identificar pelo typetree |
+| Classes de cena 7, 29, 31, 35, 46, 63 e 127 | 203 de cada | — | **Identificadas (2026-11-17):** `Scene`, `PipelineManager` e `GameManager`, estado interno do motor por cena, sem conteúdo a converter |
+| Classe 1029 | 43 em 1 arquivo | — | **Identificada:** `NamedObject` do `Nano.resourceFile`, só com nome, sem conteúdo |
+| Configurações globais do `mainData` (TimeManager, PhysicsManager etc.) | 1 de cada | Física em outro ritmo, raycast acertando trigger | **Ajustadas ao original (2026-11-17):** passo fixo 0,0334 s (era 0,02), raycast não acerta trigger (acertava), velocidade angular máxima 7 (era 50). Gravidade e quique já iguais |
 | GUILayer, FlareLayer, Skybox, RenderTexture | 1 de cada (cena inicial) | GUILayer foi removido no 2019.3. O Skybox e a RenderTexture do minimapa ficam sem conversão | Skybox e RenderTexture no conversor. GUILayer descartado |
 
 ## 2. Riscos no código (contagens da varredura)
