@@ -891,6 +891,19 @@ public static partial class S5
 #pragma warning restore 618
             }
             f.characterInfo = infos.ToArray();
+            // C05/C06: o IMGUI do Unity 6 escala o texto por fontSize. O 2.5 desenhava 1:1, sem tamanho gravado;
+            // o tamanho passa a ser a distância do topo da linha à linha de base (eixo y do 2.5 cresce para baixo),
+            // o mesmo pointSize que o FontesBitmap usa em execução. O espaçamento de linha é o original.
+#pragma warning disable 618
+            var bases = infos.Where(ci => (ci.index >= 'A' && ci.index <= 'Z' || ci.index >= '0' && ci.index <= '9') && ci.vert.height != 0)
+                .Select(ci => Mathf.Min(ci.vert.y, ci.vert.y + ci.vert.height)).ToList();
+#pragma warning restore 618
+            float linhaDeBase = bases.Count > 0 ? bases.GroupBy(b => b).OrderByDescending(g => g.Count()).First().Key : -12f;
+            var sfo = new UnityEditor.SerializedObject(f);
+            var pTam = sfo.FindProperty("m_FontSize"); if (pTam != null) pTam.intValue = Mathf.Max(1, Mathf.RoundToInt(-linhaDeBase));
+            var pLin = sfo.FindProperty("m_LineSpacing"); if (pLin != null && d.TryGetValue("m_LineSpacing", out object ls)) pLin.floatValue = F(ls);
+            var pAsc = sfo.FindProperty("m_Ascent"); if (pAsc != null) pAsc.floatValue = -linhaDeBase;
+            sfo.ApplyModifiedPropertiesWithoutUndo();
             assetsExtras[(fsf, fo.PathId)] = f; Origem[f] = loja.NomeDe(fsf); Origem[f.material] = loja.NomeDe(fsf);
             Soma("fontes");
             return f;
