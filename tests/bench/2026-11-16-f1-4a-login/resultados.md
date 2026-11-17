@@ -27,3 +27,9 @@ Build de desenvolvimento em `derived/webgl-login`, servida em `http://127.0.0.1:
    - O brilho precisa de 4 shaders: o de downsample e 3 escritos em ShaderLab no próprio `GlowEffect.cs`. Isso começa o passo 5.
 2. **Arte ampliada e formulário ausente.** Não estudado ainda. O próximo estudo lê como o `CnGuiLogin.OnGUI` calcula a área de desenho e como o jogo define a resolução (`Setting resolution 1024 768`).
 3. **Grupo Tutorial com 404.** Os 12 arquivos ainda não foram convertidos, e 9 deles são tiles de cena (decisão D3). Depois do formulário, o `AssetLoader` tenta cada um 20 vezes e abre a janela "Could not load all assets.", como o estudo previa.
+
+## Estudo da escala e do formulário (depois do primeiro resultado)
+
+- **Medido na página:** o buffer do canvas tem 1024×768, como o jogo pede (`cnOption.Apply` → `Screen.SetResolution(1024, 768)`). O CSS do canvas fica em 1600×900, porque o S6 gravou `defaultWebScreenWidth = 1600` no projeto. O painel do navegador mostrava 512×331 pixels, só o canto do canvas. O "zoom" era da página, não do jogo.
+- **Com o CSS ajustado à janela** (`tela-de-login.jpg`), aparece a tela de login original completa: arte, logo, janela de login, dois campos e botões. O critério 3 passa em conteúdo. A correção definitiva é a página usar 1024×768, a resolução que o jogo pede.
+- **"Could not load all assets." sobre os rótulos:** é a janela de erro do `AssetLoader` (AssetLoader.cs:2125), aberta porque o grupo Tutorial dá 404. Some quando o grupo Tutorial existir no servidor.
