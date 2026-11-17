@@ -11,7 +11,7 @@
     console[tipo] = function () {
       var t = [].join.call(arguments, ' ');
       var k = tipo + ':' + t.slice(0, 160);
-      if (reg[k]) reg[k].n++; else reg[k] = { tipo: tipo, n: 1, texto: t.slice(0, 600), t: Math.round(performance.now()) };
+      if (reg[k]) reg[k].n++; else reg[k] = { tipo: tipo, n: 1, texto: t.slice(0, 4000), t: Math.round(performance.now()) };
       return orig.apply(console, arguments);
     };
   });
