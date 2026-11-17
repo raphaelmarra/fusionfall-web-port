@@ -4,7 +4,7 @@ Só leitura.
 
 | ID | Item | Falta ou está errado | Evidência | Estado | Como resolver | Esf. |
 |---|---|---|---|---|---|---|
-| P01 | Eventos de animação | `ClipeDe` grava só curvas de Transform; 1.522 de 1.915 clipes perdem 2.556 eventos (`end` 1.523, `sound` 781, `particle` 56, `tag_p` 55, `attacksound` 21, `emote_face_*` 31). `end` chama `pEndAnimation`, que encadeia animações de avatar, NPC e nano | `S5Tile.cs:362-381`; `AnimationEventHandler.cs:592-656` | MEDIDO | copiar `Clip25.Events` com `AnimationUtility.SetAnimationEvents` | P |
+| P01 | Eventos de animação | `ClipeDe` grava só curvas de Transform; nos 1.915 clipes convertidos (42 bundles), 1.522 perdem 2.556 eventos (`end` 1.523, `sound` 781, `particle` 56, `tag_p` 55, `attacksound` 21, `emote_face_*` 31). `end` chama `pEndAnimation`, que encadeia animações de avatar, NPC e nano | `S5Tile.cs:362-381`; `AnimationEventHandler.cs:592-656` | MEDIDO | copiar `Clip25.Events` com `AnimationUtility.SetAnimationEvents` | P |
 | P02 | Curvas de material (277 clipes) | `ClipeDe` não chama `BuildFloats` | `ClipCurves.cs:30` | MEDIDO | chamar `BuildFloats` em `typeof(Renderer)` | P |
 | P03 | Avatar por peças | estático provado no 12_03; animação andando e aditivas `height`/`shape` não vistas | `no-mundo.jpg` | MEDIDO (estático) | provar o movimento | P |
 | P04 | Troca de roupa | 7 malhas e 15 texturas de item ausentes também no original | itens.py | MEDIDO | não precisa | P |
@@ -26,7 +26,7 @@ Não é defeito. São slots já nulos no original (2.406) mais o `_MainTex` cont
 
 ## Tutorial
 
-Entra com `TutorialFlag == 0` → `cnDexterShipEventScene` → `InitTutorial`; servidor virtual do cliente (`cnVirtualServer.cs:181-665`) responde localmente; jogador no **Map_01_01**. Capítulos: movimento e pulo, combate (mobs 2674, 2897, 2675), minimapa, conversa e missão 2250, infecção e nano 1, warp e missão 2254, poder do nano, `ExitTutorial` (`REQ_SAVE_CHAR_TUTOR` + `CHAR_SELECT`; servidor grava `TutorialFlag=1`).
+Entra com `TutorialFlag == 0` → `cnDexterShipEventScene` → `InitTutorial`; servidor virtual do cliente (`cnVirtualServer.cs:181-665`) responde localmente; jogador na posição (547, −105,4, 655); o tile Map_01_01 é dedução, sem o nome no código (HIPÓTESE, conferência de 17/11). Capítulos: movimento e pulo, combate (mobs 2674, 2897, 2675), minimapa, conversa e missão 2250, infecção e nano 1, warp e missão 2254, poder do nano, `ExitTutorial` (`REQ_SAVE_CHAR_TUTOR` + `CHAR_SELECT`; servidor grava `TutorialFlag=1`).
 
 Convertido (existência): sons 102/102, músicas 10/10, figuras 13/13, prefabs de NPC e mob 29/29, efeitos 5/5, tile Map_01_01, missões, armas e nano 1 no xdt.
 

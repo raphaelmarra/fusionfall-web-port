@@ -28,7 +28,7 @@ A rodada de 17/11 11:41 converteu só o Map_12_03 (`derived/logs/materiais-12_03
 | A17 | 27 materiais com shader embutido do 2.x (Skybox, Skybox_FreeZone, 24 "font material", SwordTrail) perdem faces e `_Tint` | misc.py | MEDIDO | mapear para `Skybox/6 Sided` e `GUI/Text Shader` | P |
 | A18 | GUILayer e FlareLayer na MainCamera | Compat/GUITexture.cs | NÃO MEDIDO | ignorar GUILayer; recriar FlareLayer | P |
 | A19 | RenderTexture "Dexter_Hologram" 512² sem conversor | câmeras do sharedassets0 | NÃO MEDIDO | criar e ligar | P |
-| A20 | Eventos de animação perdidos: 0 em 1.915 clipes; original tem `end` 7.385, `sound` 4.746, `particle` 318 | `ClipeDe` (`S5Tile.cs:362-380`); `AnimationEventHandler.cs:651` | MEDIDO | `AnimationUtility.SetAnimationEvents` com `Clip25.Events` | P |
+| A20 | Eventos de animação perdidos: 0 em 1.915 clipes; nos 8.291 clipes do original inteiro: `end` 7.385, `sound` 4.746, `particle` 318 (P01 conta só os 1.915 clipes convertidos) | `ClipeDe` (`S5Tile.cs:362-380`); `AnimationEventHandler.cs:651` | MEDIDO | `AnimationUtility.SetAnimationEvents` com `Clip25.Events` | P |
 | A21 | Curvas de material da animação perdidas (593 clipes) | `m_FloatCurves: []`; `ClipCurves.BuildFloats` sem chamador | MEDIDO | chamar `BuildFloats` | P |
 | A22 | "Textura não resolvida 3313" conta slot vazio, não falta de dado (0 com arquivo ausente) | tex.py; `S5Tile.cs:138` | MEDIDO | separar o contador | P |
 | A23 | 3 malhas apontam para "unity default resources" | misc.py | MEDIDO | mapear as 3 malhas embutidas | P |
