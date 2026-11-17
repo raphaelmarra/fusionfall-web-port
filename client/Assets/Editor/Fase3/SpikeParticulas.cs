@@ -39,12 +39,14 @@ public static class SpikeParticulas
         var sf = loja.Arquivo(interno);
         var ab = loja.Objetos(sf).First(o => o.ClassId == 142);
         int feitos = 0, ok = 0, falhas = 0, simulados = 0, vivos = 0;
-        foreach (object item in (object[])loja.Le(sf, ab)["m_Container"])
+        // Os 675 emissores são raízes próprias (PS[n]), fora do índice do bundle: os efeitos ES[n] apontam
+        // para eles por campos de script. A amostra parte direto dos objetos do emissor (classe 15).
+        foreach (ObjectInfo emissor in loja.Objetos(sf).Where(o => o.ClassId == 15))
         {
             if (feitos >= amostra) break;
-            var par = (Dict)item; string caminho = (string)par["first"];
-            object pptr = ((Dict)par["second"])["asset"];
+            object pptr = loja.Le(sf, emissor)["m_GameObject"];
             var (tsf, to) = loja.Resolve(sf, pptr);
+            string caminho = to == null ? "?" : (string)loja.Le(tsf, to)["m_Name"];
             if (to == null || to.ClassId != 1) continue;
             var (emis, anims) = Originais(loja, tsf, to);
             if (emis.Count == 0) continue;
@@ -89,7 +91,8 @@ public static class SpikeParticulas
                 {
                     int antes = ps.particleCount;
                     shell.Emit(ps.transform.position, Vector3.up, 0.5f, 2f, Color.red);
-                    if (ps.particleCount != antes + 1) erros.Add($"[{i}] Emit manual: {antes} → {ps.particleCount}");
+                    ps.Simulate(0.001f, false, false);   // fora do modo de jogo, a contagem só atualiza com um passo
+                    if (ps.particleCount < antes + 1) erros.Add($"[{i}] Emit manual: {antes} → {ps.particleCount}");
                 }
             }
             if (erros.Count == 0) ok++; else falhas++;

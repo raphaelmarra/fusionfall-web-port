@@ -5,6 +5,7 @@
 
 ## 2026-11-17
 
+- **[medição]** Spike de partículas, rodada 2: os 675 emissores são raízes próprias (PS[n]), fora do índice do bundle; os efeitos ES[n] apontam para eles. Contagem e valores (vida, taxa, forma, gradiente) iguais ao original em 3 de 3; Emit manual falhou no teste por falta de passo de simulação no editor (rodada 3 em curso, 8 emissores).
 - **[decisão]** Conversor de partículas legadas: o conversor cria o ParticleSystem com os dados do original (emissor, animador, renderizador) e mantém os componentes de compatibilidade com os nomes antigos, que repassam `emit`, `Emit(...)`, `ClearParticles()` e energia. Spike com 3 efeitos em execução (só dados, sem imagem).
 - **[sucesso]** Tradutor de shaders escalado: 168 de 168 instalados compilam; o conversor liga cada material ao shader original pelo nome com todas as propriedades (tile 12_03: 219 de 219). Terreno (18) fica para item próprio do M3. Prova no navegador pendente (comando único).
 - **[sucesso]** Spike do tradutor de shaders passou: 3 de 3 compilam, cinza traduzido idêntico ao portado à mão (0/255), toon e normal sem rosa. Escala: 188 traduzidos; 168 instalados (fora: 2 já portados à mão e 18 de terreno, item próprio do M3); 164 compilaram na primeira rodada, 4 com `_Time` redeclarado (regra corrigida, recompilação em curso).
