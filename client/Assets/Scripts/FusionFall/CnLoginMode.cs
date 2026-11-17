@@ -687,7 +687,7 @@ public class CnLoginMode : MonoBehaviour
 			if (bWebLogin)
 			{
 				sP_CL2LS_REQ_LOGIN2.szCookie_TEGid = new byte[64];
-				sP_CL2LS_REQ_LOGIN2.szCookie_authid = new byte[64];
+				sP_CL2LS_REQ_LOGIN2.szCookie_authid = new byte[255];
 				IntPtr source = Marshal.StringToCoTaskMemAnsi(strName);
 				Marshal.Copy(source, sP_CL2LS_REQ_LOGIN2.szCookie_TEGid, 0, strName.Length);
 				source = Marshal.StringToCoTaskMemAnsi(strPassword);
@@ -731,7 +731,7 @@ public class CnLoginMode : MonoBehaviour
 			sP_CL2LS_REQ_LOGIN2.iClientVerC = iLoginVerC;
 			logVer = iLoginVerC;
 			sP_CL2LS_REQ_LOGIN2.szCookie_TEGid = new byte[64];
-			sP_CL2LS_REQ_LOGIN2.szCookie_authid = new byte[64];
+			sP_CL2LS_REQ_LOGIN2.szCookie_authid = new byte[255];
 			IntPtr source = Marshal.StringToCoTaskMemAnsi(strName);
 			Marshal.Copy(source, sP_CL2LS_REQ_LOGIN2.szCookie_TEGid, 0, strName.Length);
 			source = Marshal.StringToCoTaskMemAnsi(strPassword);

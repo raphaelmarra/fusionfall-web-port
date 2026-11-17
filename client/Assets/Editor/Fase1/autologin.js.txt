@@ -2,6 +2,20 @@
 // 1) login web do site original: GlobalManager.SetTEGid, SetAuthid e DoAuth;
 // 2) depois do LOGIN_SUCC (Debug.Log do original), chama Play na seleção de personagem
 //    até o jogo abrir o WebSocket do shard (porta 23201).
+// Contagem das mensagens distintas do console desde o carregamento (window.ffLog), porque o
+// painel do navegador guarda só as mais recentes.
+(function () {
+  var reg = window.ffLog = {};
+  ['log', 'warn', 'error'].forEach(function (tipo) {
+    var orig = console[tipo];
+    console[tipo] = function () {
+      var t = [].join.call(arguments, ' ');
+      var k = tipo + ':' + t.slice(0, 160);
+      if (reg[k]) reg[k].n++; else reg[k] = { tipo: tipo, n: 1, texto: t.slice(0, 600), t: Math.round(performance.now()) };
+      return orig.apply(console, arguments);
+    };
+  });
+})();
 (function () {
   if (!/[?&]auto=1/.test(location.search)) return;
   var shard = false, loginOk = false;
