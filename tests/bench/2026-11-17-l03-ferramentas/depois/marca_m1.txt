@@ -1,0 +1,4 @@
+pacote:P_CL2FE_REQ_PC_LOADING_COMPLETE: provado -> provado
+pacote:P_CL2FE_REQ_PC_MOVE: provado -> provado
+pacote:P_CL2FE_REQ_PC_STOP: provado -> provado
+pacote:P_FE2CL_REP_PC_LOADING_COMPLETE_SUCC: provado -> provado

@@ -1,0 +1,66 @@
+1791372 objetos em 63 classes
+    4 Transform                            563811 objetos em  306 arquivos    38283180 bytes  converte
+    1 GameObject                           563811 objetos em  306 arquivos    25737509 bytes  converte
+   33 MeshFilter                           271793 objetos em  306 arquivos     4348688 bytes  converte
+   23 MeshRenderer                         144986 objetos em  303 arquivos     5799440 bytes  converte
+   64 MeshCollider                          64878 objetos em  287 arquivos     1816584 bytes  converte
+   43 Mesh                                  51358 objetos em  304 arquivos   161224832 bytes  converte
+  114 MonoBehaviour                         44708 objetos em  378 arquivos    13022272 bytes  converte
+  111 Animation                             24169 objetos em  236 arquivos      966239 bytes  converte
+   83 AudioClip                             12716 objetos em   94 arquivos   168945520 bytes  converte
+   28 Texture2D                             11630 objetos em  175 arquivos   785147932 bytes  converte
+   21 Material                               9090 objetos em  103 arquivos     2588856 bytes  converte
+   74 AnimationClip                          8291 objetos em   94 arquivos   197750880 bytes  converte
+  137 SkinnedMeshRenderer                    8007 objetos em  122 arquivos     1424936 bytes  converte
+  135 SphereCollider                         4776 objetos em  110 arquivos      171936 bytes  converte
+   54 Rigidbody                              1984 objetos em   91 arquivos       47616 bytes  converte
+   26 ParticleRenderer                        682 objetos em    2 arquivos      107224 bytes  converte
+   12 ParticleAnimator                        682 objetos em    2 arquivos       61380 bytes  converte
+   15 EllipsoidParticleEmitter                682 objetos em    2 arquivos       73656 bytes  converte
+  115 MonoScript                              331 objetos em   15 arquivos       20955 bytes  fora: código já compilado
+   48 Shader                                  274 objetos em   24 arquivos      873588 bytes  fora: shader: tradutor ARB→HLSL (a escrever)
+   29 classe 29 (Scene)                       203 objetos em  203 arquivos           0 bytes  fora: sem conteúdo (0 bytes em todos os objetos)
+    7 classe 7 (GameManager)                  203 objetos em  203 arquivos           0 bytes  fora: sem conteúdo (0 bytes em todos os objetos)
+   46 classe 46 (GameManager)                 203 objetos em  203 arquivos           0 bytes  fora: sem conteúdo (0 bytes em todos os objetos)
+   35 classe 35 (GameManager)                 203 objetos em  203 arquivos           0 bytes  fora: sem conteúdo (0 bytes em todos os objetos)
+   63 classe 63 (GameManager)                 203 objetos em  203 arquivos           0 bytes  fora: sem conteúdo (0 bytes em todos os objetos)
+   31 classe 31 (PipelineManager)             203 objetos em  203 arquivos           0 bytes  fora: sem conteúdo (0 bytes em todos os objetos)
+  104 RenderSettings                          203 objetos em  203 arquivos       14616 bytes  fora: configuração de cena
+  127 classe 127 (GameManager)                203 objetos em  203 arquivos           0 bytes  fora: sem conteúdo (0 bytes em todos os objetos)
+  157 LightmapSettings                        203 objetos em  203 arquivos         812 bytes  fora: configuração de cena
+  150 PreloadData                             203 objetos em  203 arquivos      576480 bytes  fora: dado de pré-carga
+  154 TerrainCollider                         202 objetos em  202 arquivos        5858 bytes  converte
+  142 AssetBundle                             181 objetos em  181 arquivos    14181496 bytes  fora: índice do bundle (lido pelo motor)
+  156 TerrainData                             170 objetos em  162 arquivos   473655668 bytes  converte
+ 1029 classe 1029 (NamedObject)                43 objetos em    1 arquivos         720 bytes  SEM CONVERSOR
+   20 Camera                                   26 objetos em    2 arquivos        2184 bytes  converte
+  128 Font                                     24 objetos em    1 arquivos     5626240 bytes  converte
+   82 AudioSource                               7 objetos em    1 arquivos         315 bytes  converte
+  143 CharacterController                       3 objetos em    1 arquivos         132 bytes  converte
+   49 TextAsset                                 2 objetos em    1 arquivos        4316 bytes  converte
+  109 classe 109 (TextAsset)                    2 objetos em    1 arquivos          48 bytes  SEM CONVERSOR
+  129 classe 129 (PlayerSettings)               1 objetos em    1 arquivos          72 bytes  SEM CONVERSOR
+   13 classe 13 (InputManager)                  1 objetos em    1 arquivos         848 bytes  SEM CONVERSOR
+   78 TagManager                                1 objetos em    1 arquivos         656 bytes  fora: configuração do projeto
+   11 classe 11 (AudioManager)                  1 objetos em    1 arquivos          12 bytes  SEM CONVERSOR
+   94 classe 94 (ScriptMapper)                  1 objetos em    1 arquivos       27140 bytes  SEM CONVERSOR
+  116 classe 116 (MonoManager)                  1 objetos em    1 arquivos        3392 bytes  SEM CONVERSOR
+   30 classe 30 (GlobalGameManager)             1 objetos em    1 arquivos           0 bytes  fora: sem conteúdo (0 bytes em todos os objetos)
+    5 classe 5 (TimeManager)                    1 objetos em    1 arquivos           8 bytes  SEM CONVERSOR
+   71 classe 71 (AnimationManager)              1 objetos em    1 arquivos           0 bytes  fora: sem conteúdo (0 bytes em todos os objetos)
+   98 classe 98 (GlobalGameManager)             1 objetos em    1 arquivos           0 bytes  fora: sem conteúdo (0 bytes em todos os objetos)
+   55 classe 55 (PhysicsManager)                1 objetos em    1 arquivos          46 bytes  SEM CONVERSOR
+  141 classe 141 (BuildSettings)                1 objetos em    1 arquivos          52 bytes  SEM CONVERSOR
+   52 classe 52 (GlobalGameManager)             1 objetos em    1 arquivos           0 bytes  fora: sem conteúdo (0 bytes em todos os objetos)
+   47 classe 47 (QualitySettings)               1 objetos em    1 arquivos         292 bytes  SEM CONVERSOR
+  147 ResourceManager                           1 objetos em    1 arquivos       12028 bytes  fora: índice de Resources (lido pelo motor)
+  149 classe 149 (NetworkManager)               1 objetos em    1 arquivos        1668 bytes  SEM CONVERSOR
+  155 classe 155 (GlobalGameManager)            1 objetos em    1 arquivos           0 bytes  fora: sem conteúdo (0 bytes em todos os objetos)
+  108 Light                                     1 objetos em    1 arquivos         100 bytes  converte
+   92 GUILayer                                  1 objetos em    1 arquivos          12 bytes  SEM CONVERSOR
+  124 FlareLayer                                1 objetos em    1 arquivos          12 bytes  SEM CONVERSOR
+   81 AudioListener                             1 objetos em    1 arquivos          12 bytes  converte
+   45 Skybox                                    1 objetos em    1 arquivos          20 bytes  SEM CONVERSOR
+   84 RenderTexture                             1 objetos em    1 arquivos          56 bytes  SEM CONVERSOR
+classes por estado: {'converte': 27, 'fora': 8, 'fora: sem conteúdo': 12, 'SEM CONVERSOR': 16}
+case do conversor (Nativo, LigaComponentes) fora do CONVERTE e presentes nos dados: nenhum

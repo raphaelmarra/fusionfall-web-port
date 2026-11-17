@@ -1,0 +1,569 @@
+[
+ {
+  "classe": 4,
+  "nome": "Transform",
+  "arvore": "Transform",
+  "objetos": 563811,
+  "arquivos": 306,
+  "bytes": 38283180,
+  "estado": "converte"
+ },
+ {
+  "classe": 1,
+  "nome": "GameObject",
+  "arvore": "GameObject",
+  "objetos": 563811,
+  "arquivos": 306,
+  "bytes": 25737509,
+  "estado": "converte"
+ },
+ {
+  "classe": 33,
+  "nome": "MeshFilter",
+  "arvore": "MeshFilter",
+  "objetos": 271793,
+  "arquivos": 306,
+  "bytes": 4348688,
+  "estado": "converte"
+ },
+ {
+  "classe": 23,
+  "nome": "MeshRenderer",
+  "arvore": "Renderer",
+  "objetos": 144986,
+  "arquivos": 303,
+  "bytes": 5799440,
+  "estado": "converte"
+ },
+ {
+  "classe": 64,
+  "nome": "MeshCollider",
+  "arvore": "MeshCollider",
+  "objetos": 64878,
+  "arquivos": 287,
+  "bytes": 1816584,
+  "estado": "converte"
+ },
+ {
+  "classe": 43,
+  "nome": "Mesh",
+  "arvore": "Mesh",
+  "objetos": 51358,
+  "arquivos": 304,
+  "bytes": 161224832,
+  "estado": "converte"
+ },
+ {
+  "classe": 114,
+  "nome": "MonoBehaviour",
+  "arvore": "",
+  "objetos": 44708,
+  "arquivos": 378,
+  "bytes": 13022272,
+  "estado": "converte"
+ },
+ {
+  "classe": 111,
+  "nome": "Animation",
+  "arvore": "Animation",
+  "objetos": 24169,
+  "arquivos": 236,
+  "bytes": 966239,
+  "estado": "converte"
+ },
+ {
+  "classe": 83,
+  "nome": "AudioClip",
+  "arvore": "AudioClip",
+  "objetos": 12716,
+  "arquivos": 94,
+  "bytes": 168945520,
+  "estado": "converte"
+ },
+ {
+  "classe": 28,
+  "nome": "Texture2D",
+  "arvore": "Texture2D",
+  "objetos": 11630,
+  "arquivos": 175,
+  "bytes": 785147932,
+  "estado": "converte"
+ },
+ {
+  "classe": 21,
+  "nome": "Material",
+  "arvore": "Material",
+  "objetos": 9090,
+  "arquivos": 103,
+  "bytes": 2588856,
+  "estado": "converte"
+ },
+ {
+  "classe": 74,
+  "nome": "AnimationClip",
+  "arvore": "AnimationClip",
+  "objetos": 8291,
+  "arquivos": 94,
+  "bytes": 197750880,
+  "estado": "converte"
+ },
+ {
+  "classe": 137,
+  "nome": "SkinnedMeshRenderer",
+  "arvore": "SkinnedMeshRenderer",
+  "objetos": 8007,
+  "arquivos": 122,
+  "bytes": 1424936,
+  "estado": "converte"
+ },
+ {
+  "classe": 135,
+  "nome": "SphereCollider",
+  "arvore": "SphereCollider",
+  "objetos": 4776,
+  "arquivos": 110,
+  "bytes": 171936,
+  "estado": "converte"
+ },
+ {
+  "classe": 54,
+  "nome": "Rigidbody",
+  "arvore": "Rigidbody",
+  "objetos": 1984,
+  "arquivos": 91,
+  "bytes": 47616,
+  "estado": "converte"
+ },
+ {
+  "classe": 26,
+  "nome": "ParticleRenderer",
+  "arvore": "ParticleRenderer",
+  "objetos": 682,
+  "arquivos": 2,
+  "bytes": 107224,
+  "estado": "converte"
+ },
+ {
+  "classe": 12,
+  "nome": "ParticleAnimator",
+  "arvore": "ParticleAnimator",
+  "objetos": 682,
+  "arquivos": 2,
+  "bytes": 61380,
+  "estado": "converte"
+ },
+ {
+  "classe": 15,
+  "nome": "EllipsoidParticleEmitter",
+  "arvore": "EllipsoidParticleEmitter",
+  "objetos": 682,
+  "arquivos": 2,
+  "bytes": 73656,
+  "estado": "converte"
+ },
+ {
+  "classe": 115,
+  "nome": "MonoScript",
+  "arvore": "MonoScript",
+  "objetos": 331,
+  "arquivos": 15,
+  "bytes": 20955,
+  "estado": "fora: código já compilado"
+ },
+ {
+  "classe": 48,
+  "nome": "Shader",
+  "arvore": "Shader",
+  "objetos": 274,
+  "arquivos": 24,
+  "bytes": 873588,
+  "estado": "fora: shader: tradutor ARB→HLSL (a escrever)"
+ },
+ {
+  "classe": 29,
+  "nome": "classe 29 (Scene)",
+  "arvore": "Scene",
+  "objetos": 203,
+  "arquivos": 203,
+  "bytes": 0,
+  "estado": "fora: sem conteúdo (0 bytes em todos os objetos)"
+ },
+ {
+  "classe": 7,
+  "nome": "classe 7 (GameManager)",
+  "arvore": "GameManager",
+  "objetos": 203,
+  "arquivos": 203,
+  "bytes": 0,
+  "estado": "fora: sem conteúdo (0 bytes em todos os objetos)"
+ },
+ {
+  "classe": 46,
+  "nome": "classe 46 (GameManager)",
+  "arvore": "GameManager",
+  "objetos": 203,
+  "arquivos": 203,
+  "bytes": 0,
+  "estado": "fora: sem conteúdo (0 bytes em todos os objetos)"
+ },
+ {
+  "classe": 35,
+  "nome": "classe 35 (GameManager)",
+  "arvore": "GameManager",
+  "objetos": 203,
+  "arquivos": 203,
+  "bytes": 0,
+  "estado": "fora: sem conteúdo (0 bytes em todos os objetos)"
+ },
+ {
+  "classe": 63,
+  "nome": "classe 63 (GameManager)",
+  "arvore": "GameManager",
+  "objetos": 203,
+  "arquivos": 203,
+  "bytes": 0,
+  "estado": "fora: sem conteúdo (0 bytes em todos os objetos)"
+ },
+ {
+  "classe": 31,
+  "nome": "classe 31 (PipelineManager)",
+  "arvore": "PipelineManager",
+  "objetos": 203,
+  "arquivos": 203,
+  "bytes": 0,
+  "estado": "fora: sem conteúdo (0 bytes em todos os objetos)"
+ },
+ {
+  "classe": 104,
+  "nome": "RenderSettings",
+  "arvore": "RenderSettings",
+  "objetos": 203,
+  "arquivos": 203,
+  "bytes": 14616,
+  "estado": "fora: configuração de cena"
+ },
+ {
+  "classe": 127,
+  "nome": "classe 127 (GameManager)",
+  "arvore": "GameManager",
+  "objetos": 203,
+  "arquivos": 203,
+  "bytes": 0,
+  "estado": "fora: sem conteúdo (0 bytes em todos os objetos)"
+ },
+ {
+  "classe": 157,
+  "nome": "LightmapSettings",
+  "arvore": "LightmapSettings",
+  "objetos": 203,
+  "arquivos": 203,
+  "bytes": 812,
+  "estado": "fora: configuração de cena"
+ },
+ {
+  "classe": 150,
+  "nome": "PreloadData",
+  "arvore": "PreloadData",
+  "objetos": 203,
+  "arquivos": 203,
+  "bytes": 576480,
+  "estado": "fora: dado de pré-carga"
+ },
+ {
+  "classe": 154,
+  "nome": "TerrainCollider",
+  "arvore": "TerrainCollider",
+  "objetos": 202,
+  "arquivos": 202,
+  "bytes": 5858,
+  "estado": "converte"
+ },
+ {
+  "classe": 142,
+  "nome": "AssetBundle",
+  "arvore": "AssetBundle",
+  "objetos": 181,
+  "arquivos": 181,
+  "bytes": 14181496,
+  "estado": "fora: índice do bundle (lido pelo motor)"
+ },
+ {
+  "classe": 156,
+  "nome": "TerrainData",
+  "arvore": "TerrainData",
+  "objetos": 170,
+  "arquivos": 162,
+  "bytes": 473655668,
+  "estado": "converte"
+ },
+ {
+  "classe": 1029,
+  "nome": "classe 1029 (NamedObject)",
+  "arvore": "NamedObject",
+  "objetos": 43,
+  "arquivos": 1,
+  "bytes": 720,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 20,
+  "nome": "Camera",
+  "arvore": "Camera",
+  "objetos": 26,
+  "arquivos": 2,
+  "bytes": 2184,
+  "estado": "converte"
+ },
+ {
+  "classe": 128,
+  "nome": "Font",
+  "arvore": "Font",
+  "objetos": 24,
+  "arquivos": 1,
+  "bytes": 5626240,
+  "estado": "converte"
+ },
+ {
+  "classe": 82,
+  "nome": "AudioSource",
+  "arvore": "AudioSource",
+  "objetos": 7,
+  "arquivos": 1,
+  "bytes": 315,
+  "estado": "converte"
+ },
+ {
+  "classe": 143,
+  "nome": "CharacterController",
+  "arvore": "CharacterController",
+  "objetos": 3,
+  "arquivos": 1,
+  "bytes": 132,
+  "estado": "converte"
+ },
+ {
+  "classe": 49,
+  "nome": "TextAsset",
+  "arvore": "TextAsset",
+  "objetos": 2,
+  "arquivos": 1,
+  "bytes": 4316,
+  "estado": "converte"
+ },
+ {
+  "classe": 109,
+  "nome": "classe 109 (TextAsset)",
+  "arvore": "TextAsset",
+  "objetos": 2,
+  "arquivos": 1,
+  "bytes": 48,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 129,
+  "nome": "classe 129 (PlayerSettings)",
+  "arvore": "PlayerSettings",
+  "objetos": 1,
+  "arquivos": 1,
+  "bytes": 72,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 13,
+  "nome": "classe 13 (InputManager)",
+  "arvore": "InputManager",
+  "objetos": 1,
+  "arquivos": 1,
+  "bytes": 848,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 78,
+  "nome": "TagManager",
+  "arvore": "TagManager",
+  "objetos": 1,
+  "arquivos": 1,
+  "bytes": 656,
+  "estado": "fora: configuração do projeto"
+ },
+ {
+  "classe": 11,
+  "nome": "classe 11 (AudioManager)",
+  "arvore": "AudioManager",
+  "objetos": 1,
+  "arquivos": 1,
+  "bytes": 12,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 94,
+  "nome": "classe 94 (ScriptMapper)",
+  "arvore": "ScriptMapper",
+  "objetos": 1,
+  "arquivos": 1,
+  "bytes": 27140,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 116,
+  "nome": "classe 116 (MonoManager)",
+  "arvore": "MonoManager",
+  "objetos": 1,
+  "arquivos": 1,
+  "bytes": 3392,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 30,
+  "nome": "classe 30 (GlobalGameManager)",
+  "arvore": "GlobalGameManager",
+  "objetos": 1,
+  "arquivos": 1,
+  "bytes": 0,
+  "estado": "fora: sem conteúdo (0 bytes em todos os objetos)"
+ },
+ {
+  "classe": 5,
+  "nome": "classe 5 (TimeManager)",
+  "arvore": "TimeManager",
+  "objetos": 1,
+  "arquivos": 1,
+  "bytes": 8,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 71,
+  "nome": "classe 71 (AnimationManager)",
+  "arvore": "AnimationManager",
+  "objetos": 1,
+  "arquivos": 1,
+  "bytes": 0,
+  "estado": "fora: sem conteúdo (0 bytes em todos os objetos)"
+ },
+ {
+  "classe": 98,
+  "nome": "classe 98 (GlobalGameManager)",
+  "arvore": "GlobalGameManager",
+  "objetos": 1,
+  "arquivos": 1,
+  "bytes": 0,
+  "estado": "fora: sem conteúdo (0 bytes em todos os objetos)"
+ },
+ {
+  "classe": 55,
+  "nome": "classe 55 (PhysicsManager)",
+  "arvore": "PhysicsManager",
+  "objetos": 1,
+  "arquivos": 1,
+  "bytes": 46,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 141,
+  "nome": "classe 141 (BuildSettings)",
+  "arvore": "BuildSettings",
+  "objetos": 1,
+  "arquivos": 1,
+  "bytes": 52,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 52,
+  "nome": "classe 52 (GlobalGameManager)",
+  "arvore": "GlobalGameManager",
+  "objetos": 1,
+  "arquivos": 1,
+  "bytes": 0,
+  "estado": "fora: sem conteúdo (0 bytes em todos os objetos)"
+ },
+ {
+  "classe": 47,
+  "nome": "classe 47 (QualitySettings)",
+  "arvore": "QualitySettings",
+  "objetos": 1,
+  "arquivos": 1,
+  "bytes": 292,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 147,
+  "nome": "ResourceManager",
+  "arvore": "ResourceManager",
+  "objetos": 1,
+  "arquivos": 1,
+  "bytes": 12028,
+  "estado": "fora: índice de Resources (lido pelo motor)"
+ },
+ {
+  "classe": 149,
+  "nome": "classe 149 (NetworkManager)",
+  "arvore": "NetworkManager",
+  "objetos": 1,
+  "arquivos": 1,
+  "bytes": 1668,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 155,
+  "nome": "classe 155 (GlobalGameManager)",
+  "arvore": "GlobalGameManager",
+  "objetos": 1,
+  "arquivos": 1,
+  "bytes": 0,
+  "estado": "fora: sem conteúdo (0 bytes em todos os objetos)"
+ },
+ {
+  "classe": 108,
+  "nome": "Light",
+  "arvore": "Light",
+  "objetos": 1,
+  "arquivos": 1,
+  "bytes": 100,
+  "estado": "converte"
+ },
+ {
+  "classe": 92,
+  "nome": "GUILayer",
+  "arvore": "Behaviour",
+  "objetos": 1,
+  "arquivos": 1,
+  "bytes": 12,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 124,
+  "nome": "FlareLayer",
+  "arvore": "Behaviour",
+  "objetos": 1,
+  "arquivos": 1,
+  "bytes": 12,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 81,
+  "nome": "AudioListener",
+  "arvore": "AudioListener",
+  "objetos": 1,
+  "arquivos": 1,
+  "bytes": 12,
+  "estado": "converte"
+ },
+ {
+  "classe": 45,
+  "nome": "Skybox",
+  "arvore": "Skybox",
+  "objetos": 1,
+  "arquivos": 1,
+  "bytes": 20,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 84,
+  "nome": "RenderTexture",
+  "arvore": "RenderTexture",
+  "objetos": 1,
+  "arquivos": 1,
+  "bytes": 56,
+  "estado": "SEM CONVERSOR"
+ }
+]

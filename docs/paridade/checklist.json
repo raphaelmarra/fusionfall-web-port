@@ -1,6 +1,6 @@
 {
  "versao": "beta-20100104",
- "gerado_em": "2026-11-16",
+ "gerado_em": "2026-11-17",
  "medidas": {
   "cliente": {
    "arquivos_cs": 1085,
@@ -513,7 +513,7 @@
    "prova": "Pacote enviado e resposta recebida sem erro"
   },
   {
-   "id": "pacote:P_CL2FE_REQ_PC_ATTACK_CHAR",
+   "id": "pacote:P_CL2FE_REQ_PC_ATTACK_CHARs",
    "bloco": "B. Sistemas de jogo",
    "sentido": "cliente->servidor",
    "servidor": "Combat.cpp",
@@ -522,7 +522,7 @@
    "prova": "Pacote enviado e resposta recebida sem erro"
   },
   {
-   "id": "pacote:P_CL2FE_REQ_PC_ATTACK_NPC",
+   "id": "pacote:P_CL2FE_REQ_PC_ATTACK_NPCs",
    "bloco": "B. Sistemas de jogo",
    "sentido": "cliente->servidor",
    "servidor": "Combat.cpp",
@@ -829,7 +829,7 @@
    "prova": "Pacote enviado e resposta recebida sem erro"
   },
   {
-   "id": "pacote:P_CL2FE_REQ_PC_KILL_QUEST_NPC",
+   "id": "pacote:P_CL2FE_REQ_PC_KILL_QUEST_NPCs",
    "bloco": "B. Sistemas de jogo",
    "sentido": "cliente->servidor",
    "servidor": "não trata",
@@ -852,8 +852,9 @@
    "sentido": "cliente->servidor",
    "servidor": "PlayerManager.cpp",
    "citado_no_cliente": true,
-   "estado": "pendente",
-   "prova": "Pacote enviado e resposta recebida sem erro"
+   "estado": "provado",
+   "prova": "Pacote enviado e resposta recebida sem erro",
+   "evidencia": "M1 (2026-11-17): log do servidor mostra P_CL2FE_REQ_PC_LOADING_COMPLETE depois do PC_ENTER, critério 2; tests/bench/2026-11-17-m1-mundo/resultados.md"
   },
   {
    "id": "pacote:P_CL2FE_REQ_PC_MAP_WARP",
@@ -879,8 +880,9 @@
    "sentido": "cliente->servidor",
    "servidor": "PlayerMovement.cpp",
    "citado_no_cliente": true,
-   "estado": "pendente",
-   "prova": "Pacote enviado e resposta recebida sem erro"
+   "estado": "provado",
+   "prova": "Pacote enviado e resposta recebida sem erro",
+   "evidencia": "M1 (2026-11-17): log do servidor mostra P_CL2FE_REQ_PC_MOVE com o avatar andando pelo teclado, critério 5; tests/bench/2026-11-17-m1-mundo/resultados.md"
   },
   {
    "id": "pacote:P_CL2FE_REQ_PC_MOVEPLATFORM",
@@ -1086,8 +1088,9 @@
    "sentido": "cliente->servidor",
    "servidor": "PlayerMovement.cpp",
    "citado_no_cliente": true,
-   "estado": "pendente",
-   "prova": "Pacote enviado e resposta recebida sem erro"
+   "estado": "provado",
+   "prova": "Pacote enviado e resposta recebida sem erro",
+   "evidencia": "M1 (2026-11-17): log do servidor mostra PC_STOP depois do PC_MOVE, critério 5; tests/bench/2026-11-17-m1-mundo/resultados.md"
   },
   {
    "id": "pacote:P_CL2FE_REQ_PC_TASK_COMPLETE",
@@ -1708,7 +1711,7 @@
    "prova": "Pacote enviado e resposta recebida sem erro"
   },
   {
-   "id": "pacote:P_FE2CL_CHARACTER_ATTACK_CHARACTER",
+   "id": "pacote:P_FE2CL_CHARACTER_ATTACK_CHARACTERs",
    "bloco": "B. Sistemas de jogo",
    "sentido": "servidor->cliente",
    "servidor": "não trata",
@@ -1834,7 +1837,7 @@
    "prova": "Pacote enviado e resposta recebida sem erro"
   },
   {
-   "id": "pacote:P_FE2CL_NPC_ATTACK_CHAR",
+   "id": "pacote:P_FE2CL_NPC_ATTACK_CHARs",
    "bloco": "B. Sistemas de jogo",
    "sentido": "servidor->cliente",
    "servidor": "não trata",
@@ -1843,7 +1846,7 @@
    "prova": ""
   },
   {
-   "id": "pacote:P_FE2CL_NPC_ATTACK_PC",
+   "id": "pacote:P_FE2CL_NPC_ATTACK_PCs",
    "bloco": "B. Sistemas de jogo",
    "sentido": "servidor->cliente",
    "servidor": "Combat.cpp",
@@ -1978,7 +1981,7 @@
    "prova": "Pacote enviado e resposta recebida sem erro"
   },
   {
-   "id": "pacote:P_FE2CL_PC_ATTACK_CHAR",
+   "id": "pacote:P_FE2CL_PC_ATTACK_CHARs",
    "bloco": "B. Sistemas de jogo",
    "sentido": "servidor->cliente",
    "servidor": "Combat.cpp",
@@ -1987,7 +1990,25 @@
    "prova": "Pacote enviado e resposta recebida sem erro"
   },
   {
-   "id": "pacote:P_FE2CL_PC_ATTACK_NPC",
+   "id": "pacote:P_FE2CL_PC_ATTACK_CHARs_SUCC",
+   "bloco": "B. Sistemas de jogo",
+   "sentido": "servidor->cliente",
+   "servidor": "Combat.cpp",
+   "citado_no_cliente": true,
+   "estado": "pendente",
+   "prova": "Pacote enviado e resposta recebida sem erro"
+  },
+  {
+   "id": "pacote:P_FE2CL_PC_ATTACK_NPCs",
+   "bloco": "B. Sistemas de jogo",
+   "sentido": "servidor->cliente",
+   "servidor": "Combat.cpp",
+   "citado_no_cliente": true,
+   "estado": "pendente",
+   "prova": "Pacote enviado e resposta recebida sem erro"
+  },
+  {
+   "id": "pacote:P_FE2CL_PC_ATTACK_NPCs_SUCC",
    "bloco": "B. Sistemas de jogo",
    "sentido": "servidor->cliente",
    "servidor": "Combat.cpp",
@@ -3275,7 +3296,7 @@
    "prova": "Pacote enviado e resposta recebida sem erro"
   },
   {
-   "id": "pacote:P_FE2CL_REP_PC_KILL_QUEST_NPC",
+   "id": "pacote:P_FE2CL_REP_PC_KILL_QUEST_NPCs_SUCC",
    "bloco": "B. Sistemas de jogo",
    "sentido": "servidor->cliente",
    "servidor": "Missions.cpp",
@@ -3289,8 +3310,9 @@
    "sentido": "servidor->cliente",
    "servidor": "PlayerManager.cpp",
    "citado_no_cliente": true,
-   "estado": "pendente",
-   "prova": "Pacote enviado e resposta recebida sem erro"
+   "estado": "provado",
+   "prova": "Pacote enviado e resposta recebida sem erro",
+   "evidencia": "M1 (2026-11-17), inferido pelo código: o servidor sempre responde ao LOADING_COMPLETE (PlayerManager.cpp:371); o cliente só envia PC_MOVE com IsReadyForPlay() verdadeiro (cnAvatarThirdPersonMove.cs:816-820, MovePacket na 1028), e o bDongReadySucc vira verdadeiro só nesta resposta (GameFrame.cs:4641) ou no WARP_USE_NPC_FAIL (2628), que o M1 não usou; o servidor recebeu PC_MOVE, critério 5. A outra origem da resposta, o cnVirtualServer (cnVirtualServer.cs:666), fica excluída: com bVirtualServer ligado o cliente não manda nada ao servidor real (cnNetworkManager.ReceiveSendPacket), e o servidor real recebeu LOADING_COMPLETE e PC_MOVE (arquivos do decompilado); tests/bench/2026-11-17-m1-mundo/resultados.md"
   },
   {
    "id": "pacote:P_FE2CL_REP_PC_MISSION_COMPLETE_SUCC",
@@ -4597,324 +4619,553 @@
   {
    "id": "interface:ActorPoseGenerator",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:ActorTestGUI",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:AssetLoader",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
+   "estado": "pendente",
+   "prova": "Janela aberta, usada e fechada, sem exceção"
+  },
+  {
+   "id": "interface:CnGuiLoadingScreenTips",
+   "bloco": "D. Interface",
+   "regra": "prefixo CnGui",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:ConfigurableInputTest",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:EPController",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:EffectController",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
+   "estado": "pendente",
+   "prova": "Janela aberta, usada e fechada, sem exceção"
+  },
+  {
+   "id": "interface:HUDFPS",
+   "bloco": "D. Interface",
+   "regra": "desenhada por outro script",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:MusicTester",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:BulletContainer",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
+   "estado": "pendente",
+   "prova": "Janela aberta, usada e fechada, sem exceção"
+  },
+  {
+   "id": "interface:CacuPopup",
+   "bloco": "D. Interface",
+   "regra": "desenhada por outro script",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:CnGuiCharCreation",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:CnGuiCharSelection",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
+   "estado": "pendente",
+   "prova": "Janela aberta, usada e fechada, sem exceção"
+  },
+  {
+   "id": "interface:CnGuiCharacter_info",
+   "bloco": "D. Interface",
+   "regra": "desenhada por outro script",
+   "estado": "pendente",
+   "prova": "Janela aberta, usada e fechada, sem exceção"
+  },
+  {
+   "id": "interface:CnGuiChat",
+   "bloco": "D. Interface",
+   "regra": "desenhada por outro script",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:CnGuiEUALA",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
+   "estado": "pendente",
+   "prova": "Janela aberta, usada e fechada, sem exceção"
+  },
+  {
+   "id": "interface:CnGuiGroup_info",
+   "bloco": "D. Interface",
+   "regra": "desenhada por outro script",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:CnGuiLauncher",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:CnGuiLogin",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
+   "estado": "pendente",
+   "prova": "Janela aberta, usada e fechada, sem exceção"
+  },
+  {
+   "id": "interface:CnGuiMonster_info",
+   "bloco": "D. Interface",
+   "regra": "desenhada por outro script",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:CnGuiNameCreation",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:CnGuiNanoFreeTuning",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
+   "estado": "pendente",
+   "prova": "Janela aberta, usada e fechada, sem exceção"
+  },
+  {
+   "id": "interface:CnGuiNano_info",
+   "bloco": "D. Interface",
+   "regra": "desenhada por outro script",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:CnGuiServerSelection",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
+   "estado": "pendente",
+   "prova": "Janela aberta, usada e fechada, sem exceção"
+  },
+  {
+   "id": "interface:CnGuiSkillBuffIcon",
+   "bloco": "D. Interface",
+   "regra": "desenhada por outro script",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:CnGuiSubmitName",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
+   "estado": "pendente",
+   "prova": "Janela aberta, usada e fechada, sem exceção"
+  },
+  {
+   "id": "interface:CnGuiWpnOverheat",
+   "bloco": "D. Interface",
+   "regra": "desenhada por outro script",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:EmailMode",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
+   "estado": "pendente",
+   "prova": "Janela aberta, usada e fechada, sem exceção"
+  },
+  {
+   "id": "interface:EquipPopup",
+   "bloco": "D. Interface",
+   "regra": "desenhada por outro script",
+   "estado": "pendente",
+   "prova": "Janela aberta, usada e fechada, sem exceção"
+  },
+  {
+   "id": "interface:FloatingPoint",
+   "bloco": "D. Interface",
+   "regra": "desenhada por outro script",
+   "estado": "pendente",
+   "prova": "Janela aberta, usada e fechada, sem exceção"
+  },
+  {
+   "id": "interface:GameCondition",
+   "bloco": "D. Interface",
+   "regra": "desenhada por outro script",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:GameFrame",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
+   "estado": "pendente",
+   "prova": "Janela aberta, usada e fechada, sem exceção"
+  },
+  {
+   "id": "interface:GumPopup",
+   "bloco": "D. Interface",
+   "regra": "desenhada por outro script",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:InventoryManagerScript",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
+   "estado": "pendente",
+   "prova": "Janela aberta, usada e fechada, sem exceção"
+  },
+  {
+   "id": "interface:MenuChatScript",
+   "bloco": "D. Interface",
+   "regra": "desenhada por outro script",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:NanoMachineScript",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:NpcIconMode",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:Panel_BankScript",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:Panel_Cashmall",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:Panel_EmailList",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:Panel_Equip",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:Panel_NewEmail",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:Panel_PCStuffScript",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:Panel_Trade",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:Panel_UserClothes",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:Panel_UserStore",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:Panel_Vendor",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
+   "estado": "pendente",
+   "prova": "Janela aberta, usada e fechada, sem exceção"
+  },
+  {
+   "id": "interface:PrintName",
+   "bloco": "D. Interface",
+   "regra": "desenhada por outro script",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:ResurrectMode",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
+   "estado": "pendente",
+   "prova": "Janela aberta, usada e fechada, sem exceção"
+  },
+  {
+   "id": "interface:TuringPopup",
+   "bloco": "D. Interface",
+   "regra": "desenhada por outro script",
+   "estado": "pendente",
+   "prova": "Janela aberta, usada e fechada, sem exceção"
+  },
+  {
+   "id": "interface:UnequipPopup",
+   "bloco": "D. Interface",
+   "regra": "desenhada por outro script",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:WorldMapMode",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:cnAvatarSkill",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:cnAvatarThirdPersonMove",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:cnCombiMode",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:cnDexterShipEventScene",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
+   "estado": "pendente",
+   "prova": "Janela aberta, usada e fechada, sem exceção"
+  },
+  {
+   "id": "interface:cnDisplayMapName",
+   "bloco": "D. Interface",
+   "regra": "desenhada por outro script",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:cnEnchantMode",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
+   "estado": "pendente",
+   "prova": "Janela aberta, usada e fechada, sem exceção"
+  },
+  {
+   "id": "interface:cnGUINanocom",
+   "bloco": "D. Interface",
+   "regra": "desenhada por outro script",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:cnGuiCombi",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:cnGuiEnchant",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
+   "estado": "pendente",
+   "prova": "Janela aberta, usada e fechada, sem exceção"
+  },
+  {
+   "id": "interface:cnGuiFirstUse",
+   "bloco": "D. Interface",
+   "regra": "desenhada por outro script",
+   "estado": "pendente",
+   "prova": "Janela aberta, usada e fechada, sem exceção"
+  },
+  {
+   "id": "interface:cnGuiHelp",
+   "bloco": "D. Interface",
+   "regra": "desenhada por outro script",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:cnGuideMode",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:cnMainGame",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:cnMissionJournal",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
+   "estado": "pendente",
+   "prova": "Janela aberta, usada e fechada, sem exceção"
+  },
+  {
+   "id": "interface:cnNanoWheel",
+   "bloco": "D. Interface",
+   "regra": "desenhada por outro script",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:cnOptionMode",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:cnOwnAvatarSkill",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
+   "estado": "pendente",
+   "prova": "Janela aberta, usada e fechada, sem exceção"
+  },
+  {
+   "id": "interface:cnQuickSlot",
+   "bloco": "D. Interface",
+   "regra": "desenhada por outro script",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:cnQuit",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:cnRaceMode",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:cnRaceRankMode",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:cnRule",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
+   "estado": "pendente",
+   "prova": "Janela aberta, usada e fechada, sem exceção"
+  },
+  {
+   "id": "interface:cnSystemMessageManager",
+   "bloco": "D. Interface",
+   "regra": "desenhada por outro script",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:cnTrade",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:cnTrans",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:cnUpsell",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },
   {
    "id": "interface:cntutorialscript",
    "bloco": "D. Interface",
+   "regra": "declara OnGUI",
    "estado": "pendente",
    "prova": "Janela aberta, usada e fechada, sem exceção"
   },

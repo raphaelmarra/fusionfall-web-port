@@ -1,0 +1,46 @@
+1083 arquivos .cs varridos (sem Compat)
+R01   alto      0 ocorr. em   0 arq.  Thread, ThreadPool e chamadas Begin*/assíncronas
+R02   alto      0 ocorr. em   0 arq.  Timers do .NET
+R03   alto      8 ocorr. em   4 arq.  Espera bloqueante (Sleep, Join, WaitOne, Monitor)  [cnGUINanocom.cs:4, Reporter.cs:2, GameFrame.cs:1]
+R03b  alto      0 ocorr. em   0 arq.  Laço de espera por isDone/Connected
+R04   alto      6 ocorr. em   3 arq.  Rede do .NET (socket, HTTP de classe .NET)  [Transporte.cs:4, csSocket.cs:1, csSocketManager.cs:1]
+R06a  alto      7 ocorr. em   7 arq.  Texto decodificado de buffer fixo (pode levar \0 no fim)  [cntutorialscript.cs:1, CnCharNameCreationMode.cs:1, CnCharCreationMode.cs:1]
+R06b  médio     1 ocorr. em   1 arq.  Consumidor sensível a \0 (Parse, Uri, Path)  [csSocketManager.cs:1]
+R07   alto    975 ocorr. em 594 arq.  Marshal de layout (SizeOf, OffsetOf, Pack, FieldOffset)  [CnGuiChat.cs:80, GameFrame.cs:66, cnVirtualServer.cs:32]
+R08   alto     92 ocorr. em  63 arq.  ByValTStr e CharSet de struct  [sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT.cs:4, sEmailInfo.cs:3, sP_CL2LS_REQ_CHANGE_CHAR_NAME.cs:2]
+R09   alto     10 ocorr. em   7 arq.  Encoding.Default e code pages  [XDB.cs:4, cntutorialscript.cs:1, CnCharNameCreationMode.cs:1]
+R10   alto      3 ocorr. em   1 arq.  catch que engole exceção (NullReference pode derrubar no WebGL)  [Transporte.cs:3]
+R11   alto      0 ocorr. em   0 arq.  API Caching do Unity
+R12   alto     74 ocorr. em  27 arq.  Download HTTP (WWW, URL absoluta, espera por isDone)  [CnLoginMode.cs:10, cnRaceRankMode.cs:9, AssetLoader.cs:9]
+R13   alto     23 ocorr. em  11 arq.  APIs do Web Player e desvio por plataforma  [CnLoginMode.cs:7, CnServerSelectionMode.cs:3, cnGUINanocom.cs:3]
+R14   médio    73 ocorr. em  15 arq.  Cultura: Parse e formatação de número e data  [AvatarUtil.cs:39, cnGUINanocom.cs:12, cnRaceMode.cs:5]
+R15   médio   250 ocorr. em  45 arq.  Reflexão e chamada por nome em texto  [cntutorialscript.cs:82, cnMainGame.cs:38, cnDexterShipEventScene.cs:13]
+R16   médio     0 ocorr. em   0 arq.  GC explícito e concatenação em laço
+R17   médio     9 ocorr. em   3 arq.  System.IO (arquivo em memória no WebGL)  [XDT.cs:6, AssetLoader.cs:2, CnLoginMode.cs:1]
+R18   médio    14 ocorr. em   9 arq.  Ordem de Hashtable/Dictionary e GetHashCode  [cnShinyContainer.cs:2, cnGUINanocom.cs:2, NpcContainer.cs:2]
+R19   médio    87 ocorr. em  17 arq.  Comparação de texto sensível à cultura  [cnAvatarAnimation.cs:18, NpcAnimation.cs:12, AssetLoader.cs:11]
+R20   médio     1 ocorr. em   1 arq.  StructureToPtr com fDeleteOld verdadeiro  [csSocketData.cs:1]
+R21   médio     0 ocorr. em   0 arq.  Sincronização (lock, Mutex)
+R22   baixo    20 ocorr. em   9 arq.  DateTime local e fuso  [Panel_EmailList.cs:6, cnMissionNode.cs:3, UnequipPopup.cs:2]
+R25   baixo     1 ocorr. em   1 arq.  Random com semente  [CnGuiNameCreation.cs:1]
+R27   baixo     0 ocorr. em   0 arq.  Emit, dynamic e serializadores por reflexão
+R29   baixo     5 ocorr. em   1 arq.  DllImport e plugin nativo  [Transporte.cs:5]
+U05   alto     35 ocorr. em   4 arq.  Partículas legadas no código  [ParticleEmitterController.cs:24, EffectEmitterController.cs:5, OniMoveScript.cs:4]
+U06   alto     10 ocorr. em   2 arq.  GUIText, GUITexture e GUILayer  [cnMoviePlayer.cs:7, FrameRateCounter.cs:3]
+U07   alto     43 ocorr. em  14 arq.  Ativação: active, SetActiveRecursively  [CnCharCreationMode.cs:9, InventoryManagerScript.cs:8, DamageMotion.cs:5]
+U12   alto     10 ocorr. em   7 arq.  Callbacks de colisão e trigger  [EpLauncherTrigger.cs:2, EpSwitchTrigger.cs:2, EpZiplineTrigger.cs:2]
+U13   alto     41 ocorr. em  11 arq.  Áudio atribuído em execução (som 3D vira spatialBlend)  [SoundUtil.cs:10, MusicController.cs:8, cntutorialscript.cs:7]
+U14   alto      0 ocorr. em   0 arq.  Animação legada criada em código
+U16   médio    78 ocorr. em  36 arq.  Instantiate (clone inativo não roda Awake)  [GlobalManager.cs:20, UserContainer.cs:8, cnDexterShipEventScene.cs:4]
+U17   médio     8 ocorr. em   1 arq.  Carga de cena por LoadLevel  [DongLoader.cs:8]
+U18   médio     0 ocorr. em   0 arq.  OnLevelWasLoaded
+U19   médio    43 ocorr. em  23 arq.  GetComponentsInChildren (pode achar mais)  [cnLauncher.cs:8, CnCharCreationMode.cs:5, cnAvatarAttack.cs:4]
+U23   médio    17 ocorr. em  11 arq.  Consultas físicas (Raycast, SphereCast)  [NpcContainer.cs:4, cnWarHead.cs:2, NpcMoveController.cs:2]
+U25   médio    12 ocorr. em   3 arq.  Leitura de malha em execução  [SwordTrailController.cs:4, ParticleTrailController.cs:4, RasterizeWorldPosition.cs:4]
+U31   médio     0 ocorr. em   0 arq.  Filtros e efeitos de áudio
+U32   baixo    98 ocorr. em  26 arq.  Cursor, Esc e resolução  [cnOption.cs:8, cnMainGame.cs:7, cnCashmallMode.cs:6]
+U33   baixo     0 ocorr. em   0 arq.  Teclas por letra (layout físico)
+U34   baixo     0 ocorr. em   0 arq.  Fontes do sistema
+U36   baixo    22 ocorr. em   4 arq.  PlayerPrefs (limite de 1 MB no Web)  [ConfigurableInput.cs:10, cnOption.cs:8, CnLoginMode.cs:3]
+U38   baixo    11 ocorr. em  11 arq.  OnRenderImage, GetHashCode, Directory.GetFiles  [VortexEffect.cs:1, TwirlEffect.cs:1, ContrastStretchEffect.cs:1]
+P01   alto      0 ocorr. em   0 arq.  Leitura de PC_AROUND com deslocamento suspeito (lição do OpenFusion-Pocket)

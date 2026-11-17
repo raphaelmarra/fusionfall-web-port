@@ -1,0 +1,1686 @@
+[
+ {
+  "id": "R01",
+  "risco": "alto",
+  "nome": "Thread, ThreadPool e chamadas Begin*/assíncronas",
+  "total": 0,
+  "arquivos": 0,
+  "principais": [],
+  "exemplos": []
+ },
+ {
+  "id": "R02",
+  "risco": "alto",
+  "nome": "Timers do .NET",
+  "total": 0,
+  "arquivos": 0,
+  "principais": [],
+  "exemplos": []
+ },
+ {
+  "id": "R03",
+  "risco": "alto",
+  "nome": "Espera bloqueante (Sleep, Join, WaitOne, Monitor)",
+  "total": 8,
+  "arquivos": 4,
+  "principais": [
+   [
+    "client/Assets/Scripts/FusionFall/cnGUINanocom.cs",
+    4
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/Reporter.cs",
+    2
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/GameFrame.cs",
+    1
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/CnLoginMode.cs",
+    1
+   ]
+  ],
+  "exemplos": [
+   [
+    "client/Assets/Scripts/FusionFall/GameFrame.cs",
+    1034,
+    "Thread.Sleep(1000);"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnGUINanocom.cs",
+    2230,
+    "Thread.Sleep(2000);"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnGUINanocom.cs",
+    2279,
+    "Thread.Sleep(2000);"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnGUINanocom.cs",
+    2329,
+    "Thread.Sleep(2000);"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnGUINanocom.cs",
+    2365,
+    "Thread.Sleep(2000);"
+   ]
+  ]
+ },
+ {
+  "id": "R03b",
+  "risco": "alto",
+  "nome": "Laço de espera por isDone/Connected",
+  "total": 0,
+  "arquivos": 0,
+  "principais": [],
+  "exemplos": []
+ },
+ {
+  "id": "R04",
+  "risco": "alto",
+  "nome": "Rede do .NET (socket, HTTP de classe .NET)",
+  "total": 6,
+  "arquivos": 3,
+  "principais": [
+   [
+    "client/Assets/Scripts/FusionFall/Rede/Transporte.cs",
+    4
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/csSocket.cs",
+    1
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/csSocketManager.cs",
+    1
+   ]
+  ],
+  "exemplos": [
+   [
+    "client/Assets/Scripts/FusionFall/csSocket.cs",
+    2,
+    "// O original herdava de TcpClient; o navegador não abre TCP. Ficam iguais ao original:"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/csSocketManager.cs",
+    102,
+    "// Original: fechava o NetworkStream do TcpClient e o socket. O transporte fecha os dois."
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/Rede/Transporte.cs",
+    2,
+    "// O jogo original usava TcpClient com leitura no laço principal; o navegador não abre TCP."
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/Rede/Transporte.cs",
+    31,
+    "TcpClient tcp;"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/Rede/Transporte.cs",
+    32,
+    "NetworkStream fluxo;"
+   ]
+  ]
+ },
+ {
+  "id": "R06a",
+  "risco": "alto",
+  "nome": "Texto decodificado de buffer fixo (pode levar \\0 no fim)",
+  "total": 7,
+  "arquivos": 7,
+  "principais": [
+   [
+    "client/Assets/Scripts/FusionFall/cntutorialscript.cs",
+    1
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/CnCharNameCreationMode.cs",
+    1
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/CnCharCreationMode.cs",
+    1
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/CnCharSelectionMode.cs",
+    1
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnDexterShipEventScene.cs",
+    1
+   ]
+  ],
+  "exemplos": [
+   [
+    "client/Assets/Scripts/FusionFall/cntutorialscript.cs",
+    6404,
+    "string value = encoding.GetString(structT2.g_FE_ServerIP);"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/CnCharNameCreationMode.cs",
+    295,
+    "string value = encoding.GetString(structT3.g_FE_ServerIP);"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/CnCharCreationMode.cs",
+    375,
+    "string value = encoding.GetString(structT3.g_FE_ServerIP);"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/CnCharSelectionMode.cs",
+    290,
+    "string value = encoding.GetString(structT3.g_FE_ServerIP);"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnDexterShipEventScene.cs",
+    1457,
+    "string value = encoding.GetString(structT3.g_FE_ServerIP);"
+   ]
+  ]
+ },
+ {
+  "id": "R06b",
+  "risco": "médio",
+  "nome": "Consumidor sensível a \\0 (Parse, Uri, Path)",
+  "total": 1,
+  "arquivos": 1,
+  "principais": [
+   [
+    "client/Assets/Scripts/FusionFall/csSocketManager.cs",
+    1
+   ]
+  ],
+  "exemplos": [
+   [
+    "client/Assets/Scripts/FusionFall/csSocketManager.cs",
+    83,
+    "IPEndPoint remote_end_point = new IPEndPoint(IPAddress.Parse(szIPAddress.TrimEnd('\u0000')), port);"
+   ]
+  ]
+ },
+ {
+  "id": "R07",
+  "risco": "alto",
+  "nome": "Marshal de layout (SizeOf, OffsetOf, Pack, FieldOffset)",
+  "total": 975,
+  "arquivos": 594,
+  "principais": [
+   [
+    "client/Assets/Scripts/FusionFall/CnGuiChat.cs",
+    80
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/GameFrame.cs",
+    66
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnVirtualServer.cs",
+    32
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnAvatarAttack.cs",
+    27
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnAvatarThirdPersonMove.cs",
+    18
+   ]
+  ],
+  "exemplos": [
+   [
+    "client/Assets/Scripts/FusionFall/sP_LS2CL_REP_CHAR_DELETE_FAIL.cs",
+    3,
+    "[StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode, Pack = 4, Size = 4)]"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/sP_CL2FE_GM_REQ_SET_PC_SKILL.cs",
+    3,
+    "[StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode, Pack = 4, Size = 8)]"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/sP_CL2FE_REQ_PC_WARP_CHANNEL.cs",
+    3,
+    "[StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode, Pack = 4, Size = 8)]"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnRaceMode.cs",
+    459,
+    "}, iSize: Marshal.SizeOf(typeof(sP_CL2FE_REQ_EP_RACE_START)), iPackID: 318767195);"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnRaceMode.cs",
+    472,
+    "cnEvent.SendPacket(Marshal.SizeOf(typeof(sP_CL2FE_REQ_EP_RACE_CANCEL)), 318767197, sP_CL2FE_REQ_EP_RACE_CANCEL2);"
+   ]
+  ]
+ },
+ {
+  "id": "R08",
+  "risco": "alto",
+  "nome": "ByValTStr e CharSet de struct",
+  "total": 92,
+  "arquivos": 63,
+  "principais": [
+   [
+    "client/Assets/Scripts/FusionFall/sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT.cs",
+    4
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/sEmailInfo.cs",
+    3
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/sP_CL2LS_REQ_CHANGE_CHAR_NAME.cs",
+    2
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/sP_CL2LS_REQ_PC_EXIT_DUPLICATE.cs",
+    2
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/sP_FE2CL_REP_REQUEST_MAKE_BUDDY_SUCC_TO_ACCEPTER.cs",
+    2
+   ]
+  ],
+  "exemplos": [
+   [
+    "client/Assets/Scripts/FusionFall/sP_FE2CL_REP_SEND_FREECHAT_MESSAGE_SUCC.cs",
+    9,
+    "[MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)]"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/sEmailInfo.cs",
+    12,
+    "[MarshalAs(UnmanagedType.ByValTStr, SizeConst = 9)]"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/sEmailInfo.cs",
+    15,
+    "[MarshalAs(UnmanagedType.ByValTStr, SizeConst = 17)]"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/sEmailInfo.cs",
+    18,
+    "[MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)]"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/sP_FE2CL_REP_SEND_ANY_GROUP_FREECHAT_MESSAGE_FAIL.cs",
+    12,
+    "[MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)]"
+   ]
+  ]
+ },
+ {
+  "id": "R09",
+  "risco": "alto",
+  "nome": "Encoding.Default e code pages",
+  "total": 10,
+  "arquivos": 7,
+  "principais": [
+   [
+    "client/Assets/Plugins/FusionFall/XDB.cs",
+    4
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cntutorialscript.cs",
+    1
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/CnCharNameCreationMode.cs",
+    1
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/CnCharCreationMode.cs",
+    1
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/CnCharSelectionMode.cs",
+    1
+   ]
+  ],
+  "exemplos": [
+   [
+    "client/Assets/Scripts/FusionFall/cntutorialscript.cs",
+    6403,
+    "Encoding encoding = Encoding.Default;"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/CnCharNameCreationMode.cs",
+    294,
+    "Encoding encoding = Encoding.Default;"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/CnCharCreationMode.cs",
+    374,
+    "Encoding encoding = Encoding.Default;"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/CnCharSelectionMode.cs",
+    289,
+    "Encoding encoding = Encoding.Default;"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnDexterShipEventScene.cs",
+    1456,
+    "Encoding encoding = Encoding.Default;"
+   ]
+  ]
+ },
+ {
+  "id": "R10",
+  "risco": "alto",
+  "nome": "catch que engole exceção (NullReference pode derrubar no WebGL)",
+  "total": 3,
+  "arquivos": 1,
+  "principais": [
+   [
+    "client/Assets/Scripts/FusionFall/Rede/Transporte.cs",
+    3
+   ]
+  ],
+  "exemplos": [
+   [
+    "client/Assets/Scripts/FusionFall/Rede/Transporte.cs",
+    46,
+    "try { fluxo.Write(dados, 0, n); } catch (Exception) { falhou = true; throw; }"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/Rede/Transporte.cs",
+    52,
+    "try { return fluxo.Read(destino, deslocamento, max); } catch (Exception) { falhou = true; throw; }"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/Rede/Transporte.cs",
+    55,
+    "public void Fecha() { try { tcp?.Close(); } catch (Exception) { } }"
+   ]
+  ]
+ },
+ {
+  "id": "R11",
+  "risco": "alto",
+  "nome": "API Caching do Unity",
+  "total": 0,
+  "arquivos": 0,
+  "principais": [],
+  "exemplos": []
+ },
+ {
+  "id": "R12",
+  "risco": "alto",
+  "nome": "Download HTTP (WWW, URL absoluta, espera por isDone)",
+  "total": 74,
+  "arquivos": 27,
+  "principais": [
+   [
+    "client/Assets/Scripts/FusionFall/CnLoginMode.cs",
+    10
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnRaceRankMode.cs",
+    9
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/AssetLoader.cs",
+    9
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/Reporter.cs",
+    7
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/GameFrame.cs",
+    6
+   ]
+  ],
+  "exemplos": [
+   [
+    "client/Assets/Scripts/FusionFall/CnServerSelectionMode.cs",
+    153,
+    "Application.OpenURL(\"http://www.fusionfall.co.kr\");"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/CnServerSelectionMode.cs",
+    158,
+    "Application.OpenURL(\"http://www.fusionfall.co.kr\");"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/NpcIconMode.cs",
+    124,
+    "if (!((AsynchronousOperation)_003C84_003Arequest_003E).isDone)"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/NanoContainer.cs",
+    77,
+    "if (!((AsynchronousOperation)_003C145_003Arequest_003E).isDone)"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/NanoContainer.cs",
+    189,
+    "if (!((AsynchronousOperation)_003C146_003Arequest_003E).isDone)"
+   ]
+  ]
+ },
+ {
+  "id": "R13",
+  "risco": "alto",
+  "nome": "APIs do Web Player e desvio por plataforma",
+  "total": 23,
+  "arquivos": 11,
+  "principais": [
+   [
+    "client/Assets/Scripts/FusionFall/CnLoginMode.cs",
+    7
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/CnServerSelectionMode.cs",
+    3
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnGUINanocom.cs",
+    3
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/GameFrame.cs",
+    2
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/AssetLoader.cs",
+    2
+   ]
+  ],
+  "exemplos": [
+   [
+    "client/Assets/Scripts/FusionFall/CnServerSelectionMode.cs",
+    153,
+    "Application.OpenURL(\"http://www.fusionfall.co.kr\");"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/CnServerSelectionMode.cs",
+    158,
+    "Application.OpenURL(\"http://www.fusionfall.co.kr\");"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/CnServerSelectionMode.cs",
+    179,
+    "Application.ExternalCall(\"HomePage\", gameObject);"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnUpsell.cs",
+    195,
+    "Application.ExternalCall(\"PayPage\", gameObject);"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/GameFrame.cs",
+    1742,
+    "Application.ExternalCall(\"PageOut\", gameObject);"
+   ]
+  ]
+ },
+ {
+  "id": "R14",
+  "risco": "médio",
+  "nome": "Cultura: Parse e formatação de número e data",
+  "total": 73,
+  "arquivos": 15,
+  "principais": [
+   [
+    "client/Assets/Scripts/FusionFall/AvatarUtil.cs",
+    39
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnGUINanocom.cs",
+    12
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnRaceMode.cs",
+    5
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/UnequipPopup.cs",
+    2
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnNanoWheel.cs",
+    2
+   ]
+  ],
+  "exemplos": [
+   [
+    "client/Assets/Scripts/FusionFall/cnRaceMode.cs",
+    579,
+    "string text = num2.ToString(\"0\") + \":\" + num4.ToString(\"00\") + \":\" + num3.ToString(\"00\");"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnRaceMode.cs",
+    582,
+    "text = string.Format(CultureInfo.InvariantCulture.DateTimeFormat, \"{0:N}\", new object[1] { endScore.iEpScore });"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnRaceMode.cs",
+    599,
+    "text = num2.ToString(\"0\") + \":\" + num4.ToString(\"00\") + \":\" + num3.ToString(\"00\");"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnRaceMode.cs",
+    602,
+    "text = string.Format(CultureInfo.InvariantCulture.DateTimeFormat, \"{0:N}\", new object[1] { owstatus.iEpTopRecord_Score });"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnRaceMode.cs",
+    641,
+    "text = string.Format(CultureInfo.InvariantCulture.DateTimeFormat, \"{0:N}\\n\" + TextManager.GetStr(\"FUSION MATTER\"), new object[1] { endScore.iEpRewardFusionMatte"
+   ]
+  ]
+ },
+ {
+  "id": "R15",
+  "risco": "médio",
+  "nome": "Reflexão e chamada por nome em texto",
+  "total": 250,
+  "arquivos": 45,
+  "principais": [
+   [
+    "client/Assets/Scripts/FusionFall/cntutorialscript.cs",
+    82
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnMainGame.cs",
+    38
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnDexterShipEventScene.cs",
+    13
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/GameFrame.cs",
+    12
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/CnGuiChat.cs",
+    9
+   ]
+  ],
+  "exemplos": [
+   [
+    "client/Assets/Scripts/FusionFall/CnGuiChat.cs",
+    1807,
+    "transform.parent.SendMessage(\"ShowNanoMenu\", false);"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/CnGuiChat.cs",
+    1831,
+    "transform.parent.SendMessage(\"ShowNanoMenu\", false);"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/CnGuiChat.cs",
+    1922,
+    "transform.parent.SendMessage(\"ShowNanoMenu\", false);"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/CnGuiChat.cs",
+    2038,
+    "transform.parent.SendMessage(\"ShowNanoMenu\", false);"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/CnGuiChat.cs",
+    2112,
+    "transform.parent.SendMessage(\"ShowNanoMenu\", false);"
+   ]
+  ]
+ },
+ {
+  "id": "R16",
+  "risco": "médio",
+  "nome": "GC explícito e concatenação em laço",
+  "total": 0,
+  "arquivos": 0,
+  "principais": [],
+  "exemplos": []
+ },
+ {
+  "id": "R17",
+  "risco": "médio",
+  "nome": "System.IO (arquivo em memória no WebGL)",
+  "total": 9,
+  "arquivos": 3,
+  "principais": [
+   [
+    "client/Assets/Plugins/FusionFall/XDT.cs",
+    6
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/AssetLoader.cs",
+    2
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/CnLoginMode.cs",
+    1
+   ]
+  ],
+  "exemplos": [
+   [
+    "client/Assets/Scripts/FusionFall/CnLoginMode.cs",
+    418,
+    "_003C6_003AourURL_003E = \"file:///\" + Application.dataPath + \"/WWW/loginInfo.txt\";"
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/AssetLoader.cs",
+    1168,
+    "baseUrl_ = Application.dataPath + \"/\";"
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/AssetLoader.cs",
+    1628,
+    "if (File.Exists(path))"
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/XDT.cs",
+    20,
+    "if (File.Exists(path2))"
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/XDT.cs",
+    22,
+    "File.Delete(path2);"
+   ]
+  ]
+ },
+ {
+  "id": "R18",
+  "risco": "médio",
+  "nome": "Ordem de Hashtable/Dictionary e GetHashCode",
+  "total": 14,
+  "arquivos": 9,
+  "principais": [
+   [
+    "client/Assets/Scripts/FusionFall/cnShinyContainer.cs",
+    2
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnGUINanocom.cs",
+    2
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/NpcContainer.cs",
+    2
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/Water.cs",
+    2
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/CombineChildren.cs",
+    2
+   ]
+  ],
+  "exemplos": [
+   [
+    "client/Assets/Scripts/FusionFall/cnBusContainer.cs",
+    24,
+    "private Hashtable member = new Hashtable();"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/UserContainer.cs",
+    430,
+    "private Hashtable member = new Hashtable();"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/InventoryManagerScript.cs",
+    1218,
+    "private static int dragButtonHash = \"Button\".GetHashCode();"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnShinyContainer.cs",
+    137,
+    "private Hashtable member = new Hashtable();"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnShinyContainer.cs",
+    143,
+    "public Hashtable GetMember()"
+   ]
+  ]
+ },
+ {
+  "id": "R19",
+  "risco": "médio",
+  "nome": "Comparação de texto sensível à cultura",
+  "total": 87,
+  "arquivos": 17,
+  "principais": [
+   [
+    "client/Assets/Scripts/FusionFall/cnAvatarAnimation.cs",
+    18
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/NpcAnimation.cs",
+    12
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/AssetLoader.cs",
+    11
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/ResourceLocator.cs",
+    11
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnRaceRankMode.cs",
+    7
+   ]
+  ],
+  "exemplos": [
+   [
+    "client/Assets/Scripts/FusionFall/CnGuiChat.cs",
+    1510,
+    "if (ChatString.Length > 0 && ChatString.IndexOf(\"\\n\") >= 0)"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/CnGuiChat.cs",
+    2109,
+    "if ((ChatString.IndexOf(\"wwww\") == 0 || ChatString.IndexOf(\"WWWW\") == 0 || ChatString.IndexOf(\"ssss\") == 0 || ChatString.IndexOf(\"SSSS\") == 0 || ChatString.Inde"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/CnGuiChat.cs",
+    2115,
+    "if ((ChatString.IndexOf(\"????\") == 0 || ChatString.IndexOf(\"????\") == 0 || ChatString.IndexOf(\"????\") == 0 || ChatString.IndexOf(\"????\") == 0) && (bool)transfor"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/ResurrectMode.cs",
+    367,
+    "if (dongNameData.Area.xMin != (float)(num3 / 100) * 512f && dongNameData.DongName.IndexOf(\"Camp Kidney\") >= 0)"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/AvatarUtil.cs",
+    459,
+    "if (string.Compare(pRoot.name, name, ignoreCase: true) == 0)"
+   ]
+  ]
+ },
+ {
+  "id": "R20",
+  "risco": "médio",
+  "nome": "StructureToPtr com fDeleteOld verdadeiro",
+  "total": 0,
+  "arquivos": 0,
+  "principais": [],
+  "exemplos": []
+ },
+ {
+  "id": "R21",
+  "risco": "médio",
+  "nome": "Sincronização (lock, Mutex)",
+  "total": 0,
+  "arquivos": 0,
+  "principais": [],
+  "exemplos": []
+ },
+ {
+  "id": "R22",
+  "risco": "baixo",
+  "nome": "DateTime local e fuso",
+  "total": 20,
+  "arquivos": 9,
+  "principais": [
+   [
+    "client/Assets/Scripts/FusionFall/Panel_EmailList.cs",
+    6
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnMissionNode.cs",
+    3
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/UnequipPopup.cs",
+    2
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/GameFrame.cs",
+    2
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnMissionManager.cs",
+    2
+   ]
+  ],
+  "exemplos": [
+   [
+    "client/Assets/Scripts/FusionFall/BagicPopup.cs",
+    36,
+    "string standardName = TimeZone.CurrentTimeZone.StandardName;"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/UnequipPopup.cs",
+    365,
+    "DateTime dateTime = new DateTime(1970, 1, 1, 0, 0, 0, 0).AddSeconds(mClickItem.iTimeLimit).ToLocalTime();"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/UnequipPopup.cs",
+    398,
+    "DateTime dt = dateTime2.ToLocalTime();"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/Panel_EmailList.cs",
+    605,
+    "num += DateTime.Now.Day - sysTime.wDay;"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/Panel_EmailList.cs",
+    606,
+    "num += (DateTime.Now.Month - sysTime.wMonth) * 30;"
+   ]
+  ]
+ },
+ {
+  "id": "R25",
+  "risco": "baixo",
+  "nome": "Random com semente",
+  "total": 1,
+  "arquivos": 1,
+  "principais": [
+   [
+    "client/Assets/Scripts/FusionFall/CnGuiNameCreation.cs",
+    1
+   ]
+  ],
+  "exemplos": [
+   [
+    "client/Assets/Scripts/FusionFall/CnGuiNameCreation.cs",
+    487,
+    "UnityEngine.Random.seed = (int)DateTime.Now.Ticks;"
+   ]
+  ]
+ },
+ {
+  "id": "R27",
+  "risco": "baixo",
+  "nome": "Emit, dynamic e serializadores por reflexão",
+  "total": 0,
+  "arquivos": 0,
+  "principais": [],
+  "exemplos": []
+ },
+ {
+  "id": "R29",
+  "risco": "baixo",
+  "nome": "DllImport e plugin nativo",
+  "total": 5,
+  "arquivos": 1,
+  "principais": [
+   [
+    "client/Assets/Scripts/FusionFall/Rede/Transporte.cs",
+    5
+   ]
+  ],
+  "exemplos": [
+   [
+    "client/Assets/Scripts/FusionFall/Rede/Transporte.cs",
+    61,
+    "[DllImport(\"__Internal\")] static extern int FFWS_Abre(int portaTcp);"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/Rede/Transporte.cs",
+    62,
+    "[DllImport(\"__Internal\")] static extern int FFWS_Envia(int id, byte[] dados, int n);"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/Rede/Transporte.cs",
+    63,
+    "[DllImport(\"__Internal\")] static extern int FFWS_Le(int id, IntPtr destino, int max);"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/Rede/Transporte.cs",
+    64,
+    "[DllImport(\"__Internal\")] static extern int FFWS_Estado(int id);"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/Rede/Transporte.cs",
+    65,
+    "[DllImport(\"__Internal\")] static extern void FFWS_Fecha(int id);"
+   ]
+  ]
+ },
+ {
+  "id": "U05",
+  "risco": "alto",
+  "nome": "Partículas legadas no código",
+  "total": 35,
+  "arquivos": 4,
+  "principais": [
+   [
+    "client/Assets/Plugins/FusionFall/ParticleEmitterController.cs",
+    24
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/EffectEmitterController.cs",
+    5
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/OniMoveScript.cs",
+    4
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/ParticleEffect.cs",
+    2
+   ]
+  ],
+  "exemplos": [
+   [
+    "client/Assets/Scripts/FusionFall/ParticleEffect.cs",
+    72,
+    "Component componentInChildren = gameObject.GetComponentInChildren(typeof(ParticleEmitter));"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/ParticleEffect.cs",
+    73,
+    "ParticleEmitter val = (ParticleEmitter)(object)((componentInChildren is ParticleEmitter) ? componentInChildren : null);"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/OniMoveScript.cs",
+    212,
+    "Component componentInChildren = gameObject.GetComponentInChildren(typeof(ParticleEmitter));"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/OniMoveScript.cs",
+    213,
+    "ParticleEmitter val = (ParticleEmitter)(object)((componentInChildren is ParticleEmitter) ? componentInChildren : null);"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/OniMoveScript.cs",
+    224,
+    "Component componentInChildren2 = gameObject.GetComponentInChildren(typeof(ParticleEmitter));"
+   ]
+  ]
+ },
+ {
+  "id": "U06",
+  "risco": "alto",
+  "nome": "GUIText, GUITexture e GUILayer",
+  "total": 10,
+  "arquivos": 2,
+  "principais": [
+   [
+    "client/Assets/Scripts/FusionFall/cnMoviePlayer.cs",
+    7
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/UnityScript/FrameRateCounter.cs",
+    3
+   ]
+  ],
+  "exemplos": [
+   [
+    "client/Assets/Scripts/FusionFall/cnMoviePlayer.cs",
+    96,
+    "((Component)_003C9_003A_003C_003ETHIS_003E).GetComponent<GUITexture>().texture = _003C9_003A_003C_003ETHIS_003E.m_Movie;"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnMoviePlayer.cs",
+    104,
+    "_003C9_003Ascope195_003E._003C195_003AnRect_003E.xMin = -((Component)_003C9_003A_003C_003ETHIS_003E).GetComponent<GUITexture>().texture.width;"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnMoviePlayer.cs",
+    105,
+    "_003C9_003Ascope195_003E._003C195_003AnRect_003E.xMax = ((Component)_003C9_003A_003C_003ETHIS_003E).GetComponent<GUITexture>().texture.width;"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnMoviePlayer.cs",
+    106,
+    "_003C9_003Ascope195_003E._003C195_003AnRect_003E.yMin = -((Component)_003C9_003A_003C_003ETHIS_003E).GetComponent<GUITexture>().texture.height;"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnMoviePlayer.cs",
+    107,
+    "_003C9_003Ascope195_003E._003C195_003AnRect_003E.yMax = ((Component)_003C9_003A_003C_003ETHIS_003E).GetComponent<GUITexture>().texture.height;"
+   ]
+  ]
+ },
+ {
+  "id": "U07",
+  "risco": "alto",
+  "nome": "Ativação: active, SetActiveRecursively",
+  "total": 43,
+  "arquivos": 14,
+  "principais": [
+   [
+    "client/Assets/Scripts/FusionFall/CnCharCreationMode.cs",
+    9
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/InventoryManagerScript.cs",
+    8
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/DamageMotion.cs",
+    5
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/EpTrigger.cs",
+    4
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/CnGuiMonster_info.cs",
+    3
+   ]
+  ],
+  "exemplos": [
+   [
+    "client/Assets/Scripts/FusionFall/CnGuiMonster_info.cs",
+    319,
+    "UserCamera.active = false;"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/CnGuiMonster_info.cs",
+    367,
+    "UserCamera.active = false;"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/CnGuiMonster_info.cs",
+    390,
+    "UserCamera.active = true;"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/DamageMotion.cs",
+    69,
+    "pshadow.active = bFlag;"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/DamageMotion.cs",
+    80,
+    "pshadow.active = false;"
+   ]
+  ]
+ },
+ {
+  "id": "U12",
+  "risco": "alto",
+  "nome": "Callbacks de colisão e trigger",
+  "total": 10,
+  "arquivos": 7,
+  "principais": [
+   [
+    "client/Assets/Plugins/FusionFall/EpLauncherTrigger.cs",
+    2
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/EpSwitchTrigger.cs",
+    2
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/EpZiplineTrigger.cs",
+    2
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/EpRingTrigger.cs",
+    1
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/ActivateTrigger.cs",
+    1
+   ]
+  ],
+  "exemplos": [
+   [
+    "client/Assets/Plugins/FusionFall/EpLauncherTrigger.cs",
+    13,
+    "private void OnTriggerEnter(Collider hit)"
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/EpLauncherTrigger.cs",
+    21,
+    "private void OnTriggerExit(Collider hit)"
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/EpRingTrigger.cs",
+    15,
+    "private void OnTriggerEnter(Collider hit)"
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/EpSwitchTrigger.cs",
+    41,
+    "private void OnTriggerEnter(Collider hit)"
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/EpSwitchTrigger.cs",
+    49,
+    "private void OnTriggerExit(Collider hit)"
+   ]
+  ]
+ },
+ {
+  "id": "U13",
+  "risco": "alto",
+  "nome": "Áudio atribuído em execução (som 3D vira spatialBlend)",
+  "total": 41,
+  "arquivos": 11,
+  "principais": [
+   [
+    "client/Assets/Plugins/FusionFall/SoundUtil.cs",
+    10
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/MusicController.cs",
+    8
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cntutorialscript.cs",
+    7
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/AnimationEventHandler.cs",
+    4
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/NanoContainer.cs",
+    2
+   ]
+  ],
+  "exemplos": [
+   [
+    "client/Assets/Scripts/FusionFall/NanoContainer.cs",
+    331,
+    "_003C147_003Ascope598_003E._003C598_003Ago_003E.AddComponent(typeof(AudioSource));"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/NanoContainer.cs",
+    339,
+    "_003C147_003Ascope598_003E._003C598_003Ago_003E.GetComponent<AudioSource>().clip = (AudioClip)_003C147_003Ascope597_003E._003C597_003Arh_003E.result;"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cntutorialscript.cs",
+    347,
+    "_003C124_003AaudioSource_003E.clip = null;"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cntutorialscript.cs",
+    363,
+    "_003C124_003AaudioSource_003E.clip = _003C124_003Ascope470_003E._003C470_003Abgm_003E;"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cntutorialscript.cs",
+    569,
+    "_003C125_003A_003C_003ETHIS_003E.AmbientAudio = _003C125_003Ascope475_003E._003C475_003Aambient_003E.AddComponent<AudioSource>() as AudioSource;"
+   ]
+  ]
+ },
+ {
+  "id": "U14",
+  "risco": "alto",
+  "nome": "Animação legada criada em código",
+  "total": 0,
+  "arquivos": 0,
+  "principais": [],
+  "exemplos": []
+ },
+ {
+  "id": "U16",
+  "risco": "médio",
+  "nome": "Instantiate (clone inativo não roda Awake)",
+  "total": 78,
+  "arquivos": 36,
+  "principais": [
+   [
+    "client/Assets/Scripts/FusionFall/GlobalManager.cs",
+    20
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/UserContainer.cs",
+    8
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnDexterShipEventScene.cs",
+    4
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/ParticleEffect.cs",
+    3
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnBusMoveController.cs",
+    3
+   ]
+  ],
+  "exemplos": [
+   [
+    "client/Assets/Scripts/FusionFall/CnGuiMonster_info.cs",
+    180,
+    "GameObject userCamera = Object.Instantiate((Object)UserCamera) as GameObject;"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/CnGuiChat.cs",
+    292,
+    "pMenuSkin = (GUISkin)UnityEngine.Object.Instantiate((UnityEngine.Object)pMenuSkin);"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/ParticleEffect.cs",
+    26,
+    "Transform transform3 = (Transform)Object.Instantiate((Object)transform, pRoot.position, pRoot.rotation);"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/ParticleEffect.cs",
+    43,
+    "Transform transform3 = (Transform)Object.Instantiate((Object)transform, pos, Quaternion.identity);"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/ParticleEffect.cs",
+    60,
+    "Transform transform3 = (Transform)Object.Instantiate((Object)transform, pRoot.position + pos, pRoot.rotation);"
+   ]
+  ]
+ },
+ {
+  "id": "U17",
+  "risco": "médio",
+  "nome": "Carga de cena por LoadLevel",
+  "total": 8,
+  "arquivos": 1,
+  "principais": [
+   [
+    "client/Assets/Plugins/FusionFall/DongLoader.cs",
+    8
+   ]
+  ],
+  "exemplos": [
+   [
+    "client/Assets/Plugins/FusionFall/DongLoader.cs",
+    183,
+    "_003C14_003Ascope92_003E._003C92_003Aasync_003E = Compat25.LoadLevelAdditiveAsynchronous(_003C14_003Ascope91_003E._003C91_003Aprefix_003E, 0, m_LateAwakeDelay);"
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/DongLoader.cs",
+    186,
+    "Application.LoadLevelAdditive(_003C14_003Ascope91_003E._003C91_003Aprefix_003E);"
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/DongLoader.cs",
+    189,
+    "Logger.Log(\"Application.LoadLevelAdditive \" + _003C14_003Ascope91_003E._003C91_003Aprefix_003E);"
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/DongLoader.cs",
+    190,
+    "Application.LoadLevelAdditive(_003C14_003Ascope91_003E._003C91_003Aprefix_003E);"
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/DongLoader.cs",
+    471,
+    "_003C15_003Ascope104_003E._003C104_003Aasync_003E = Compat25.LoadLevelAdditiveAsynchronous(_003C15_003Ascope102_003E._003C102_003Aprefix_003E, 0, m_LateAwakeDel"
+   ]
+  ]
+ },
+ {
+  "id": "U18",
+  "risco": "médio",
+  "nome": "OnLevelWasLoaded",
+  "total": 0,
+  "arquivos": 0,
+  "principais": [],
+  "exemplos": []
+ },
+ {
+  "id": "U19",
+  "risco": "médio",
+  "nome": "GetComponentsInChildren (pode achar mais)",
+  "total": 43,
+  "arquivos": 23,
+  "principais": [
+   [
+    "client/Assets/Scripts/FusionFall/cnLauncher.cs",
+    8
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/CnCharCreationMode.cs",
+    5
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnAvatarAttack.cs",
+    4
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnDexterShipEventScene.cs",
+    3
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/FusionStar.cs",
+    3
+   ]
+  ],
+  "exemplos": [
+   [
+    "client/Assets/Scripts/FusionFall/ParticleEffect.cs",
+    72,
+    "Component componentInChildren = gameObject.GetComponentInChildren(typeof(ParticleEmitter));"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnBusMoveController.cs",
+    206,
+    "_003C14_003Ascope221_003E._003C221_003Arenders_003E = _003C14_003Ascope220_003E._003C220_003Amodel_003E.GetComponentsInChildren(typeof(Renderer));"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/DamageMotion.cs",
+    22,
+    "Component[] componentsInChildren = tr.GetComponentsInChildren(typeof(Renderer));"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/EventNanoController.cs",
+    171,
+    "_003C117_003Ascope435_003E._003C435_003Arenders_003E = _003C117_003Ascope434_003E._003C434_003Amodel_003E.GetComponentsInChildren(typeof(Renderer));"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnLauncher.cs",
+    127,
+    "Component[] componentsInChildren = trigger.gameObject.GetComponentsInChildren(typeof(Renderer));"
+   ]
+  ]
+ },
+ {
+  "id": "U23",
+  "risco": "médio",
+  "nome": "Consultas físicas (Raycast, SphereCast)",
+  "total": 17,
+  "arquivos": 11,
+  "principais": [
+   [
+    "client/Assets/Scripts/FusionFall/NpcContainer.cs",
+    4
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnWarHead.cs",
+    2
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/NpcMoveController.cs",
+    2
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/ActorShadowCaster.cs",
+    2
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/MegaAttackMark.cs",
+    1
+   ]
+  ],
+  "exemplos": [
+   [
+    "client/Assets/Scripts/FusionFall/MegaAttackMark.cs",
+    237,
+    "if (Physics.Raycast(_003C12_003A_003C_003ETHIS_003E.kTargetPos + Vector3.up * _003C12_003A_003C_003ETHIS_003E.maxNegDistance, Vector3.down, out _003C12_003Ascop"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnAvatarThirdPersonMove.cs",
+    1067,
+    "if (Physics.Raycast(origin, Vector3.down, out var hitInfo, num4 + 2f, layerMask) && (bool)hitInfo.collider && hitInfo.collider.CompareTag(\"Water\") && hitInfo.di"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/PrintName.cs",
+    355,
+    "if (Physics.Raycast(Camera.main.transform.position, direction, magnitude, hitMask))"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnWarHead.cs",
+    502,
+    "if (Physics.Raycast(base.transform.position, kVelocity, out hitInfo, fSpeed * Time.deltaTime + fheadradius, 268434687))"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnWarHead.cs",
+    513,
+    "if (Physics.Raycast(base.transform.position, direction, out hitInfo, magnitude * Time.deltaTime + fheadradius, 268434687))"
+   ]
+  ]
+ },
+ {
+  "id": "U25",
+  "risco": "médio",
+  "nome": "Leitura de malha em execução",
+  "total": 12,
+  "arquivos": 3,
+  "principais": [
+   [
+    "client/Assets/Scripts/FusionFall/SwordTrailController.cs",
+    4
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/ParticleTrailController.cs",
+    4
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/RasterizeWorldPosition.cs",
+    4
+   ]
+  ],
+  "exemplos": [
+   [
+    "client/Assets/Scripts/FusionFall/SwordTrailController.cs",
+    181,
+    "mesh.vertices = vertices;"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/SwordTrailController.cs",
+    182,
+    "mesh.triangles = triangles;"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/SwordTrailController.cs",
+    183,
+    "mesh.colors = colors;"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/SwordTrailController.cs",
+    184,
+    "mesh.uv = uvs;"
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/ParticleTrailController.cs",
+    151,
+    "mesh.vertices = vertices;"
+   ]
+  ]
+ },
+ {
+  "id": "U31",
+  "risco": "médio",
+  "nome": "Filtros e efeitos de áudio",
+  "total": 0,
+  "arquivos": 0,
+  "principais": [],
+  "exemplos": []
+ },
+ {
+  "id": "U32",
+  "risco": "baixo",
+  "nome": "Cursor, Esc e resolução",
+  "total": 98,
+  "arquivos": 26,
+  "principais": [
+   [
+    "client/Assets/Plugins/FusionFall/cnOption.cs",
+    8
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnMainGame.cs",
+    7
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnCashmallMode.cs",
+    6
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnMissionJournal.cs",
+    5
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnUpsell.cs",
+    5
+   ]
+  ],
+  "exemplos": [
+   [
+    "client/Assets/Scripts/FusionFall/cnRaceMode.cs",
+    373,
+    "bCursor = Screen.lockCursor;"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnRaceMode.cs",
+    411,
+    "Screen.lockCursor = false;"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/cnRaceMode.cs",
+    418,
+    "Screen.lockCursor = bCursor;"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/ResurrectMode.cs",
+    148,
+    "Screen.lockCursor = false;"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/ResurrectMode.cs",
+    305,
+    "Screen.lockCursor = true;"
+   ]
+  ]
+ },
+ {
+  "id": "U33",
+  "risco": "baixo",
+  "nome": "Teclas por letra (layout físico)",
+  "total": 0,
+  "arquivos": 0,
+  "principais": [],
+  "exemplos": []
+ },
+ {
+  "id": "U34",
+  "risco": "baixo",
+  "nome": "Fontes do sistema",
+  "total": 0,
+  "arquivos": 0,
+  "principais": [],
+  "exemplos": []
+ },
+ {
+  "id": "U36",
+  "risco": "baixo",
+  "nome": "PlayerPrefs (limite de 1 MB no Web)",
+  "total": 22,
+  "arquivos": 4,
+  "principais": [
+   [
+    "client/Assets/Plugins/FusionFall/ConfigurableInput.cs",
+    10
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/cnOption.cs",
+    8
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/CnLoginMode.cs",
+    3
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/Logger.cs",
+    1
+   ]
+  ],
+  "exemplos": [
+   [
+    "client/Assets/Scripts/FusionFall/CnLoginMode.cs",
+    824,
+    "PlayerPrefs.SetInt(\"IDSaved\", 1);"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/CnLoginMode.cs",
+    825,
+    "PlayerPrefs.SetString(\"UserID\", structT2.szID);"
+   ],
+   [
+    "client/Assets/Scripts/FusionFall/CnLoginMode.cs",
+    829,
+    "PlayerPrefs.SetInt(\"IDSaved\", 0);"
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/ConfigurableInput.cs",
+    902,
+    "PlayerPrefs.SetInt(\"InputVer\", 2);"
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/ConfigurableInput.cs",
+    903,
+    "PlayerPrefs.SetInt(\"PadType\", iJoyType);"
+   ]
+  ]
+ },
+ {
+  "id": "U38",
+  "risco": "baixo",
+  "nome": "OnRenderImage, GetHashCode, Directory.GetFiles",
+  "total": 11,
+  "arquivos": 11,
+  "principais": [
+   [
+    "client/Assets/Plugins/FusionFall/VortexEffect.cs",
+    1
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/TwirlEffect.cs",
+    1
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/ContrastStretchEffect.cs",
+    1
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/GrayscaleEffect.cs",
+    1
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/SepiaToneEffect.cs",
+    1
+   ]
+  ],
+  "exemplos": [
+   [
+    "client/Assets/Plugins/FusionFall/VortexEffect.cs",
+    24,
+    "private void OnRenderImage(RenderTexture source, RenderTexture destination)"
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/TwirlEffect.cs",
+    24,
+    "private void OnRenderImage(RenderTexture source, RenderTexture destination)"
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/ContrastStretchEffect.cs",
+    129,
+    "private void OnRenderImage(RenderTexture source, RenderTexture destination)"
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/GrayscaleEffect.cs",
+    11,
+    "private void OnRenderImage(RenderTexture source, RenderTexture destination)"
+   ],
+   [
+    "client/Assets/Plugins/FusionFall/SepiaToneEffect.cs",
+    7,
+    "private void OnRenderImage(RenderTexture source, RenderTexture destination)"
+   ]
+  ]
+ },
+ {
+  "id": "P01",
+  "risco": "alto",
+  "nome": "Leitura de PC_AROUND com deslocamento suspeito (lição do OpenFusion-Pocket)",
+  "total": 0,
+  "arquivos": 0,
+  "principais": [],
+  "exemplos": []
+ }
+]

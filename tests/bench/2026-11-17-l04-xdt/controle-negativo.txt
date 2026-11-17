@@ -1,0 +1,6 @@
+controle negativo: 4 valores alterados no JSON em memória
+diferenças por classe: {'texto: outra': 1, 'lista de inteiros': 1, 'texto: espaço duplo na quebra de linha do YAML': 44, 'inteiro': 1, 'float': 1}
+  texto: outra ('m_pAnimationTable.m_pAvatarData[1].m_szSequenceName', 'deat', 'death')
+  lista de inteiros ('m_pMissionTable.m_pMissionData[1].m_iCSUEnemyID', [2677, 0, 0], '740a00000000000000000000')
+  inteiro ('m_pNpcTable.m_pNpcData[1].m_iHP', 1261, '1260')
+  float ('m_pNpcTable.m_pNpcData[1].m_fScale', 1.8017999522686003, '1.8')

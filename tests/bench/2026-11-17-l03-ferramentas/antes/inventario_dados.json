@@ -1,0 +1,443 @@
+[
+ {
+  "classe": 4,
+  "nome": "Transform",
+  "objetos": 563811,
+  "arquivos": 306,
+  "estado": "converte"
+ },
+ {
+  "classe": 1,
+  "nome": "GameObject",
+  "objetos": 563811,
+  "arquivos": 306,
+  "estado": "converte"
+ },
+ {
+  "classe": 33,
+  "nome": "MeshFilter",
+  "objetos": 271793,
+  "arquivos": 306,
+  "estado": "converte"
+ },
+ {
+  "classe": 23,
+  "nome": "MeshRenderer",
+  "objetos": 144986,
+  "arquivos": 303,
+  "estado": "converte"
+ },
+ {
+  "classe": 64,
+  "nome": "MeshCollider",
+  "objetos": 64878,
+  "arquivos": 287,
+  "estado": "converte"
+ },
+ {
+  "classe": 43,
+  "nome": "Mesh",
+  "objetos": 51358,
+  "arquivos": 304,
+  "estado": "converte"
+ },
+ {
+  "classe": 114,
+  "nome": "MonoBehaviour",
+  "objetos": 44708,
+  "arquivos": 378,
+  "estado": "converte"
+ },
+ {
+  "classe": 111,
+  "nome": "Animation",
+  "objetos": 24169,
+  "arquivos": 236,
+  "estado": "converte"
+ },
+ {
+  "classe": 83,
+  "nome": "AudioClip",
+  "objetos": 12716,
+  "arquivos": 94,
+  "estado": "converte"
+ },
+ {
+  "classe": 28,
+  "nome": "Texture2D",
+  "objetos": 11630,
+  "arquivos": 175,
+  "estado": "converte"
+ },
+ {
+  "classe": 21,
+  "nome": "Material",
+  "objetos": 9090,
+  "arquivos": 103,
+  "estado": "converte"
+ },
+ {
+  "classe": 74,
+  "nome": "AnimationClip",
+  "objetos": 8291,
+  "arquivos": 94,
+  "estado": "converte"
+ },
+ {
+  "classe": 137,
+  "nome": "SkinnedMeshRenderer",
+  "objetos": 8007,
+  "arquivos": 122,
+  "estado": "converte"
+ },
+ {
+  "classe": 135,
+  "nome": "SphereCollider",
+  "objetos": 4776,
+  "arquivos": 110,
+  "estado": "converte"
+ },
+ {
+  "classe": 54,
+  "nome": "Rigidbody",
+  "objetos": 1984,
+  "arquivos": 91,
+  "estado": "converte"
+ },
+ {
+  "classe": 26,
+  "nome": "ParticleRenderer",
+  "objetos": 682,
+  "arquivos": 2,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 12,
+  "nome": "ParticleAnimator",
+  "objetos": 682,
+  "arquivos": 2,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 15,
+  "nome": "EllipsoidParticleEmitter",
+  "objetos": 682,
+  "arquivos": 2,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 115,
+  "nome": "MonoScript",
+  "objetos": 331,
+  "arquivos": 15,
+  "estado": "fora: código já compilado"
+ },
+ {
+  "classe": 48,
+  "nome": "Shader",
+  "objetos": 274,
+  "arquivos": 24,
+  "estado": "fora: shader: tradutor ARB→HLSL (a escrever)"
+ },
+ {
+  "classe": 29,
+  "nome": "classe 29",
+  "objetos": 203,
+  "arquivos": 203,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 7,
+  "nome": "classe 7",
+  "objetos": 203,
+  "arquivos": 203,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 46,
+  "nome": "classe 46",
+  "objetos": 203,
+  "arquivos": 203,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 35,
+  "nome": "classe 35",
+  "objetos": 203,
+  "arquivos": 203,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 63,
+  "nome": "classe 63",
+  "objetos": 203,
+  "arquivos": 203,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 31,
+  "nome": "classe 31",
+  "objetos": 203,
+  "arquivos": 203,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 104,
+  "nome": "RenderSettings",
+  "objetos": 203,
+  "arquivos": 203,
+  "estado": "fora: configuração de cena"
+ },
+ {
+  "classe": 127,
+  "nome": "HaloLayer",
+  "objetos": 203,
+  "arquivos": 203,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 157,
+  "nome": "LightmapSettings",
+  "objetos": 203,
+  "arquivos": 203,
+  "estado": "fora: configuração de cena"
+ },
+ {
+  "classe": 150,
+  "nome": "PreloadData",
+  "objetos": 203,
+  "arquivos": 203,
+  "estado": "fora: dado de pré-carga"
+ },
+ {
+  "classe": 154,
+  "nome": "TerrainCollider",
+  "objetos": 202,
+  "arquivos": 202,
+  "estado": "converte"
+ },
+ {
+  "classe": 142,
+  "nome": "AssetBundle",
+  "objetos": 181,
+  "arquivos": 181,
+  "estado": "fora: índice do bundle (lido pelo motor)"
+ },
+ {
+  "classe": 156,
+  "nome": "TerrainData",
+  "objetos": 170,
+  "arquivos": 162,
+  "estado": "converte"
+ },
+ {
+  "classe": 1029,
+  "nome": "classe 1029",
+  "objetos": 43,
+  "arquivos": 1,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 20,
+  "nome": "Camera",
+  "objetos": 26,
+  "arquivos": 2,
+  "estado": "converte"
+ },
+ {
+  "classe": 128,
+  "nome": "Font",
+  "objetos": 24,
+  "arquivos": 1,
+  "estado": "converte"
+ },
+ {
+  "classe": 82,
+  "nome": "AudioSource",
+  "objetos": 7,
+  "arquivos": 1,
+  "estado": "converte"
+ },
+ {
+  "classe": 143,
+  "nome": "CharacterController",
+  "objetos": 3,
+  "arquivos": 1,
+  "estado": "converte"
+ },
+ {
+  "classe": 49,
+  "nome": "TextAsset",
+  "objetos": 2,
+  "arquivos": 1,
+  "estado": "converte"
+ },
+ {
+  "classe": 109,
+  "nome": "classe 109",
+  "objetos": 2,
+  "arquivos": 1,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 129,
+  "nome": "classe 129",
+  "objetos": 1,
+  "arquivos": 1,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 13,
+  "nome": "classe 13",
+  "objetos": 1,
+  "arquivos": 1,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 78,
+  "nome": "TagManager",
+  "objetos": 1,
+  "arquivos": 1,
+  "estado": "fora: configuração do projeto"
+ },
+ {
+  "classe": 11,
+  "nome": "classe 11",
+  "objetos": 1,
+  "arquivos": 1,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 94,
+  "nome": "classe 94",
+  "objetos": 1,
+  "arquivos": 1,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 116,
+  "nome": "classe 116",
+  "objetos": 1,
+  "arquivos": 1,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 30,
+  "nome": "classe 30",
+  "objetos": 1,
+  "arquivos": 1,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 5,
+  "nome": "classe 5",
+  "objetos": 1,
+  "arquivos": 1,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 71,
+  "nome": "classe 71",
+  "objetos": 1,
+  "arquivos": 1,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 98,
+  "nome": "classe 98",
+  "objetos": 1,
+  "arquivos": 1,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 55,
+  "nome": "classe 55",
+  "objetos": 1,
+  "arquivos": 1,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 141,
+  "nome": "classe 141",
+  "objetos": 1,
+  "arquivos": 1,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 52,
+  "nome": "classe 52",
+  "objetos": 1,
+  "arquivos": 1,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 47,
+  "nome": "classe 47",
+  "objetos": 1,
+  "arquivos": 1,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 147,
+  "nome": "ResourceManager",
+  "objetos": 1,
+  "arquivos": 1,
+  "estado": "fora: índice de Resources (lido pelo motor)"
+ },
+ {
+  "classe": 149,
+  "nome": "classe 149",
+  "objetos": 1,
+  "arquivos": 1,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 155,
+  "nome": "classe 155",
+  "objetos": 1,
+  "arquivos": 1,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 108,
+  "nome": "Light",
+  "objetos": 1,
+  "arquivos": 1,
+  "estado": "converte"
+ },
+ {
+  "classe": 92,
+  "nome": "GUILayer",
+  "objetos": 1,
+  "arquivos": 1,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 124,
+  "nome": "FlareLayer",
+  "objetos": 1,
+  "arquivos": 1,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 81,
+  "nome": "AudioListener",
+  "objetos": 1,
+  "arquivos": 1,
+  "estado": "converte"
+ },
+ {
+  "classe": 45,
+  "nome": "Skybox",
+  "objetos": 1,
+  "arquivos": 1,
+  "estado": "SEM CONVERSOR"
+ },
+ {
+  "classe": 84,
+  "nome": "RenderTexture",
+  "objetos": 1,
+  "arquivos": 1,
+  "estado": "SEM CONVERSOR"
+ }
+]

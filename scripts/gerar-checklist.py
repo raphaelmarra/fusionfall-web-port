@@ -61,6 +61,18 @@ APIS = {
     "PlayerPrefs (IndexedDB no navegador)": r"PlayerPrefs",
 }
 
+# Bloco D (interface) por regra, na ordem; o item grava a primeira regra que o incluiu.
+# 1. O arquivo declara OnGUI.
+# 2. O arquivo chama desenho do GUI/GUILayout sem OnGUI próprio. Essas funções só valem dentro de um
+#    OnGUI, então outro script desenha a janela (OnOwnGUI, DrawAll, DrawPopup, OnHelpGUI...).
+# 3. A classe segue a convenção de nome da interface do original (CnGui/cnGUI) e entrega conteúdo a
+#    uma janela de outro script, como CnGuiLoadingScreenTips para o AssetLoader.
+DESENHO_GUI = (r"\bGUI(?:Layout)?\.(?:Box|Label|Button|RepeatButton|DrawTexture|Window|TextField|TextArea|"
+               r"PasswordField|Toggle|BeginGroup|BeginScrollView|HorizontalSlider|VerticalSlider|SelectionGrid|Toolbar)\s*\(")
+REGRAS_INTERFACE = [("declara OnGUI", "código", re.compile(r"\bvoid OnGUI\s*\(")),
+                    ("desenhada por outro script", "código", re.compile(DESENHO_GUI)),
+                    ("prefixo CnGui", "nome", re.compile(r"^[Cc]n(?:Gui|GUI)"))]
+
 SISTEMAS_CLIENTE = ["Física e colisão", "Câmera", "Tutorial", "Minimapa e mapa", "Veículos",
                     "Animação de NPC e avatar", "Música e som", "Efeitos"]
 INFRA = ["Ponte WSS (login e shard)", "Servidor de assets com cache",
@@ -76,18 +88,18 @@ def fontes_cs(base):
 
 
 def pacotes_servidor():
-    todos = sorted(set(re.findall(r"\bP_(?:CL2LS|LS2CL|CL2FE|FE2CL)_[A-Z0-9_]+", ler(f"{SRV}/core/Defines.hpp"))))
+    todos = sorted(set(re.findall(r"\bP_(?:CL2LS|LS2CL|CL2FE|FE2CL)_[A-Za-z0-9_]+", ler(f"{SRV}/core/Defines.hpp"))))
     tratados, enviados = {}, {}
     for arq in glob.glob(f"{SRV}/**/*.cpp", recursive=True):
         rel, txt = os.path.relpath(arq, SRV), ler(arq)
-        for p in re.findall(r"REGISTER_SHARD_PACKET\((P_CL2FE_[A-Z0-9_]+)", txt):
+        for p in re.findall(r"REGISTER_SHARD_PACKET\((P_CL2FE_[A-Za-z0-9_]+)", txt):
             tratados.setdefault(p, rel)
-        for p in re.findall(r"case (P_CL2LS_[A-Z0-9_]+)", txt):
+        for p in re.findall(r"case (P_CL2LS_[A-Za-z0-9_]+)", txt):
             tratados.setdefault(p, rel)
         # core/Packets.cpp é só a tabela de nomes de todos os pacotes; não prova envio.
         if not rel.startswith("core/"):
             # O lookbehind pega também o nome dentro de sP_..._ (INITSTRUCT).
-            for p in re.findall(r"(?<![A-Z0-9_])(P_(?:FE2CL|LS2CL)_[A-Z0-9_]+)", txt):
+            for p in re.findall(r"(?<![A-Z0-9_])(P_(?:FE2CL|LS2CL)_[A-Za-z0-9_]+)", txt):
                 enviados.setdefault(p, rel)
     return todos, tratados, enviados
 
@@ -110,12 +122,13 @@ def itens_cliente():
     arquivos = fontes_cs(CLI)
     codigo = {a: ler(a) for a in arquivos}
     tudo = "\n".join(codigo.values())
-    citados = set(re.findall(r"\bP_(?:CL2LS|LS2CL|CL2FE|FE2CL)_[A-Z0-9_]+", tudo))
+    citados = set(re.findall(r"\bP_(?:CL2LS|LS2CL|CL2FE|FE2CL)_[A-Za-z0-9_]+", tudo))
     itens = []
     for arq, txt in codigo.items():
-        if re.search(r"\bvoid OnGUI\s*\(", txt):
-            classe = os.path.splitext(os.path.basename(arq))[0]
-            itens.append({"id": f"interface:{classe}", "bloco": "D. Interface", "estado": "pendente",
+        classe = os.path.splitext(os.path.basename(arq))[0]
+        regra = next((r for r, alvo, rx in REGRAS_INTERFACE if rx.search(classe if alvo == "nome" else txt)), None)
+        if regra:
+            itens.append({"id": f"interface:{classe}", "bloco": "D. Interface", "regra": regra, "estado": "pendente",
                           "prova": "Janela aberta, usada e fechada, sem exceção"})
     for rotulo, rx in APIS.items():
         n = len(re.findall(rx, tudo))
@@ -185,6 +198,10 @@ def main():
     itens = itens_pacotes(citados) + itens_c + itens_a
     itens += [{"id": f"infra:{i}", "bloco": "G. Infraestrutura", "estado": "pendente",
                "prova": "Peça usada no fluxo do Marco 1"} for i in INFRA]
+    # O estado de cada item é preservado pelo id; id repetido perderia um estado.
+    repetidos = [k for k, n in collections.Counter(i["id"] for i in itens).items() if n > 1]
+    if repetidos:
+        sys.exit(f"ids repetidos na lista: {repetidos}")
     caminho = f"{SAIDA}/checklist.json"
     antigo = {}
     if os.path.exists(caminho):

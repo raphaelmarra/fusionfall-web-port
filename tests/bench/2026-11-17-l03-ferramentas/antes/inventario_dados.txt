@@ -1,0 +1,64 @@
+1791372 objetos em 63 classes
+    4 Transform                    563811 objetos em  306 arquivos  converte
+    1 GameObject                   563811 objetos em  306 arquivos  converte
+   33 MeshFilter                   271793 objetos em  306 arquivos  converte
+   23 MeshRenderer                 144986 objetos em  303 arquivos  converte
+   64 MeshCollider                  64878 objetos em  287 arquivos  converte
+   43 Mesh                          51358 objetos em  304 arquivos  converte
+  114 MonoBehaviour                 44708 objetos em  378 arquivos  converte
+  111 Animation                     24169 objetos em  236 arquivos  converte
+   83 AudioClip                     12716 objetos em   94 arquivos  converte
+   28 Texture2D                     11630 objetos em  175 arquivos  converte
+   21 Material                       9090 objetos em  103 arquivos  converte
+   74 AnimationClip                  8291 objetos em   94 arquivos  converte
+  137 SkinnedMeshRenderer            8007 objetos em  122 arquivos  converte
+  135 SphereCollider                 4776 objetos em  110 arquivos  converte
+   54 Rigidbody                      1984 objetos em   91 arquivos  converte
+   26 ParticleRenderer                682 objetos em    2 arquivos  SEM CONVERSOR
+   12 ParticleAnimator                682 objetos em    2 arquivos  SEM CONVERSOR
+   15 EllipsoidParticleEmitter        682 objetos em    2 arquivos  SEM CONVERSOR
+  115 MonoScript                      331 objetos em   15 arquivos  fora: código já compilado
+   48 Shader                          274 objetos em   24 arquivos  fora: shader: tradutor ARB→HLSL (a escrever)
+   29 classe 29                       203 objetos em  203 arquivos  SEM CONVERSOR
+    7 classe 7                        203 objetos em  203 arquivos  SEM CONVERSOR
+   46 classe 46                       203 objetos em  203 arquivos  SEM CONVERSOR
+   35 classe 35                       203 objetos em  203 arquivos  SEM CONVERSOR
+   63 classe 63                       203 objetos em  203 arquivos  SEM CONVERSOR
+   31 classe 31                       203 objetos em  203 arquivos  SEM CONVERSOR
+  104 RenderSettings                  203 objetos em  203 arquivos  fora: configuração de cena
+  127 HaloLayer                       203 objetos em  203 arquivos  SEM CONVERSOR
+  157 LightmapSettings                203 objetos em  203 arquivos  fora: configuração de cena
+  150 PreloadData                     203 objetos em  203 arquivos  fora: dado de pré-carga
+  154 TerrainCollider                 202 objetos em  202 arquivos  converte
+  142 AssetBundle                     181 objetos em  181 arquivos  fora: índice do bundle (lido pelo motor)
+  156 TerrainData                     170 objetos em  162 arquivos  converte
+ 1029 classe 1029                      43 objetos em    1 arquivos  SEM CONVERSOR
+   20 Camera                           26 objetos em    2 arquivos  converte
+  128 Font                             24 objetos em    1 arquivos  converte
+   82 AudioSource                       7 objetos em    1 arquivos  converte
+  143 CharacterController               3 objetos em    1 arquivos  converte
+   49 TextAsset                         2 objetos em    1 arquivos  converte
+  109 classe 109                        2 objetos em    1 arquivos  SEM CONVERSOR
+  129 classe 129                        1 objetos em    1 arquivos  SEM CONVERSOR
+   13 classe 13                         1 objetos em    1 arquivos  SEM CONVERSOR
+   78 TagManager                        1 objetos em    1 arquivos  fora: configuração do projeto
+   11 classe 11                         1 objetos em    1 arquivos  SEM CONVERSOR
+   94 classe 94                         1 objetos em    1 arquivos  SEM CONVERSOR
+  116 classe 116                        1 objetos em    1 arquivos  SEM CONVERSOR
+   30 classe 30                         1 objetos em    1 arquivos  SEM CONVERSOR
+    5 classe 5                          1 objetos em    1 arquivos  SEM CONVERSOR
+   71 classe 71                         1 objetos em    1 arquivos  SEM CONVERSOR
+   98 classe 98                         1 objetos em    1 arquivos  SEM CONVERSOR
+   55 classe 55                         1 objetos em    1 arquivos  SEM CONVERSOR
+  141 classe 141                        1 objetos em    1 arquivos  SEM CONVERSOR
+   52 classe 52                         1 objetos em    1 arquivos  SEM CONVERSOR
+   47 classe 47                         1 objetos em    1 arquivos  SEM CONVERSOR
+  147 ResourceManager                   1 objetos em    1 arquivos  fora: índice de Resources (lido pelo motor)
+  149 classe 149                        1 objetos em    1 arquivos  SEM CONVERSOR
+  155 classe 155                        1 objetos em    1 arquivos  SEM CONVERSOR
+  108 Light                             1 objetos em    1 arquivos  converte
+   92 GUILayer                          1 objetos em    1 arquivos  SEM CONVERSOR
+  124 FlareLayer                        1 objetos em    1 arquivos  SEM CONVERSOR
+   81 AudioListener                     1 objetos em    1 arquivos  converte
+   45 Skybox                            1 objetos em    1 arquivos  SEM CONVERSOR
+   84 RenderTexture                     1 objetos em    1 arquivos  SEM CONVERSOR

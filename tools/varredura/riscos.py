@@ -43,7 +43,8 @@ REGRAS = [
      r"\b(File|Directory|FileInfo|DirectoryInfo|FileStream|StreamReader|StreamWriter|DriveInfo)\.|Application\.(dataPath|persistentDataPath|temporaryCachePath)"),
     ("R18", "médio", "Ordem de Hashtable/Dictionary e GetHashCode", r"\bHashtable\b|\.GetHashCode\s*\(\s*\)"),
     ("R19", "médio", "Comparação de texto sensível à cultura", r"\.(StartsWith|EndsWith|IndexOf|LastIndexOf)\s*\(\s*\"|[Ss]tring\.Compare\s*\("),
-    ("R20", "médio", "StructureToPtr com fDeleteOld verdadeiro", r"StructureToPtr\s*\([^;]*,\s*true\s*\)"),
+    # O terceiro argumento vem posicional (", true)") ou nomeado (", fDeleteOld: true)"), como em csSocketData.cs.
+    ("R20", "médio", "StructureToPtr com fDeleteOld verdadeiro", r"StructureToPtr\s*\([^;]*,\s*(fDeleteOld\s*:\s*)?true\s*\)"),
     ("R21", "médio", "Sincronização (lock, Mutex)", r"new\s+(Mutex|Semaphore|EventWaitHandle)\s*\(|\block\s*\("),
     ("R22", "baixo", "DateTime local e fuso", r"DateTime\.(Now|Today)|\.ToLocalTime\s*\(|TimeZone(Info)?\."),
     ("R25", "baixo", "Random com semente", r"new\s+(System\.)?Random\s*\(\s*[^)\s]|Random\.seed"),

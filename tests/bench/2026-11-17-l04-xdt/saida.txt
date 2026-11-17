@@ -1,0 +1,171 @@
+prova do leitor: m_pMissionData[1].m_iCSUEnemyID = '740a00000000000000000000' -> [2676, 0, 0]; JSON [2676, 0, 0]
+
+tabela                                                        linhas    iguais  toler.  difer.  só JSON só conv. folhas JSON fecha
+m_pAnimationTable.m_pAvatarData                                  202       808       0       0        0        0         808 sim
+m_pAnimationTable.m_pNpcData                                      35       140       0       0        0        0         140 sim
+m_pAnimationTable.m_pNanoData                                     33       132       0       0        0        0         132 sim
+m_pAvatarTable.m_pAvatarData                                       2        40       0       0        0        0          40 sim
+m_pAvatarTable.m_pAvatarGrowData                                  37       555       0       0        0        0         555 sim
+m_pChatTable.m_pFirstChatData                                     15        60       0       0        0        0          60 sim
+m_pChatTable.m_pSecondChatData                                   105       420       0       0        0        0         420 sim
+m_pChatTable.m_pThirdChatData                                     11        44       0       0        0        0          44 sim
+m_pChatTable.m_pChatStringData                                  1017      6102       0       0        0        0        6102 sim
+m_pChatTable.m_pMenuChatData                                       4        40       0       0        0        0          40 sim
+m_pChatTable.m_pMenuChatClassData                                  4         8       0       0        0        0           8 sim
+m_pChatTable.m_pMenuChatEmoteData                               1017      1017       0       0        0        0        1017 sim
+m_pEmoteTable.m_pEmoteAnimationData                               35       210       0       0        0        0         210 sim
+m_pEmoteTable.m_pEmoteTextureData                                 17       102       0       0        0        0         102 sim
+m_pGuideTable.m_pGuideData                                         6        36       0       0        0        0          36 sim
+m_pGuideTable.m_pGuideStringData                                  25        50       0       0        0        0          50 sim
+m_pInstanceTable.m_pInstanceData                                 138       828       0       0        0        0         828 sim
+m_pInstanceTable.m_pWarpData                                     294      4704       0       0        0        0        4704 sim
+m_pInstanceTable.m_pWarpNameData                                 138       138       0       0        0        0         138 sim
+m_pMessageTable.m_pMessageData                                   264       528       0       0        0        0         528 sim
+m_pMissionTable.m_pJournalData                                  2738     16428       0       0        0        0       16428 sim
+m_pMissionTable.m_pMissionData                                  2614    185594       0       0        0        0      185594 sim
+m_pMissionTable.m_pMissionStringData                           14276     14235       0      41        0        0       14276 sim
+m_pMissionTable.m_pRewardData                                    701      6309       0       0        0        0        6309 sim
+m_pNameTable.m_pFirstName                                        601       601       0       0        0        0         601 sim
+m_pNameTable.m_pMiddleName                                       601       601       0       0        0        0         601 sim
+m_pNameTable.m_pLastName                                         602       602       0       0        0        0         602 sim
+m_pNanoTable.m_pNanoData                                          48      1008       0       0        0        0        1008 sim
+m_pNanoTable.m_pNanoStringData                                    40       200       0       0        0        0         200 sim
+m_pNanoTable.m_pNanoMeshData                                      41       246       0       0        0        0         246 sim
+m_pNanoTable.m_pNanoIconData                                      40        80       0       0        0        0          80 sim
+m_pNanoTable.m_pNanoTuneData                                     109       763       0       0        0        0         763 sim
+m_pNanoTable.m_pNanoTuneStringData                               109       545       0       0        0        0         545 sim
+m_pNanoTable.m_pNanoTuneIconData                                 109       218       0       0        0        0         218 sim
+m_pNpcTable.m_pNpcData                                          3314    251864       0       0        0        0      251864 sim
+m_pNpcTable.m_pNpcStringData                                    3314     16570       0       0        0        0       16570 sim
+m_pNpcTable.m_pNpcBarkerData                                     420      2100       0       0        0        0        2100 sim
+m_pNpcTable.m_pNpcMeshData                                       475      2850       0       0        0        0        2850 sim
+m_pNpcTable.m_pNpcIconData                                       551      1102       0       0        0        0        1102 sim
+m_pNpcTable.m_pNpcGroupData                                      385      1925       0       0        0        0        1925 sim
+m_pNpcTable.m_pNpcServiceData                                     13        26       0       0        0        0          26 sim
+m_pShinyTable.m_pShinyData                                       129      1161       0       0        0        0        1161 sim
+m_pShinyTable.m_pShinyStringData                                 146       730       0       0        0        0         730 sim
+m_pShinyTable.m_pShinyMeshData                                     9        54       0       0        0        0          54 sim
+m_pSkillTable.m_pSkillData                                       198      5742       0       0        0        0        5742 sim
+m_pSkillTable.m_pSkillBuffData                                    30       150       0       0        0        0         150 sim
+m_pSkillTable.m_pSkillIconData                                    79       158       0       0        0        0         158 sim
+m_pSkillTable.m_pSkillStringData                                 198       990       0       0        0        0         990 sim
+m_pConditionTable.m_pConditionData                                18        18       0       0        0        0          18 sim
+m_pTransportationTable.m_pTransportationMeshData                   3        18       0       0        0        0          18 sim
+m_pTransportationTable.m_pTransportationData                      89       979       0       0        0        0         979 sim
+m_pTransportationTable.m_pTransportationWarpLocation              10        70       0       0        0        0          70 sim
+m_pTransportationTable.m_pTransportationWarpString                10        20       0       0        0        0          20 sim
+m_pTransportationTable.m_pBroomstickLocation                      35       245       0       0        0        0         245 sim
+m_pTransportationTable.m_pBroomstickString                        35        70       0       0        0        0          70 sim
+m_pTransportationTable.m_pTransIcon                               34        68       0       0        0        0          68 sim
+m_pVendorTable.m_pItemData                                      3121     15605       0       0        0        0       15605 sim
+m_pXComTable.m_pXComData                                         240      2160       0       0        0        0        2160 sim
+m_pBackItemTable.m_pItemData                                      66      3498       0       0        0        0        3498 sim
+m_pBackItemTable.m_pItemStringData                                66       330       0       0        0        0         330 sim
+m_pBackItemTable.m_pItemIconData                                 214       428       0       0        0        0         428 sim
+m_pBackItemTable.m_pItemMeshData                                  65       390       0       0        0        0         390 sim
+m_pBackItemTable.m_pItemSoundData                                  4        12       0       0        0        0          12 sim
+m_pFaceItemTable.m_pItemData                                      12       636       0       0        0        0         636 sim
+m_pFaceItemTable.m_pItemStringData                                11        55       0       0        0        0          55 sim
+m_pFaceItemTable.m_pItemIconData                                   3         6       0       0        0        0           6 sim
+m_pFaceItemTable.m_pItemMeshData                                  12        72       0       0        0        0          72 sim
+m_pFaceItemTable.m_pItemSoundData                                  3         9       0       0        0        0           9 sim
+m_pGlassItemTable.m_pItemData                                     61      3233       0       0        0        0        3233 sim
+m_pGlassItemTable.m_pItemStringData                               61       305       0       0        0        0         305 sim
+m_pGlassItemTable.m_pItemIconData                                206       412       0       0        0        0         412 sim
+m_pGlassItemTable.m_pItemMeshData                                 56       336       0       0        0        0         336 sim
+m_pGlassItemTable.m_pItemSoundData                                 4        12       0       0        0        0          12 sim
+m_pHatItemTable.m_pItemData                                      185      9805       0       0        0        0        9805 sim
+m_pHatItemTable.m_pItemStringData                                185       925       0       0        0        0         925 sim
+m_pHatItemTable.m_pItemIconData                                  259       518       0       0        0        0         518 sim
+m_pHatItemTable.m_pItemMeshData                                  173      1038       0       0        0        0        1038 sim
+m_pHatItemTable.m_pItemSoundData                                   4        12       0       0        0        0          12 sim
+m_pHeadItemTable.m_pItemData                                      46      2438       0       0        0        0        2438 sim
+m_pHeadItemTable.m_pItemStringData                                46       230       0       0        0        0         230 sim
+m_pHeadItemTable.m_pItemIconData                                   3         6       0       0        0        0           6 sim
+m_pHeadItemTable.m_pItemMeshData                                  47       282       0       0        0        0         282 sim
+m_pHeadItemTable.m_pItemSoundData                                  3         9       0       0        0        0           9 sim
+m_pPantsItemTable.m_pItemData                                    482     25546       0       0        0        0       25546 sim
+m_pPantsItemTable.m_pItemStringData                              482      2410       0       0        0        0        2410 sim
+m_pPantsItemTable.m_pItemIconData                               1278      2556       0       0        0        0        2556 sim
+m_pPantsItemTable.m_pItemMeshData                                343      2058       0       0        0        0        2058 sim
+m_pPantsItemTable.m_pItemSoundData                                 3         9       0       0        0        0           9 sim
+m_pShirtsItemTable.m_pItemData                                   499     26447       0       0        0        0       26447 sim
+m_pShirtsItemTable.m_pItemStringData                             499      2495       0       0        0        0        2495 sim
+m_pShirtsItemTable.m_pItemIconData                              1277      2554       0       0        0        0        2554 sim
+m_pShirtsItemTable.m_pItemMeshData                               359      2154       0       0        0        0        2154 sim
+m_pShirtsItemTable.m_pItemSoundData                                3         9       0       0        0        0           9 sim
+m_pShoesItemTable.m_pItemData                                    489     25917       0       0        0        0       25917 sim
+m_pShoesItemTable.m_pItemStringData                              489      2445       0       0        0        0        2445 sim
+m_pShoesItemTable.m_pItemIconData                               1281      2562       0       0        0        0        2562 sim
+m_pShoesItemTable.m_pItemMeshData                                359      2154       0       0        0        0        2154 sim
+m_pShoesItemTable.m_pItemSoundData                                 3         9       0       0        0        0           9 sim
+m_pWeaponItemTable.m_pItemData                                   687     36411       0       0        0        0       36411 sim
+m_pWeaponItemTable.m_pItemStringData                             687      3435       0       0        0        0        3435 sim
+m_pWeaponItemTable.m_pItemIconData                               633      1266       0       0        0        0        1266 sim
+m_pWeaponItemTable.m_pItemMeshData                               662      3972       0       0        0        0        3972 sim
+m_pWeaponItemTable.m_pItemSoundData                               54       162       0       0        0        0         162 sim
+m_pVehicleItemTable.m_pItemData                                   24      1272       0       0        0        0        1272 sim
+m_pVehicleItemTable.m_pItemStringData                             24       120       0       0        0        0         120 sim
+m_pVehicleItemTable.m_pItemIconData                               22        44       0       0        0        0          44 sim
+m_pVehicleItemTable.m_pItemMeshData                               21       126       0       0        0        0         126 sim
+m_pVehicleItemTable.m_pItemSoundData                              14        42       0       0        0        0          42 sim
+m_pGeneralItemTable.m_pItemData                                  153      2142       0       0        0        0        2142 sim
+m_pGeneralItemTable.m_pItemStringData                            153       765       0       0        0        0         765 sim
+m_pGeneralItemTable.m_pItemIconData                               78       156       0       0        0        0         156 sim
+m_pChestItemTable.m_pItemData                                   2261     22610       0       0        0        0       22610 sim
+m_pChestItemTable.m_pItemStringData                             2261     11305       0       0        0        0       11305 sim
+m_pChestItemTable.m_pItemIconData                                 19        38       0       0        0        0          38 sim
+m_pQuestItemTable.m_pItemData                                    575      3450       0       0        0        0        3450 sim
+m_pQuestItemTable.m_pItemStringData                              575      2875       0       0        0        0        2875 sim
+m_pQuestItemTable.m_pItemIconData                                 10        20       0       0        0        0          20 sim
+m_pCreationItemTable.m_pCreationItemData                          32       352       0       0        0        0         352 sim
+m_pFirstUseTable.m_pFirstUseData                                  74       370       0       0        0        0         370 sim
+m_pFirstUseTable.m_pFirstUseString                                77       385       0       0        0        0         385 sim
+m_pRulesTable.m_pRulesData                                         3        12       0       0        0        0          12 sim
+m_pRulesTable.m_pRulesString                                      23       114       0       1        0        0         115 sim
+m_pHelpTable.m_pHelpData                                           8        16       0       0        0        0          16 sim
+m_pHelpTable.m_pHelpPageData                                      48        96       0       0        0        0          96 sim
+m_pHelpTable.m_pHelpPageDescData                                 758      3032       0       0        0        0        3032 sim
+m_pHelpTable.m_pHelpPageString                                   483      2413       0       2        0        0        2415 sim
+m_pHelpTable.m_pHelpString                                        28       140       0       0        0        0         140 sim
+m_pCutSceneTable.m_SceneData                                     103       206       0       0        0        0         206 sim
+m_pCombiningTable.m_pCombiningData                                38       304       0       0        0        0         304 sim
+m_pFilterTable.m_pWhiteFilterData                                 37        37       0       0        0        0          37 sim
+m_pFilterTable.m_pBlackFilterData                                270       270       0       0        0        0         270 sim
+m_pFilterTable.m_pNameFilterData                                  28        28       0       0        0        0          28 sim
+m_pClassTable.m_pClassTypeData                                     5        55       0       0        0        0          55 sim
+m_pClassTable.m_pClassWpnTypeData                                  7        56       0       0        0        0          56 sim
+m_pClassTable.m_pClassString                                       5        25       0       0        0        0          25 sim
+m_pClassTable.m_pClassIconData                                     5        10       0       0        0        0          10 sim
+m_pEnchantTable.m_pEnchantData                                    11       154       0       0        0        0         154 sim
+m_pClassSkillTable.m_pClassSkillChargingElement                   25       200       0       0        0        0         200 sim
+m_pClassSkillTable.m_pSkillManagerData                            14       112       0       0        0        0         112 sim
+m_pClassSkillTable.m_pSkillData                                   13       507       0       0        0        0         507 sim
+m_pClassSkillTable.m_pSkillBuffElement                            30        90       0       0        0        0          90 sim
+m_pClassSkillTable.m_pSkillString                                 13        78       0       0        0        0          78 sim
+m_pClassSkillTable.m_pClassSkillCondition                          3        12       0       0        0        0          12 sim
+m_pClassSkillTable.m_pSkillIconData                               13        26       0       0        0        0          26 sim
+m_pClassSkillTable.m_pSkillSound                                  13        39       0       0        0        0          39 sim
+m_pSkillBookTable.m_pSkillBookElement                             13       195       0       0        0        0         195 sim
+m_pSkillBookTable.m_pSkillBookString                              13        65       0       0        0        0          65 sim
+m_pSkillBookTable.m_pSkillBookIconData                            13        26       0       0        0        0          26 sim
+
+TOTAL: 59644 linhas nos dois lados (0 só no JSON, 0 só no convertido); campos: 772025 iguais, 0 iguais só por tolerância, 44 diferentes, 0 só no JSON, 0 só no convertido; folhas do JSON 772069; fechamento sim
+tabelas só no convertido: nenhuma
+
+folhas por tipo no JSON (iguais/total): {'float': '18548/18548', 'int': '618271/618271', 'lista': '51114/51114', 'str': '84092/84136'}
+textos por forma no YAML (iguais/total): {'aspas duplas': '405/405', 'aspas duplas multilinha': '315/318', 'aspas simples': '15654/15654', 'aspas simples multilinha': '424/424', 'simples': '57850/57850', 'simples multilinha': '9444/9485'}
+
+diferenças por classe: {'texto: espaço duplo na quebra de linha do YAML': 44}
+diferenças de texto por forma no YAML: {'texto: espaço duplo na quebra de linha do YAML | simples multilinha': 41, 'texto: espaço duplo na quebra de linha do YAML | aspas duplas multilinha': 3}
+
+exemplos (caminho | JSON | convertido):
+  [texto: espaço duplo na quebra de linha do YAML]
+    m_pMissionTable.m_pMissionStringData[3157].m_pstrNameString | 'You need to use a Temporal Stone to locate the Vortex, but  it was stolen by the Verminators in Peach Creek Estates.' | 'You need to use a Temporal Stone to locate the Vortex, but it was stolen by the Verminators in Peach Creek Estates.'
+    m_pMissionTable.m_pMissionStringData[13238].m_pstrNameString | "Yarr!  I'm Jordan Almond, prospective Candy Pirate.  I need to impress Ted Nougat so he will put in a good word for me with Stickybeard.  Will you help?" | "Yarr!  I'm Jordan Almond, prospective Candy Pirate.  I need to impress Ted Nougat so he will put in a good word for me with Stickybeard. Will you help?"
+    m_pMissionTable.m_pMissionStringData[13243].m_pstrNameString | 'Ted Nougat is the best Candy Pirate since Stickybeard himself!  I want to be just like him!' | 'Ted Nougat is the best Candy Pirate since Stickybeard himself! I want to be just like him!'
+    m_pMissionTable.m_pMissionStringData[13244].m_pstrNameString | "Jordan Almond?  That one's about as sharp as a gumball. You tell 'im he needs to look more Piratey. He needs a Parrot on his shoulder.  That oughtta keep 'im outta my hair for a while." | "Jordan Almond?  That one's about as sharp as a gumball. You tell 'im he needs to look more Piratey. He needs a Parrot on his shoulder. That oughtta keep 'im outta my hair for a while."
+    m_pMissionTable.m_pMissionStringData[13247].m_pstrNameString | 'I heard there lots of wild Parrots in the Monkey Foothills.  You should probably start looking there.' | 'I heard there lots of wild Parrots in the Monkey Foothills. You should probably start looking there.'
+    m_pMissionTable.m_pMissionStringData[13267].m_pstrNameString | "Would you believe Jordan's still botherin' me about joinin' the Candy Pirates?  Gonna need to find something else to keep that kid busy.  How about an Eye Patch?" | "Would you believe Jordan's still botherin' me about joinin' the Candy Pirates?  Gonna need to find something else to keep that kid busy. How about an Eye Patch?"
+    m_pMissionTable.m_pMissionStringData[13276].m_pstrNameString | "Search the crates floatin' near the SCAMPER in Monkey Foothills.  I'm bettin' ye'll find some Cloth in there, matey.  That's some real piratin' there--makin' an Eye Patch out of salvaged cargo." | "Search the crates floatin' near the SCAMPER in Monkey Foothills. I'm bettin' ye'll find some Cloth in there, matey.  That's some real piratin' there--makin' an Eye Patch out of salvaged cargo."
+    m_pMissionTable.m_pMissionStringData[13277].m_pstrNameString | "Plumber Carol's the best seamstress this side of Stormalong.  Bring that Bolt of Cloth to her near the Waterfall.  But before you head that way, you'd better get her something to cut that Cloth with." | "Plumber Carol's the best seamstress this side of Stormalong. Bring that Bolt of Cloth to her near the Waterfall.  But before you head that way, you'd better get her something to cut that Cloth with."
