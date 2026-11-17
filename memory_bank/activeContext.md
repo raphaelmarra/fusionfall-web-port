@@ -46,7 +46,7 @@ Plano aprovado pelo RM em 2026-11-16: `docs/PLANO.md`. Portar o cliente original
 
 ## Próximos passos
 
-1. Passo 4a: o jogo original inicia no navegador e desenha a arte do login (`derived/webgl-login`, porta 23305). Critérios 1, 2 e 5 passaram; 3 parcial (arte ampliada, sem formulário); 4 falhou (`GlowEffect` sem shader). Próximo, sempre com estudo escrito antes: (a) escala da tela e formulário (`CnGuiLogin.OnGUI`, resolução); (b) campos `Shader` no conversor e os 4 shaders do brilho; (c) grupo Tutorial (tiles como cena, D3); (d) validador por amostragem aleatória (pedido do RM).
+1. Passo 4a: tela de login original completa no navegador (`derived/webgl-login`, porta 23305). Em validação: grupo Tutorial (9 bundles + 9 tiles como cena), página em 1024×768, brilho com shaders portados e validador por amostragem (`tests/bench/2026-11-16-f1-4a-tutorial/`). Depois: 4b (login com o servidor e a ponte).
 2. Passo 4a: tela de login original no navegador (objetos soltos e `Resources`, 6 bundles por caminho original, arquivos `loginInfo.php`/`assetInfo.php`/`rankurl.txt`).
 3. Depois: 4b seleção, 4c mundo e movimento, 4d criação, 4e tutorial; passo 5 (shaders).
 

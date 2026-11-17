@@ -5,6 +5,10 @@
 
 ## 2026-11-16
 
+- **[sucesso]** Tela de login original completa no navegador (`tests/bench/2026-11-16-f1-4a-login/tela-de-login.jpg`); o "zoom" era o CSS do canvas (1600×900 do S6), não o jogo.
+- **[medição]** Motor em 9 bundles + 9 tiles como cena: 10.628 caminhos, 0 sem asset real (66 entradas repetidas no `m_Container` original; 39 fora do passo: scripts, shaders, TerrainData); 41 bundles, 208 MB.
+- **[decisão]** Shaders do brilho e do cinza portados dos programas ARB originais (`Assets/Resources/ShadersPortados`); conversor liga campos `Shader` pelo nome. Validador por amostragem (`ValidaAmostra`) a pedido do RM.
+- **[fracasso]** Gravei um `.cs` em `client/` com o Unity em batch (lição já registrada); movi a tempo, sem recompilação no meio (conferido no log).
 - **[marco]** O cliente original roda no navegador: inicia, lê o manifesto, baixa os bundles convertidos e desenha a arte original da tela de login (`tests/bench/2026-11-16-f1-4a-login/primeira-tela.jpg`). Falta: escala da tela, formulário, grupo Tutorial (404) e shaders.
 - **[sucesso]** Causa da queda `null function` provada pela build de desenvolvimento: o prefab do `GameFrame` nascia inativo (os 90 GameObjects do `sharedassets0` são salvos inativos), o `Awake` não rodava e a tabela de eventos ficava vazia. Regra no conversor: só arquivo de cena usa o flag; arquivo de assets nasce ativo.
 - **[sucesso]** Achado por leitura do Unity 6 decompilado: `WebRequestUtils.MakeInitialUrl` trata `nome.ext` como domínio; os 5 literais de URL do original passaram a `./nome.ext`.
