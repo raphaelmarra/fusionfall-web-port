@@ -1,5 +1,4 @@
 cena: maindata; transforms: 5; raízes: 3
-campo sem conversão: Shader: 2
 malha não resolvida: 1
 material não resolvido: 1
 nativo AudioListener: 1
@@ -10,6 +9,8 @@ nativo não convertido: classe 45: 1
 nativo não convertido: classe 92: 1
 scripts: 8
 scripts ligados: 8
+shader portado: Hidden/Glow Downsample: 1
+shader portado: Hidden/Grayscale Effect: 1
 shaders: 
 ligação de scripts (classe: componentes, campos salvos, campos preenchidos); referências de cena pendentes: 20
   GlobalManager: 1, 21, 1
@@ -25,5 +26,4 @@ arquivos externos faltando: unity default resources
 
 referências: ligadas 118, nulas no original 132, sem alvo 0
 hierarquias criadas como prefab: 69; assets gravados: 445; Resources: 3
-  campo sem conversão: Shader: 2
   ScriptableObject soltos: 5
