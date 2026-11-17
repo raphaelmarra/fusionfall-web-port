@@ -31,3 +31,7 @@ client/Assets/Convertido.meta
 .DS_Store
 # arquivos pessoais do RM, fora do projeto
 CONTEUDO/
+
+# dados do jogo gerados pelo conversor (ConverteMundo.MontaInicio); recriáveis
+client/Assets/Resources/GameTips*
+client/Assets/Resources/guixdtdatas.asset*
