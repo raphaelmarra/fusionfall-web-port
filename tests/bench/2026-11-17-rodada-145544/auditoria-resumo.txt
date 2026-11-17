@@ -1,0 +1,44 @@
+Auditoria de conservação dos tiles (170 tiles). Veredito: FALHOU; divergência total 232551.
+métrica	original	convertido	divergência	tiles com divergência
+renderers	128304	128304	0	0
+slots	128304	128304	0	0
+slots_nulos	0	44989	44989	169
+renderers_sem_malha	0	44651	44651	134
+colisor_malha_nula	0	823	823	1
+pele_malha_nula	0	28	28	1
+clipes	17801	0	17801	119
+terreno	0	170	170	170
+MeshCollider	59530	825	58705	169
+SphereCollider	4367	21	4346	63
+BoxCollider	0	0	0	0
+CapsuleCollider	0	0	0	0
+Rigidbody	1533	1	1532	42
+Animation	17801	256	17545	118
+SkinnedMeshRenderer	5940	28	5912	40
+AudioSource	0	0	0	0
+Light	0	0	0	0
+TerrainCollider	170	170	0	0
+scripts (por classe)	36049	0	36049	-
+
+scripts por classe (original / convertido), só os divergentes:
+  BillboardNode	9518	0
+  VisibleSwitch	9518	0
+  EPElementController	6141	0
+  EpRingTrigger	2918	0
+  EffectEmitterController	2609	0
+  EpPlatformTrigger	1533	0
+  EpJumppadTrigger	1067	0
+  Combiner	680	0
+  Waypoint	545	0
+  CombineChildren	284	0
+  EpZiplineTrigger	277	0
+  DongColorSetup	170	0
+  ?	170	0
+  TerrainDetailManager	170	0
+  MapAttributeTable	170	0
+  EpSynchronizer	170	0
+  EpLauncherTrigger	68	0
+  EpSlopeTrigger	34	0
+  EpSwitchTrigger	3	0
+  EpRopeTrigger	3	0
+  EpBeltTrigger	1	0

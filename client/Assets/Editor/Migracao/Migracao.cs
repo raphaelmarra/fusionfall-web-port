@@ -37,6 +37,7 @@ public static class Migracao
         string saida = Environment.GetEnvironmentVariable("FF_SAIDA");
         ConversorDeBundles.Saida = string.IsNullOrEmpty(saida) ? Path.Combine(Raiz, "derived/webgl-trabalho") : (Path.IsPathRooted(saida) ? saida : Path.Combine(Raiz, saida));
         ConversorDeBundles.Relatorio = pasta;
+        ConverteMundo.RelatorioInicio = pasta;
 
         foreach (string fase in Ordem.Where(pedidas.Contains))
         {

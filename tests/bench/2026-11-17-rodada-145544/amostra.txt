@@ -1,0 +1,37 @@
+amostra de até 30 por classe, semente 1, bundles: LobbyMusic.resourceFile, CharacterCreation.resourceFile, TableData.resourceFile, CharTexture.resourceFile, CharacterSelection.resourceFile, Icons.resourceFile, Effects.resourceFile, Tutorial.resourceFile, NpcTexture.resourceFile, FutureMusic.resourceFile, Freearea_shared.resourceFile, FutureNano.resourceFile, FUSound.resourceFile, DongResources_10_00.resourceFile, DongResources_10_01.resourceFile, DongResources_10_02.resourceFile, DongResources_11_00.resourceFile, DongResources_11_01.resourceFile, DongResources_11_02.resourceFile, DongResources_11_03.resourceFile, DongResources_11_04.resourceFile, DongResources_12_00.resourceFile, DongResources_12_01.resourceFile, DongResources_12_02.resourceFile, DongResources_12_03.resourceFile, DongResources_12_04.resourceFile, DongResources_13_00.resourceFile, DongResources_13_01.resourceFile, DongResources_13_02.resourceFile, DongResources_13_03.resourceFile, DongResources_13_04.resourceFile, DongResources_14_00.resourceFile, DongResources_14_01.resourceFile, DongResources_14_02.resourceFile, DongResources_14_03.resourceFile, DongResources_15_00.resourceFile, DongResources_15_01.resourceFile, DongResources_15_02.resourceFile, DongResources_15_03.resourceFile, DongResources_14_14.resourceFile, DongResources_14_12.resourceFile, DongResources_15_12.resourceFile
+classe 1: 30 de 30 iguais ao original (de 4754 caminhos)
+  DIVERGE classe 21 DongResources_12_03.resourceFile map/etc/materials/etc_tree_08-etc_tree_14-etc_tree_07.dds.mat: textura principal etc_tree_07.dds.asset contra ETC_tree_07.dds
+  DIVERGE classe 21 Tutorial.resourceFile map/ep/materials/ep_dl_scamper_01-standard_5-font_knd.dds.mat: textura principal font_knd.dds.asset contra Font_KND.dds
+  DIVERGE classe 21 DongResources_12_02.resourceFile map/etc/materials/wd_etc_stone02_03-03 - default-wd_etc_stone03.dds.mat: textura principal wd_etc_stone03.dds.asset contra WD_ETC_STONE03.DDS
+  DIVERGE classe 21 DongResources_12_03.resourceFile map/knd/materials/sb_sbkn_treehouse_01-misile-treehouse_misile.dds.mat: textura principal treehouse_misile.dds.asset contra treehouse_misile.dds
+  DIVERGE classe 21 DongResources_14_01.resourceFile map/salvageyard/materials/sb_slsy_railcrane01-standard_3-sb_slsy_railcrane1_3.dds.mat: textura principal sb_slsy_railcrane1_3.dds.asset contra SB_SLSY_RAILCRANE1_3.DDS
+  DIVERGE classe 21 DongResources_12_01.resourceFile map/etc/materials/etc_conveniencestore_01-02 - default-etc_conveniencestore_01.dds.mat: textura principal etc_conveniencestore_01.dds.asset contra ETC_CONVENIENCESTORE_01.dds
+  DIVERGE classe 21 Freearea_shared.resourceFile map/etc/materials/wd_etc_danger-standard_1-wd_etc_danger1.dds.mat: textura principal wd_etc_danger1.dds.asset contra WD_ETC_DANGER1.DDS
+  DIVERGE classe 21 DongResources_15_12.resourceFile map/fuseslair/materials/wd_dlfl_stone01-bs-wd_dlfl_stones_01.dds.mat: textura principal wd_dlfl_stones_01.dds.asset contra WD_DLFL_stones_01.dds
+  DIVERGE classe 21 DongResources_12_01.resourceFile map/dtetc/materials/dt_mtdb_table_a01-dt_mtdb_table_a01-dt_bench_a01.dds.mat: textura principal dt_bench_a01.dds.asset contra dt_bench_A01.DDS
+  DIVERGE classe 21 DongResources_13_02.resourceFile map/housingdevelopment/materials/sb_slhd_houseb_06-standard_7-sb_slhd_houseb_16.dds.mat: textura principal sb_slhd_houseb_16.dds.asset contra SB_SLHD_houseB_16.dds
+  DIVERGE classe 21 DongResources_15_12.resourceFile map/twistedforest/materials/wd_jutf_plant 08-wd_jutf_plant 08-wd_jutf_plant 08.dds.mat: textura principal wd_jutf_plant 08.dds.asset contra WD_JUTF_plant 08.dds
+  DIVERGE classe 21 DongResources_13_02.resourceFile map/etc/materials/wd_etc_tree06_2-standard_2-wd_etc_tree06_01.dds.mat: textura principal wd_etc_tree06_01.dds.asset contra WD_ETC_TREE06_01.dds
+  DIVERGE classe 21 DongResources_12_01.resourceFile map/etc/materials/dt_mtsm_fence_b_10-material #0-dt_mtsm_fence_c.dds.mat: textura principal dt_mtsm_fence_c.dds.asset contra dt_mtsm_fence_c.DDS
+  DIVERGE classe 21 DongResources_14_12.resourceFile map/fuseslair/materials/wd_dlfl_s_engine_02-standard_2-wd_dlfl_s_engine_01_2.dds.mat: textura principal wd_dlfl_s_engine_01_2.dds.asset contra WD_DLFL_S_engine_01_2.dds
+  DIVERGE classe 21 DongResources_13_01.resourceFile map/culdesac/materials/sb_sbcu_skeleton_tent_a1-material #2-sb_sbcu_skeleton_tent_a1_a01.dds.mat: textura principal sb_sbcu_skeleton_tent_a1_a01.dds.asset contra SB_SBCU_skeleton_tent_a1_A01.dds
+  DIVERGE classe 21 DongResources_14_12.resourceFile map/twistedforest/materials/wd_jutf_plant 07-wd_jutf_plant 07-wd_jutf_plant 07.dds.mat: textura principal wd_jutf_plant 07.dds.asset contra WD_JUTF_plant 07.dds
+  DIVERGE classe 21 DongResources_14_14.resourceFile map/etc/materials/dt_mtsm_fence_ef02_5-standard_04-dt_fence_ef02.dds.mat: textura principal dt_fence_ef02.dds.asset contra dt_fence_ef02.DDS
+  DIVERGE classe 21 DongResources_13_02.resourceFile map/darktree/materials/wd_dldt_darktree_bridge_01-16 - default-wd_dldt_darktree_01_15.dds.mat: textura principal wd_dldt_darktree_01_15.dds.asset contra WD_DLDT_darktree_01_15.dds
+  DIVERGE classe 21 DongResources_12_02.resourceFile map/etc/materials/etc_pollution_01-standard_3-etc_tile_o.dds.mat: textura principal etc_tile_o.dds.asset contra ETC_Tile_o.dds
+  DIVERGE classe 21 DongResources_14_12.resourceFile effect/materials/x_com_rem02.mat: textura principal x_com_rem02.dds.asset contra x_com_rem02.dds
+  DIVERGE classe 21 Freearea_shared.resourceFile map/dtetc/materials/dt_tree_02-01 - default-dt_tree_01.dds.mat: textura principal dt_tree_01.dds.asset contra DT_tree_01.dds
+  DIVERGE classe 21 DongResources_12_01.resourceFile map/dtetc/materials/dt_mtdb_parasol_a01-dt_mtdb_parasol_a01-dt_bench_a04.dds.mat: textura principal dt_bench_a04.dds.asset contra dt_bench_A04.dds
+  DIVERGE classe 21 DongResources_15_12.resourceFile map/fuseslair/materials/wd_dlfl_s_engine_04-standard_1_1-wd_dlfl_s_engin01g.dds.mat: textura principal wd_dlfl_s_engin01g.dds.asset contra wd_dlfl_s_engin01g.dds
+  DIVERGE classe 21 DongResources_13_02.resourceFile map/cityhall/materials/dt_cpch_gm_machine_01-standard_7-lighting_2.dds.mat: textura principal lighting_2.dds.asset contra lighting_2.dds
+  DIVERGE classe 21 DongResources_11_01.resourceFile effect/materials/epbarrier1-3-motttt.dds.mat: textura principal motttt.dds.asset contra motttt.dds
+  DIVERGE classe 21 DongResources_12_03.resourceFile map/etc/materials/etc_beach_y01_120-02 - default-water_e01.tif.mat: textura principal water_e01.tif.asset contra water_e01.tif
+  DIVERGE classe 21 Freearea_shared.resourceFile map/etc/materials/etc_conveniencestore_01-06 - default-etc_conveniencestore_05.dds.mat: textura principal etc_conveniencestore_05.dds.asset contra ETC_CONVENIENCESTORE_05.DDS
+classe 21: 3 de 30 iguais ao original (de 2831 caminhos)
+classe 28: 30 de 30 iguais ao original (de 9518 caminhos)
+classe 48: sem comparação definida (338 caminhos)
+classe 83: 30 de 30 iguais ao original (de 4467 caminhos)
+classe 114: 30 de 30 iguais ao original (de 43 caminhos)
+classe 115: sem comparação definida (245 caminhos)
+classe 156: sem comparação definida (38 caminhos)
+RESULTADO: 123 de 150 amostras iguais ao original

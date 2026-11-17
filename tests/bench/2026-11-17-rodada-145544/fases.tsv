@@ -1,0 +1,4 @@
+fase	segundos	resultado
+auditoria	18	FALHOU: divergência total 232551 (auditoria-resumo.txt)
+amostra	12	FALHOU: 27 amostras divergentes (amostra.txt)
+build	0	pulada: portão P1 falhou

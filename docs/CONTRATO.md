@@ -65,7 +65,7 @@ Esforço: P pequeno, M médio, G grande. "Depende" lista o que precisa fechar an
 | U02 | Conversor dos tiles idempotente: `Conteiner()` reabre em vez de apagar; `Salva` grava tudo o que o conversor criou; versão do conversor em cada prefab | D | A01, A02, A03, A24, B31 | U01 | P1 (duas rodadas iguais) |
 | U03 | Diagnóstico do rosa e da câmera no 12_03: teste no editor e no build, desligando uma coisa por vez (terreno, shaders do terreno, água) | H — oráculo: contagem de pixels magenta; juiz: o teste | A01b, C01b | U01 | — |
 | U04 | Scripts nos tiles: spike em 1 tile, depois todos | D | A05–A12 | U02 | P1 |
-| U05 | Componentes e animação no conversor: Skybox, FlareLayer, RenderTexture, eventos e curvas de animação, shaders e malhas embutidos do 2.x, contadores limpos | D | C01, A16, A17, A18, A19, C23, P01, A20, A21, P02, A22, A23 | U02 | P1 |
+| U05 | Componentes e animação no conversor: Skybox, FlareLayer, RenderTexture, eventos e curvas de animação, shaders e malhas embutidos do 2.x, nome original das texturas, contadores limpos | D | C01, A16, A17, A18, A19, C23, P01, A20, A21, P02, A22, A23, A30 | U02 | P1 |
 | U06 | Interface no conversor: estilos `customStyles` e as 293 texturas de fundo; campos da fonte | D | C06, C07 | U02 | P1 |
 | U07 | Shaders pedidos por nome entram no build | D | C03, C04, C15, P10 | U01 | P2 |
 | U08 | Configurações do projeto iguais ao original, lidas do `mainData` por script | D | A15, A25, B12, B17, B18, B19, B20, B21 | — | valor = original |
@@ -140,4 +140,4 @@ Em cada ponto de controle, o relato tem três linhas: o objetivo original, o que
 
 ## 9. Emendas
 
-Nenhuma.
+- **2026-11-17, E1:** item novo A30 (nome da textura convertida difere do original), achado pela amostragem na prova do U01; entra no U05.

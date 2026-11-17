@@ -119,8 +119,9 @@ public static class AuditoriaConservacao
                             var (ssf, so) = loja.Resolve(sf, ms);
                             if (so != null && loja.Le(ssf, so).TryGetValue("m_ClassName", out object cn)) nome = cn as string ?? "?";
                         }
-                        // o script Terrain do 2.x vira o componente Terrain nativo (contado em "terreno")
-                        if (nome == "Terrain") o["terreno"]++; else Soma(scripts, nome, 1);
+                        // o script de terreno do 2.x (nos recursos internos do motor, sem nome resolvível) tem
+                        // m_TerrainData e vira o componente Terrain nativo (contado em "terreno")
+                        if (d.ContainsKey("m_TerrainData")) o["terreno"]++; else Soma(scripts, nome, 1);
                         break;
                     }
             }

@@ -5,6 +5,7 @@
 
 ## 2026-11-17
 
+- **[sucesso]** U01 passou (6 de 6): `scripts/migrar.sh` com auditoria de 18 métricas bloqueando o build; estado atual: divergência 232.211, determinística em 2 rodadas. Item novo A30 (nome das texturas) no U05, emenda E1.
 - **[decisão]** RM aprovou o contrato ("Legal, então agora a próxima etapa seria montar todos os códigos que são determinísticos"). Execução: U01 eu (trilha U); L01 robô, L02 servidor HTTP/infra, L03+L04 ferramentas e xdt em 3 subagentes paralelos, sem commit (eu reviso e commito). U01 escrito: `scripts/migrar.sh` + `Migracao.Rodada` + auditoria de 18 métricas; prova em andamento.
 - **[decisão pendente]** Contrato de execução `docs/CONTRATO.md` (v1): 176 itens em 27 pacotes; trilha U sequencial (um Unity, um projeto), trilhas L, N e subagentes em paralelo; portões P1 conservação, P2 build, P3 navegador; tipos D e H com oráculo e juiz. `tools/contrato/confere.py`: 176/176, 0 repetidos. Sem cópias do projeto Unity (pedido do RM: simplificar).
 - **[decisão pendente]** Inventário completo em 6 subagentes (174 itens). Causas medidas: tiles vizinhos sem geometria = conversão parcial do 12_03 apagou 2 contêineres compartilhados (A01); exceção da câmera = Skybox descartado (C01). Rosa e aparência da câmera: causa NÃO provada (o rosa já existia no M1, antes da conversão parcial); imagem deslocada = página 1024×768 fixa, original 1020×638 (B01/B02); interface sem arte = estilos lidos pelo campo errado + 293 texturas (C07). Plano F0–F7 em `docs/PLANO.md`.

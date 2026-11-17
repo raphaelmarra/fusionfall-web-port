@@ -1,0 +1,2 @@
+fase	segundos	resultado
+tiles	0	ERRO: InvalidOperationException: S5_TILES definido: conversão parcial de tiles proibida (CONTRATO, regra 2)

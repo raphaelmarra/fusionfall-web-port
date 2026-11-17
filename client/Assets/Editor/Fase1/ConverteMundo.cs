@@ -176,6 +176,8 @@ public static class ConverteMundo
 
     // Cena inicial: objetos do mainData, referências e prefabs do sharedassets0, e a pasta Resources
     // com as entradas do ResourceManager original que não são shader (guixdtdatas, GameTips).
+    internal static string RelatorioInicio;
+
     public static void MontaInicio()
     {
         conteineres.Clear();
@@ -207,8 +209,10 @@ public static class ConverteMundo
         foreach (var kv in mundo.SemAlvoPorTipo.OrderByDescending(k => k.Value)) rel.AppendLine($"  sem alvo — {kv.Key}: {kv.Value}");
         rel.AppendLine($"hierarquias criadas como prefab: {mundo.PrefabsCriados}; assets gravados: {salvos}; Resources: {recursos}");
         foreach (var kv in mundo.Contadores.Where(k => k.Key.StartsWith("campo sem conversão") || k.Key.StartsWith("áudio") || k.Key.StartsWith("ScriptableObject"))) rel.AppendLine($"  {kv.Key}: {kv.Value}");
-        Directory.CreateDirectory(Path.Combine(Raiz, "tests/bench/2026-11-16-f1-4a-login"));
-        File.WriteAllText(Path.Combine(Raiz, "tests/bench/2026-11-16-f1-4a-login/inicio-relatorio.txt"), rel.ToString());
+        // O comando único troca a pasta do relatório (B36: nenhuma rodada sobrescreve bancada antiga).
+        string pastaRel = RelatorioInicio ?? Path.Combine(Raiz, "tests/bench/2026-11-16-f1-4a-login");
+        Directory.CreateDirectory(pastaRel);
+        File.WriteAllText(Path.Combine(pastaRel, "inicio-relatorio.txt"), rel.ToString());
         Debug.Log("[F1] início:\n" + rel);
     }
 

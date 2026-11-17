@@ -55,7 +55,7 @@ Plano revisto em 2026-11-17 (`docs/PLANO.md`): Parte 1 migração (M1 a M8, marc
 
 Riscos registrados: aproximações do Compat (M5); prévia do Melhorado mostrou só clareamento (A/B passa a ter exposição igual).
 
-**Contrato de execução (2026-11-17, aprovado):** `docs/CONTRATO.md` manda na migração. Em andamento: U01 (comando único `scripts/migrar.sh [perfil] [fases]`, prova: a auditoria bloqueia o estado atual) e, em paralelo, L01–L04 por subagentes. Próximo: U02 (conversor dos tiles idempotente). Regra: um Unity, um projeto, sem cópias.
+**Contrato de execução (2026-11-17, aprovado):** `docs/CONTRATO.md` manda na migração. U01 PASSOU (`scripts/migrar.sh [perfil] [fases]`). Em paralelo: L01–L04 por subagentes. Próximo: U02 (conversor dos tiles idempotente). Regra: um Unity, um projeto, sem cópias.
 
 ## Bloqueios / dúvidas abertas
 

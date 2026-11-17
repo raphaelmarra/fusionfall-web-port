@@ -28,6 +28,8 @@ def ids_do_inventario():
 
 def ids_do_contrato():
     texto = open(CONTRATO, encoding="utf-8").read()
+    # a seção de emendas é histórico: cita IDs, mas não distribui itens em pacotes
+    texto = texto.split("## 9. Emendas")[0]
     contagem = Counter()
     for a, b in re.findall(rf"\b([{PREFIXOS}]\d{{2}})[–-]([{PREFIXOS}]\d{{2}})\b", texto):
         if a[0] != b[0]:

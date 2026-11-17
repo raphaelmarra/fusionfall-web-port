@@ -1,0 +1,3 @@
+[tiles] System.InvalidOperationException: S5_TILES definido: conversão parcial de tiles proibida (CONTRATO, regra 2)
+  at Migracao.Executa (System.String fase, System.String pasta) [0x00199] in /Users/rm/Projects/fusionfall/client/Assets/Editor/Migracao/Migracao.cs:106 
+  at Migracao.Rodada () [0x00218] in /Users/rm/Projects/fusionfall/client/Assets/Editor/Migracao/Migracao.cs:48 

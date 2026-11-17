@@ -38,6 +38,7 @@ A rodada de 17/11 11:41 converteu só o Map_12_03 (`derived/logs/materiais-12_03
 | A27 | 38 de 170 cenas-tile em bundle; 32 tiles dependem de 36 bundles ausentes | ls; misc.py | MEDIDO | `FF_TILES` com os 170; 32 dependem do RM | M |
 | A28 | Áudio Ogg completo nos 42 bundles; falta o dos 139 restantes | misc.py | MEDIDO | A26 | – |
 | A29 | Classes 7, 29, 31, 35, 46, 63, 127: objetos de 0 bytes | — | MEDIDO | nada a migrar | – |
+| A30 | Nome da textura convertida segue o caminho do arquivo (minúsculas e sufixo `.asset`), não o `m_Name` original: 27 de 30 materiais da amostra divergem. O jogo usa o nome em `AnimationEventHandler.cs:582` (`Contains("face")`) | `tests/bench/2026-11-17-rodada-145544/amostra.txt` | MEDIDO (achado do U01, 2026-11-17) | arquivo da textura com o nome original; o caminho original continua como nome de carga | P |
 
 Ordem: A01 e A02 → A05, A20, A21 → A16, A17 → reconversão dos 170 (A04) → A26, A27 → A13, A14.
 
