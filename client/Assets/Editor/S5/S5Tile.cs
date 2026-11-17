@@ -301,6 +301,10 @@ public static partial class S5
                     default: { var comp = Nativo(classe, csf, obj, d); if (comp != null) criados[(csf, co.PathId)] = comp; } break;
                 }
             }
+            var rbDin = obj.GetComponent<Rigidbody>();
+            if (rbDin != null && !rbDin.isKinematic)
+                foreach (MeshCollider mc in obj.GetComponents<MeshCollider>())
+                    if (!mc.convex) { mc.convex = true; Soma("MeshCollider côncavo com Rigidbody dinâmico → convexo"); }
             if (malha != null && temRenderer)
             {
                 obj.AddComponent<MeshFilter>().sharedMesh = malha;
@@ -434,6 +438,17 @@ public static partial class S5
                 }
                 case 54: { var rb = obj.AddComponent<Rigidbody>(); rb.mass = Fl("m_Mass", 1f); rb.isKinematic = d.TryGetValue("m_IsKinematic", out object k) && Convert.ToBoolean(k); rb.useGravity = !d.TryGetValue("m_UseGravity", out object ug) || Convert.ToBoolean(ug); Soma("nativo Rigidbody"); return rb; }
                 case 65: { var b = obj.AddComponent<BoxCollider>(); if (d.TryGetValue("m_Size", out object sz)) b.size = V3(sz); if (d.TryGetValue("m_Center", out object ce)) b.center = V3(ce); b.isTrigger = d.TryGetValue("m_IsTrigger", out object it) && Convert.ToBoolean(it); Soma("nativo BoxCollider"); return b; }
+                case 64:
+                {
+                    // MeshCollider (docs/RISCOS-DO-PORTE.md, lacuna 1). PhysX 3 (Unity 5): trigger só convexo.
+                    var mc = obj.AddComponent<MeshCollider>();
+                    mc.sharedMesh = MalhaDe(sf, d["m_Mesh"]);
+                    bool trig = d.TryGetValue("m_IsTrigger", out object it64) && Convert.ToBoolean(it64);
+                    mc.convex = (d.TryGetValue("m_Convex", out object cv) && Convert.ToBoolean(cv)) || trig;
+                    mc.isTrigger = trig;
+                    Soma(trig ? "nativo MeshCollider (trigger, convexo)" : mc.convex ? "nativo MeshCollider convexo" : "nativo MeshCollider");
+                    return mc;
+                }
                 case 135: { var c = obj.AddComponent<SphereCollider>(); c.radius = Fl("m_Radius", 0.5f); if (d.TryGetValue("m_Center", out object ce)) c.center = V3(ce); c.isTrigger = d.TryGetValue("m_IsTrigger", out object it) && Convert.ToBoolean(it); Soma("nativo SphereCollider"); return c; }
                 case 136: { var c = obj.AddComponent<CapsuleCollider>(); c.radius = Fl("m_Radius", 0.5f); c.height = Fl("m_Height", 2f); if (d.TryGetValue("m_Center", out object ce)) c.center = V3(ce); c.isTrigger = d.TryGetValue("m_IsTrigger", out object it) && Convert.ToBoolean(it); Soma("nativo CapsuleCollider"); return c; }
                 case 131: { var g = obj.AddComponent<GUITexture>(); if (d.TryGetValue("m_Texture", out object tx)) g.texture = TexturaDe(sf, tx); if (d.TryGetValue("m_Color", out _)) g.color = Co("m_Color"); Soma("nativo GUITexture (compat)"); return g; }

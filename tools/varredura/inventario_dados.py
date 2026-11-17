@@ -24,8 +24,9 @@ NOMES = {1: "GameObject", 4: "Transform", 12: "ParticleAnimator", 15: "Ellipsoid
          145: "WheelCollider", 147: "ResourceManager", 150: "PreloadData", 152: "MovieTexture", 154: "TerrainCollider",
          156: "TerrainData", 157: "LightmapSettings"}
 
+# 154 (TerrainCollider): Terrain.CreateTerrainGameObject já cria o colisor do terreno.
 # Estado no conversor em 2026-11-17 (S5Tile.LigaComponentes, Nativo, Pele, Animacao, TexturaDe, AudioDe...).
-CONVERTE = {1, 4, 20, 21, 23, 28, 33, 43, 54, 65, 74, 81, 82, 83, 108, 111, 114, 128, 131, 132, 135, 136, 137, 143, 156, 49}
+CONVERTE = {64, 154, 1, 4, 20, 21, 23, 28, 33, 43, 54, 65, 74, 81, 82, 83, 108, 111, 114, 128, 131, 132, 135, 136, 137, 143, 156, 49}
 FORA = {115: "código já compilado", 142: "índice do bundle (lido pelo motor)", 147: "índice de Resources (lido pelo motor)",
         150: "dado de pré-carga", 78: "configuração do projeto", 104: "configuração de cena", 157: "configuração de cena",
         48: "shader: tradutor ARB→HLSL (a escrever)"}

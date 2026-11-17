@@ -15,8 +15,8 @@ Os números abaixo são de 2026-11-17. Os scripts são a fonte. Para atualizar, 
 
 | Classe | Objetos | Efeito se ficar assim | Ação |
 |---|---|---|---|
-| MeshCollider (64) | 64.878 em 287 arquivos | **Sem colisão no cenário.** O personagem atravessa paredes e objetos. Raycasts de chão, mira e NPC não acham nada | Conversor de colisor. Regra do PhysX 3: MeshCollider côncavo só em objeto sem Rigidbody não cinemático, e trigger só convexo (pesquisa A, item 12) |
-| TerrainCollider (154) | 202 | **Sem chão** no terreno | Conversor cria `TerrainCollider` com o `TerrainData` do tile |
+| MeshCollider (64) | 64.878 em 287 arquivos | Sem colisão no cenário | **Regra no conversor (2026-11-17):** malha, trigger e convexo do original; trigger e côncavo com Rigidbody dinâmico viram convexos (PhysX 3). Amostra Map_12_03: 825 de 825. Os outros tiles entram no comando único |
+| TerrainCollider (154) | 202 | — | **Já coberto:** `Terrain.CreateTerrainGameObject` cria o colisor do terreno. Amostra Map_12_03: 1 de 1 |
 | Partículas legadas (12, 15 e 26) | 682 de cada | Efeitos não aparecem | Conversor para `ParticleSystem` (M4) |
 | Shader (48) | 274 objetos, 188 nomes | Área rosa e materiais toon errados | Tradutor ARB→HLSL (M3). O Unity 5.3 removeu o suporte a shader pré-compilado (pesquisa A, item 2) |
 | Classes de cena 7, 29, 31, 35, 46, 63 e HaloLayer (127) | 203 de cada, uma por cena | A identificar: são configurações por cena | Identificar pelo typetree e decidir |
