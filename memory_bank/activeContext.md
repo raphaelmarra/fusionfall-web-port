@@ -46,7 +46,7 @@ Plano aprovado pelo RM em 2026-11-16: `docs/PLANO.md`. Portar o cliente original
 
 ## Próximos passos
 
-1. Passo 4a em execução: `ConversorDeBundles.Tudo` converte os 6 bundles do login por caminho original, reconverte a cena inicial (manifesto e Resources) e compila em `derived/webgl-login`. Cenário em `tests/bench/2026-11-16-f1-4a-login/`. Depois do 4a: rodar o mesmo motor nos 351 arquivos do manifesto.
+1. Passo 4a: o jogo original inicia no navegador e desenha a arte do login (`derived/webgl-login`, porta 23305). Critérios 1, 2 e 5 passaram; 3 parcial (arte ampliada, sem formulário); 4 falhou (`GlowEffect` sem shader). Próximo, sempre com estudo escrito antes: (a) escala da tela e formulário (`CnGuiLogin.OnGUI`, resolução); (b) campos `Shader` no conversor e os 4 shaders do brilho; (c) grupo Tutorial (tiles como cena, D3); (d) validador por amostragem aleatória (pedido do RM).
 2. Passo 4a: tela de login original no navegador (objetos soltos e `Resources`, 6 bundles por caminho original, arquivos `loginInfo.php`/`assetInfo.php`/`rankurl.txt`).
 3. Depois: 4b seleção, 4c mundo e movimento, 4d criação, 4e tutorial; passo 5 (shaders).
 
