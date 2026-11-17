@@ -5,6 +5,7 @@
 
 ## 2026-11-17
 
+- **[sucesso]** Ações preventivas 1 e 2: configurações do projeto (exceções Full no WebGL, AutoSyncTransforms ligado, ReuseCollisionCallbacks desligado, teclas pelo layout); layout das structs no editor igual ao servidor em 566 de 566 (as 20 diferenças são o campo vazio UNUSED). Medição dentro do WebGL (IL2CPP) em curso, com `?layout=1`.
 - **[decisão]** RM aprovou a estratégia "comando único + fila de erros", com levantamento gerado por script e riscos antecipados. Pesquisa em duas frentes (guias de upgrade 3.0→6.3; Mono antigo × IL2CPP/WebGL) virou `docs/RISCOS-DO-PORTE.md` e duas varreduras (`tools/varredura/riscos.py`, `inventario_dados.py`).
 - **[medição]** Inventário dos dados: 1.791.372 objetos em 63 classes. Maior lacuna: 64.878 MeshCollider e 202 TerrainCollider sem conversor (sem colisão no mundo). Código: 975 usos de Marshal de layout (teste automático de structs contra o servidor), 43 de `active`, 41 de áudio em execução.
 - **[marco]** Marco A: o cliente original entra no mundo pelo navegador (tile 12_03), o servidor registra `LOADING_COMPLETE` e `PC_MOVE`. Correções no caminho: cookie de 255 bytes, IP do shard sem zeros finais, conta de teste criada pelo servidor (`robo/cria-conta.mjs`), nome `CharSelectionMode(Clone)`.
