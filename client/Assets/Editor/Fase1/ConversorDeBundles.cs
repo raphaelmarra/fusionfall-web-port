@@ -17,10 +17,16 @@ using Dict = System.Collections.Generic.Dictionary<string, object>;
 public static class ConversorDeBundles
 {
     const string Pasta = "Assets/Convertido/PorCaminho";
-    static readonly string[] Padrao = { "LobbyMusic.resourceFile", "CharacterCreation.resourceFile", "TableData.resourceFile", "CharTexture.resourceFile", "CharacterSelection.resourceFile", "Icons.resourceFile" };
+    // Grupos CharacterCreation, CharacterSelection e Tutorial do manifesto (FF_BUNDLES troca a lista).
+    static readonly string[] Padrao = { "LobbyMusic.resourceFile", "CharacterCreation.resourceFile", "TableData.resourceFile", "CharTexture.resourceFile", "CharacterSelection.resourceFile", "Icons.resourceFile", "Effects.resourceFile", "Tutorial.resourceFile", "NpcTexture.resourceFile" };
+    // Tiles do grupo Tutorial, como bundles de cena (decisão D3). FF_TILES troca a lista.
+    static readonly string[] TilesPadrao = { "Map_00_00", "Map_01_00", "Map_02_00", "Map_00_01", "Map_01_01", "Map_02_01", "Map_00_02", "Map_01_02", "Map_02_02" };
+    // Classes que não viram asset neste passo: MonoScript (código já compilado), Shader (passo 5),
+    // TerrainData (o terreno vem dentro do prefab do tile; o código não o carrega por caminho).
+    static readonly Dictionary<int, string> ForaDoPasso = new Dictionary<int, string> { [115] = "script (código já compilado)", [48] = "shader (passo 5)", [156] = "TerrainData (vem no prefab do tile)" };
     static string Raiz => Path.GetFullPath(Path.Combine(Application.dataPath, "../.."));
     static string Saida => Path.Combine(Raiz, "derived/webgl-login");
-    static string Relatorio => Path.Combine(Raiz, "tests/bench/2026-11-16-f1-4a-login");
+    static string Relatorio => Path.Combine(Raiz, "tests/bench/2026-11-16-f1-4a-tutorial");
     static readonly StringBuilder rel = new StringBuilder();
     static void R(string s) { rel.AppendLine(s); Debug.Log("[4a] " + s); }
 
@@ -154,6 +160,17 @@ public static class ConversorDeBundles
         }
         R($"áudios: {sons.Count(e => e.Falha == null)} de {sons.Count}");
 
+        // 3b. Materiais por caminho: o material vira um .mat próprio (as texturas dele, se não forem
+        // caminhos, vão para o contêiner rec do arquivo de origem no passo 5)
+        var materiaisPorCaminho = new List<(Entrada e, Material m)>();
+        foreach (var e in entradas.Where(e => e.Falha == null && e.O.ClassId == 21))
+        {
+            var m = mundo.ObjetoDoConteiner(e.Dono, e.PPtr, typeof(Material)) as Material;
+            if (m == null) e.Falha = "material não convertido"; else materiaisPorCaminho.Add((e, m));
+        }
+        foreach (var e in entradas.Where(e => e.Falha == null && ForaDoPasso.ContainsKey(e.O.ClassId)))
+            e.Falha = "fora do passo: " + ForaDoPasso[e.O.ClassId];
+
         // 4. Tabelas (ScriptableObject) e modelos (hierarquias)
         var tabelas = new List<(Entrada e, ScriptableObject so)>();
         var raizes = new Dictionary<GameObject, Entrada>();
@@ -176,7 +193,7 @@ public static class ConversorDeBundles
             catch (Exception x) { e.Falha = "objeto: " + x.GetType().Name + " " + x.Message; }
         }
         mundo.ResolvePendentes();
-        foreach (var e in entradas.Where(e => e.Falha == null && e.O.ClassId != 28 && e.O.ClassId != 83 && e.O.ClassId != 114 && e.O.ClassId != 1 && e.O.ClassId != 4))
+        foreach (var e in entradas.Where(e => e.Falha == null && e.O.ClassId != 28 && e.O.ClassId != 83 && e.O.ClassId != 114 && e.O.ClassId != 1 && e.O.ClassId != 4 && e.O.ClassId != 21))
             e.Falha = "classe sem conversão por caminho: " + e.O.ClassId;
 
         // 5. Tabelas como assets próprios; recursos internos em rec/<arquivo de origem>
@@ -185,6 +202,13 @@ public static class ConversorDeBundles
             e.Arquivo = ArquivoDe(e, ".asset");
             Directory.CreateDirectory(Path.GetDirectoryName(Disco(e.Arquivo)));
             AssetDatabase.CreateAsset(so, e.Arquivo);
+        }
+        foreach (var (e, m) in materiaisPorCaminho)
+        {
+            e.Arquivo = ArquivoDe(e, ".mat");
+            Directory.CreateDirectory(Path.GetDirectoryName(Disco(e.Arquivo)));
+            if (AssetDatabase.Contains(m)) { e.Falha = "material já gravado por outro caminho"; continue; }
+            AssetDatabase.CreateAsset(m, e.Arquivo);
         }
         int recursos = 0;
         var conteineres = new Dictionary<string, string>();
@@ -222,8 +246,9 @@ public static class ConversorDeBundles
         R($"modelos: {raizes.Count(kv => kv.Value.Falha == null)} de {raizes.Count}");
 
         // Relatório: critério 1 do cenário
-        int sem = entradas.Count(e => e.Falha != null || e.Arquivo == null);
-        R($"CRITÉRIO 1: {entradas.Count} caminhos, {entradas.Count - sem} com asset, {sem} sem asset");
+        int fora = entradas.Count(e => e.Falha != null && e.Falha.StartsWith("fora do passo"));
+        int sem = entradas.Count(e => e.Falha != null || e.Arquivo == null) - fora;
+        R($"CRITÉRIO 1: {entradas.Count} caminhos, {entradas.Count - sem - fora} com asset, {sem} sem asset, {fora} fora do passo (classes 115, 48 e 156)");
         foreach (var g in entradas.Where(e => e.Falha != null || e.Arquivo == null).GroupBy(e => e.Falha ?? "sem arquivo"))
             R($"  sem asset — {g.Key}: {g.Count()} (ex.: {g.First().Bundle} {g.First().Caminho})");
         R("contadores do conversor:");
@@ -258,11 +283,32 @@ public static class ConversorDeBundles
             var unicas = g.GroupBy(e => e.Arquivo).Select(x => x.First()).ToList();
             builds.Add(new AssetBundleBuild { assetBundleName = g.Key.ToLowerInvariant(), assetNames = unicas.Select(e => e.Arquivo).ToArray(), addressableNames = unicas.Select(e => e.Caminho).ToArray() });
         }
+        // Tiles como bundles de cena (D3): cena Map_XX_YY com o prefab convertido do tile.
+        string envT = Environment.GetEnvironmentVariable("FF_TILES");
+        string[] tiles = string.IsNullOrEmpty(envT) ? TilesPadrao : envT.Split(',').Select(t => t.Trim()).ToArray();
+        var doMundo = new HashSet<string>();
+        Directory.CreateDirectory(Path.Combine(Raiz, "client/Assets/Convertido/Cenas"));
+        foreach (string tile in tiles)
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Convertido/{tile}.prefab");
+            if (prefab == null) { R($"tile {tile}: sem prefab convertido"); continue; }
+            var cena = UnityEditor.SceneManagement.EditorSceneManager.NewScene(UnityEditor.SceneManagement.NewSceneSetup.EmptyScene, UnityEditor.SceneManagement.NewSceneMode.Single);
+            var inst = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
+            inst.name = tile;
+            string caminhoCena = $"Assets/Convertido/Cenas/{tile}.unity";
+            UnityEditor.SceneManagement.EditorSceneManager.SaveScene(cena, caminhoCena);
+            builds.Add(new AssetBundleBuild { assetBundleName = tile.ToLowerInvariant() + ".unity3d", assetNames = new[] { caminhoCena } });
+            foreach (string dep in AssetDatabase.GetDependencies(caminhoCena, true))
+                if (dep.EndsWith(".asset") && dep.StartsWith("Assets/Convertido/") && !dep.StartsWith(Pasta + "/")) doMundo.Add(dep);
+        }
+        foreach (string dep in doMundo)
+            builds.Add(new AssetBundleBuild { assetBundleName = "mundo/" + Path.GetFileNameWithoutExtension(dep).ToLowerInvariant(), assetNames = new[] { dep } });
+        R($"tiles como cena: {tiles.Length}; contêineres do mundo usados: {doMundo.Count}");
         foreach (string c in Directory.GetFiles(Path.Combine(Raiz, "client", Pasta, "rec"), "*.asset"))
             builds.Add(new AssetBundleBuild { assetBundleName = "rec/" + Path.GetFileNameWithoutExtension(c).ToLowerInvariant(), assetNames = new[] { $"{Pasta}/rec/{Path.GetFileName(c)}" } });
         var m = BuildPipeline.BuildAssetBundles(pasta, builds.ToArray(), BuildAssetBundleOptions.ChunkBasedCompression, BuildTarget.WebGL);
         if (m == null) throw new Exception("BuildAssetBundles falhou");
-        foreach (string b in m.GetAllAssetBundles().Where(b => !b.StartsWith("rec/")))
+        foreach (string b in m.GetAllAssetBundles().Where(b => !b.StartsWith("rec/") && !b.StartsWith("mundo/")))
             R($"bundle {b}: {new FileInfo(Path.Combine(pasta, b)).Length / 1024} KB; dependências: {string.Join(", ", m.GetAllDependencies(b))}");
         long total = Directory.GetFiles(pasta, "*", SearchOption.AllDirectories).Where(f => !f.EndsWith(".manifest")).Sum(f => new FileInfo(f).Length);
         R($"bundles: {m.GetAllAssetBundles().Length}; total {total / 1048576} MB");
@@ -272,6 +318,7 @@ public static class ConversorDeBundles
     {
         PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Disabled;
         PlayerSettings.WebGL.decompressionFallback = false;
+        PlayerSettings.defaultWebScreenWidth = 1024; PlayerSettings.defaultWebScreenHeight = 768;   // resolução que o jogo pede (cnOption.Apply)
         // FF_DEV=1: build de desenvolvimento com símbolos embutidos (nomes de função na pilha de erro).
         bool dev = Environment.GetEnvironmentVariable("FF_DEV") == "1";
         PlayerSettings.WebGL.debugSymbolMode = dev ? WebGLDebugSymbolMode.Embedded : WebGLDebugSymbolMode.Off;

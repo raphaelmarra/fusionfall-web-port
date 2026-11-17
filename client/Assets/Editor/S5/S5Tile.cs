@@ -620,7 +620,7 @@ public static partial class S5
 
         // Entrada pública para converter um asset pelo PPtr do m_Container (Fase 1, passo 4a).
         public UnityEngine.Object ObjetoDoConteiner(SerializedFile sf, object pptr, Type alvo) =>
-            alvo == typeof(Texture2D) ? TexturaDe(sf, pptr) : alvo == typeof(TextAsset) ? TextoDe(sf, pptr) : Objeto(sf, pptr, alvo);
+            alvo == typeof(Texture2D) ? TexturaDe(sf, pptr) : alvo == typeof(TextAsset) ? TextoDe(sf, pptr) : alvo == typeof(Material) ? MaterialDe(sf, pptr) : Objeto(sf, pptr, alvo);
         public IEnumerable<KeyValuePair<string, int>> Contadores => conta;
 
         Type TipoDoScript(SerializedFile sf, Dict d)
