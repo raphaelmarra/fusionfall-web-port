@@ -1,0 +1,9 @@
+$ node robo/robo.mjs --saida <rascunho>/x --log-servidor log-falso-1-player.txt
+o log do servidor diz "1 players": há uma sessão aberta e o login automático a derrubaria. Use --forcar para rodar assim mesmo.
+codigo=3
+$ (trava com pid vivo) node robo/robo.mjs --saida <rascunho>/x
+outra rodada do robô em andamento (pid 35665); rode uma por vez
+codigo=3
+$ node robo/robo.mjs   (sem --saida)
+falta --saida <pasta>
+codigo=1

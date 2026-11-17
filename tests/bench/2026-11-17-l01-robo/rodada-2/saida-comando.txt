@@ -1,0 +1,30 @@
+[     0 s] navegando para http://127.0.0.1:23305/?auto=1 (Chrome Chrome/157.0.8103.79, ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)); espera servidor:P_CL2FE_REQ_PC_LOADING_COMPLETE até 240 s
+[  10.0 s] console: 4754 mensagens, 0 erros; servidor: 3 linhas novas
+[  20.0 s] console: 14260 mensagens, 0 erros; servidor: 3 linhas novas
+[  30.0 s] console: 24098 mensagens, 0 erros; servidor: 4 linhas novas
+[    30 s] captura 30: captura-01-30.png (não preta=true, cores 44563)
+[  40.0 s] console: 33513 mensagens, 0 erros; servidor: 4 linhas novas
+[  50.0 s] console: 43785 mensagens, 0 erros; servidor: 4 linhas novas
+[  60.1 s] console: 53758 mensagens, 0 erros; servidor: 4 linhas novas
+[  70.1 s] console: 64477 mensagens, 0 erros; servidor: 10 linhas novas
+[  80.1 s] console: 75504 mensagens, 0 erros; servidor: 10 linhas novas
+[  90.1 s] console: 86163 mensagens, 0 erros; servidor: 10 linhas novas
+[ 100.1 s] console: 96950 mensagens, 0 erros; servidor: 10 linhas novas
+[ 110.1 s] console: 107677 mensagens, 0 erros; servidor: 13 linhas novas
+[ 120.1 s] console: 118618 mensagens, 0 erros; servidor: 13 linhas novas
+[ 130.1 s] console: 128873 mensagens, 0 erros; servidor: 13 linhas novas
+[ 140.1 s] console: 139474 mensagens, 0 erros; servidor: 13 linhas novas
+[ 150.2 s] console: 149535 mensagens, 0 erros; servidor: 13 linhas novas
+[ 160.2 s] console: 160142 mensagens, 0 erros; servidor: 13 linhas novas
+[ 170.2 s] console: 170999 mensagens, 0 erros; servidor: 13 linhas novas
+[ 180.2 s] console: 181213 mensagens, 0 erros; servidor: 13 linhas novas
+[ 190.2 s] console: 192029 mensagens, 0 erros; servidor: 13 linhas novas
+[ 200.2 s] console: 202422 mensagens, 0 erros; servidor: 13 linhas novas
+[ 210.2 s] console: 211926 mensagens, 0 erros; servidor: 13 linhas novas
+[ 220.2 s] console: 222447 mensagens, 0 erros; servidor: 13 linhas novas
+[ 230.2 s] console: 232801 mensagens, 0 erros; servidor: 13 linhas novas
+[ 240.2 s] captura fim: captura-02-fim.png (não preta=true, cores 44563)
+falha do robô: RangeError: Invalid string length
+    at JSON.stringify (<anonymous>)
+    at file:///Users/rm/Projects/fusionfall/robo/robo.mjs:268:61
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)

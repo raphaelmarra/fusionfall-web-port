@@ -1,0 +1,2027 @@
+{
+ "meta": {
+  "url": "http://127.0.0.1:23305/?auto=1",
+  "ate": "servidor:P_CL2FE_REQ_PC_LOADING_COMPLETE",
+  "tempo_s": 240,
+  "depois_s": 20,
+  "gpu": "padrao",
+  "saida": "rodada-4",
+  "servidor_log": "/private/tmp/claude-501/-Users-rm-Projects-fusionfall/8ec70699-31c5-4ea6-9638-dd214f02ab1f/tasks/b8n031uw7.output",
+  "robo_pid": 21621,
+  "chrome": "Chrome/157.0.8103.79",
+  "chrome_args": [
+   "--headless=new",
+   "--remote-debugging-port=0",
+   "--window-size=1020,638",
+   "--no-first-run",
+   "--no-default-browser-check",
+   "--mute-audio",
+   "--disable-background-timer-throttling",
+   "--disable-renderer-backgrounding",
+   "--disable-backgrounding-occluded-windows",
+   "--disable-extensions",
+   "--disable-sync",
+   "--disable-component-update",
+   "about:blank"
+  ],
+  "webgl_renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
+  "servidor_offset": 8863,
+  "t_navegacao": 1794939440221,
+  "motivo_fim": "tempo-limite",
+  "t_fim": 1794939680542,
+  "time_origin": 1794939440223.3,
+  "janela": [
+   1020,
+   638,
+   1
+  ],
+  "servidor_linhas_novas": 10,
+  "servidor_truncado": false,
+  "textos_distintos": 272,
+  "textos_caracteres": 212798,
+  "fechamento": {
+   "processosRestantes": [],
+   "perfilApagado": true
+  },
+  "duracao_s": 240.3,
+  "evento_aos_s": null
+ },
+ "p3": {
+  "evento_alcancado": false,
+  "captura_nao_preta": true,
+  "erros_novos": 0,
+  "passou": false,
+  "aviso_conta": [
+   "2 REQ_LOGIN no servidor e 1 logins enviados pela página"
+  ]
+ },
+ "console": {
+  "totais": {
+   "erros": 0,
+   "avisos": 18238,
+   "logs": 17920,
+   "detalhes": 0
+  },
+  "erros": [],
+  "avisos": [
+   {
+    "mensagem": "Unable to load font face for [JEFFE___14]. Make sure \"Include Font Data\" is enabled in the Font Import Settings.",
+    "pilha": "UnityEngine.TextCore.Text.FontAsset:CreateFontAsset(Font, Int32, Int32, Int32, GlyphRenderMode, Int32, Int32, AtlasPopulationMode, Boolean)",
+    "chaveNorm": "Unable to load font face for [JEFFE___#]. Make sure \"Include Font Data\" is enabled in the Font Import Settings. | UnityEngine.TextCore.Text.FontAsset:CreateFontAsset(Font, Int#, Int#, Int#, GlyphRenderMode, Int#, Int#, AtlasPopulationMode, Boolean)",
+    "n": 16665,
+    "primeiro_s": 4.2,
+    "ultimo_s": 240.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to load font face for [ChaletBook-Regular Small]. Make sure \"Include Font Data\" is enabled in the Font Import Settings.",
+    "pilha": "UnityEngine.TextCore.Text.FontAsset:CreateFontAsset(Font, Int32, Int32, Int32, GlyphRenderMode, Int32, Int32, AtlasPopulationMode, Boolean)",
+    "chaveNorm": "Unable to load font face for [ChaletBook-Regular Small]. Make sure \"Include Font Data\" is enabled in the Font Import Settings. | UnityEngine.TextCore.Text.FontAsset:CreateFontAsset(Font, Int#, Int#, Int#, GlyphRenderMode, Int#, Int#, AtlasPopulationMode, Boolean)",
+    "n": 705,
+    "primeiro_s": 4.2,
+    "ultimo_s": 110.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://127.0.0.1:23305/Build/webgl-login.framework.js)",
+    "pilha": "",
+    "chaveNorm": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://#.#.#.#:#/Build/webgl-login.framework.js) | ",
+    "n": 372,
+    "primeiro_s": 1.7,
+    "ultimo_s": 240.6,
+    "fonte": "log:other"
+   },
+   {
+    "mensagem": "Unable to load font face for [ChaletBook-Regular]. Make sure \"Include Font Data\" is enabled in the Font Import Settings.",
+    "pilha": "UnityEngine.TextCore.Text.FontAsset:CreateFontAsset(Font, Int32, Int32, Int32, GlyphRenderMode, Int32, Int32, AtlasPopulationMode, Boolean)",
+    "chaveNorm": "Unable to load font face for [ChaletBook-Regular]. Make sure \"Include Font Data\" is enabled in the Font Import Settings. | UnityEngine.TextCore.Text.FontAsset:CreateFontAsset(Font, Int#, Int#, Int#, GlyphRenderMode, Int#, Int#, AtlasPopulationMode, Boolean)",
+    "n": 199,
+    "primeiro_s": 9.9,
+    "ultimo_s": 12,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to load font face for [JEFFE___16]. Make sure \"Include Font Data\" is enabled in the Font Import Settings.",
+    "pilha": "UnityEngine.TextCore.Text.FontAsset:CreateFontAsset(Font, Int32, Int32, Int32, GlyphRenderMode, Int32, Int32, AtlasPopulationMode, Boolean)",
+    "chaveNorm": "Unable to load font face for [JEFFE___#]. Make sure \"Include Font Data\" is enabled in the Font Import Settings. | UnityEngine.TextCore.Text.FontAsset:CreateFontAsset(Font, Int#, Int#, Int#, GlyphRenderMode, Int#, Int#, AtlasPopulationMode, Boolean)",
+    "n": 158,
+    "primeiro_s": 9.8,
+    "ultimo_s": 102.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Can't Generate Mesh, No Font Asset has been assigned.",
+    "pilha": "UnityEngine.TextCore.Text.TextHandle:UpdateWithHash(Int32)",
+    "chaveNorm": "Can't Generate Mesh, No Font Asset has been assigned. | UnityEngine.TextCore.Text.TextHandle:UpdateWithHash(Int#)",
+    "n": 9,
+    "primeiro_s": 4.2,
+    "ultimo_s": 222.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'DiskBack' in skin 'FusionFallCharCreation' Layout",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'DiskBack' in skin 'FusionFallCharCreation' Layout | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 8,
+    "primeiro_s": 14.7,
+    "ultimo_s": 102.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'DiskFront' in skin 'FusionFallCharCreation' Layout",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'DiskFront' in skin 'FusionFallCharCreation' Layout | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 8,
+    "primeiro_s": 14.7,
+    "ultimo_s": 102.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'DiskBack' in skin 'FusionFallCharCreation' repaint",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'DiskBack' in skin 'FusionFallCharCreation' repaint | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 8,
+    "primeiro_s": 14.7,
+    "ultimo_s": 102.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'DiskFront' in skin 'FusionFallCharCreation' repaint",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'DiskFront' in skin 'FusionFallCharCreation' repaint | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 8,
+    "primeiro_s": 14.7,
+    "ultimo_s": 102.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'CharButtonEmpty' in skin 'FusionFallCharCreation' Layout",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'CharButtonEmpty' in skin 'FusionFallCharCreation' Layout | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 7,
+    "primeiro_s": 14.7,
+    "ultimo_s": 102.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'Transparent3' in skin 'FusionFallCharCreation' Layout",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'Transparent#' in skin 'FusionFallCharCreation' Layout | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 7,
+    "primeiro_s": 14.7,
+    "ultimo_s": 102.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'CharButtonEmpty' in skin 'FusionFallCharCreation' repaint",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'CharButtonEmpty' in skin 'FusionFallCharCreation' repaint | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 7,
+    "primeiro_s": 14.7,
+    "ultimo_s": 102.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'Transparent3' in skin 'FusionFallCharCreation' repaint",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'Transparent#' in skin 'FusionFallCharCreation' repaint | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 7,
+    "primeiro_s": 14.7,
+    "ultimo_s": 102.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://127.0.0.1:23305/Build/webgl-login.framework.js)",
+    "pilha": "",
+    "chaveNorm": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://#.#.#.#:#/Build/webgl-login.framework.js) | ",
+    "n": 6,
+    "primeiro_s": 0.9,
+    "ultimo_s": 0.9,
+    "fonte": "log:rendering"
+   },
+   {
+    "mensagem": "Unable to find style 'QuitButton' in skin 'FusionFallCharCreation' Layout",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'QuitButton' in skin 'FusionFallCharCreation' Layout | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 4,
+    "primeiro_s": 14.7,
+    "ultimo_s": 102.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'QuitButton' in skin 'FusionFallCharCreation' repaint",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'QuitButton' in skin 'FusionFallCharCreation' repaint | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 4,
+    "primeiro_s": 14.8,
+    "ultimo_s": 102.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'CharNameDown' in skin 'FusionFallCharCreation' Layout",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'CharNameDown' in skin 'FusionFallCharCreation' Layout | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 3,
+    "primeiro_s": 102.6,
+    "ultimo_s": 102.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'CharNameDown' in skin 'FusionFallCharCreation' repaint",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'CharNameDown' in skin 'FusionFallCharCreation' repaint | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 3,
+    "primeiro_s": 102.7,
+    "ultimo_s": 102.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'CharacterRotateLeft' in skin 'FusionFallCharCreation' Layout",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'CharacterRotateLeft' in skin 'FusionFallCharCreation' Layout | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 2,
+    "primeiro_s": 14.7,
+    "ultimo_s": 102.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'CharacterRotateRight' in skin 'FusionFallCharCreation' Layout",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'CharacterRotateRight' in skin 'FusionFallCharCreation' Layout | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 2,
+    "primeiro_s": 14.7,
+    "ultimo_s": 102.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'AvatarName' in skin 'FusionFallCharCreation' Layout",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'AvatarName' in skin 'FusionFallCharCreation' Layout | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 2,
+    "primeiro_s": 14.7,
+    "ultimo_s": 102.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'Transparent2' in skin 'FusionFallCharCreation' Layout",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'Transparent#' in skin 'FusionFallCharCreation' Layout | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 2,
+    "primeiro_s": 14.7,
+    "ultimo_s": 102.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'CreateButton' in skin 'FusionFallCharCreation' Layout",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'CreateButton' in skin 'FusionFallCharCreation' Layout | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 2,
+    "primeiro_s": 14.7,
+    "ultimo_s": 102.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'EnterGame' in skin 'FusionFallCharCreation' Layout",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'EnterGame' in skin 'FusionFallCharCreation' Layout | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 2,
+    "primeiro_s": 14.7,
+    "ultimo_s": 102.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'MusicToggle' in skin 'FusionFallCharCreation' Layout",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'MusicToggle' in skin 'FusionFallCharCreation' Layout | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 2,
+    "primeiro_s": 14.7,
+    "ultimo_s": 102.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'FullscreenToggleF' in skin 'FusionFallCharCreation' Layout",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'FullscreenToggleF' in skin 'FusionFallCharCreation' Layout | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 2,
+    "primeiro_s": 14.7,
+    "ultimo_s": 102.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'CharacterRotateLeft' in skin 'FusionFallCharCreation' repaint",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'CharacterRotateLeft' in skin 'FusionFallCharCreation' repaint | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 2,
+    "primeiro_s": 14.7,
+    "ultimo_s": 102.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'CharacterRotateRight' in skin 'FusionFallCharCreation' repaint",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'CharacterRotateRight' in skin 'FusionFallCharCreation' repaint | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 2,
+    "primeiro_s": 14.7,
+    "ultimo_s": 102.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'AvatarName' in skin 'FusionFallCharCreation' repaint",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'AvatarName' in skin 'FusionFallCharCreation' repaint | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 2,
+    "primeiro_s": 14.7,
+    "ultimo_s": 102.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'Transparent2' in skin 'FusionFallCharCreation' repaint",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'Transparent#' in skin 'FusionFallCharCreation' repaint | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 2,
+    "primeiro_s": 14.7,
+    "ultimo_s": 102.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'CreateButton' in skin 'FusionFallCharCreation' repaint",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'CreateButton' in skin 'FusionFallCharCreation' repaint | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 2,
+    "primeiro_s": 14.8,
+    "ultimo_s": 102.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'EnterGame' in skin 'FusionFallCharCreation' repaint",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'EnterGame' in skin 'FusionFallCharCreation' repaint | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 2,
+    "primeiro_s": 14.8,
+    "ultimo_s": 102.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'MusicToggle' in skin 'FusionFallCharCreation' repaint",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'MusicToggle' in skin 'FusionFallCharCreation' repaint | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 2,
+    "primeiro_s": 14.8,
+    "ultimo_s": 102.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'FullscreenToggleF' in skin 'FusionFallCharCreation' repaint",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'FullscreenToggleF' in skin 'FusionFallCharCreation' repaint | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 2,
+    "primeiro_s": 14.8,
+    "ultimo_s": 102.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'frame' in skin 'AssetLoaderSkin' <called outside OnGUI>",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'frame' in skin 'AssetLoaderSkin' <called outside OnGUI> | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 1,
+    "primeiro_s": 1.5,
+    "ultimo_s": 1.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'bar' in skin 'AssetLoaderSkin' <called outside OnGUI>",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'bar' in skin 'AssetLoaderSkin' <called outside OnGUI> | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 1,
+    "primeiro_s": 1.5,
+    "ultimo_s": 1.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'GameTips' in skin 'AssetLoaderSkin' <called outside OnGUI>",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'GameTips' in skin 'AssetLoaderSkin' <called outside OnGUI> | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 1,
+    "primeiro_s": 1.5,
+    "ultimo_s": 1.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'SLabel' in skin 'AssetLoaderSkin' <called outside OnGUI>",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'SLabel' in skin 'AssetLoaderSkin' <called outside OnGUI> | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 1,
+    "primeiro_s": 1.5,
+    "ultimo_s": 1.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'sbar' in skin 'AssetLoaderSkin' <called outside OnGUI>",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'sbar' in skin 'AssetLoaderSkin' <called outside OnGUI> | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 1,
+    "primeiro_s": 1.5,
+    "ultimo_s": 1.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'SBox' in skin 'AssetLoaderSkin' <called outside OnGUI>",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'SBox' in skin 'AssetLoaderSkin' <called outside OnGUI> | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 1,
+    "primeiro_s": 1.5,
+    "ultimo_s": 1.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Manual synchronization of Unity Application.persistentDataPath via JS_FileSystem_Sync() is deprecated and will be later removed in a future Unity version. The persistent data directory will be automatically synchronized instead on file modification. Pass config.autoSyncPersistentDataPath = true; to ",
+    "pilha": "",
+    "chaveNorm": "Manual synchronization of Unity Application.persistentDataPath via JS_FileSystem_Sync() is deprecated and will be later removed in a future Unity version. The persistent data directory will be automatically synchronized instead on file modification. Pass config.autoSyncPersistentDataPath = true; to  | ",
+    "n": 1,
+    "primeiro_s": 1.6,
+    "ultimo_s": 1.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'close' in skin 'BubbleChatSkin' <called outside OnGUI>",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'close' in skin 'BubbleChatSkin' <called outside OnGUI> | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 1,
+    "primeiro_s": 3.8,
+    "ultimo_s": 3.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'invslotback' in skin 'FusionFallInvenSkin' Layout",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'invslotback' in skin 'FusionFallInvenSkin' Layout | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 1,
+    "primeiro_s": 10.1,
+    "ultimo_s": 10.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'bankslotback' in skin 'FusionFallInvenSkin' Layout",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'bankslotback' in skin 'FusionFallInvenSkin' Layout | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 1,
+    "primeiro_s": 10.1,
+    "ultimo_s": 10.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'nanoslotback' in skin 'FusionFallInvenSkin' Layout",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'nanoslotback' in skin 'FusionFallInvenSkin' Layout | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 1,
+    "primeiro_s": 10.1,
+    "ultimo_s": 10.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'inventab' in skin 'FusionFallInvenSkin' Layout",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'inventab' in skin 'FusionFallInvenSkin' Layout | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 1,
+    "primeiro_s": 10.1,
+    "ultimo_s": 10.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'nanotab' in skin 'FusionFallInvenSkin' Layout",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'nanotab' in skin 'FusionFallInvenSkin' Layout | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 1,
+    "primeiro_s": 10.1,
+    "ultimo_s": 10.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'slotbox' in skin 'FusionFallInvenSkin' Layout",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'slotbox' in skin 'FusionFallInvenSkin' Layout | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 1,
+    "primeiro_s": 10.1,
+    "ultimo_s": 10.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'slotboxempty' in skin 'FusionFallInvenSkin' Layout",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'slotboxempty' in skin 'FusionFallInvenSkin' Layout | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 1,
+    "primeiro_s": 10.1,
+    "ultimo_s": 10.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'redItemBox' in skin 'FusionFallInvenSkin' Layout",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'redItemBox' in skin 'FusionFallInvenSkin' Layout | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 1,
+    "primeiro_s": 10.1,
+    "ultimo_s": 10.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'CharButtonOver' in skin 'FusionFallCharCreation' Layout",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'CharButtonOver' in skin 'FusionFallCharCreation' Layout | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 1,
+    "primeiro_s": 102.6,
+    "ultimo_s": 102.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'CharButtonOver' in skin 'FusionFallCharCreation' repaint",
+    "pilha": "UnityEngine.GUISkin:GetStyle(String)",
+    "chaveNorm": "Unable to find style 'CharButtonOver' in skin 'FusionFallCharCreation' repaint | UnityEngine.GUISkin:GetStyle(String)",
+    "n": 1,
+    "primeiro_s": 102.7,
+    "ultimo_s": 102.7,
+    "fonte": "console"
+   }
+  ],
+  "logs": [
+   {
+    "mensagem": "Unable to find a font file with the specified Family Name [JEFFE___14] and Style [Regular].",
+    "pilha": "UnityEngine.TextCore.Text.FontAsset:CreateFontAsset(String, String, Int32)",
+    "chaveNorm": "Unable to find a font file with the specified Family Name [JEFFE___#] and Style [Regular]. | UnityEngine.TextCore.Text.FontAsset:CreateFontAsset(String, String, Int#)",
+    "n": 16665,
+    "primeiro_s": 4.2,
+    "ultimo_s": 240.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find a font file with the specified Family Name [ChaletBook-Regular Small] and Style [Regular].",
+    "pilha": "UnityEngine.TextCore.Text.FontAsset:CreateFontAsset(String, String, Int32)",
+    "chaveNorm": "Unable to find a font file with the specified Family Name [ChaletBook-Regular Small] and Style [Regular]. | UnityEngine.TextCore.Text.FontAsset:CreateFontAsset(String, String, Int#)",
+    "n": 705,
+    "primeiro_s": 4.1,
+    "ultimo_s": 110.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find a font file with the specified Family Name [ChaletBook-Regular] and Style [Regular].",
+    "pilha": "UnityEngine.TextCore.Text.FontAsset:CreateFontAsset(String, String, Int32)",
+    "chaveNorm": "Unable to find a font file with the specified Family Name [ChaletBook-Regular] and Style [Regular]. | UnityEngine.TextCore.Text.FontAsset:CreateFontAsset(String, String, Int#)",
+    "n": 199,
+    "primeiro_s": 9.9,
+    "ultimo_s": 12,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find a font file with the specified Family Name [JEFFE___16] and Style [Regular].",
+    "pilha": "UnityEngine.TextCore.Text.FontAsset:CreateFontAsset(String, String, Int32)",
+    "chaveNorm": "Unable to find a font file with the specified Family Name [JEFFE___#] and Style [Regular]. | UnityEngine.TextCore.Text.FontAsset:CreateFontAsset(String, String, Int#)",
+    "n": 158,
+    "primeiro_s": 9.8,
+    "ultimo_s": 102.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] Play",
+    "pilha": "",
+    "chaveNorm": "[pagina] Play | ",
+    "n": 47,
+    "primeiro_s": 102.7,
+    "ultimo_s": 238.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Setting resolution 1024 768 to Windowed",
+    "pilha": "",
+    "chaveNorm": "Setting resolution # # to Windowed | ",
+    "n": 3,
+    "primeiro_s": 1.6,
+    "ultimo_s": 3.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "After Setting resolution 1024 768 to Windowed False",
+    "pilha": "",
+    "chaveNorm": "After Setting resolution # # to Windowed False | ",
+    "n": 3,
+    "primeiro_s": 1.6,
+    "ultimo_s": 3.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Trying to get length of sound which is not loaded yet.",
+    "pilha": "",
+    "chaveNorm": "Trying to get length of sound which is not loaded yet. | ",
+    "n": 2,
+    "primeiro_s": 7,
+    "ultimo_s": 102.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find shadow.shader for Actor use",
+    "pilha": "ActorShadowCaster:PreloadAssets()",
+    "chaveNorm": "Unable to find shadow.shader for Actor use | ActorShadowCaster:PreloadAssets()",
+    "n": 2,
+    "primeiro_s": 10.1,
+    "ultimo_s": 103.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[UnityCache] 'http://127.0.0.1:23305/Build/webgl-login.data' successfully downloaded and stored in the browser cache",
+    "pilha": "",
+    "chaveNorm": "[UnityCache] 'http://#.#.#.#:#/Build/webgl-login.data' successfully downloaded and stored in the browser cache | ",
+    "n": 1,
+    "primeiro_s": 0.4,
+    "ultimo_s": 0.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[UnityMemory] Configuration Parameters - Can be set up in boot.config",
+    "pilha": "",
+    "chaveNorm": "[UnityMemory] Configuration Parameters - Can be set up in boot.config | ",
+    "n": 1,
+    "primeiro_s": 0.8,
+    "ultimo_s": 0.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-allocator-temp-initial-block-size-main=262144\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-allocator-temp-initial-block-size-main=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.8,
+    "ultimo_s": 0.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-allocator-temp-initial-block-size-worker=262144\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-allocator-temp-initial-block-size-worker=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.8,
+    "ultimo_s": 0.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-temp-allocator-size-audio-worker=65536\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-temp-allocator-size-audio-worker=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.8,
+    "ultimo_s": 0.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-remapper-allocator-initial-capacity=32768\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-remapper-allocator-initial-capacity=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.8,
+    "ultimo_s": 0.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-temp-allocator-size-background-worker=32768\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-temp-allocator-size-background-worker=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.8,
+    "ultimo_s": 0.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-bucket-allocator-granularity=16\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-bucket-allocator-granularity=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.8,
+    "ultimo_s": 0.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-bucket-allocator-bucket-count=8\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-bucket-allocator-bucket-count=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.8,
+    "ultimo_s": 0.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-bucket-allocator-block-size=4194304\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-bucket-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.8,
+    "ultimo_s": 0.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-bucket-allocator-block-count=1\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-bucket-allocator-block-count=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.8,
+    "ultimo_s": 0.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-main-allocator-block-size=16777216\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-main-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.8,
+    "ultimo_s": 0.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-thread-allocator-block-size=16777216\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-thread-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.8,
+    "ultimo_s": 0.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-gfx-main-allocator-block-size=16777216\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-gfx-main-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.8,
+    "ultimo_s": 0.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-gfx-thread-allocator-block-size=16777216\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-gfx-thread-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.8,
+    "ultimo_s": 0.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-cache-allocator-block-size=4194304\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-cache-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.8,
+    "ultimo_s": 0.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-typetree-allocator-block-size=2097152\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-typetree-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.8,
+    "ultimo_s": 0.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-bucket-allocator-granularity=16\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-bucket-allocator-granularity=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.8,
+    "ultimo_s": 0.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-bucket-allocator-bucket-count=8\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-bucket-allocator-bucket-count=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.8,
+    "ultimo_s": 0.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-bucket-allocator-block-size=4194304\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-bucket-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.8,
+    "ultimo_s": 0.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-bucket-allocator-block-count=1\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-bucket-allocator-block-count=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.8,
+    "ultimo_s": 0.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-allocator-block-size=16777216\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.8,
+    "ultimo_s": 0.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-editor-allocator-block-size=1048576\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-editor-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.8,
+    "ultimo_s": 0.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-temp-allocator-size-main=4194304\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-temp-allocator-size-main=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.8,
+    "ultimo_s": 0.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-job-temp-allocator-block-size=2097152\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-job-temp-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.8,
+    "ultimo_s": 0.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-job-temp-allocator-block-size-background=1048576\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-job-temp-allocator-block-size-background=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.8,
+    "ultimo_s": 0.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-job-temp-allocator-reduction-small-platforms=262144\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-job-temp-allocator-reduction-small-platforms=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.8,
+    "ultimo_s": 0.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Found NO interfaces on host .",
+    "pilha": "",
+    "chaveNorm": "Found NO interfaces on host . | ",
+    "n": 1,
+    "primeiro_s": 0.9,
+    "ultimo_s": 0.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Initialized fallback backend.",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Initialized fallback backend. | ",
+    "n": 1,
+    "primeiro_s": 0.9,
+    "ultimo_s": 0.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Id: 0xdecafbad",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Id: #x# | ",
+    "n": 1,
+    "primeiro_s": 0.9,
+    "ultimo_s": 0.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Loading player data from data.unity3d",
+    "pilha": "",
+    "chaveNorm": "Loading player data from data.unity#d | ",
+    "n": 1,
+    "primeiro_s": 0.9,
+    "ultimo_s": 0.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Initialize engine version: 6000.3.28f1 (8f082d2fe476)",
+    "pilha": "",
+    "chaveNorm": "Initialize engine version: #.#.#f# (#f#d#fe#) | ",
+    "n": 1,
+    "primeiro_s": 0.9,
+    "ultimo_s": 0.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Creating WebGL 2.0 context.",
+    "pilha": "",
+    "chaveNorm": "Creating WebGL #.# context. | ",
+    "n": 1,
+    "primeiro_s": 0.9,
+    "ultimo_s": 0.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Renderer: WebKit WebGL",
+    "pilha": "",
+    "chaveNorm": "Renderer: WebKit WebGL | ",
+    "n": 1,
+    "primeiro_s": 0.9,
+    "ultimo_s": 0.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Vendor:   WebKit",
+    "pilha": "",
+    "chaveNorm": "Vendor:   WebKit | ",
+    "n": 1,
+    "primeiro_s": 0.9,
+    "ultimo_s": 0.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Version:  OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))",
+    "pilha": "",
+    "chaveNorm": "Version:  OpenGL ES #.# (WebGL #.# (OpenGL ES #.# Chromium)) | ",
+    "n": 1,
+    "primeiro_s": 0.9,
+    "ultimo_s": 0.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "GLES:     3",
+    "pilha": "",
+    "chaveNorm": "GLES:     # | ",
+    "n": 1,
+    "primeiro_s": 0.9,
+    "ultimo_s": 0.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "EXT_clip_control EXT_color_buffer_float EXT_color_buffer_half_float EXT_conservative_depth EXT_depth_clamp EXT_disjoint_timer_query_webgl2 EXT_float_blend EXT_polygon_offset_clamp EXT_render_snorm EXT_texture_compression_bptc EXT_texture_compression_rgtc EXT_texture_filter_anisotropic EXT_texture_mi",
+    "pilha": "",
+    "chaveNorm": "EXT_clip_control EXT_color_buffer_float EXT_color_buffer_half_float EXT_conservative_depth EXT_depth_clamp EXT_disjoint_timer_query_webgl# EXT_float_blend EXT_polygon_offset_clamp EXT_render_snorm EXT_texture_compression_bptc EXT_texture_compression_rgtc EXT_texture_filter_anisotropic EXT_texture_mi | ",
+    "n": 1,
+    "primeiro_s": 0.9,
+    "ultimo_s": 0.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "depth GL_EXT_depth_clamp GL_EXT_disjoint_timer_query_webgl2 GL_EXT_float_blend GL_EXT_polygon_offset_clamp GL_EXT_render_snorm GL_EXT_texture_compression_bptc GL_EXT_texture_compression_rgtc GL_EXT_texture_filter_anisotropic GL_EXT_texture_mirror_clamp_to_edge GL_EXT_texture_norm16 GL_KHR_parallel_s",
+    "pilha": "",
+    "chaveNorm": "depth GL_EXT_depth_clamp GL_EXT_disjoint_timer_query_webgl# GL_EXT_float_blend GL_EXT_polygon_offset_clamp GL_EXT_render_snorm GL_EXT_texture_compression_bptc GL_EXT_texture_compression_rgtc GL_EXT_texture_filter_anisotropic GL_EXT_texture_mirror_clamp_to_edge GL_EXT_texture_norm# GL_KHR_parallel_s | ",
+    "n": 1,
+    "primeiro_s": 0.9,
+    "ultimo_s": 0.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "OPENGL LOG: Creating OpenGL ES 3.0 graphics device ; Context level  <OpenGL ES 3.0> ; Context handle 1",
+    "pilha": "",
+    "chaveNorm": "OPENGL LOG: Creating OpenGL ES #.# graphics device ; Context level  <OpenGL ES #.#> ; Context handle # | ",
+    "n": 1,
+    "primeiro_s": 0.9,
+    "ultimo_s": 0.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Selected backend.",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Selected backend. | ",
+    "n": 1,
+    "primeiro_s": 1,
+    "ultimo_s": 1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Name: PhysX",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Name: PhysX | ",
+    "n": 1,
+    "primeiro_s": 1,
+    "ultimo_s": 1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Id: 0xf2b8ea05",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Id: #x# | ",
+    "n": 1,
+    "primeiro_s": 1,
+    "ultimo_s": 1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] SDK Version: 4.1.2",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] SDK Version: #.#.# | ",
+    "n": 1,
+    "primeiro_s": 1,
+    "ultimo_s": 1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Integration Version: 1.0.0",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Integration Version: #.#.# | ",
+    "n": 1,
+    "primeiro_s": 1,
+    "ultimo_s": 1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Threading Mode: Single-Threaded",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Threading Mode: Single-Threaded | ",
+    "n": 1,
+    "primeiro_s": 1,
+    "ultimo_s": 1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Input Manager initialize...",
+    "pilha": "",
+    "chaveNorm": "Input Manager initialize... | ",
+    "n": 1,
+    "primeiro_s": 1.1,
+    "ultimo_s": 1.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "UnloadTime: 1.100000 ms",
+    "pilha": "",
+    "chaveNorm": "UnloadTime: #.# ms | ",
+    "n": 1,
+    "primeiro_s": 1.5,
+    "ultimo_s": 1.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] MarkProgress 1",
+    "pilha": "window.<computed>@?auto=1:11",
+    "chaveNorm": "[pagina] MarkProgress # | window.<computed>@?auto=#:#",
+    "n": 1,
+    "primeiro_s": 1.5,
+    "ultimo_s": 1.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SetTEGid ffteste44809d",
+    "pilha": "GlobalManager:SetTEGid(String)",
+    "chaveNorm": "SetTEGid ffteste#d | GlobalManager:SetTEGid(String)",
+    "n": 1,
+    "primeiro_s": 1.7,
+    "ultimo_s": 1.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SetAuthid [senha]",
+    "pilha": "GlobalManager:SetAuthid(String)",
+    "chaveNorm": "SetAuthid [senha] | GlobalManager:SetAuthid(String)",
+    "n": 1,
+    "primeiro_s": 1.7,
+    "ultimo_s": 1.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] login automático enviado",
+    "pilha": "",
+    "chaveNorm": "[pagina] login automático enviado | ",
+    "n": 1,
+    "primeiro_s": 1.7,
+    "ultimo_s": 1.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "local data Local:0",
+    "pilha": "_003C_003Ec__CompilerGenerated19:MoveNext()",
+    "chaveNorm": "local data Local:# | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 3.8,
+    "ultimo_s": 3.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SetLocalState",
+    "pilha": "localized:SetLocalState(String)",
+    "chaveNorm": "SetLocalState | localized:SetLocalState(String)",
+    "n": 1,
+    "primeiro_s": 3.8,
+    "ultimo_s": 3.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SetLocalState: Local:0",
+    "pilha": "localized:SetLocalState(String)",
+    "chaveNorm": "SetLocalState: Local:# | localized:SetLocalState(String)",
+    "n": 1,
+    "primeiro_s": 3.8,
+    "ultimo_s": 3.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LocalState",
+    "pilha": "localized:LocalState(String)",
+    "chaveNorm": "LocalState | localized:LocalState(String)",
+    "n": 1,
+    "primeiro_s": 3.8,
+    "ultimo_s": 3.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Load GameTips Text : US",
+    "pilha": "AssetLoader:DrawPercent(Single)",
+    "chaveNorm": "Load GameTips Text : US | AssetLoader:DrawPercent(Single)",
+    "n": 1,
+    "primeiro_s": 4.1,
+    "ultimo_s": 4.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] authDoCallback LoginMode(Clone) (UnityEngine.GameObject)",
+    "pilha": "window.<computed>@?auto=1:11",
+    "chaveNorm": "[pagina] authDoCallback LoginMode(Clone) (UnityEngine.GameObject) | window.<computed>@?auto=#:#",
+    "n": 1,
+    "primeiro_s": 4.4,
+    "ultimo_s": 4.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "English Skin",
+    "pilha": "SkinFont:SetSkinFont()",
+    "chaveNorm": "English Skin | SkinFont:SetSkinFont()",
+    "n": 1,
+    "primeiro_s": 10,
+    "ultimo_s": 10,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[FFWS] abrindo ws://127.0.0.1:23200/",
+    "pilha": "",
+    "chaveNorm": "[FFWS] abrindo ws://#.#.#.#:#/ | ",
+    "n": 1,
+    "primeiro_s": 10.1,
+    "ultimo_s": 10.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "loginid : ffteste44809d",
+    "pilha": "CnLoginMode:SendLogin(String, String)",
+    "chaveNorm": "loginid : ffteste#d | CnLoginMode:SendLogin(String, String)",
+    "n": 1,
+    "primeiro_s": 10.1,
+    "ultimo_s": 10.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 5 Unused Serialized files (Serialized files now loaded: 37)",
+    "pilha": "",
+    "chaveNorm": "Unloading # Unused Serialized files (Serialized files now loaded: #) | ",
+    "n": 1,
+    "primeiro_s": 10.4,
+    "ultimo_s": 10.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 77 unused Assets / (15.1 MB). Loaded Objects now: 2286.",
+    "pilha": "Memory consumption went from 0.54 GB to 0.52 GB.",
+    "chaveNorm": "Unloading # unused Assets / (#.# MB). Loaded Objects now: #. | Memory consumption went from #.# GB to #.# GB.",
+    "n": 1,
+    "primeiro_s": 10.5,
+    "ultimo_s": 10.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 9.700000 ms (FindLiveObjects: 1.000000 ms CreateObjectMapping: 0.200000 ms MarkObjects: 5.800000 ms  DeleteObjects: 2.700000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 10.5,
+    "ultimo_s": 10.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_00_00.unity3d",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 10.9,
+    "ultimo_s": 10.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_01_00.unity3d",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 11.5,
+    "ultimo_s": 11.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] login aceito",
+    "pilha": "",
+    "chaveNorm": "[pagina] login aceito | ",
+    "n": 1,
+    "primeiro_s": 12,
+    "ultimo_s": 12,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Us_sP_LS2CL_REP_LOGIN_SUCC:",
+    "pilha": "CnLoginMode:ReceivePacket(cnEvent)",
+    "chaveNorm": "Us_sP_LS#CL_REP_LOGIN_SUCC: | CnLoginMode:ReceivePacket(cnEvent)",
+    "n": 1,
+    "primeiro_s": 12,
+    "ultimo_s": 12,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_02_00.unity3d",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 14.6,
+    "ultimo_s": 14.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_00_01.unity3d",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 102.8,
+    "ultimo_s": 102.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_01_01.unity3d",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 102.9,
+    "ultimo_s": 102.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_02_01.unity3d",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 103,
+    "ultimo_s": 103,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_00_02.unity3d",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 103.2,
+    "ultimo_s": 103.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_01_02.unity3d",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 103.3,
+    "ultimo_s": 103.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_02_02.unity3d",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 103.4,
+    "ultimo_s": 103.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 2 Unused Serialized files (Serialized files now loaded: 75)",
+    "pilha": "",
+    "chaveNorm": "Unloading # Unused Serialized files (Serialized files now loaded: #) | ",
+    "n": 1,
+    "primeiro_s": 103.7,
+    "ultimo_s": 103.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 40648 unused Assets / (171.6 MB). Loaded Objects now: 4083.",
+    "pilha": "Memory consumption went from 0.73 GB to 0.56 GB.",
+    "chaveNorm": "Unloading # unused Assets / (#.# MB). Loaded Objects now: #. | Memory consumption went from #.# GB to #.# GB.",
+    "n": 1,
+    "primeiro_s": 104,
+    "ultimo_s": 104,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 289.600000 ms (FindLiveObjects: 4.800001 ms CreateObjectMapping: 5.199999 ms MarkObjects: 71.400000 ms  DeleteObjects: 208.200000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 104,
+    "ultimo_s": 104,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_13_00.resourceFile",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 104.9,
+    "ultimo_s": 104.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_13_00.unity3d",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 105,
+    "ultimo_s": 105,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_12_00.resourceFile",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 105.2,
+    "ultimo_s": 105.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_12_00.unity3d",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 105.2,
+    "ultimo_s": 105.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_00.resourceFile",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 105.4,
+    "ultimo_s": 105.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_00.unity3d",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 105.4,
+    "ultimo_s": 105.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_13_01.resourceFile",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 105.5,
+    "ultimo_s": 105.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_13_01.unity3d",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 105.6,
+    "ultimo_s": 105.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_12_01.resourceFile",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 105.7,
+    "ultimo_s": 105.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_12_01.unity3d",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 105.8,
+    "ultimo_s": 105.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_01.resourceFile",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 105.9,
+    "ultimo_s": 105.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_01.unity3d",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 105.9,
+    "ultimo_s": 105.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_11_00.resourceFile",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 106.1,
+    "ultimo_s": 106.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_11_00.unity3d",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 106.2,
+    "ultimo_s": 106.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_15_00.resourceFile",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 106.3,
+    "ultimo_s": 106.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_15_00.unity3d",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 106.4,
+    "ultimo_s": 106.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_11_01.resourceFile",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 106.6,
+    "ultimo_s": 106.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_11_01.unity3d",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 106.6,
+    "ultimo_s": 106.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_15_01.resourceFile",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 106.8,
+    "ultimo_s": 106.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_15_01.unity3d",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 106.8,
+    "ultimo_s": 106.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_13_02.resourceFile",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 107,
+    "ultimo_s": 107,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_13_02.unity3d",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 107,
+    "ultimo_s": 107,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_12_02.resourceFile",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 107.2,
+    "ultimo_s": 107.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_12_02.unity3d",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 107.2,
+    "ultimo_s": 107.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_02.resourceFile",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 107.4,
+    "ultimo_s": 107.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_02.unity3d",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 107.5,
+    "ultimo_s": 107.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_10_00.resourceFile",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 107.6,
+    "ultimo_s": 107.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_10_00.unity3d",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 107.7,
+    "ultimo_s": 107.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_11_02.resourceFile",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 107.8,
+    "ultimo_s": 107.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_11_02.unity3d",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 107.9,
+    "ultimo_s": 107.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_15_02.resourceFile",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 108,
+    "ultimo_s": 108,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_15_02.unity3d",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 108.1,
+    "ultimo_s": 108.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_10_01.resourceFile",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 108.3,
+    "ultimo_s": 108.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_10_01.unity3d",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 108.3,
+    "ultimo_s": 108.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_13_03.resourceFile",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 108.5,
+    "ultimo_s": 108.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_13_03.unity3d",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 108.5,
+    "ultimo_s": 108.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_12_03.resourceFile",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 108.7,
+    "ultimo_s": 108.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_12_03.unity3d",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 108.7,
+    "ultimo_s": 108.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_03.resourceFile",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 108.9,
+    "ultimo_s": 108.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_03.unity3d",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 108.9,
+    "ultimo_s": 108.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_10_02.resourceFile",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 109.1,
+    "ultimo_s": 109.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_10_02.unity3d",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 109.1,
+    "ultimo_s": 109.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_11_03.resourceFile",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 109.2,
+    "ultimo_s": 109.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_11_03.unity3d",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 109.3,
+    "ultimo_s": 109.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_15_03.resourceFile",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 109.4,
+    "ultimo_s": 109.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_15_03.unity3d",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 109.5,
+    "ultimo_s": 109.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_13_04.resourceFile",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 109.6,
+    "ultimo_s": 109.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_13_04.unity3d",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 109.7,
+    "ultimo_s": 109.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_12_04.resourceFile",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 109.8,
+    "ultimo_s": 109.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_12_04.unity3d",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 109.9,
+    "ultimo_s": 109.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_11_04.resourceFile",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 110.1,
+    "ultimo_s": 110.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_11_04.unity3d",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 110.1,
+    "ultimo_s": 110.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_12.resourceFile",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 110.3,
+    "ultimo_s": 110.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_12.unity3d",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 110.3,
+    "ultimo_s": 110.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_15_12.resourceFile",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 110.5,
+    "ultimo_s": 110.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_15_12.unity3d",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 110.5,
+    "ultimo_s": 110.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_14.resourceFile",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 110.7,
+    "ultimo_s": 110.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_14.unity3d",
+    "pilha": "_003C_003Ec__CompilerGenerated6:MoveNext()",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | _#C_#Ec__CompilerGenerated#:MoveNext()",
+    "n": 1,
+    "primeiro_s": 110.7,
+    "ultimo_s": 110.7,
+    "fonte": "console"
+   }
+  ],
+  "detalhes": []
+ },
+ "ffLog": {
+  "log": {
+   "chaves": 145,
+   "n": 17918
+  },
+  "warn": {
+   "chaves": 51,
+   "n": 17858
+  }
+ },
+ "servidor": {
+  "pacotes": {
+   "P_CL2LS": {
+    "P_CL2LS_REQ_LOGIN": 2
+   },
+   "P_CL2FE": {},
+   "outros": {}
+  },
+  "totais": {
+   "P_CL2LS": 2,
+   "P_CL2FE": 0,
+   "outros": 0
+  },
+  "eventos": {
+   "New login connection! 127.0.0.1": 2,
+   "Login Server: Login success. Welcome ffteste44809d [4]": 2,
+   "Login Server: Loaded 1 character": 2,
+   "Login Server: Account [4] disconnected from login server": 2
+  },
+  "entradas": 0,
+  "playersFinal": null,
+  "loginFalhas": 0,
+  "pedidosDeLogin": 2,
+  "contaminacao": {
+   "suspeita": true,
+   "motivos": [
+    "2 REQ_LOGIN no servidor e 1 logins enviados pela página"
+   ],
+   "loginsDaPagina": 1
+  }
+ },
+ "fps": {
+  "janela": {
+   "de_s": 220.3,
+   "ate_s": 240.3,
+   "referencia": "últimos segundos (evento não alcançado)"
+  },
+  "travada_apos_evento_s": null,
+  "na_janela": {
+   "quadros": 1186,
+   "duracao_s": 20,
+   "fps_medio": 59.3,
+   "fps_mediano": 59.9,
+   "quadro_p95_ms": 16.8,
+   "quadro_max_ms": 83.3,
+   "travadas": 0,
+   "tempo_travado_s": 0
+  },
+  "rodada_inteira": {
+   "quadros": 8265,
+   "duracao_s": 240.3,
+   "fps_medio": 34.4,
+   "fps_mediano": 59.9,
+   "quadro_p95_ms": 16.8,
+   "quadro_max_ms": 87929.8,
+   "travadas": 26,
+   "tempo_travado_s": 96.1
+  },
+  "maiores_travadas": [
+   {
+    "aos_s": 14.8,
+    "duracao_ms": 87929.8
+   },
+   {
+    "aos_s": 12,
+    "duracao_ms": 2799.8
+   },
+   {
+    "aos_s": 0.8,
+    "duracao_ms": 866.6
+   },
+   {
+    "aos_s": 3.7,
+    "duracao_ms": 499.9
+   },
+   {
+    "aos_s": 8.2,
+    "duracao_ms": 450
+   },
+   {
+    "aos_s": 103.7,
+    "duracao_ms": 416.7
+   },
+   {
+    "aos_s": 8.9,
+    "duracao_ms": 316.6
+   },
+   {
+    "aos_s": 148.8,
+    "duracao_ms": 266.7
+   },
+   {
+    "aos_s": 9.8,
+    "duracao_ms": 233.3
+   },
+   {
+    "aos_s": 10,
+    "duracao_ms": 216.7
+   }
+  ]
+ },
+ "capturas": [
+  {
+   "momento": "30",
+   "aos_s": 30.1,
+   "erro": "Page.captureScreenshot: sem resposta em 30000 ms"
+  },
+  {
+   "momento": "fim",
+   "aos_s": 240.3,
+   "arquivo": "captura-01-fim.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": -2,
+    "y": -86,
+    "w": 1024,
+    "h": 768
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 0,
+     "y": 0,
+     "w": 1020,
+     "h": 638
+    },
+    "pixels": 650760,
+    "fracao_clara": 0.529,
+    "luminancia_media": 20,
+    "cores_distintas": 44086,
+    "nao_preta": true
+   }
+  }
+ ],
+ "comparacao": {
+  "base": "rodada-1",
+  "erros_novos": [],
+  "avisos_novos": [
+   {
+    "mensagem": "Unable to load font face for [ChaletBook-Regular]. Make sure \"Include Font Data\" is enabled in the Font Import Settings.",
+    "pilha": "UnityEngine.TextCore.Text.FontAsset:CreateFontAsset(Font, Int32, Int32, Int32, GlyphRenderMode, Int32, Int32, AtlasPopulationMode, Boolean)",
+    "chaveNorm": "Unable to load font face for [ChaletBook-Regular]. Make sure \"Include Font Data\" is enabled in the Font Import Settings. | UnityEngine.TextCore.Text.FontAsset:CreateFontAsset(Font, Int#, Int#, Int#, GlyphRenderMode, Int#, Int#, AtlasPopulationMode, Boolean)",
+    "n": 199,
+    "primeiro_s": 9.9,
+    "ultimo_s": 12,
+    "fonte": "console"
+   }
+  ],
+  "erros_que_sumiram": [
+   {
+    "mensagem": "NullReferenceException: Object reference not set to an instance of an object.",
+    "pilha": "at cnPlayerCamera.LateUpdate ()",
+    "n_base": 146
+   },
+   {
+    "mensagem": "Failed preloading shadow texture or shader",
+    "pilha": "_003C_003Ec__CompilerGenerated0_MoveNext",
+    "n_base": 1
+   }
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+$ --comparar rodada-5/relatorio.json --base rodada-3/relatorio.json
+0 erros novos, 0 avisos novos, 0 erros que sumiram
+$ --comparar rodada-3/relatorio.json --base rodada-5/relatorio.json
+0 erros novos, 0 avisos novos, 0 erros que sumiram
+$ --comparar rodada-4/relatorio.json --base rodada-3/relatorio.json
+0 erros novos, 1 avisos novos, 0 erros que sumiram

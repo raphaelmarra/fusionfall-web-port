@@ -1,0 +1,68 @@
+Auditoria de conservação dos tiles (170 tiles). Veredito: FALHOU; divergência total 71758.
+métrica	original	convertido	divergência	tiles com divergência
+renderers	128304	128304	0	0
+slots	128304	128304	0	0
+slots_nulos	0	0	0	0
+renderers_sem_malha	0	0	0	0
+colisor_malha_nula	0	0	0	0
+pele_malha_nula	0	0	0	0
+clipes	17801	17801	0	0
+terreno	170	170	0	0
+refs_scripts	51992	123750	71758	170
+MeshCollider	59530	59530	0	0
+SphereCollider	4367	4367	0	0
+BoxCollider	0	0	0	0
+CapsuleCollider	0	0	0	0
+Rigidbody	1533	1533	0	0
+Animation	17801	17801	0	0
+SkinnedMeshRenderer	5940	5940	0	0
+AudioSource	0	0	0	0
+Light	0	0	0	0
+TerrainCollider	170	170	0	0
+MeshFilter	211172	211172	0	0
+scripts (por classe)	35879	35879	0	-
+versao_conversor	ed372aca9c7e	ed372aca9c7e	0	-
+
+scripts por classe (original / convertido), só os divergentes:
+
+referências de objeto dos scripts por campo (original / convertido), só os divergentes:
+  BillboardNode.m_PrefabAsset	0	9518
+  BillboardNode.m_GameObject	0	9518
+  VisibleSwitch.m_PrefabAsset	0	9518
+  VisibleSwitch.m_GameObject	0	9518
+  EPElementController.m_PrefabAsset	0	6141
+  EPElementController.m_GameObject	0	6141
+  EpRingTrigger.m_PrefabAsset	0	2918
+  EpRingTrigger.m_GameObject	0	2918
+  EffectEmitterController.m_PrefabAsset	0	2609
+  EffectEmitterController.m_GameObject	0	2609
+  EpPlatformTrigger.m_PrefabAsset	0	1533
+  EpPlatformTrigger.m_GameObject	0	1533
+  EpJumppadTrigger.m_PrefabAsset	0	1067
+  EpJumppadTrigger.m_GameObject	0	1067
+  Combiner.m_PrefabAsset	0	680
+  Combiner.m_GameObject	0	680
+  Waypoint.m_PrefabAsset	0	545
+  Waypoint.m_GameObject	0	545
+  CombineChildren.m_PrefabAsset	0	284
+  CombineChildren.m_GameObject	0	284
+  EpZiplineTrigger.m_PrefabAsset	0	277
+  EpZiplineTrigger.m_GameObject	0	277
+  DongColorSetup.m_PrefabAsset	0	170
+  DongColorSetup.m_GameObject	0	170
+  TerrainDetailManager.m_PrefabAsset	0	170
+  TerrainDetailManager.m_GameObject	0	170
+  MapAttributeTable.m_PrefabAsset	0	170
+  MapAttributeTable.m_GameObject	0	170
+  EpSynchronizer.m_PrefabAsset	0	170
+  EpSynchronizer.m_GameObject	0	170
+  EpLauncherTrigger.m_PrefabAsset	0	68
+  EpLauncherTrigger.m_GameObject	0	68
+  EpSlopeTrigger.m_PrefabAsset	0	34
+  EpSlopeTrigger.m_GameObject	0	34
+  EpSwitchTrigger.m_PrefabAsset	0	3
+  EpSwitchTrigger.m_GameObject	0	3
+  EpRopeTrigger.m_PrefabAsset	0	3
+  EpRopeTrigger.m_GameObject	0	3
+  EpBeltTrigger.m_PrefabAsset	0	1
+  EpBeltTrigger.m_GameObject	0	1

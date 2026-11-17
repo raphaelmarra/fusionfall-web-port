@@ -1,0 +1,132 @@
+[     0 s] navegando para http://127.0.0.1:23305/?auto=1 (Chrome Chrome/157.0.8103.79, ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)); espera servidor:P_CL2FE_REQ_PC_LOADING_COMPLETE até 240 s
+[  10.0 s] console: 529 mensagens, 0 erros; servidor: 4 linhas novas
+[  20.0 s] console: 529 mensagens, 0 erros; servidor: 4 linhas novas
+[  30.1 s] captura 30: captura-01-30.png (não preta=true, cores 100000)
+[  30.1 s] console: 717 mensagens, 0 erros; servidor: 4 linhas novas
+[  45.8 s] console: 811 mensagens, 0 erros; servidor: 14 linhas novas
+[  50.3 s] console: 8373 mensagens, 135 erros; servidor: 14 linhas novas
+[  50.8 s] evento alcançado: servidor:P_CL2FE_REQ_PC_LOADING_COMPLETE
+[  50.8 s] captura evento: falhou: Page.captureScreenshot: sem resposta em 30000 ms
+[    81 s] captura fim: captura-02-fim.png (não preta=true, cores 40439)
+Robô L01 — http://127.0.0.1:23305/?auto=1
+Início 2026-11-17T17:59:07.783Z  duração 92.8 s  GPU padrao (ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version))  janela 1020x638x1
+Espera: servidor:P_CL2FE_REQ_PC_LOADING_COMPLETE  →  alcançado aos 50.8 s  fim: evento + 20 s
+P3: evento=true captura_nao_preta=true erros_novos=sem base passou=sem base
+
+FPS na janela 50.8–92.8 s (depois do evento): 8 quadros em 41.8 s, FPS mediano 15, médio 0.2, p95 41348.4 ms, máx 41348.4 ms, travadas (>100 ms) 1 somando 41.3 s
+FPS na rodada inteira: 353 quadros em 92.7 s, FPS mediano 59.9, médio 3.8, p95 66.6 ms, máx 41348.4 ms, travadas (>100 ms) 9 somando 84.6 s
+Maiores travadas: 41348.4 ms aos 51 s; 40965 ms aos 4.1 s; 633.3 ms aos 50.4 s; 566.7 ms aos 45.5 s; 400 ms aos 2.5 s; 266.7 ms aos 0.2 s; 166.7 ms aos 48.6 s; 133.3 ms aos 45.3 s; 116.7 ms aos 3.6 s
+
+Servidor (linhas novas: 21): P_CL2LS 4, P_CL2FE 6, entradas 1
+       2  P_CL2LS_REP_LIVE_CHECK
+       1  P_CL2LS_REQ_LOGIN
+       1  P_CL2LS_REQ_CHAR_SELECT
+       3  P_CL2FE_REP_LIVE_CHECK
+       1  P_CL2FE_REQ_PC_ENTER
+       1  P_CL2FE_REQ_PC_LOADING_COMPLETE
+       1  P_CL2FE_REQ_PC_STOP
+  eventos:
+       1  New login connection! 127.0.0.1
+       1  Login Server: Login success. Welcome ffteste44809d [4]
+       1  Login Server: Loaded 1 character
+       1  Login Server: Selected character [1]
+       1  Connecting to shard server
+       1  Login Server: Account [4] disconnected from login server
+       1  New shard connection! 127.0.0.1
+       1  (GM) Testeqok Webzrbn [1] has joined!
+       1  1 players
+
+Capturas:
+  30 aos 30.1 s: captura-01-30.png  canvas visível 1020x638, claros 0.82, cores 100000, não preta=true
+  evento aos 50.8 s: FALHOU (Page.captureScreenshot: sem resposta em 30000 ms)
+  fim aos 81 s: captura-02-fim.png  canvas visível 1020x638, claros 0.978, cores 40439, não preta=true
+
+Console: 147 erros em 2 grupos, 4580 avisos em 81 grupos, 4516 logs em 139 grupos
+window.ffLog (contagem da página): log 4516 em 139 chaves, warn 4548 em 79 chaves, error 147 em 2 chaves
+ERROS (2 grupos):
+     146  [46 s] NullReferenceException: Object reference not set to an instance of an object.
+          ↳ at cnPlayerCamera.LateUpdate () [0x00000] in <00000000000000000000000000000000>:0
+       1  [46 s] Failed preloading shadow texture or shader
+          ↳ $WebGLPrintfConsolev(LogType, char const*, void*)@webgl-login.wasm:0
+AVISOS (81 grupos, mostrando 40):
+    3959  [2.9 s] Unable to load font face for [ChaletBook-Regular Small]. Make sure "Include Font Data" is enabled in the Font Import Settings.
+          ↳ UnityEngine.TextCore.Text.FontAsset:CreateFontAsset(Font, Int32, Int32, Int32, GlyphRenderMode, Int32, Int32, AtlasPopulationMode, Boolean)
+     388  [3 s] Unable to load font face for [JEFFE___14]. Make sure "Include Font Data" is enabled in the Font Import Settings.
+          ↳ UnityEngine.TextCore.Text.FontAsset:CreateFontAsset(Font, Int32, Int32, Int32, GlyphRenderMode, Int32, Int32, AtlasPopulationMode, Boolean)
+      26  [0.7 s] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://127.0.0.1:23305/Build/webgl-login.framework.js)
+      24  [45.1 s] Unable to load font face for [JEFFE___16]. Make sure "Include Font Data" is enabled in the Font Import Settings.
+          ↳ UnityEngine.TextCore.Text.FontAsset:CreateFontAsset(Font, Int32, Int32, Int32, GlyphRenderMode, Int32, Int32, AtlasPopulationMode, Boolean)
+      15  [2.9 s] Can't Generate Mesh, No Font Asset has been assigned.
+          ↳ UnityEngine.TextCore.Text.TextHandle:UpdateWithHash(Int32)
+       8  [45 s] Unable to find style 'DiskBack' in skin 'FusionFallCharCreation' Layout
+          ↳ UnityEngine.GUISkin:GetStyle(String)
+       8  [45 s] Unable to find style 'DiskFront' in skin 'FusionFallCharCreation' Layout
+          ↳ UnityEngine.GUISkin:GetStyle(String)
+       8  [45.1 s] Unable to find style 'DiskBack' in skin 'FusionFallCharCreation' repaint
+          ↳ UnityEngine.GUISkin:GetStyle(String)
+       8  [45.1 s] Unable to find style 'DiskFront' in skin 'FusionFallCharCreation' repaint
+          ↳ UnityEngine.GUISkin:GetStyle(String)
+       7  [45.1 s] Unable to find style 'Transparent3' in skin 'FusionFallCharCreation' repaint
+          ↳ UnityEngine.GUISkin:GetStyle(String)
+       6  [0.3 s] WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://127.0.0.1:23305/Build/webgl-login.framework.js)
+          ↳ $gles::InitRenderTextureAACaps(ApiGLES*, GraphicsCaps*)@webgl-login.wasm:0
+       6  [45 s] Unable to find style 'CharNameDown' in skin 'FusionFallCharCreation' Layout
+          ↳ UnityEngine.GUISkin:GetStyle(String)
+       6  [45 s] Unable to find style 'CharButtonEmpty' in skin 'FusionFallCharCreation' Layout
+          ↳ UnityEngine.GUISkin:GetStyle(String)
+       6  [45 s] Unable to find style 'Transparent3' in skin 'FusionFallCharCreation' Layout
+          ↳ UnityEngine.GUISkin:GetStyle(String)
+       6  [45.1 s] Unable to find style 'CharNameDown' in skin 'FusionFallCharCreation' repaint
+          ↳ UnityEngine.GUISkin:GetStyle(String)
+       6  [45.1 s] Unable to find style 'CharButtonEmpty' in skin 'FusionFallCharCreation' repaint
+          ↳ UnityEngine.GUISkin:GetStyle(String)
+       5  [45.1 s] Unable to find style 'QuitButton' in skin 'FusionFallCharCreation' repaint
+          ↳ UnityEngine.GUISkin:GetStyle(String)
+       4  [45 s] Unable to find style 'QuitButton' in skin 'FusionFallCharCreation' Layout
+          ↳ UnityEngine.GUISkin:GetStyle(String)
+       3  [45.1 s] Unable to find style 'CreateButton' in skin 'FusionFallCharCreation' repaint
+          ↳ UnityEngine.GUISkin:GetStyle(String)
+       2  [45 s] Unable to find style 'CharacterRotateLeft' in skin 'FusionFallCharCreation' Layout
+          ↳ UnityEngine.GUISkin:GetStyle(String)
+       2  [45 s] Unable to find style 'CharacterRotateRight' in skin 'FusionFallCharCreation' Layout
+          ↳ UnityEngine.GUISkin:GetStyle(String)
+       2  [45 s] Unable to find style 'AvatarName' in skin 'FusionFallCharCreation' Layout
+          ↳ UnityEngine.GUISkin:GetStyle(String)
+       2  [45 s] Unable to find style 'Transparent2' in skin 'FusionFallCharCreation' Layout
+          ↳ UnityEngine.GUISkin:GetStyle(String)
+       2  [45 s] Unable to find style 'CharButtonOver' in skin 'FusionFallCharCreation' Layout
+          ↳ UnityEngine.GUISkin:GetStyle(String)
+       2  [45 s] Unable to find style 'CreateButton' in skin 'FusionFallCharCreation' Layout
+          ↳ UnityEngine.GUISkin:GetStyle(String)
+       2  [45 s] Unable to find style 'EnterGame' in skin 'FusionFallCharCreation' Layout
+          ↳ UnityEngine.GUISkin:GetStyle(String)
+       2  [45 s] Unable to find style 'MusicToggle' in skin 'FusionFallCharCreation' Layout
+          ↳ UnityEngine.GUISkin:GetStyle(String)
+       2  [45 s] Unable to find style 'FullscreenToggleF' in skin 'FusionFallCharCreation' Layout
+          ↳ UnityEngine.GUISkin:GetStyle(String)
+       2  [45.1 s] Unable to find style 'CharacterRotateLeft' in skin 'FusionFallCharCreation' repaint
+          ↳ UnityEngine.GUISkin:GetStyle(String)
+       2  [45.1 s] Unable to find style 'CharacterRotateRight' in skin 'FusionFallCharCreation' repaint
+          ↳ UnityEngine.GUISkin:GetStyle(String)
+       2  [45.1 s] Unable to find style 'AvatarName' in skin 'FusionFallCharCreation' repaint
+          ↳ UnityEngine.GUISkin:GetStyle(String)
+       2  [45.1 s] Unable to find style 'Transparent2' in skin 'FusionFallCharCreation' repaint
+          ↳ UnityEngine.GUISkin:GetStyle(String)
+       2  [45.1 s] Unable to find style 'CharButtonOver' in skin 'FusionFallCharCreation' repaint
+          ↳ UnityEngine.GUISkin:GetStyle(String)
+       2  [45.1 s] Unable to find style 'EnterGame' in skin 'FusionFallCharCreation' repaint
+          ↳ UnityEngine.GUISkin:GetStyle(String)
+       2  [45.1 s] Unable to find style 'MusicToggle' in skin 'FusionFallCharCreation' repaint
+          ↳ UnityEngine.GUISkin:GetStyle(String)
+       2  [45.1 s] Unable to find style 'FullscreenToggleF' in skin 'FusionFallCharCreation' repaint
+          ↳ UnityEngine.GUISkin:GetStyle(String)
+       2  [45.9 s] Unable to find style 'centerbox3' in skin 'FusionFallHUDSkin' repaint
+          ↳ UnityEngine.GUISkin:GetStyle(String)
+       2  [45.9 s] Unable to find style 'chatTexts' in skin 'FusionFallChatSkin(Clone)' repaint
+          ↳ UnityEngine.GUISkin:GetStyle(String)
+       1  [0.5 s] Unable to find style 'frame' in skin 'AssetLoaderSkin' <called outside OnGUI>
+          ↳ UnityEngine.GUISkin:GetStyle(String)
+       1  [0.5 s] Unable to find style 'bar' in skin 'AssetLoaderSkin' <called outside OnGUI>
+          ↳ UnityEngine.GUISkin:GetStyle(String)
+
+Chrome fechado: processos restantes do perfil 0, perfil apagado true
