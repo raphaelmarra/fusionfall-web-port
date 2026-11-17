@@ -113,7 +113,7 @@ public class GameFrame : MonoBehaviour
 				case 0:
 					if (Application.platform == RuntimePlatform.WebGLPlayer)
 					{
-						_003C20_003AourURL_003E = "local.php";
+						_003C20_003AourURL_003E = "./local.php";
 						Logger.Log("Connecting to " + _003C20_003AourURL_003E);
 						_ = 89;
 						_003C20_003Ascope224_003E = new _003C_003Ec__CompilerGenerated234();
@@ -1317,7 +1317,7 @@ public class GameFrame : MonoBehaviour
 	{
 		if (Application.platform == RuntimePlatform.WebGLPlayer)
 		{
-			string text = "local.php";
+			string text = "./local.php";
 			Logger.Log("Connecting to " + text);
 			WWW wWW = new WWW(text);
 			int num = 0;

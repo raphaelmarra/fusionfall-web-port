@@ -1129,7 +1129,7 @@ public class AssetLoader : MonoBehaviour
 						_003C11_003Ascope60_003E = new _003C_003Ec__CompilerGenerated59();
 						if (Application.platform == RuntimePlatform.WebGLPlayer)
 						{
-							_003C11_003Ascope60_003E._003C60_003AtheUrl_003E = "assetInfo.php";
+							_003C11_003Ascope60_003E._003C60_003AtheUrl_003E = "./assetInfo.php";
 							Logger.Log("Requesting to " + _003C11_003Ascope60_003E._003C60_003AtheUrl_003E + "");
 							_ = 33;
 							_003C11_003Ascope61_003E = new _003C_003Ec__CompilerGenerated60();

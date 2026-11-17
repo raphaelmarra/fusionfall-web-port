@@ -35,6 +35,16 @@ public static class ConversorDeBundles
         public string Falha;
     }
 
+    // Só confere os valores e recompila a cena com os bundles já gerados.
+    public static void SoCompila()
+    {
+        int codigo = 0;
+        try { ConfereValores(); Compila(); }
+        catch (Exception e) { R("FALHOU: " + e); codigo = 1; }
+        File.AppendAllText(Path.Combine(Relatorio, "conversao.txt"), rel.ToString());
+        EditorApplication.Exit(codigo);
+    }
+
     public static void Tudo()
     {
         int codigo = 0;
@@ -214,7 +224,10 @@ public static class ConversorDeBundles
     // Lê de volta, do disco, os valores (não só as chaves) do manifesto e das tabelas de texto.
     static void ConfereValores()
     {
-        string ini = File.ReadAllText(Path.Combine(Raiz, "client/Assets/Convertido/Recursos/sharedassets0.assets.asset"));
+        string arq = File.ReadAllText(Path.Combine(Raiz, "client/Assets/Convertido/Recursos/sharedassets0.assets.asset"));
+        // só o bloco do objeto do manifesto: de m_CharacterCreation até o próximo objeto do arquivo
+        int a = arq.IndexOf("  m_CharacterCreation:"); int z = a < 0 ? -1 : arq.IndexOf("\n--- !u!", a);
+        string ini = a < 0 ? "" : (z < 0 ? arq.Substring(a) : arq.Substring(a, z - a));
         var nomes = System.Text.RegularExpressions.Regex.Matches(ini, @"^\s+fileName: (\S.*)$", System.Text.RegularExpressions.RegexOptions.Multiline);
         var versoes = System.Text.RegularExpressions.Regex.Matches(ini, @"^\s+- version: ([1-9]\d*)$", System.Text.RegularExpressions.RegexOptions.Multiline);
         R($"CRITÉRIO 5 (valores): {nomes.Count} nomes de arquivo preenchidos, {versoes.Count} versões maiores que 0; primeiro: {(nomes.Count > 0 ? nomes[0].Groups[1].Value : "-")}");
@@ -260,6 +273,12 @@ public static class ConversorDeBundles
         File.WriteAllText(Path.Combine(Saida, "loginInfo.php"), "127.0.0.1:23100");
         File.WriteAllText(Path.Combine(Saida, "assetInfo.php"), "bundles/");
         File.WriteAllText(Path.Combine(Saida, "rankurl.txt"), "rank/");
+        File.WriteAllText(Path.Combine(Saida, "local.php"), "Local:0");   // localized.SetLocalState
+        // Funções da página que o jogo chama por Application.ExternalCall; aqui só registram a chamada.
+        string html = Path.Combine(Saida, "index.html");
+        string stubs = "<script>['MarkProgress','authDoCallback','HomePage','PageOut','PayPage','downloadTrackingStarted']" +
+            ".forEach(function(n){window[n]=function(){console.log('[pagina] '+n,[].slice.call(arguments).join(','));};});</script>";
+        File.WriteAllText(html, File.ReadAllText(html).Replace("<body>", "<body>\n    " + stubs));
     }
 }
 

@@ -232,7 +232,7 @@ public class CnLoginMode : MonoBehaviour
 				case 0:
 					if (Application.platform == RuntimePlatform.WebGLPlayer)
 					{
-						_003C5_003AourURL_003E = "rankurl.txt";
+						_003C5_003AourURL_003E = "./rankurl.txt";
 						Logger.Log("Connecting to " + _003C5_003AourURL_003E);
 						_ = 18;
 						_003C5_003Ascope170_003E = new _003C_003Ec__CompilerGenerated169();
@@ -411,7 +411,7 @@ public class CnLoginMode : MonoBehaviour
 				case 0:
 					if (Application.platform == RuntimePlatform.WebGLPlayer)
 					{
-						_003C6_003AourURL_003E = "loginInfo.php";
+						_003C6_003AourURL_003E = "./loginInfo.php";
 					}
 					else
 					{

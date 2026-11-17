@@ -38,6 +38,8 @@ REGRAS = [
      "Compat25.GarbageCollectAssets(", "API própria do Unity do FusionFall"),
     ("AssetBundleRequest", r"\bAssetBundleRequest\b", "PedidoDeAsset", "PedidoDeAsset",
      "LoadAsynchronous devolve PedidoDeAsset (pronto na hora; componente da raiz), como no Unity 2.5"),
+    ("URL relativa com ponto", r'"((?:assetInfo|loginInfo|local)\.php|rankurl\.txt)"', r'"./\1"', '"./',
+     "Unity 6 trata 'nome.ext' como domínio (WebRequestUtils.MakeInitialUrl); com './' resolve relativo à página"),
     ("GUIClip.Unclip", r"\bUnityEngine\.GUIClip\.Unclip\(", "Compat25.GUIClipUnclip(",
      "Compat25.GUIClipUnclip(", "GUIClip ficou interno no Unity 6"),
     ("guiTexture", r"(\(\(Component\)[^()]+\))\.guiTexture\b", r"\1.GetComponent<GUITexture>()",
