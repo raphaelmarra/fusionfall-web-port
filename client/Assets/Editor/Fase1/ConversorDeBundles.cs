@@ -25,15 +25,16 @@ public static class ConversorDeBundles
     // TerrainData (o terreno vem dentro do prefab do tile; o código não o carrega por caminho).
     static readonly Dictionary<int, string> ForaDoPasso = new Dictionary<int, string> { [115] = "script (código já compilado)", [48] = "shader (passo 5)", [156] = "TerrainData (vem no prefab do tile)" };
     static string Raiz => Path.GetFullPath(Path.Combine(Application.dataPath, "../.."));
-    static string Saida => Path.Combine(Raiz, "derived/webgl-login");
-    static string Relatorio => Path.Combine(Raiz, "tests/bench/2026-11-16-f1-4a-tutorial");
-    static readonly StringBuilder rel = new StringBuilder();
+    // O comando único (Migracao.Rodada) troca a saída do build e a pasta do relatório.
+    internal static string Saida = Path.Combine(Raiz, "derived/webgl-login");
+    internal static string Relatorio = Path.Combine(Raiz, "tests/bench/2026-11-16-f1-4a-tutorial");
+    internal static readonly StringBuilder rel = new StringBuilder();
     static void R(string s) { rel.AppendLine(s); Debug.Log("[4a] " + s); }
 
     // Ajustes de importação das texturas gravadas em PNG (lidos pelo AssetPostprocessor abaixo).
     internal static readonly Dictionary<string, Texture25> ajustes = new Dictionary<string, Texture25>();
 
-    sealed class Entrada
+    internal sealed class Entrada
     {
         public string Bundle, Caminho, Arquivo;
         public SerializedFile Sf; public ObjectInfo O;   // objeto original do caminho
@@ -78,7 +79,7 @@ public static class ConversorDeBundles
         EditorApplication.Exit(codigo);
     }
 
-    static List<Entrada> Converte()
+    internal static List<Entrada> Converte()
     {
         string env = Environment.GetEnvironmentVariable("FF_BUNDLES");
         string[] bundles = string.IsNullOrEmpty(env) ? Padrao : env.Split(',').Select(b => b.Trim()).ToArray();
@@ -277,7 +278,7 @@ public static class ConversorDeBundles
     }
 
     // Lê de volta, do disco, os valores (não só as chaves) do manifesto e das tabelas de texto.
-    static void ConfereValores()
+    internal static void ConfereValores()
     {
         string arq = File.ReadAllText(Path.Combine(Raiz, "client/Assets/Convertido/Recursos/sharedassets0.assets.asset"));
         // só o bloco do objeto do manifesto: de m_CharacterCreation até o próximo objeto do arquivo
@@ -292,7 +293,7 @@ public static class ConversorDeBundles
             R($"tabela {Path.GetFileName(f)}: {new FileInfo(f).Length / 1024} KB");
     }
 
-    static void GeraBundles(List<Entrada> entradas)
+    internal static void GeraBundles(List<Entrada> entradas)
     {
         string pasta = Path.Combine(Saida, "bundles");
         if (Directory.Exists(pasta)) Directory.Delete(pasta, true);
@@ -334,7 +335,7 @@ public static class ConversorDeBundles
         R($"bundles: {m.GetAllAssetBundles().Length}; total {total / 1048576} MB");
     }
 
-    static void Compila()
+    internal static void Compila()
     {
         PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Disabled;
         PlayerSettings.WebGL.decompressionFallback = false;

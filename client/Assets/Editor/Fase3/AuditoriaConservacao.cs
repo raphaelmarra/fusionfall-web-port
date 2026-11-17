@@ -1,7 +1,8 @@
-// Auditoria de conservação dos tiles: compara o original (lido direto do arquivo) com o prefab convertido.
-// Mede materiais, malhas e scripts; classifica cada referência do original em nula, resolvida ou
-// não resolvida (arquivo ausente), e conta o que o prefab tem.
-//   Unity -batchmode -projectPath client -executeMethod AuditoriaConservacao.Roda -quit
+// Auditoria de conservação dos tiles (portão P1 do docs/CONTRATO.md): compara o original, lido direto do
+// arquivo, com o prefab convertido, tile por tile. Cada métrica é um par original/convertido; a divergência
+// de cada métrica entra no total, e total acima de zero falha a rodada do comando único.
+//   Sozinha: Unity -batchmode -projectPath client -executeMethod AuditoriaConservacao.Roda -quit
+//   No comando único: fase "auditoria" (Migracao.Rodada).
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -16,93 +17,134 @@ public static class AuditoriaConservacao
 {
     static string Raiz => Path.GetFullPath(Path.Combine(Application.dataPath, "../.."));
 
+    // Componentes contados por classe: id da classe no Unity 2.5 → tipo no Unity 6.
+    static readonly (int id, string nome, Type tipo)[] Componentes =
+    {
+        (64, "MeshCollider", typeof(MeshCollider)), (135, "SphereCollider", typeof(SphereCollider)),
+        (65, "BoxCollider", typeof(BoxCollider)), (136, "CapsuleCollider", typeof(CapsuleCollider)),
+        (54, "Rigidbody", typeof(Rigidbody)), (111, "Animation", typeof(Animation)),
+        (137, "SkinnedMeshRenderer", typeof(SkinnedMeshRenderer)), (82, "AudioSource", typeof(AudioSource)),
+        (108, "Light", typeof(Light)), (154, "TerrainCollider", typeof(TerrainCollider)),
+    };
+
+    // Métricas em que o convertido pode ter menos nulos que o original (só o excesso conta).
+    static readonly HashSet<string> SoExcesso = new HashSet<string> { "slots_nulos", "renderers_sem_malha", "colisor_malha_nula", "pele_malha_nula" };
+
     public static void Roda()
     {
-        var sb = new StringBuilder("tile\torig_objetos\torig_renderers\torig_renderers_desligados\torig_slots\torig_slots_nulos\torig_slots_sem_arquivo\torig_malhas_sem_arquivo\torig_scripts\tconv_renderers\tconv_slots\tconv_slots_nulos\tconv_renderers_sem_malha\tconv_scripts\n");
-        var faltaArquivo = new Dictionary<string, int>();
-        var scripts = new Dictionary<string, int>();
-        var classes = new Dictionary<int, int>();
-        long[] tot = new long[13];
         int codigo = 0;
-        try
-        {
-            var loja = new S5.Loja(Path.Combine(Raiz, "derived/beta-20100104/indice-bundles.tsv"));
-            foreach (string tile in ConverteMundo.Tiles())
-            {
-                long[] v = new long[13];
-                SerializedFile sf = loja.Arquivo("buildplayer-" + tile.ToLowerInvariant());
-                if (sf != null)
-                    foreach (ObjectInfo o in loja.Objetos(sf))
-                    {
-                        classes.TryGetValue(o.ClassId, out int nc); classes[o.ClassId] = nc + 1;
-                        if (o.ClassId == 1) v[0]++;
-                        if (o.ClassId == 23)
-                        {
-                            Dict d = loja.Le(sf, o);
-                            v[1]++;
-                            if (d.TryGetValue("m_Enabled", out object en) && !Convert.ToBoolean(en is byte[] b && b.Length == 1 ? b[0] : en)) v[2]++;
-                            foreach (object m in (object[])d["m_Materials"])
-                            {
-                                v[3]++;
-                                var p = (Dict)m;
-                                if (Convert.ToInt64(p["m_PathID"]) == 0) { v[4]++; continue; }
-                                var (msf, mo) = loja.Resolve(sf, p);
-                                if (mo == null) { v[5]++; Conta(faltaArquivo, Externo(sf, p)); }
-                            }
-                        }
-                        if (o.ClassId == 33)
-                        {
-                            var p = (Dict)loja.Le(sf, o)["m_Mesh"];
-                            if (Convert.ToInt64(p["m_PathID"]) != 0 && loja.Resolve(sf, p).o == null) { v[6]++; Conta(faltaArquivo, Externo(sf, p)); }
-                        }
-                        if (o.ClassId == 114)
-                        {
-                            v[7]++;
-                            Dict d = loja.Le(sf, o);
-                            string nome = "?";
-                            if (d.TryGetValue("m_Script", out object ms))
-                            {
-                                var (ssf, so) = loja.Resolve(sf, ms);
-                                if (so != null && loja.Le(ssf, so).TryGetValue("m_ClassName", out object c)) nome = c as string;
-                            }
-                            Conta(scripts, nome);
-                        }
-                    }
-                var pf = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Convertido/" + tile + ".prefab");
-                if (pf != null)
-                {
-                    foreach (MeshRenderer r in pf.GetComponentsInChildren<MeshRenderer>(true))
-                    {
-                        v[8]++;
-                        foreach (Material m in r.sharedMaterials) { v[9]++; if (m == null) v[10]++; }
-                        var mf = r.GetComponent<MeshFilter>();
-                        if (mf == null || mf.sharedMesh == null) v[11]++;
-                    }
-                    v[12] = pf.GetComponentsInChildren<MonoBehaviour>(true).Length;
-                }
-                sb.Append(tile).Append('\t').Append(string.Join("\t", v)).Append('\n');
-                for (int i = 0; i < 13; i++) tot[i] += v[i];
-            }
-            sb.Append("TOTAL\t").Append(string.Join("\t", tot)).Append('\n');
-            sb.Append("\nARQUIVOS AUSENTES (referências):\n");
-            foreach (var kv in faltaArquivo.OrderByDescending(k => k.Value)) sb.Append($"  {kv.Value}\t{kv.Key}\n");
-            sb.Append("\nSCRIPTS NAS CENAS DOS TILES (classe: componentes):\n");
-            foreach (var kv in scripts.OrderByDescending(k => k.Value)) sb.Append($"  {kv.Value}\t{kv.Key}\n");
-            sb.Append("\nCLASSES NAS CENAS DOS TILES (classe: objetos):\n");
-            foreach (var kv in classes.OrderByDescending(k => k.Value)) sb.Append($"  {kv.Value}\t{kv.Key}\n");
-        }
-        catch (Exception e) { sb.Append("FALHOU: " + e); codigo = 1; }
-        string pasta = Path.Combine(Raiz, "tests/bench/2026-11-17-inventario");
-        Directory.CreateDirectory(pasta);
-        File.WriteAllText(Path.Combine(pasta, "conservacao-tiles.tsv"), sb.ToString());
+        try { codigo = Audita(Path.Combine(Raiz, "tests/bench/2026-11-17-inventario")) == 0 ? 0 : 1; }
+        catch (Exception e) { Debug.LogError(e); codigo = 2; }
         EditorApplication.Exit(codigo);
     }
 
-    static string Externo(SerializedFile sf, Dict p)
+    // Grava auditoria-tiles.tsv e auditoria-resumo.txt em pasta e devolve a divergência total.
+    internal static int Audita(string pasta)
     {
-        int fid = Convert.ToInt32(p["m_FileID"]);
-        return fid == 0 ? "(mesmo arquivo)" : fid - 1 < sf.Externals.Count ? Path.GetFileName(sf.Externals[fid - 1].ToString()) : "(externo fora da lista)";
+        var loja = new S5.Loja(Path.Combine(Raiz, "derived/beta-20100104/indice-bundles.tsv"));
+        var nomes = new List<string> { "renderers", "slots", "slots_nulos", "renderers_sem_malha", "colisor_malha_nula", "pele_malha_nula", "clipes", "terreno" };
+        nomes.AddRange(Componentes.Select(c => c.nome));
+        var totO = nomes.ToDictionary(n => n, n => 0L); var totC = nomes.ToDictionary(n => n, n => 0L);
+        var div = nomes.ToDictionary(n => n, n => 0L); var tilesDiv = nomes.ToDictionary(n => n, n => 0);
+        var scriptsO = new Dictionary<string, long>(); var scriptsC = new Dictionary<string, long>();
+        var tsv = new StringBuilder("tile\t" + string.Join("\t", nomes.Select(n => $"{n}_orig\t{n}_conv")) + "\tscripts_orig\tscripts_conv\n");
+        var tiles = ConverteMundo.Tiles();
+        int i = 0;
+        foreach (string tile in tiles)
+        {
+            var o = nomes.ToDictionary(n => n, n => 0L); var c = nomes.ToDictionary(n => n, n => 0L);
+            var so = new Dictionary<string, long>(); var sc = new Dictionary<string, long>();
+            SerializedFile sf = loja.Arquivo("buildplayer-" + tile.ToLowerInvariant());
+            if (sf != null) LeOriginal(loja, sf, o, so);
+            var pf = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Convertido/" + tile + ".prefab");
+            if (pf != null) LeConvertido(pf, c, sc);
+            foreach (string n in nomes)
+            {
+                long d = SoExcesso.Contains(n) ? Math.Max(0, c[n] - o[n]) : Math.Abs(o[n] - c[n]);
+                totO[n] += o[n]; totC[n] += c[n]; div[n] += d; if (d > 0) tilesDiv[n]++;
+            }
+            foreach (var kv in so) Soma(scriptsO, kv.Key, kv.Value);
+            foreach (var kv in sc) Soma(scriptsC, kv.Key, kv.Value);
+            tsv.Append(tile).Append('\t').Append(string.Join("\t", nomes.Select(n => $"{o[n]}\t{c[n]}")))
+               .Append('\t').Append(so.Values.Sum()).Append('\t').Append(sc.Values.Sum()).Append('\n');
+            if (++i % 20 == 0) EditorUtility.UnloadUnusedAssetsImmediate();
+        }
+        long divScripts = scriptsO.Keys.Union(scriptsC.Keys).Sum(k => Math.Abs(Valor(scriptsO, k) - Valor(scriptsC, k)));
+        long total = div.Values.Sum() + divScripts;
+
+        var r = new StringBuilder();
+        r.AppendLine($"Auditoria de conservação dos tiles ({tiles.Count} tiles). Veredito: {(total == 0 ? "PASSOU" : "FALHOU")}; divergência total {total}.");
+        r.AppendLine("métrica\toriginal\tconvertido\tdivergência\ttiles com divergência");
+        foreach (string n in nomes) r.AppendLine($"{n}\t{totO[n]}\t{totC[n]}\t{div[n]}\t{tilesDiv[n]}");
+        r.AppendLine($"scripts (por classe)\t{scriptsO.Values.Sum()}\t{scriptsC.Values.Sum()}\t{divScripts}\t-");
+        r.AppendLine("\nscripts por classe (original / convertido), só os divergentes:");
+        foreach (string k in scriptsO.Keys.Union(scriptsC.Keys).OrderByDescending(k => Valor(scriptsO, k)))
+            if (Valor(scriptsO, k) != Valor(scriptsC, k)) r.AppendLine($"  {k}\t{Valor(scriptsO, k)}\t{Valor(scriptsC, k)}");
+        Directory.CreateDirectory(pasta);
+        File.WriteAllText(Path.Combine(pasta, "auditoria-tiles.tsv"), tsv.ToString());
+        File.WriteAllText(Path.Combine(pasta, "auditoria-resumo.txt"), r.ToString());
+        Debug.Log("[auditoria] " + r);
+        return (int)Math.Min(total, int.MaxValue);
     }
 
-    static void Conta(Dictionary<string, int> d, string k) { d.TryGetValue(k, out int n); d[k] = n + 1; }
+    static void LeOriginal(S5.Loja loja, SerializedFile sf, Dictionary<string, long> o, Dictionary<string, long> scripts)
+    {
+        bool Nulo(object p) => !(p is Dict d) || Convert.ToInt64(d["m_PathID"]) == 0;
+        foreach (ObjectInfo ob in loja.Objetos(sf))
+        {
+            foreach (var comp in Componentes) if (ob.ClassId == comp.id) o[comp.nome]++;
+            switch (ob.ClassId)
+            {
+                case 23:
+                    {
+                        Dict d = loja.Le(sf, ob); o["renderers"]++;
+                        foreach (object m in (object[])d["m_Materials"]) { o["slots"]++; if (Nulo(m)) o["slots_nulos"]++; }
+                        break;
+                    }
+                case 33: if (Nulo(loja.Le(sf, ob)["m_Mesh"])) o["renderers_sem_malha"]++; break;
+                case 64: if (Nulo(loja.Le(sf, ob)["m_Mesh"])) o["colisor_malha_nula"]++; break;
+                case 137: if (Nulo(loja.Le(sf, ob)["m_Mesh"])) o["pele_malha_nula"]++; break;
+                case 111:
+                    {
+                        Dict d = loja.Le(sf, ob);
+                        if (d.TryGetValue("m_Animations", out object arr) && arr is object[] a) o["clipes"] += a.Count(x => !Nulo(x));
+                        break;
+                    }
+                case 114:
+                    {
+                        Dict d = loja.Le(sf, ob);
+                        string nome = "?";
+                        if (d.TryGetValue("m_Script", out object ms))
+                        {
+                            var (ssf, so) = loja.Resolve(sf, ms);
+                            if (so != null && loja.Le(ssf, so).TryGetValue("m_ClassName", out object cn)) nome = cn as string ?? "?";
+                        }
+                        // o script Terrain do 2.x vira o componente Terrain nativo (contado em "terreno")
+                        if (nome == "Terrain") o["terreno"]++; else Soma(scripts, nome, 1);
+                        break;
+                    }
+            }
+        }
+    }
+
+    static void LeConvertido(GameObject pf, Dictionary<string, long> c, Dictionary<string, long> scripts)
+    {
+        foreach (MeshRenderer r in pf.GetComponentsInChildren<MeshRenderer>(true))
+        {
+            c["renderers"]++;
+            foreach (Material m in r.sharedMaterials) { c["slots"]++; if (m == null) c["slots_nulos"]++; }
+            var mf = r.GetComponent<MeshFilter>();
+            if (mf == null || mf.sharedMesh == null) c["renderers_sem_malha"]++;
+        }
+        foreach (var comp in Componentes) c[comp.nome] = pf.GetComponentsInChildren(comp.tipo, true).Length;
+        c["colisor_malha_nula"] = pf.GetComponentsInChildren<MeshCollider>(true).Count(m => m.sharedMesh == null);
+        c["pele_malha_nula"] = pf.GetComponentsInChildren<SkinnedMeshRenderer>(true).Count(m => m.sharedMesh == null);
+        c["clipes"] = pf.GetComponentsInChildren<Animation>(true).Sum(a => AnimationUtility.GetAnimationClips(a.gameObject).Count(x => x != null));
+        c["terreno"] = pf.GetComponentsInChildren<Terrain>(true).Length;
+        foreach (MonoBehaviour mb in pf.GetComponentsInChildren<MonoBehaviour>(true))
+            Soma(scripts, mb == null ? "(script ausente)" : mb.GetType().Name, 1);
+    }
+
+    static void Soma(Dictionary<string, long> d, string k, long v) { d.TryGetValue(k, out long n); d[k] = n + v; }
+    static long Valor(Dictionary<string, long> d, string k) => d.TryGetValue(k, out long n) ? n : 0;
 }

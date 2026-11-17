@@ -31,13 +31,25 @@ public static class ValidaAmostra
         EditorApplication.Exit(codigo);
     }
 
+    // Comando único: grava amostra.txt na pasta da rodada e devolve quantas amostras divergem.
+    internal static int ValidaEm(string pasta)
+    {
+        rel.Clear();
+        int divergentes;
+        try { divergentes = Valida(); }
+        catch (Exception e) { R("FALHOU: " + e); divergentes = -1; }
+        Directory.CreateDirectory(pasta);
+        File.WriteAllText(Path.Combine(pasta, "amostra.txt"), rel.ToString());
+        return divergentes;
+    }
+
     static string ArquivoDe(string bundle, string caminho, string ext)
     {
         string limpo = new string(caminho.Select(c => char.IsLetterOrDigit(c) || " _-./".IndexOf(c) >= 0 ? c : '_').ToArray());
         return $"{Pasta}/{bundle}/{limpo}{ext}";
     }
 
-    static void Valida()
+    static int Valida()
     {
         int n = int.TryParse(Environment.GetEnvironmentVariable("FF_AMOSTRA"), out int a) ? a : 30;
         int semente = int.TryParse(Environment.GetEnvironmentVariable("FF_SEMENTE"), out int s) ? s : 1;
@@ -90,6 +102,7 @@ public static class ValidaAmostra
             total += testados; ok += okClasse;
         }
         R($"RESULTADO: {ok} de {total} amostras iguais ao original");
+        return total - ok;
     }
 
     // Devolve "ok", a divergência em texto, ou null quando a classe não tem comparação definida.

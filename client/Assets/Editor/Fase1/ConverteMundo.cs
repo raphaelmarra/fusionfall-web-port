@@ -32,15 +32,21 @@ public static class ConverteMundo
     public static void Converte()
     {
         int codigo = 0;
+        try { ConverteTiles(Tiles(), Path.Combine(Raiz, "tests/bench/2026-11-16-f1-mundo-em-bundles")); }
+        catch (Exception e) { Debug.LogError("[F1] falhou: " + e); codigo = 1; }
+        EditorApplication.Exit(codigo);
+    }
+
+    // Converte os tiles e grava o relatório em pastaRelatorio (o comando único passa a pasta da rodada).
+    internal static void ConverteTiles(List<string> tiles, string pastaRelatorio)
+    {
         var rel = new StringBuilder("tile\tobjetos\tmalhas_novas\tmateriais_novos\ttexturas_novas\tterrenos\tsegundos\n");
         var indice = new StringBuilder("[\n");
         int totalTex = 0, somaPorTile = 0;
-        try
         {
             Directory.CreateDirectory(Path.Combine(Application.dataPath, "Convertido/Recursos"));
             S5.Mundo.LimpaCaches();
             var loja = new S5.Loja(Path.Combine(Raiz, "derived/beta-20100104/indice-bundles.tsv"));
-            var tiles = Tiles();
             bool primeiro = true;
             foreach (string tile in tiles)
             {
@@ -62,14 +68,13 @@ public static class ConverteMundo
             indice.Append("\n]\n");
             AssetDatabase.SaveAssets();
             File.WriteAllText(Path.Combine(Application.dataPath, "Convertido/indice-tiles.json"), indice.ToString());
-            string pasta = Path.Combine(Raiz, "tests/bench/2026-11-16-f1-mundo-em-bundles");
+            string pasta = pastaRelatorio;
+            Directory.CreateDirectory(pasta);
             File.WriteAllText(Path.Combine(pasta, "conversao.tsv"), rel.ToString());
             File.WriteAllText(Path.Combine(pasta, "deduplicacao.txt"),
                 $"tiles: {tiles.Count}\ntexturas únicas gravadas: {totalTex}\nsoma das texturas usadas por tile (com repetição): {somaPorTile}\n");
             Debug.Log($"[F1] conversão: {tiles.Count} tiles; texturas únicas {totalTex}; usadas por tile (soma) {somaPorTile}");
         }
-        catch (Exception e) { Debug.LogError("[F1] falhou: " + e); codigo = 1; }
-        EditorApplication.Exit(codigo);
     }
 
     static Bounds Limites(GameObject raiz)

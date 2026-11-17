@@ -1,6 +1,6 @@
 # Contrato de execução da migração
 
-Aprovação do RM: pendente. Versão 1, 2026-11-17.
+Aprovação do RM: 2026-11-17 ("Legal, então agora a próxima etapa seria montar todos os códigos que são determinísticos"). Versão 1, 2026-11-17.
 
 Este contrato manda na execução da migração (Parte 1 do `docs/PLANO.md`). Ele diz o que fazer, em que ordem, o que pode rodar ao mesmo tempo e como cada pacote fecha. Os itens vêm dos seis inventários em `tests/bench/2026-11-17-inventario/`. O script `tools/contrato/confere.py` prova que cada item do inventário está em exatamente um pacote deste contrato.
 
