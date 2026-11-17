@@ -319,6 +319,19 @@ public static partial class S5
                 }
                 Soma("malhas renderizadas");
             }
+            else if (malha != null)
+            {
+                // A24: MeshFilter sem renderizador também existe no original (colisão, fontes do Combiner)
+                obj.AddComponent<MeshFilter>().sharedMesh = malha;
+                foreach (object c in A(g["m_Component"]))
+                {
+                    var p = O(c);
+                    if (Convert.ToInt32(p["first"]) != 33) continue;
+                    var (csf, co) = loja.Resolve(gsf, p["second"]);
+                    if (co != null) criados[(csf, co.PathId)] = obj.GetComponent<MeshFilter>();
+                }
+                Soma("malhas sem renderizador");
+            }
         }
 
         // SkinnedMeshRenderer (classe 137): malha com pesos e bind poses; ossos da mesma hierarquia.

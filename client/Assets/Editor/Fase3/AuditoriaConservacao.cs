@@ -25,6 +25,7 @@ public static class AuditoriaConservacao
         (54, "Rigidbody", typeof(Rigidbody)), (111, "Animation", typeof(Animation)),
         (137, "SkinnedMeshRenderer", typeof(SkinnedMeshRenderer)), (82, "AudioSource", typeof(AudioSource)),
         (108, "Light", typeof(Light)), (154, "TerrainCollider", typeof(TerrainCollider)),
+        (33, "MeshFilter", typeof(MeshFilter)),
     };
 
     // Métricas em que o convertido pode ter menos nulos que o original (só o excesso conta).
@@ -70,13 +71,18 @@ public static class AuditoriaConservacao
             if (++i % 20 == 0) EditorUtility.UnloadUnusedAssetsImmediate();
         }
         long divScripts = scriptsO.Keys.Union(scriptsC.Keys).Sum(k => Math.Abs(Valor(scriptsO, k) - Valor(scriptsC, k)));
-        long total = div.Values.Sum() + divScripts;
+        // B31: prefabs gerados por outra versão do conversor contam como divergência
+        string versaoGravada = File.Exists(VersaoConversor.Arquivo) ? File.ReadAllText(VersaoConversor.Arquivo).Split('\t')[0] : "(nenhuma)";
+        string versaoAtual = VersaoConversor.Atual();
+        long divVersao = versaoGravada == versaoAtual ? 0 : 1;
+        long total = div.Values.Sum() + divScripts + divVersao;
 
         var r = new StringBuilder();
         r.AppendLine($"Auditoria de conservação dos tiles ({tiles.Count} tiles). Veredito: {(total == 0 ? "PASSOU" : "FALHOU")}; divergência total {total}.");
         r.AppendLine("métrica\toriginal\tconvertido\tdivergência\ttiles com divergência");
         foreach (string n in nomes) r.AppendLine($"{n}\t{totO[n]}\t{totC[n]}\t{div[n]}\t{tilesDiv[n]}");
         r.AppendLine($"scripts (por classe)\t{scriptsO.Values.Sum()}\t{scriptsC.Values.Sum()}\t{divScripts}\t-");
+        r.AppendLine($"versao_conversor\t{versaoAtual.Substring(0, 12)}\t{(versaoGravada.Length >= 12 ? versaoGravada.Substring(0, 12) : versaoGravada)}\t{divVersao}\t-");
         r.AppendLine("\nscripts por classe (original / convertido), só os divergentes:");
         foreach (string k in scriptsO.Keys.Union(scriptsC.Keys).OrderByDescending(k => Valor(scriptsO, k)))
             if (Valor(scriptsO, k) != Valor(scriptsC, k)) r.AppendLine($"  {k}\t{Valor(scriptsO, k)}\t{Valor(scriptsC, k)}");

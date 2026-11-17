@@ -5,6 +5,7 @@
 
 ## 2026-11-17
 
+- **[decisão]** U02 escrito: `Salva` grava tudo de `S5.Mundo.Origem`; MeshFilter sem renderizador mantido (A24); versão do conversor (`VersaoConversor`, SHA-256) em `Assets/Convertido/versao-tiles.txt` e na auditoria (B31); conversão de tiles só completa (emenda E2, em vez de reabrir contêiner). Prova em andamento (2 rodadas tiles,auditoria).
 - **[sucesso]** U01 passou (6 de 6): `scripts/migrar.sh` com auditoria de 18 métricas bloqueando o build; estado atual: divergência 232.211, determinística em 2 rodadas. Item novo A30 (nome das texturas) no U05, emenda E1.
 - **[decisão]** RM aprovou o contrato ("Legal, então agora a próxima etapa seria montar todos os códigos que são determinísticos"). Execução: U01 eu (trilha U); L01 robô, L02 servidor HTTP/infra, L03+L04 ferramentas e xdt em 3 subagentes paralelos, sem commit (eu reviso e commito). U01 escrito: `scripts/migrar.sh` + `Migracao.Rodada` + auditoria de 18 métricas; prova em andamento.
 - **[decisão pendente]** Contrato de execução `docs/CONTRATO.md` (v1): 176 itens em 27 pacotes; trilha U sequencial (um Unity, um projeto), trilhas L, N e subagentes em paralelo; portões P1 conservação, P2 build, P3 navegador; tipos D e H com oráculo e juiz. `tools/contrato/confere.py`: 176/176, 0 repetidos. Sem cópias do projeto Unity (pedido do RM: simplificar).

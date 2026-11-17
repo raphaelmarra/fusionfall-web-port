@@ -32,7 +32,13 @@ public static class ConverteMundo
     public static void Converte()
     {
         int codigo = 0;
-        try { ConverteTiles(Tiles(), Path.Combine(Raiz, "tests/bench/2026-11-16-f1-mundo-em-bundles")); }
+        try
+        {
+            // Regra 2 do contrato: conversão parcial apaga contêineres compartilhados (A01).
+            if (!string.IsNullOrEmpty(Environment.GetEnvironmentVariable("S5_TILES")))
+                throw new InvalidOperationException("S5_TILES definido: conversão parcial de tiles proibida (CONTRATO, regra 2)");
+            ConverteTiles(Tiles(), Path.Combine(Raiz, "tests/bench/2026-11-16-f1-mundo-em-bundles"));
+        }
         catch (Exception e) { Debug.LogError("[F1] falhou: " + e); codigo = 1; }
         EditorApplication.Exit(codigo);
     }
@@ -46,6 +52,7 @@ public static class ConverteMundo
         {
             Directory.CreateDirectory(Path.Combine(Application.dataPath, "Convertido/Recursos"));
             S5.Mundo.LimpaCaches();
+            jaSalvos.Clear();
             var loja = new S5.Loja(Path.Combine(Raiz, "derived/beta-20100104/indice-bundles.tsv"));
             bool primeiro = true;
             foreach (string tile in tiles)
@@ -68,6 +75,8 @@ public static class ConverteMundo
             indice.Append("\n]\n");
             AssetDatabase.SaveAssets();
             File.WriteAllText(Path.Combine(Application.dataPath, "Convertido/indice-tiles.json"), indice.ToString());
+            // B31: versão do conversor que gerou estes prefabs (a auditoria compara com o código atual)
+            File.WriteAllText(VersaoConversor.Arquivo, VersaoConversor.Atual() + "\t" + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + "\n");
             string pasta = pastaRelatorio;
             Directory.CreateDirectory(pasta);
             File.WriteAllText(Path.Combine(pasta, "conversao.tsv"), rel.ToString());
@@ -94,6 +103,7 @@ public static class ConverteMundo
     }
 
     static readonly Dictionary<string, ConteinerDeTile> conteineres = new Dictionary<string, ConteinerDeTile>();
+    static readonly HashSet<UnityEngine.Object> jaSalvos = new HashSet<UnityEngine.Object>();
 
     static string Conteiner(string nome, string pasta)
     {
@@ -140,6 +150,21 @@ public static class ConverteMundo
         {
             if (AssetDatabase.Contains(m)) continue;
             AssetDatabase.AddObjectToAsset(m, Conteiner(OrigemDe(m), PastaRecursos)); novosMa++;
+        }
+        // A02/A03: tudo o que o conversor criou com origem conhecida (malhas de colisor e de pele, clipes,
+        // texturas secundárias, fontes, skins, tabelas) vai para o contêiner do arquivo de origem.
+        foreach (var kv in S5.Mundo.Origem.ToList())
+        {
+            UnityEngine.Object o = kv.Key;
+            if (o == null || jaSalvos.Contains(o)) continue;
+            if (!AssetDatabase.Contains(o))
+            {
+                if (o is Texture2D t) { Comprime(t); novasT++; }
+                else if (o is Mesh m) { m.UploadMeshData(false); novasM++; }
+                else if (o is Material) novosMa++;
+                AssetDatabase.AddObjectToAsset(o, Conteiner(kv.Value, PastaRecursos));
+            }
+            jaSalvos.Add(o);
         }
         int i = 0;
         foreach (Terrain ter in raiz.GetComponentsInChildren<Terrain>(true))

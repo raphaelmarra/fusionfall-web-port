@@ -140,4 +140,5 @@ Em cada ponto de controle, o relato tem três linhas: o objetivo original, o que
 
 ## 9. Emendas
 
+- **2026-11-17, E2:** U02, item A01: em vez de "o contêiner reabre", a conversão de tiles só roda completa (guarda contra `S5_TILES` no comando único e no método antigo) e cada contêiner é apagado uma vez por rodada. Motivo: reabrir somaria cópias a cada rodada e quebraria a idempotência.
 - **2026-11-17, E1:** item novo A30 (nome da textura convertida difere do original), achado pela amostragem na prova do U01; entra no U05.
