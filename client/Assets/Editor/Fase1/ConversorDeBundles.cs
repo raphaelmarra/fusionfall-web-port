@@ -174,6 +174,7 @@ public static class ConversorDeBundles
         // 4. Tabelas (ScriptableObject) e modelos (hierarquias)
         var tabelas = new List<(Entrada e, ScriptableObject so)>();
         var raizes = new Dictionary<GameObject, Entrada>();
+        var repetidos = new List<(Entrada e, Entrada primeira)>();
         foreach (var e in entradas.Where(e => e.Falha == null && (e.O.ClassId == 114 || e.O.ClassId == 1 || e.O.ClassId == 4)))
         {
             try
@@ -187,7 +188,13 @@ public static class ConversorDeBundles
                 var go = mundo.ObjetoDoConteiner(e.Dono, e.PPtr, typeof(GameObject)) as GameObject;
                 if (go == null) { e.Falha = "modelo não convertido"; continue; }
                 while (go.transform.parent != null && go.transform.parent.name != "Prefabs (originais desativados)") go = go.transform.parent.gameObject;
-                if (raizes.ContainsKey(go)) { e.Falha = "mesma raiz de outro caminho: " + raizes[go].Caminho; continue; }
+                if (raizes.ContainsKey(go))
+                {
+                    // o m_Container original repete o mesmo caminho para a mesma raiz: a entrada usa o mesmo prefab
+                    if (raizes[go].Caminho == e.Caminho) repetidos.Add((e, raizes[go]));
+                    else e.Falha = "mesma raiz de outro caminho: " + raizes[go].Caminho;
+                    continue;
+                }
                 raizes[go] = e;
             }
             catch (Exception x) { e.Falha = "objeto: " + x.GetType().Name + " " + x.Message; }
@@ -243,7 +250,8 @@ public static class ConversorDeBundles
             if (!ok) e.Falha = "prefab não gravou";
             UnityEngine.Object.DestroyImmediate(go);
         }
-        R($"modelos: {raizes.Count(kv => kv.Value.Falha == null)} de {raizes.Count}");
+        foreach (var (e, primeira) in repetidos) e.Arquivo = primeira.Arquivo;
+        R($"modelos: {raizes.Count(kv => kv.Value.Falha == null)} de {raizes.Count}; caminhos repetidos no m_Container original: {repetidos.Count}");
 
         // Relatório: critério 1 do cenário
         int fora = entradas.Count(e => e.Falha != null && e.Falha.StartsWith("fora do passo"));

@@ -583,6 +583,21 @@ public static partial class S5
 
         public int ReferenciasPendentes;
 
+        // Shader (classe 48): ligado pelo nome declarado no código-fonte original a um shader portado
+        // do projeto (Assets/Resources/ShadersPortados e, no passo 5, os demais). Sem porte, fica nulo e contado.
+        Shader ShaderDe(SerializedFile sf, object pptr)
+        {
+            var (ssf, so) = loja.Resolve(sf, pptr);
+            if (so == null) { Soma("shader não resolvido"); return null; }
+            Dict d = loja.Le(ssf, so);
+            string fonte = d.TryGetValue("m_Script", out object sc) ? sc as string ?? "" : "";
+            var m = Regex.Match(fonte, "Shader\\s+\"([^\"]+)\"");
+            string nome = m.Success ? m.Groups[1].Value : (d.TryGetValue("m_Name", out object n) ? n as string : "?");
+            Shader s = Shader.Find(nome);
+            Soma(s != null ? "shader portado: " + nome : "shader sem porte: " + nome);
+            return s;
+        }
+
         // AudioClip (classe 83): os bytes são Ogg Vorbis (m_Format 5); vira um arquivo .ogg importado.
         public const string PastaAudio = "Assets/Convertido/Audio";
         static readonly Dictionary<(SerializedFile, long), AudioClip> audios = new Dictionary<(SerializedFile, long), AudioClip>();
@@ -807,6 +822,7 @@ public static partial class S5
                     // Fase 1, passo 4a: antes estes tipos ficavam nulos sem contagem (ex.: o CachingManifest da cena inicial).
                     if (typeof(ScriptableObject).IsAssignableFrom(alvo)) return Objeto(sf, dd, alvo);
                     if (alvo == typeof(AudioClip)) return AudioDe(sf, dd);
+                    if (alvo == typeof(Shader)) return ShaderDe(sf, dd);
                     Soma("campo sem conversão: " + alvo.Name);
                     return null;
                 }
