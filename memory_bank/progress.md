@@ -5,6 +5,7 @@
 
 ## 2026-11-17
 
+- **[decisão pendente]** Inventário completo em 6 subagentes (174 itens). Causas medidas: área rosa = conversão parcial do 12_03 apagou 2 contêineres compartilhados (A01); câmera = Skybox descartado (C01); imagem deslocada = página 1024×768 fixa, original 1020×638 (B01/B02); interface sem arte = estilos lidos pelo campo errado + 293 texturas (C07). Plano F0–F7 em `docs/PLANO.md`.
 - **[medição]** Inventário em 4 subagentes (assets, motor, jornada, build). Jornada pronta (`tests/bench/2026-11-17-inventario/jornada.md`): 80 de 351 arquivos do manifesto servidos (zona paga 0 de 271); tutorial roda para personagem novo (mapa estava errado); criação e tutorial só provados pelo arnês.
 - **[medição]** Escala das partículas: 682 de 682 emissores convertidos, build ok. No navegador o RM viu área rosa e câmera errada. Diagnóstico: os 170 terrenos têm shader válido; 44.989 renderizadores sem material nos prefabs dos tiles (causa em medição); `cnPlayerCamera.LateUpdate` dá NullReferenceException a cada quadro (provável: `Skybox`, classe 45, sem conversor). O RM pediu inventário e plano consolidado só da migração; auditoria de conservação em `tests/bench/2026-11-17-inventario/`.
 - **[fracasso→correção]** Escala das partículas, 1ª conversão completa: build ok (184 bundles, 0 erros), mas só 38 de 682 emissores convertidos. Causa: referência a objeto dentro de classe aninhada (`EffectEmitterController.EffectKey.particlePrefab`) ficava nula. Correção em `S5Tile.cs`: entra no segundo passe. 2ª conversão em andamento.

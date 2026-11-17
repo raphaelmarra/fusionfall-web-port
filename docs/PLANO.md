@@ -1,6 +1,6 @@
 # Plano — FusionFall no navegador, com gráficos melhorados
 
-Revisão de 2026-11-17, a pedido do RM ("estamos perdidos"). A versão anterior está no git (commit `39bef73`), com a lista granular dos assets e os spikes da Fase 0.
+Revisão de 2026-11-17, a pedido do RM ("estamos perdidos"); Parte 1 refeita no mesmo dia a partir do inventário completo. A versão anterior está no git (commit `39bef73`), com a lista granular dos assets e os spikes da Fase 0.
 
 ## Por que esta revisão
 
@@ -10,7 +10,7 @@ Em 2026-11-16, três frentes andaram juntas: tela de login, entrada no mundo e p
 2. **Catálogo de melhorias:** tudo o que eu consigo fazer sozinho, com o efeito e o custo de cada item.
 3. **Plano de melhoramento:** a ordem das melhorias, com prova de cada uma.
 
-**Regra de foco:** a Parte 3 começa quando o Marco B da migração passar (mundo jogável). Antes disso, uma melhoria entra só se o RM pedir.
+**Regra de foco:** a Parte 3 começa quando o Marco B da migração passar (mundo inteiro jogável). Antes disso, uma melhoria entra só se o RM pedir.
 
 ## Decisões do RM que continuam valendo
 
@@ -43,44 +43,86 @@ O código decompilado define o comportamento. As mudanças ficam em três lugare
 - as trocas conferidas por contagem (`tools/compat/trocas.py`);
 - o transporte WebSocket.
 
-## Estado real (medido em 2026-11-17)
+## Estado real (inventário de 2026-11-17)
 
-| Peça | Estado | Prova |
-|---|---|---|
-| Rede: transporte WebSocket, cifra, login e shard | Pronto | Login → criação de personagem → shard → `PC_ENTER_SUCC` pelo navegador |
-| Motor de conversão por caminho original | Pronto para 4 dos 7 grupos do manifesto | 22.234 caminhos, 0 sem asset, 185 bundles (520 MB). Amostragem: modelos 30/30, texturas 30/30, áudio 30/30, tabelas 14/14 |
-| Tiles como bundles de cena | 38 de 170 gerados | Grupos Tutorial e FreeZone. Ainda não carregados no navegador |
-| Cena inicial e tela de login | Pronto | Tela de login original completa no navegador |
-| Entrada no mundo pelo jogo original | Falta | Login automático pronto, ainda não executado |
-| Grupos PaidZone (7 arquivos) e PaidZoneComplete (264) | Falta | Mesmo motor |
-| Shaders | 2 de 188 portados | Os outros usam aproximações do Unity. Por isso a água sai branca e o terreno tem manchas |
-| Partículas legadas | 0 de 682 | Sem conversão |
-| Sistemas de jogo provados no navegador | 15 de 791 itens | `docs/paridade/RESUMO.md` |
+Seis inventários feitos por subagentes, só com leitura e medição, estão em `tests/bench/2026-11-17-inventario/`. Os itens têm IDs por área: A (assets), C (código e motor), B (build, página e pipeline), J (jornada e rede), I (interface) e P (personagens e tutorial). Cada item traz a evidência e o estado: MEDIDO, HIPÓTESE ou NÃO MEDIDO.
+
+### O que já está migrado e provado
+
+| Peça | Prova |
+|---|---|
+| Servidor OpenFusion oficial local e ponte WebSocket | S1, S3 |
+| Código do cliente compila no Unity 6.3 (editor e WebGL) | S4 |
+| Rede: cifra (20.000 pacotes), leitura de 566 de 566 structs, login automático, shard, `PC_ENTER_SUCC`, `LOADING_COMPLETE`, `PC_MOVE` e `PC_STOP` | M1 |
+| Tela de login original desenha no navegador | f1-4a-login |
+| Avatar vestido e andando no tile 12_03 | M1 |
+| Configurações de tempo, física, tags e camadas iguais ao original | RISCOS, build.md |
+| Bundles por caminho (42 de 181): 21.613 assets, 0 sem asset; texturas, áudio e scripts sem perda | assets.md |
+| Shaders: 168 de 188 traduzidos e compilando | spike-shaders |
+| Partículas: 682 de 682 emissores convertidos (prova no navegador pendente) | escala-particulas-2.log |
+
+### Os defeitos que o RM vê hoje, com a causa
+
+| Sintoma | Causa | Estado | Itens |
+|---|---|---|---|
+| Área rosa no chão | Uma conversão parcial (só o 12_03) apagou dois contêineres compartilhados; 169 tiles ficaram com 44.989 materiais e 44.651 malhas nulos | MEDIDO | A01 |
+| Câmera errada | O conversor descarta o `Skybox` da câmera; o script da câmera falha a cada quadro | MEDIDO (ausência) | C01, A16 |
+| Imagem deslocada e com zoom | A página fixa 1024×768 e centraliza fora da janela; o original usa 1020×638 | MEDIDO | B01, B02, B03 |
+| Botões e janelas sem a arte | O conversor lê o campo errado dos estilos; 293 texturas de fundo não convertidas | MEDIDO | C07, I (todas) |
+| Texto com fonte genérica e milhares de avisos | Fontes de 2010 são só imagem; o Unity 6 pede o arquivo da fonte | MEDIDO (origem) | C05, C06 |
+| Travada de cerca de 36 s ao entrar | Carga de bundle síncrona no `PedidoDeAsset` | HIPÓTESE (causa) | C09, B27 |
+
+### O que falta migrar (números medidos)
+
+- **Conteúdo:** 80 de 351 arquivos do manifesto servidos (23%). Zona paga: 0 de 271 (132 tiles, Nano, PastMusic, World_shared_part1–5). Cenas de tile: 38 de 170 (J04, A26, A27).
+- **Tiles:** 169 de 170 prefabs são anteriores às correções de 17/11 (B31). Nenhum dos 35.879 scripts de jogo dos tiles está ligado: percursos, jumppads, ziplines, corridas, efeitos, billboards, cores da zona, altura de NPC (A05–A12). O conversor dos tiles não grava malha de colisor, malha de pele nem clipe (A02).
+- **Animação:** 2.556 eventos (`end`, `sound`, `particle`) e as curvas de material de 277 clipes se perdem; sem o `end`, ataques e cinemáticas do tutorial não encadeiam (P01, P02).
+- **Terreno:** sem lightmap (170 de 170) e sem grama (89 terrenos) (A13, A14).
+- **Interface:** 498 estilos e 293 texturas das 26 skins; fontes (I01–I26, C05–C07).
+- **Compatibilidade:** shaders pedidos por nome fora do build (C03, C04, C15); carga assíncrona (C09); descarga de tile e bundle (C17, B25); 30 itens menores (C10–C36).
+- **Página e build:** escala, build de produção, compressão, servidor HTTP, perfis Original e Melhorado, 6 configurações diferentes do original (B01–B21).
+- **Jornada:** dos 22 sistemas, só login automático e movimento estão provados pelas telas; criação e tutorial só pelo arnês. 299 pacotes no teto ainda sem prova (J01–J22).
+
+### Correções no conhecimento anterior
+
+- O tutorial roda para todo personagem novo; `docs/MAPA-DO-CLIENTE.md:102` estava errado (J, P15).
+- "Textura não resolvida 3313" não é dado perdido: são slots nulos no original e uma contagem em dobro (A22).
+- `tools/varredura/inventario_dados.py` marca partículas e MeshCollider como "sem conversor" (dado velho); `scripts/gerar-checklist.py` corta o "s" dos nomes de pacote; a lista de portabilidade não marca o que o M1 provou e não lista 19 janelas desenhadas por outros scripts.
 
 ## Parte 1 — Migração
 
 **Migrado** significa isto: todo sistema que o OpenFusion trata funciona no navegador, com o visual do original, nos navegadores atuais.
 
-Cada passo tem um estudo escrito antes, um `cenario.md` com os critérios e um `resultados.md` com a saída dos comandos.
+**Regras de execução** (valem para todas as fases):
 
-| # | Passo | Pronto quando |
-|---|---|---|
-| M1 | **Mundo:** login automático, entrada no tile 12_03 e caminhada | O avatar aparece no 12_03. O cliente envia `LOADING_COMPLETE` e recebe a resposta. O teclado move o avatar, e o servidor registra a posição nova. O `DongLoader` carrega e descarrega tiles |
-| M2 | **Zona paga:** motor nos grupos PaidZone e PaidZoneComplete | Os 7 + 264 arquivos convertidos, com 0 sem asset. Os 132 tiles da zona paga como cena. Um tile da zona paga carregado no navegador |
-| M3 | **Shaders:** as 18 famílias (188 shaders) portadas | Cada família tem um shader que reproduz a conta do programa original (ARB ou D3D9 guardado no asset), como já foi feito com o brilho e o cinza. Terreno com lightmap e sem manchas. Água, toon com contorno, pele, OilyFilm, holograma, minimapa e partículas |
-| M4 | **Partículas:** 682 sistemas legados viram `ParticleSystem` | O conversor mapeia o emissor, o animador e o renderizador. A amostragem confere quantidade, cor, tamanho e textura. O efeito toca no navegador |
-| M5 | **Compatibilidade:** as aproximações registradas | O `PedidoDeAsset` carrega de forma assíncrona de verdade. A atenuação de áudio, o `GUIClip`, o `GetSubMesh` e os 30 usos de `GameObject.active` estão conferidos. O `UnloadDong` descarrega a cena. O nome `Terrain_XX_YY` liga os vizinhos |
-| M6 | **Jornada completa:** tutorial, criação de personagem, combate, nanos, missões, itens, vendedores, chat, amigos, grupo, email, troca, transporte, corridas, ovos e música | Cada item da lista de portabilidade passa a "provado no navegador", com evento registrado e captura |
-| M7 | **Motor e build:** conversão incremental e validação contínua | Uma rodada que só muda um bundle leva poucos minutos (hoje, uns 25). O validador por amostragem cobre todas as classes, materiais inclusive. O tempo por fase fica registrado |
-| M8 | **Desempenho e navegadores** | 60 FPS ou mais no Mac do RM. Primeira carga em até 30 s. Nenhuma trava acima de 100 ms ao cruzar tiles. Chrome, Safari e Firefox |
+1. Um só caminho de conversão, rodado por um comando único: tiles → bundles → auditoria de conservação → amostragem → build.
+2. A auditoria bloqueia a rodada: divergência acima de zero falha o comando. Nada é mostrado ao RM antes de passar na auditoria.
+3. Cada fase tem `cenario.md` com critérios antes e `resultados.md` com a saída depois. Spike pequeno antes de escalar.
+4. Não editar `client/` com o Unity rodando.
 
-**Marcos:**
+### Fases
 
-- **Marco A:** M1 passa. Mundo com o avatar andando.
-- **Marco B:** M1, M2 e M3 passam. O mundo inteiro, com o visual fiel.
-- **Marco C:** M1 a M8 passam. Migração completa.
+| Fase | O que faz | Itens | Pronto quando |
+|---|---|---|---|
+| **F0 — Fundação** | Comando único com auditoria bloqueante e pasta datada por rodada; `Conteiner()` reabre em vez de apagar; `Salva` grava tudo o que o conversor criou; tiles com scripts ligados; versão do conversor gravada em cada prefab; tempo por fase; robô de navegador que conta erros, FPS e tira captura | B30, B31, B34–B38, A01, A02, A05 | A auditoria dos 170 tiles dá 0 materiais nulos, 0 malhas nulas e scripts iguais ao original; o robô roda sem mão |
+| **F1 — Correções baratas do conversor** | `Skybox` e `FlareLayer`; estilos `customStyles` e as 293 texturas; eventos e curvas de animação; shaders embutidos do 2.x; campos da fonte; RenderTexture; malhas embutidas; contadores limpos; shaders pedidos por nome no build | C01, A16, C07, P01, P02, A17–A23, C06, C23, C03, C04, C15 | Cada correção com contagem original = convertido |
+| **F2 — Página e configurações** | Modelo de página próprio 1020×638 com faixas e DPR 1; dev e produção separados; compressão e servidor HTTP com cabeçalhos; nomes, `runInBackground`, Doppler, Input, qualidade e ambiente iguais ao original; senha de teste fora da pasta pública | B01–B05, B07, B10, B12–B14, B17–B21, C08, A15, A25 | A página escala sem cortar em qualquer janela; configurações conferidas por script contra o `mainData` |
+| **F3 — Zona livre e tutorial completos** | Reconversão dos 170 tiles e dos 42 bundles; build de produção; prova no navegador | A04, C18 | **Marco A2:** o RM joga a zona livre sem área rosa, com câmera, interface e efeitos; 0 erro de estilo; NRE contadas e em fila |
+| **F4 — Spikes de risco** | Fontes pelo TextCore (atlas e rects); carga assíncrona real; shader de terreno com lightmap e grama; sessão de login viva durante o tutorial | C05, C09, B27, A13, A14, P15 | Cada spike com veredito; os que passam escalam |
+| **F5 — Conteúdo completo** | 139 resourceFiles e 132 tiles da zona paga; Nano; PastMusic; medir e reduzir o tamanho dos bundles; descarga de cena e bundle | A26, A27, J04, P08, B15, C17, B25 | **Marco B:** os 170 tiles carregam no navegador, auditoria 0, memória medida ao cruzar 20 tiles |
+| **F6 — Jornada provada** | Login digitado, criação pelas telas, tutorial até `TutorialFlag=1`, combate, nanos, missões, itens, vendedores, troca, grupo, amigos, email, chat, transporte, corridas, ovos, música, GM, saída; todas as janelas; digitação, cursor, tela cheia, áudio; fila das NRE; lista de portabilidade corrigida e regenerada | J01–J22, I01–I26, P03–P15, C02, C24–C36, B39 | Cada item da lista dentro do teto em "provado no navegador", com evento e captura |
+| **F7 — Fechamento** | Aproximações restantes do Compat; desempenho e memória; Chrome, Safari e Firefox; perfis Original e Melhorado; subida da infraestrutura por script; acesso de outro aparelho | C10–C22, B08, B09, B11, B24, B26, B28, B29, B40–B46 | **Marco C:** migração completa — critérios de sucesso abaixo |
 
-**Gabarito visual (pendência do RM):** a fidelidade dos shaders (M3) precisa de imagens do jogo original para comparar. O hash não cobre shaders. Há três opções: o cliente original no Mac pelo Wine, imagens fornecidas pelo RM ou a conta do programa original como única referência.
+F0 e F1 dependem só do conversor. F2 roda em paralelo com F0 e F1. F3 precisa de F0, F1 e F2. F4 pode começar junto com F3. F5 precisa de F0. F6 precisa de F3 e, para a zona paga, de F5.
+
+### Decisões que só o RM toma
+
+1. Os 32 tiles (x 16–23, y 12–15) dependem de 36 bundles que não existem nesta versão. O cliente nunca pede esses tiles. Proposta: fora do teto, salvo se o RM conseguir os bundles.
+2. O servidor antigo nas portas 23000 e 23001: parar ou manter.
+3. Nível da conta do RM (hoje toda conta nasce com nível de GM).
+4. Acesso de outro aparelho da rede (hoje tudo escuta só em 127.0.0.1).
+
+**Gabarito visual (pendência do RM):** a fidelidade dos shaders precisa de imagens do jogo original para comparar. Há três opções: o cliente original no Mac pelo Wine, imagens fornecidas pelo RM ou a conta do programa original como única referência.
 
 ## Parte 2 — Catálogo de melhorias que eu consigo fazer
 
@@ -92,7 +134,7 @@ A imagem do FusionFall é limitada pelos próprios assets: modelos de poucos pol
 | 2 | Antisserrilhamento | Bordas sem serrilhado | MSAA ou FXAA | Baixo |
 | 3 | Filtro anisotrópico e mipmaps | Chão nítido à distância | Configuração das texturas | Baixo |
 | 4 | Interface em alta resolução | Janelas e textos nítidos em tela grande | Matriz de escala no OnGUI e fontes recriadas em tamanho maior | Médio |
-| 5 | Luz por pixel nos shaders | Volume nas superfícies | As 18 famílias portadas (M3) ganham uma versão Melhorada com luz por pixel e borda de luz (rim light), no estilo toon | Médio |
+| 5 | Luz por pixel nos shaders | Volume nas superfícies | Os shaders traduzidos na migração ganham uma versão Melhorada com luz por pixel e borda de luz (rim light), no estilo toon | Médio |
 | 6 | Relevo gerado das texturas | Pedra, madeira e tecido com relevo | Mapas de normal gerados por código a partir de cada textura | Médio |
 | 7 | Texturas ampliadas por IA (2× a 4×) | Detalhe real no chão, na pedra e na roupa | Ampliador local, como o Real-ESRGAN. **Precisa de instalação aprovada pelo RM** | Médio |
 | 8 | Sol por zona com sombra em tempo real | Personagens e NPCs com sombra no chão | Uma luz direcional por zona, com sombra só no que se move. O cenário já traz a sombra pintada no lightmap | Médio |
@@ -102,7 +144,7 @@ A imagem do FusionFall é limitada pelos próprios assets: modelos de poucos pol
 | 12 | Cor por zona preservada | Mais contraste sem perder a paleta | Tabela de cor (LUT) por zona e brilho só nos pontos de luz | Baixo |
 | 13 | Distância de visão | Mais mundo visível | 5×5 tiles carregados e versões simplificadas dos tiles distantes | Alto |
 | 14 | Grama e vegetação com vento | Cenário vivo | Detalhes do terreno com animação de vento | Médio |
-| 15 | Partículas refeitas | Efeitos suaves, com mais quadros | A conversão do M4, com partículas suaves e rastros | Médio |
+| 15 | Partículas refeitas | Efeitos suaves, com mais quadros | A conversão de partículas da migração, com partículas suaves e rastros | Médio |
 | 16 | Animação suave | Transições sem salto e pés no chão | Mistura de clipes mais longa e IK nos pés | Médio |
 | 17 | Fluidez | 60 FPS ou mais estáveis | Instancing, batching, oclusão por tile e carga assíncrona real | Médio |
 | 18 | Tela cheia e janela livre | Jogo em qualquer tamanho de janela | Página e layout | Baixo |
@@ -118,23 +160,23 @@ A imagem do FusionFall é limitada pelos próprios assets: modelos de poucos pol
 3. As mesmas 5 posições fixas de câmera em toda rodada. O RM julga sem saber qual lado é qual.
 4. A rodada passa quando o RM prefere o lado melhorado e o FPS fica dentro do limite. Só então a melhoria é aplicada pelo motor em todos os tiles.
 
-**Decisão técnica antes da rodada R2 (ADR-0002):** a escolha do pipeline gráfico. A opção A é o pipeline atual, que já roda tudo. A opção B é o URP, com efeitos prontos e melhor desempenho, mas com os 188 shaders escritos de novo nele. Os shaders do M3 precisam ser portados de qualquer jeito, então a decisão sai de um spike que porta uma família nos dois pipelines e mede FPS e esforço.
+**Decisão técnica antes da rodada R2 (ADR-0002):** a escolha do pipeline gráfico. A opção A é o pipeline atual, que já roda tudo. A opção B é o URP, com efeitos prontos e melhor desempenho, mas com os 188 shaders escritos de novo nele. Os shaders traduzidos na migração precisam ser portados de qualquer jeito, então a decisão sai de um spike que porta uma família nos dois pipelines e mede FPS e esforço.
 
 | Rodada | Itens do catálogo | Por que nesta ordem |
 |---|---|---|
 | R1 | 1, 2, 3, 18 | Ganho imediato e barato, em todo o jogo |
-| R2 | 5, 6 | Maior ganho de detalhe sem instalar nada. Aproveita os shaders do M3 |
+| R2 | 5, 6 | Maior ganho de detalhe sem instalar nada. Aproveita os shaders traduzidos na migração |
 | R3 | 8, 9 | Profundidade e personagens presos ao chão |
 | R4 | 10, 11, 12 | Água e céu, os pontos mais fracos do original |
 | R5 | 7 | Depende da instalação aprovada pelo RM |
 | R6 | 4 | Interface nítida, depois do 3D |
-| R7 | 15, 16 | Efeitos e animação, depois das partículas convertidas (M4) |
+| R7 | 15, 16 | Efeitos e animação, depois das partículas provadas no navegador (F3) |
 | R8 | 13, 14, 17 | Distância e densidade, com o orçamento de FPS medido nas rodadas anteriores |
 
 ## Decisões que só o RM toma
 
 1. **Ordem:** fechar a migração até o Marco B antes das melhorias (recomendado), ou intercalar.
-2. **Gabarito visual** para os shaders (M3): Wine, imagens do RM ou só a conta do programa original.
+2. **Gabarito visual** para os shaders: Wine, imagens do RM ou só a conta do programa original.
 3. **Instalação** do ampliador de texturas por IA (R5).
 4. Pendências antigas: o servidor antigo nas portas 23000 e 23001, e a captura do S3 no histórico (`docs/PENDENCIAS.md`).
 5. **VPS e acesso público** (decisão posterior). Aviso: o conteúdo é propriedade da Cartoon Network. Em 2020, um remake de fãs parou após um pedido de remoção, e o acesso público aumenta esse risco.

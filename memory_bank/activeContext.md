@@ -55,7 +55,7 @@ Plano revisto em 2026-11-17 (`docs/PLANO.md`): Parte 1 migração (M1 a M8, marc
 
 Riscos registrados: aproximações do Compat (M5); prévia do Melhorado mostrou só clareamento (A/B passa a ter exposição igual).
 
-**Em andamento (2026-11-17):** inventário de problemas e plano consolidado da migração, pedido pelo RM. Auditoria de conservação por tile (`AuditoriaConservacao.Roda`) → `tests/bench/2026-11-17-inventario/`. Depois: atualizar `docs/PLANO.md` e apresentar.
+**Plano consolidado (2026-11-17):** `docs/PLANO.md` Parte 1 refeita a partir de 6 inventários (`tests/bench/2026-11-17-inventario/`, IDs A/C/B/J/I/P). Fases F0 (fundação: comando único com auditoria bloqueante, conversor dos tiles corrigido) → F1 (correções baratas) ‖ F2 (página e configurações) → F3 (Marco A2: zona livre jogável) → F4 spikes → F5 (Marco B) → F6 jornada → F7 (Marco C). Aguardando aprovação do RM para começar F0.
 
 ## Bloqueios / dúvidas abertas
 
