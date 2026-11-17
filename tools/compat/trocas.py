@@ -42,6 +42,8 @@ REGRAS = [
      "Unity 6 trata 'nome.ext' como domínio (WebRequestUtils.MakeInitialUrl); com './' resolve relativo à página"),
     ("cookie de 255 bytes", r"szCookie_authid = new byte\[64\]", "szCookie_authid = new byte[255]", "szCookie_authid = new byte[255]",
      "a estrutura declara SizeConst 255; o Mono do Unity 2.5 aceitava 64, o IL2CPP recusa o empacotamento"),
+    ("IP sem zeros finais", r"IPAddress\.Parse\(szIPAddress\)", "IPAddress.Parse(szIPAddress.TrimEnd('\\0'))", "IPAddress.Parse(szIPAddress.TrimEnd(",
+     "o IP do shard vem num array fixo de 16 bytes; o Mono do Unity 2.5 aceitava os zeros do fim, o IPAddress do IL2CPP recusa"),
     ("GUIClip.Unclip", r"\bUnityEngine\.GUIClip\.Unclip\(", "Compat25.GUIClipUnclip(",
      "Compat25.GUIClipUnclip(", "GUIClip ficou interno no Unity 6"),
     ("guiTexture", r"(\(\(Component\)[^()]+\))\.guiTexture\b", r"\1.GetComponent<GUITexture>()",

@@ -44,7 +44,7 @@
       var n = 0;
       var jogar = setInterval(function () {
         if (shard || ++n > 60) { clearInterval(jogar); return; }
-        if (loginOk) { u.SendMessage('CharSelectionMode', 'Play'); log.call(console, '[pagina] Play'); }
+        if (loginOk) { u.SendMessage('CharSelectionMode(Clone)', 'Play'); log.call(console, '[pagina] Play'); }
       }, 3000);
     }, 500);
   });
