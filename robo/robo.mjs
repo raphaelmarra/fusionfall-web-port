@@ -29,6 +29,8 @@ Opções da rodada:
   --janela <LxA>           tamanho da janela (padrão 1020x638, o do jogo original)
   --rascunho <pasta>       pasta do perfil temporário do Chrome (padrão: pasta de rascunho da sessão ou o tmp do sistema)
   --forcar                 roda mesmo com jogador no servidor (derruba a sessão da mesma conta)
+  --perfil                 grava o perfil de CPU da página (perfil.cpuprofile.gz e perfil-topo.txt):
+                           tempo próprio por função, para achar a causa de uma travada
 Saída: código 0 quando a rodada termina; 3 quando o robô recusa (jogador no servidor ou outra rodada); 1 em falha do robô.
 O veredito do P3 fica em relatorio.json → p3.`;
 
@@ -70,6 +72,28 @@ if (args.reagrupar) {
 
 if (!args.saida) { console.log("falta --saida <pasta>\n\n" + AJUDA); process.exit(1); }
 if (args.ate.startsWith("servidor:") && !args.logServidor) { console.log("--ate servidor:... precisa de --log-servidor <arquivo>"); process.exit(1); }
+
+// Tempo próprio por função (amostras × intervalo) e as 60 maiores, com o tempo inclusivo da cadeia.
+function topoDoPerfil(p) {
+  const porId = new Map(p.nodes.map((n) => [n.id, n]));
+  const pai = new Map();
+  for (const n of p.nodes) for (const f of n.children || []) pai.set(f, n.id);
+  const proprio = new Map(), inclusivo = new Map();
+  const nome = (n) => (n.callFrame.functionName || "(anônima)") + (n.callFrame.url ? " @" + n.callFrame.url.split("/").pop() : "");
+  for (let i = 0; i < p.samples.length; i++) {
+    const dt = (p.timeDeltas[i + 1] ?? p.timeDeltas[i] ?? 0) / 1000;
+    let id = p.samples[i];
+    const n0 = porId.get(id); proprio.set(nome(n0), (proprio.get(nome(n0)) || 0) + dt);
+    const vistos = new Set();
+    while (id !== undefined) { const n = porId.get(id); const k = nome(n); if (!vistos.has(k)) { vistos.add(k); inclusivo.set(k, (inclusivo.get(k) || 0) + dt); } id = pai.get(id); }
+  }
+  const total = [...proprio.values()].reduce((a, b) => a + b, 0);
+  const linhas = [`perfil: ${p.samples.length} amostras, ${(total / 1000).toFixed(1)} s`, "", "TEMPO PRÓPRIO (ms, função):"];
+  for (const [k, v] of [...proprio].sort((a, b) => b[1] - a[1]).slice(0, 60)) linhas.push(`${v.toFixed(0).padStart(9)}  ${k}`);
+  linhas.push("", "TEMPO INCLUSIVO (ms, função):");
+  for (const [k, v] of [...inclusivo].sort((a, b) => b[1] - a[1]).slice(0, 80)) linhas.push(`${v.toFixed(0).padStart(9)}  ${k}`);
+  return linhas.join("\n") + "\n";
+}
 
 function gravaRelatorio(saida, bruto, base) {
   const rel = montaRelatorio(bruto, base);
@@ -228,6 +252,11 @@ try {
   await chrome.cdp.envia("Log.enable", {}, sid);
   await chrome.cdp.envia("Page.enable", {}, sid);
   await chrome.cdp.envia("Inspector.enable", {}, sid).catch(() => {});
+  if (args.perfil) {
+    await chrome.cdp.envia("Profiler.enable", {}, sid);
+    await chrome.cdp.envia("Profiler.setSamplingInterval", { interval: 1000 }, sid);
+    await chrome.cdp.envia("Profiler.start", {}, sid);
+  }
   meta.webgl_renderer = await avalia(`(() => { const gl = document.createElement("canvas").getContext("webgl2"); if (!gl) return "sem webgl2"; const e = gl.getExtension("WEBGL_debug_renderer_info"); return e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER); })()`);
   await chrome.cdp.envia("Page.addScriptToEvaluateOnNewDocument", { source: `(() => { const q = window.__roboQuadros = []; let ant = 0; const f = (t) => { if (ant) q.push([Math.round(ant), Math.round((t - ant) * 10) / 10]); ant = t; requestAnimationFrame(f); }; requestAnimationFrame(f); })();` }, sid);
 
@@ -272,6 +301,14 @@ try {
   if (momentos.includes("fim")) await captura("fim");
   const fimPagina = await avalia(`({ timeOrigin: performance.timeOrigin, quadros: window.__roboQuadros || [], janela: [innerWidth, innerHeight, devicePixelRatio], ffLog: Object.values(window.ffLog || {}).map((v) => ({ tipo: v.tipo, n: v.n, t: v.t, texto: String(v.texto).slice(0, 300) })) })`, 30000)
     .catch((e) => ({ erro: e.message }));
+  if (args.perfil) {
+    try {
+      const { profile } = await chrome.cdp.envia("Profiler.stop", {}, sid, 120000);
+      writeFileSync(join(saida, "perfil.cpuprofile.gz"), gzipSync(JSON.stringify(profile)));
+      writeFileSync(join(saida, "perfil-topo.txt"), topoDoPerfil(profile));
+      console.log("perfil de CPU gravado: perfil-topo.txt");
+    } catch (e) { console.error("perfil não gravado: " + e.message); }
+  }
   meta.time_origin = fimPagina.timeOrigin ?? meta.t_navegacao;
   meta.janela = fimPagina.janela ?? null;
   if (fimPagina.erro) meta.fim_pagina_erro = fimPagina.erro;
