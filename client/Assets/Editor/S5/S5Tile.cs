@@ -1244,9 +1244,11 @@ public static partial class S5
                 td.SetAlphamaps(0, 0, alfa);
                 Relatorio.AppendLine($"camadas usadas: {usa.Count(u => u)} de {nl}: " + string.Join(", ", camadas.Select(c => c.diffuseTexture ? c.diffuseTexture.name + Media(c.diffuseTexture) : "-")));
             }
-            GameObject go = Terrain.CreateTerrainGameObject(td);
-            go.transform.SetParent(pai, false);
-            Terrain ter = go.GetComponent<Terrain>();
+            // No original o terreno é um componente do próprio objeto; MapAttributeTable e TerrainDetailManager
+            // pedem GetComponent(typeof(Terrain)) nesse objeto (antes: objeto filho novo, NRE no OnEnable).
+            Terrain ter = pai.gameObject.AddComponent<Terrain>();
+            ter.terrainData = td;
+            pai.gameObject.AddComponent<TerrainCollider>().terrainData = td;
             // O shader padrão lê o alfa da textura como brilho especular; as texturas de 2010
             // guardam outra coisa no alfa. O difuso legado ignora o alfa, como o Unity 2.5.
             string modo = Environment.GetEnvironmentVariable("S5_TERRENO") ?? "difuso";
