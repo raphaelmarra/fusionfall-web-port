@@ -1,0 +1,6 @@
+fase	segundos	resultado
+tiles	453	ok
+bundles	1833	ok
+auditoria	21	ok
+amostra	12	ok
+build	0	FALHOU (P2): shader pedido por nome sem shader no projeto: SkinnedToonShading_vertexColorAD

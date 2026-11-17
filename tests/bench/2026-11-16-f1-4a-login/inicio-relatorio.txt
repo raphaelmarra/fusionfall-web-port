@@ -24,6 +24,7 @@ ligação de scripts (classe: componentes, campos salvos, campos preenchidos); r
 tipos emprestados: 0; scripts sem doador: 0
 arquivos externos faltando: unity default resources
 
-referências: ligadas 118, nulas no original 132, sem alvo 0
-hierarquias criadas como prefab: 69; assets gravados: 445; Resources: 3
+referências: ligadas 118, nulas no original 141, sem alvo 0
+hierarquias criadas como prefab: 69; assets gravados: 446; Resources: 3
   ScriptableObject soltos: 5
+  áudio não resolvido: 7

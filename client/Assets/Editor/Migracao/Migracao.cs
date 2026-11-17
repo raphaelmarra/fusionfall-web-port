@@ -139,10 +139,20 @@ public static class Migracao
         }
         so.ApplyModifiedPropertiesWithoutUndo();
         AssetDatabase.SaveAssets();
-        var bloqueiam = faltam.Where(n => !n.StartsWith("Hidden/TerrainEngine/")).ToList();
+        // Só bloqueia o que existia no original: nome que o código pede e o jogo de 2010 não tinha
+        // (ex.: SkinnedToonShading_vertexColorAD) também devolvia nulo no original.
+        var doOriginal = new HashSet<string>();
+        string pastaOrig = Path.Combine(Raiz, "derived/shaders/originais");
+        if (Directory.Exists(pastaOrig))
+            foreach (string f in Directory.GetFiles(pastaOrig, "*.shader"))
+            {
+                var m0 = System.Text.RegularExpressions.Regex.Match(File.ReadAllText(f), "Shader\\s+\"([^\"]+)\"");
+                if (m0.Success) doOriginal.Add(m0.Groups[1].Value);
+            }
+        var bloqueiam = faltam.Where(n => !n.StartsWith("Hidden/TerrainEngine/") && doOriginal.Contains(n)).ToList();
         File.WriteAllText(Path.Combine(pasta, "shaders-pedidos.txt"),
             $"pedidos por nome: {nomes.Count}; incluídos nesta rodada: {incluidos}; sem shader no projeto: {faltam.Count}\n" +
-            string.Join("\n", faltam.Select(n => "  " + n + (bloqueiam.Contains(n) ? "" : "  (pendência do U13)"))) + "\n");
+            string.Join("\n", faltam.Select(n => "  " + n + (bloqueiam.Contains(n) ? "" : doOriginal.Contains(n) ? "  (pendência do U13)" : "  (não existe no original)"))) + "\n");
         return bloqueiam.Count == 0 ? "ok" : "FALHOU (P2): shader pedido por nome sem shader no projeto: " + string.Join(", ", bloqueiam);
     }
 }
