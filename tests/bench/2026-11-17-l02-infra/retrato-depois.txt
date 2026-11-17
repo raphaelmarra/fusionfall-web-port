@@ -1,0 +1,26 @@
+# Retrato 2026-11-17 15:07:50
+## Ouvintes 23xxx (lsof)
+15559 *:23100
+15559 *:23101
+15633 127.0.0.1:23200
+15712 127.0.0.1:23201
+49743 *:23000
+49743 *:23001
+66747 127.0.0.1:23304
+94487 127.0.0.1:23305
+95502 127.0.0.1:23306
+## Processos (pid lstart comando)
+15559 Mon Nov 16 23:28:43 2026     ./bin/fusion
+15633 Mon Nov 16 23:28:44 2026     /Users/rm/Projects/fusionfall/.venv/bin/python .venv/bin/websockify 127.0.0.1:23200 127.0.0.1:23100
+15712 Mon Nov 16 23:28:45 2026     /Users/rm/Projects/fusionfall/.venv/bin/python .venv/bin/websockify 127.0.0.1:23201 127.0.0.1:23101
+49743 Tue Nov 10 18:57:03 2026     ./bin/fusion
+66747 Mon Nov 16 16:35:51 2026     python3 -m http.server 23304 --bind 127.0.0.1
+94487 Mon Nov 16 22:54:28 2026     python3 -m http.server 23305 --bind 127.0.0.1
+95502 Mon Nov 16 22:56:01 2026     python3 -m http.server 23306 --bind 127.0.0.1
+## Build derived/webgl-login (arquivos, bytes, sha256 da listagem caminho+tamanho+mtime)
+396
+647351514
+eace3151a4a858978378d91d599a723b679cb53ffa89514c9cacbba81c32ed67
+## config.ini
+e08c2a2fc315ee54e92432dff34809a9168fcb942959802476ccd5b3c1a68581  run/openfusion/config.ini
+28:dbsaveinterval=60

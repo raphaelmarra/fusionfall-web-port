@@ -1,0 +1,34 @@
+### 14 (2ª rodada) subir só a página na 23311, com --max-age 0
+$ infra.py subir --so paginas --pagina derived/webgl-login:23311 --max-age 0
+OK     pagina-23311   subiu (pid 13586, portas 23311, log run/infra/pagina-23311.log)
+código de saída: 0
+$ curl -sI http://127.0.0.1:23311/Build/webgl-login.wasm (Cache-Control)
+HTTP/1.1 200 OK
+ETag: "547484e-18e8de6a5e9a7880"
+Cache-Control: no-cache
+$ infra.py conferir --so paginas
+OK     pagina-23311     http://127.0.0.1:23311/ 9/9 respostas 200; HTTP/1.1; Server: FusionFall-infra/1; pid 13586 /Users/rm/.local/bin/python3 -I /Users/rm/Projects/fusionfal [gerenciado]
+resultado: OK (0 falhas)
+código de saída: 0
+$ infra.py subir --so paginas --pagina derived/webgl-login:23311 --max-age 0   (segunda vez)
+OK     pagina-23311   já rodando (pid 13586, gerenciado)
+processos servidor.py antes=1 depois=1
+
+### 15 (2ª rodada) subir em porta ocupada
+$ infra.py subir --so paginas --pagina derived/webgl-login:23305
+OK     pagina-23305   no ar, não gerenciado: porta 23305 com pid 94487 (python3 -m http.server 23305 --bind 127.0.0.1); nada criado
+código de saída: 0
+registro: ls: run/infra/pagina-23305.json: No such file or directory
+
+### 17 (2ª rodada) PID que não confere
+$ infra.py parar --pagina 23313
+FALHA  pagina-23313   pid 13626 não recebeu sinal: comando não confere: 'sleep 300'
+código de saída: 1
+ainda vivo: 13626 sleep 300
+sleep do teste encerrado e registro falso removido
+
+### 16 (2ª rodada) parar
+$ infra.py parar --pagina 23311
+OK     pagina-23311   parado (pid 13586, SIGTERM; portas livres: 23311)
+código de saída: 0
+23311 livre

@@ -1,0 +1,19 @@
+### 12. conferir nos serviços atuais (antes da mudança no config.ini)
+$ python3 -I tools/infra/infra.py conferir --pagina 23304 --pagina 23305 --pagina 23306 --pagina 23310
+OK     openfusion-login 127.0.0.1:23100        tcp aceita; pid 15559 ./bin/fusion [não gerenciado]
+OK     openfusion-shard 127.0.0.1:23101        tcp aceita; pid 15559 ./bin/fusion [não gerenciado]
+INFO   config.ini dbsaveinterval=240 já vale no processo em execução
+OK     ponte-login      127.0.0.1:23200        websocket "HTTP/1.1 101 Switching Protocols" -> 127.0.0.1:23100; pid 15633 /Users/rm/Projects/fusionfall/.venv/bin/python .venv/bin/web [não gerenciado]
+OK     ponte-shard      127.0.0.1:23201        websocket "HTTP/1.1 101 Switching Protocols" -> 127.0.0.1:23101; pid 15712 /Users/rm/Projects/fusionfall/.venv/bin/python .venv/bin/web [não gerenciado]
+FALHA  pagina-23304     http://127.0.0.1:23304/ 7/9 respostas 200; HTTP/1.0; Server: SimpleHTTP/0.6 Python/3.14.7; falhas: /loginInfo.php=404, /assetInfo.php=404; pid 66747 python3 -m http.server 23304 --bind 127.0.0.1 [não gerenciado]
+OK     pagina-23305     http://127.0.0.1:23305/ 11/11 respostas 200; HTTP/1.0; Server: SimpleHTTP/0.6 Python/3.14.7; pid 94487 python3 -m http.server 23305 --bind 127.0.0.1 [não gerenciado]
+FALHA  pagina-23306     http://127.0.0.1:23306/ 7/9 respostas 200; HTTP/1.0; Server: SimpleHTTP/0.6 Python/3.14.7; falhas: /loginInfo.php=404, /assetInfo.php=404; pid 95502 python3 -m http.server 23306 --bind 127.0.0.1 [não gerenciado]
+OK     pagina-23310     http://127.0.0.1:23310/ 11/11 respostas 200; HTTP/1.1; Server: FusionFall-infra/1; pid 3638 python3 -I tools/infra/servidor.py --pasta derived/webgl-log [não gerenciado]
+resultado: FALHA (2 falhas)
+código de saída: 1
+
+### 13. conferir com página em porta livre
+$ python3 -I tools/infra/infra.py conferir --so paginas --pagina 23312
+FALHA  pagina-23312     http://127.0.0.1:23312/ http falhou: [Errno 61] Connection refused
+resultado: FALHA (1 falha)
+código de saída: 1

@@ -1,0 +1,28 @@
+### 17. parar com PID que não confere (sleep do teste no lugar do servidor)
+sleep pid=8284
+$ infra.py parar --pagina 23313
+FALHA  pagina-23313   pid 8284 não recebeu sinal: comando não confere: 'sleep 300'
+código de saída: 1
+ainda vivo:  8284 sleep 300
+sleep do teste encerrado e registro falso removido
+
+### 16. parar a página da 23311
+$ infra.py parar --pagina 23311
+OK     pagina-23311   parado (pid 8091, SIGTERM; portas livres: 23311)
+código de saída: 0
+23311 livre
+registro: ls: run/infra/pagina-23311.json: No such file or directory
+
+$ infra.py parar   (sem componentes gerenciados)
+nada a parar: nenhum componente gerenciado em run/infra/ para openfusion,pontes,paginas
+código de saída: 0
+
+$ cat run/infra/historico.log
+2026-11-17 15:04:13 subir pagina-23311 pid=8091 /Users/rm/.local/bin/python3 -I /Users/rm/Projects/fusionfall/tools/infra/servidor.py --pasta /Users/rm/Projects/fusionfall/derived/webgl-login --porta 23311 --cache /Users/rm/Projects/fusionfall/run/infra/cache-gzip
+2026-11-17 15:04:23 parar pagina-23311 pid=8091 SIGTERM grupo
+
+$ tail -4 run/infra/pagina-23311.log
+[2026-11-17 15:04:14] 127.0.0.1 "HEAD /autologin.js HTTP/1.1" 200 identidade 0 ae="identity"
+[2026-11-17 15:04:14] 127.0.0.1 "HEAD /loginInfo.php HTTP/1.1" 200 identidade 0 ae="identity"
+[2026-11-17 15:04:14] 127.0.0.1 "HEAD /assetInfo.php HTTP/1.1" 200 identidade 0 ae="identity"
+[2026-11-17 15:04:23] parado

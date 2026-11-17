@@ -1,0 +1,20 @@
+### Carga no painel de navegador do app (Chromium), http://127.0.0.1:23310/ sem ?auto=1, 2026-11-17 15:01:38
+Accept-Encoding enviado pelo navegador em http://127.0.0.1 (log de acesso): "gzip, deflate, br, zstd"
+Primeiros pedidos (log de acesso do servidor):
+[2026-11-17 15:01:38] 127.0.0.1 "GET / HTTP/1.1" 200 gzip 3000 ae="gzip, deflate, br, zstd"
+[2026-11-17 15:01:38] 127.0.0.1 "GET /autologin.js HTTP/1.1" 200 gzip 1066 ae="gzip, deflate, br, zstd"
+[2026-11-17 15:01:38] 127.0.0.1 "GET /TemplateData/style.css HTTP/1.1" 200 gzip 466 ae="gzip, deflate, br, zstd"
+[2026-11-17 15:01:38] 127.0.0.1 "GET /TemplateData/profiler.js HTTP/1.1" 200 gzip 571 ae="gzip, deflate, br, zstd"
+[2026-11-17 15:01:38] 127.0.0.1 "GET /Build/webgl-login.loader.js HTTP/1.1" 200 gzip 15301 ae="gzip, deflate, br, zstd"
+[2026-11-17 15:01:38] 127.0.0.1 "GET /TemplateData/unity-logo-dark.png HTTP/1.1" 200 identidade 3042 ae="gzip, deflate, br, zstd"
+[2026-11-17 15:01:38] 127.0.0.1 "GET /TemplateData/progress-bar-empty-dark.png HTTP/1.1" 200 identidade 96 ae="gzip, deflate, br, zstd"
+[2026-11-17 15:01:38] 127.0.0.1 "GET /TemplateData/progress-bar-full-dark.png HTTP/1.1" 200 identidade 74 ae="gzip, deflate, br, zstd"
+[2026-11-17 15:01:38] 127.0.0.1 "GET /TemplateData/fullscreen-button.png HTTP/1.1" 200 identidade 175 ae="gzip, deflate, br, zstd"
+[2026-11-17 15:01:38] 127.0.0.1 "GET /TemplateData/unity-logo-title-footer.png HTTP/1.1" 200 identidade 1151 ae="gzip, deflate, br, zstd"
+[2026-11-17 15:01:38] 127.0.0.1 "GET /Build/webgl-login.framework.js HTTP/1.1" 200 gzip 180099 ae="gzip, deflate, br, zstd"
+[2026-11-17 15:01:38] 127.0.0.1 "GET /TemplateData/favicon.ico HTTP/1.1" 200 identidade 2305 ae="gzip, deflate, br, zstd"
+[2026-11-17 15:01:38] 127.0.0.1 "GET /Build/webgl-login.data HTTP/1.1" 200 gzip 11709967 ae="gzip, deflate, br, zstd"
+[2026-11-17 15:01:38] 127.0.0.1 "GET /Build/webgl-login.wasm HTTP/1.1" 200 gzip 16724823 ae="gzip, deflate, br, zstd"
+Resumo dos 203 pedidos: status {'200': 203}; gzip 171 pedidos / 152.943.465 bytes; identidade 32 pedidos / 385.971.540 bytes; total enviado 538.915.005 bytes.
+Resource Timing do navegador (Build/): loader encoded 15301 decoded 58343; framework encoded 180099 decoded 861525; data encoded 11709967 decoded 19071285; wasm encoded 16724823 decoded 88557646.
+Página: window.ffUnity criado = true; barra de carga = display none; mensagens de console tipo error = 0 (window.ffLog); avisos = 18917 (159 mensagens distintas, entre elas "Unable to find style ..." da fila N03; não comparados com a 23305).

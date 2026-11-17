@@ -1,0 +1,16 @@
+### 3. Compressão (cabeçalhos)
+wasm AE='gzip, deflate, br'  CE=gzip CL=16724823 Vary=Accept-Encoding ETag="547484e-18e8de6a5e9a7880-gz"
+wasm AE=''                   CE=- CL=88557646 Vary=Accept-Encoding ETag="547484e-18e8de6a5e9a7880"
+wasm AE='gzip;q=0'           CE=- CL=88557646 Vary=Accept-Encoding ETag="547484e-18e8de6a5e9a7880"
+wasm AE='*'                  CE=gzip CL=16724823 Vary=Accept-Encoding ETag="547484e-18e8de6a5e9a7880-gz"
+wasm AE='identity'           CE=- CL=88557646 Vary=Accept-Encoding ETag="547484e-18e8de6a5e9a7880"
+fusound AE=gzip             CE=- CL=13997229
+### 4. Integridade (sha256 corpo --compressed = disco)
+Build/webgl-login.wasm             comprimido=59605ec9d9af3606 cru=59605ec9d9af3606 disco=59605ec9d9af3606 IGUAL
+Build/webgl-login.data             comprimido=3900d7077b03c868 cru=3900d7077b03c868 disco=3900d7077b03c868 IGUAL
+Build/webgl-login.framework.js     comprimido=a3998de9f1e065fb cru=a3998de9f1e065fb disco=a3998de9f1e065fb IGUAL
+Build/webgl-login.loader.js        comprimido=addc97ce1eaba1a0 cru=addc97ce1eaba1a0 disco=addc97ce1eaba1a0 IGUAL
+index.html                         comprimido=33afe91e41f3393f cru=33afe91e41f3393f disco=33afe91e41f3393f IGUAL
+bundles/bundles                    comprimido=2d0c44383c3ca5c7 cru=2d0c44383c3ca5c7 disco=2d0c44383c3ca5c7 IGUAL
+bundles/mundo/map_12_01            comprimido=69e30ce0d69a7604 cru=69e30ce0d69a7604 disco=69e30ce0d69a7604 IGUAL
+bundles/fusound.resourcefile       comprimido=d12f7fe85142b6a1 cru=d12f7fe85142b6a1 disco=d12f7fe85142b6a1 IGUAL

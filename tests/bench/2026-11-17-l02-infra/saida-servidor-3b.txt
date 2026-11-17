@@ -1,0 +1,6 @@
+### 7b. Range (depois da correção da ordem de teste)
+bytes=999999999-     -> HTTP/1.1 416 Range Not Satisfiable Content-Range: bytes */88557646 Content-Length: 26 
+bytes=88557646-      -> HTTP/1.1 416 Range Not Satisfiable Content-Range: bytes */88557646 Content-Length: 26 
+bytes=88557645-      -> HTTP/1.1 206 Partial Content Content-Range: bytes 88557645-88557645/88557646 Content-Length: 1 
+bytes=100-50         -> HTTP/1.1 200 OK Content-Length: 88557646 
+bytes=0-99           -> HTTP/1.1 206 Partial Content Content-Range: bytes 0-99/88557646 Content-Length: 100 

@@ -1,0 +1,5 @@
+### 10. ETag segue o arquivo (cópia no scratchpad, porta 23313)
+antes:  ETag="e3e7-18e8e70b6914d393-gz" corpo=addc97ce1eaba1a0
+depois: ETag="e3fc-18e8e70ba66ef09f-gz" corpo=481b12358dc4f89e disco=481b12358dc4f89e
+If-None-Match com ETag antigo -> 200
+compressões registradas do loader: 2

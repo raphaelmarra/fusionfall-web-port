@@ -1,0 +1,53 @@
+### 14. subir só a página na 23311
+$ infra.py subir --so paginas --pagina derived/webgl-login:23311
+OK     pagina-23311   subiu (pid 8091, portas 23311, log run/infra/pagina-23311.log)
+código de saída: 0
+
+$ cat run/infra/pagina-23311.json
+{
+ "nome": "pagina-23311",
+ "grupo": "paginas",
+ "cmd": [
+  "/Users/rm/.local/bin/python3",
+  "-I",
+  "/Users/rm/Projects/fusionfall/tools/infra/servidor.py",
+  "--pasta",
+  "/Users/rm/Projects/fusionfall/derived/webgl-login",
+  "--porta",
+  "23311",
+  "--cache",
+  "/Users/rm/Projects/fusionfall/run/infra/cache-gzip"
+ ],
+ "cwd": "/Users/rm/Projects/fusionfall",
+ "portas": [
+  23311
+ ],
+ "assinatura": "servidor.py --pasta /Users/rm/Projects/fusionfall/derived/webgl-login --porta 23311",
+ "sinal": "SIGTERM",
+ "grupo_proc": true,
+ "pid": 8091,
+ "log": "/Users/rm/Projects/fusionfall/run/infra/pagina-23311.log",
+ "inicio": "2026-11-17 15:04:13",
+ "pasta": "/Users/rm/Projects/fusionfall/derived/webgl-login"
+}
+
+$ infra.py conferir --so paginas
+OK     pagina-23311     http://127.0.0.1:23311/ 11/11 respostas 200; HTTP/1.1; Server: FusionFall-infra/1; pid 8091 /Users/rm/.local/bin/python3 -I /Users/rm/Projects/fusionfal [gerenciado]
+resultado: OK (0 falhas)
+código de saída: 0
+
+### 14b. segundo subir
+OK     pagina-23311   já rodando (pid 8091, gerenciado)
+processos servidor.py antes=2 depois=2
+
+### 15. subir em porta ocupada (23305, http.server existente)
+$ infra.py subir --so paginas --pagina derived/webgl-login:23305
+OK     pagina-23305   no ar, não gerenciado: porta 23305 com pid 94487 (python3 -m http.server 23305 --bind 127.0.0.1); nada criado
+código de saída: 0
+registro: ls: run/infra/pagina-23305.json: No such file or directory
+processos servidor.py=2
+
+### 14c. subir com pasta inexistente
+$ infra.py subir --so paginas --pagina derived/nao-existe:23312
+FALHA  pagina-23312   não existe: /Users/rm/Projects/fusionfall/derived/nao-existe/index.html
+código de saída: 1

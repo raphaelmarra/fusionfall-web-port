@@ -1,0 +1,18 @@
+### 12 (2ª rodada, depois de: loginInfo/assetInfo ausentes viram aviso)
+$ infra.py conferir --pagina 23304 --pagina 23305 --pagina 23306
+OK     openfusion-login 127.0.0.1:23100        tcp aceita; pid 15559 ./bin/fusion [não gerenciado]
+OK     openfusion-shard 127.0.0.1:23101        tcp aceita; pid 15559 ./bin/fusion [não gerenciado]
+AVISO  config.ini (dbsaveinterval=60) é mais novo que o OpenFusion pid 15559 (início 2026-11-16 23:28:43): o valor só vale depois de reiniciar o servidor
+OK     ponte-login      127.0.0.1:23200        websocket "HTTP/1.1 101 Switching Protocols" -> 127.0.0.1:23100; pid 15633 /Users/rm/Projects/fusionfall/.venv/bin/python .venv/bin/web [não gerenciado]
+OK     ponte-shard      127.0.0.1:23201        websocket "HTTP/1.1 101 Switching Protocols" -> 127.0.0.1:23101; pid 15712 /Users/rm/Projects/fusionfall/.venv/bin/python .venv/bin/web [não gerenciado]
+OK     pagina-23304     http://127.0.0.1:23304/ 7/7 respostas 200; HTTP/1.0; Server: SimpleHTTP/0.6 Python/3.14.7; aviso, sem endereço do jogo: /loginInfo.php=404, /assetInfo.php=404; pid 66747 python3 -m http.server 23304 --bind 127.0.0.1 [não gerenciado]
+OK     pagina-23305     http://127.0.0.1:23305/ 9/9 respostas 200; HTTP/1.0; Server: SimpleHTTP/0.6 Python/3.14.7; pid 94487 python3 -m http.server 23305 --bind 127.0.0.1 [não gerenciado]
+OK     pagina-23306     http://127.0.0.1:23306/ 7/7 respostas 200; HTTP/1.0; Server: SimpleHTTP/0.6 Python/3.14.7; aviso, sem endereço do jogo: /loginInfo.php=404, /assetInfo.php=404; pid 95502 python3 -m http.server 23306 --bind 127.0.0.1 [não gerenciado]
+resultado: OK (0 falhas)
+código de saída: 0
+
+### 13 (2ª rodada)
+$ infra.py conferir --so paginas --pagina 23312
+FALHA  pagina-23312     http://127.0.0.1:23312/ http falhou: [Errno 61] Connection refused
+resultado: FALHA (1 falha)
+código de saída: 1

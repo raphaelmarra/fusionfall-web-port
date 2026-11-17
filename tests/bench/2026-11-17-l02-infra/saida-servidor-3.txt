@@ -1,0 +1,34 @@
+### 5. ETag e 304
+ETag gzip="547484e-18e8de6a5e9a7880-gz" identidade="547484e-18e8de6a5e9a7880"
+AE=gzip  If-None-Match="547484e-18e8de6a5e9a7880-gz"                      -> HTTP/1.1 304 Not Modified ETag="547484e-18e8de6a5e9a7880-gz" CC=public, max-age=31536000 CL=(ausente)
+AE=      If-None-Match="547484e-18e8de6a5e9a7880"                         -> HTTP/1.1 304 Not Modified ETag="547484e-18e8de6a5e9a7880" CC=public, max-age=31536000 CL=(ausente)
+AE=gzip  If-None-Match=W/"547484e-18e8de6a5e9a7880-gz"                    -> HTTP/1.1 304 Not Modified ETag="547484e-18e8de6a5e9a7880-gz" CC=public, max-age=31536000 CL=(ausente)
+AE=gzip  If-None-Match="x", "547484e-18e8de6a5e9a7880-gz"                 -> HTTP/1.1 304 Not Modified ETag="547484e-18e8de6a5e9a7880-gz" CC=public, max-age=31536000 CL=(ausente)
+AE=gzip  If-None-Match="547484e-18e8de6a5e9a7880"                         -> HTTP/1.1 200 OK ETag="547484e-18e8de6a5e9a7880-gz" CC=public, max-age=31536000 CL=16724823
+AE=      If-None-Match="547484e-18e8de6a5e9a7880-gz"                      -> HTTP/1.1 200 OK ETag="547484e-18e8de6a5e9a7880" CC=public, max-age=31536000 CL=88557646
+index.html If-Modified-Since=Tue, 17 Nov 2026 15:43:07 GMT -> 304
+### 7. Range
+0-99 corpo 38c61be37b512d0e
+0-99 disco 38c61be37b512d0e
+HTTP/1.1 206 Partial Content
+Content-Range: bytes 0-99/88557646
+Content-Length: 100
+00000000: 6174 6101 052e 6461 7461                 ata...data
+00000000: 6174 6101 052e 6461 7461                 ata...data
+HTTP/1.1 206 Partial Content
+Content-Range: bytes 88557636-88557645/88557646
+HTTP/1.1 200 OK
+HTTP/1.1 200 OK Content-Length: 88557646 (vários intervalos: arquivo inteiro)
+HTTP/1.1 200 OK (If-Range diferente: arquivo inteiro)
+### 8. Caminhos
+/bundles/mundo               -> 301 http://127.0.0.1:23310/bundles/mundo/
+/bundles/mundo/              -> 404 
+/bundles/mundo?x=1           -> 301 http://127.0.0.1:23310/bundles/mundo/?x=1
+/%2e%2e/%2e%2e/CLAUDE.md     -> 404 
+/../CLAUDE.md                -> 404 
+/Build/../../../CLAUDE.md    -> 404 
+/nao-existe.txt              -> 404 
+/                            -> 200 
+/TemplateData/               -> 404 
+HEAD 404 com keep-alive -> 404 200 
+POST -> 501

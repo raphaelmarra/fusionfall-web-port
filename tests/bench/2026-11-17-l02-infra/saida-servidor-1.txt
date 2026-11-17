@@ -1,0 +1,27 @@
+### 1. Protocolo e reuso de conexão
+* Connected to 127.0.0.1 (127.0.0.1) port 23310
+< HTTP/1.1 200 OK
+< Content-Length: 8178
+* Connection #0 to host 127.0.0.1 left intact
+* Re-using existing connection with host 127.0.0.1
+< HTTP/1.1 200 OK
+< Content-Length: 15
+* Connection #0 to host 127.0.0.1 left intact
+### 2/6. Tipos e Cache-Control
+index.html                               HTTP/1.1 200 OK | text/html; charset=utf-8 | no-cache | "1ff2-18e8df7ef9efaf43"
+Build/webgl-login.wasm                   HTTP/1.1 200 OK | application/wasm | public, max-age=31536000 | "547484e-18e8de6a5e9a7880"
+Build/webgl-login.loader.js              HTTP/1.1 200 OK | text/javascript; charset=utf-8 | public, max-age=31536000 | "e3e7-18e8de6a62120f28"
+Build/webgl-login.framework.js           HTTP/1.1 200 OK | text/javascript; charset=utf-8 | public, max-age=31536000 | "d2555-18e8de6a620a6a20"
+Build/webgl-login.data                   HTTP/1.1 200 OK | application/octet-stream | public, max-age=31536000 | "1230135-18e8df7ee239f4a8"
+bundles/map_12_01.unity3d                HTTP/1.1 200 OK | application/octet-stream | public, max-age=31536000 | "5158d-18e8df7c3f132ee1"
+bundles/tabledata.resourcefile           HTTP/1.1 200 OK | application/octet-stream | public, max-age=31536000 | "131693-18e8df7282fff67f"
+bundles/bundles                          HTTP/1.1 200 OK | application/octet-stream | public, max-age=31536000 | "202f-18e8df7dc2b96f9f"
+bundles/mundo/map_12_01                  HTTP/1.1 200 OK | application/octet-stream | public, max-age=31536000 | "31453-18e8df7a60fef711"
+autologin.json                           HTTP/1.1 200 OK | application/json | no-cache | "30-18e8df7ef9f4664e"
+loginInfo.php                            HTTP/1.1 200 OK | text/plain; charset=utf-8 | no-cache | "f-18e8df7ef9e77f8b"
+assetInfo.php                            HTTP/1.1 200 OK | text/plain; charset=utf-8 | no-cache | "8-18e8df7ef9e8b641"
+local.php                                HTTP/1.1 200 OK | text/plain; charset=utf-8 | no-cache | "7-18e8df7ef9ed6211"
+rankurl.txt                              HTTP/1.1 200 OK | text/plain; charset=utf-8 | no-cache | "5-18e8df7ef9ec04c7"
+bundles/map_12_03.unity3d.manifest       HTTP/1.1 200 OK | text/plain; charset=utf-8 | public, max-age=31536000 | "701-18e8df7c8a22c85d"
+TemplateData/style.css                   HTTP/1.1 200 OK | text/css; charset=utf-8 | public, max-age=31536000 | "5a8-18e8b38a9f3fd0df"
+TemplateData/favicon.ico                 HTTP/1.1 200 OK | image/x-icon | public, max-age=31536000 | "901-18e8b1a2c2075f40"

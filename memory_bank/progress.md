@@ -5,6 +5,7 @@
 
 ## 2026-11-17
 
+- **[sucesso]** U02 passou (5 de 5): slots nulos, malhas nulas, colisores, peles, clipes, MeshFilter e componentes iguais ao original nos 170 tiles; 2 rodadas com auditoria idêntica; divergência 232.211 → 35.879 (só scripts, U04). L02 pronto como ferramenta (`tools/infra/servidor.py` com gzip: página 108,6 → 28,6 MB; `tools/infra/infra.py subir|parar|conferir`; `dbsaveinterval=60`); troca das páginas e reinício do servidor pendentes de janela do RM. Cache padrão `no-cache`+ETag até o U09 (B16).
 - **[decisão]** U02 escrito: `Salva` grava tudo de `S5.Mundo.Origem`; MeshFilter sem renderizador mantido (A24); versão do conversor (`VersaoConversor`, SHA-256) em `Assets/Convertido/versao-tiles.txt` e na auditoria (B31); conversão de tiles só completa (emenda E2, em vez de reabrir contêiner). Prova em andamento (2 rodadas tiles,auditoria).
 - **[sucesso]** U01 passou (6 de 6): `scripts/migrar.sh` com auditoria de 18 métricas bloqueando o build; estado atual: divergência 232.211, determinística em 2 rodadas. Item novo A30 (nome das texturas) no U05, emenda E1.
 - **[decisão]** RM aprovou o contrato ("Legal, então agora a próxima etapa seria montar todos os códigos que são determinísticos"). Execução: U01 eu (trilha U); L01 robô, L02 servidor HTTP/infra, L03+L04 ferramentas e xdt em 3 subagentes paralelos, sem commit (eu reviso e commito). U01 escrito: `scripts/migrar.sh` + `Migracao.Rodada` + auditoria de 18 métricas; prova em andamento.

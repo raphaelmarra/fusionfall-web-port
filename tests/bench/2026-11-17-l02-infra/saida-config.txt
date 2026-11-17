@@ -1,0 +1,55 @@
+### 18. dbsaveinterval 240 -> 60
+backup: 8a4d30d1349de5eebb07c742f79cc7f45c196f46cfb7d7da63cf583d87a9c256  run/infra/config.ini.antes-l02
+retrato-antes: 8a4d30d1349de5eebb07c742f79cc7f45c196f46cfb7d7da63cf583d87a9c256  run/openfusion/config.ini
+ config.ini | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+$ diff run/infra/config.ini.antes-l02 run/openfusion/config.ini
+28c28
+< dbsaveinterval=240
+---
+> dbsaveinterval=60
+$ git -C run/openfusion diff config.ini
+diff --git a/config.ini b/config.ini
+index d051ffb..b455ec8 100644
+--- a/config.ini
++++ b/config.ini
+@@ -3,7 +3,7 @@
+ # 1 = debug prints and unknown packets
+ # 2 = print all packets except LIVE_CHECK and movement
+ # 3 = print all packets
+-verbosity=1
++verbosity=3
+ 
+ # sandbox the process on supported platforms
+ sandbox=true
+@@ -11,7 +11,7 @@ sandbox=true
+ # Login Server configuration
+ [login]
+ # must be kept in sync with loginInfo.php
+-port=23000
++port=23100
+ # will all name wheel names be approved instantly?
+ acceptallwheelnames=true
+ # will all custom names be approved instantly?
+@@ -25,11 +25,11 @@ autocreateaccounts=true
+ authmethods=password
+ # how often should everything be flushed to the database?
+ # the default is 4 minutes
+-dbsaveinterval=240
++dbsaveinterval=60
+ 
+ # Shard Server configuration
+ [shard]
+-port=23001
++port=23101
+ ip=127.0.0.1
+ # distance at which other players and NPCs become visible.
+ # this value is used for calculating chunk size
+### 19. processo do OpenFusion mantido
+15559 Mon Nov 16 23:28:43 2026     ./bin/fusion
+$ infra.py conferir --so openfusion
+OK     openfusion-login 127.0.0.1:23100        tcp aceita; pid 15559 ./bin/fusion [não gerenciado]
+OK     openfusion-shard 127.0.0.1:23101        tcp aceita; pid 15559 ./bin/fusion [não gerenciado]
+AVISO  config.ini (dbsaveinterval=60) é mais novo que o OpenFusion pid 15559 (início 2026-11-16 23:28:43): o valor só vale depois de reiniciar o servidor
+resultado: OK (0 falhas)
+código de saída: 0

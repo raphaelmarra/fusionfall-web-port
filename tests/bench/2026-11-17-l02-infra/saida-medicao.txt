@@ -1,0 +1,14 @@
+### 11. Medição da carga da página (size_download do curl)
+arquivo                                sem_gzip     com_gzip      CL_gzip CE
+index.html                                 8178         3000         3000 gzip
+TemplateData/style.css                     1448          466          466 gzip
+TemplateData/profiler.js                   1573          571          571 gzip
+autologin.js                               2360         1066         1066 gzip
+Build/webgl-login.loader.js               58343        15301        15301 gzip
+Build/webgl-login.framework.js           861525       180099       180099 gzip
+Build/webgl-login.data                 19071285     11709967     11709967 gzip
+Build/webgl-login.wasm                 88557646     16724823     16724823 gzip
+loginInfo.php                                15           15           15 -
+assetInfo.php                                 8            8            8 -
+TOTAL_PAGINA                          108562381     28635316   ganho 73.6% (3.79x)
+SO_BUILD                              108548799     28630190   gabarito cru 108548799, gzip 28630142
