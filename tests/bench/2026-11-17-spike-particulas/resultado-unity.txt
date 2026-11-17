@@ -1,0 +1,10 @@
+PS[547]: 1 emissores, 1 sistemas — [0] Emit manual: 0 → 0
+PS[532]: 1 emissores, 1 sistemas — [0] Emit manual: 0 → 0
+PS[63]: 1 emissores, 1 sistemas — [0] Emit manual: 0 → 0
+PS[153]: 1 emissores, 1 sistemas — [0] Emit manual: 0 → 0
+PS[585]: 1 emissores, 1 sistemas — [0] Emit manual: 0 → 0
+PS[471]: 1 emissores, 1 sistemas — [0] Emit manual: 0 → 0
+PS[113]: 1 emissores, 1 sistemas — [0] Emit manual: 0 → 0
+PS[499]: 1 emissores, 1 sistemas — [0] Emit manual: 0 → 0
+RESUMO: 8 efeitos, 0 ok, 8 com divergência; sistemas simulados 0, com partículas vivas 0
+contadores: partículas: renderizador=8, partículas: animador=8, partículas: emissor=8
