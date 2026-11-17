@@ -48,7 +48,7 @@ Plano aprovado pelo RM em 2026-11-16: `docs/PLANO.md`. Portar o cliente original
 
 Plano revisto em 2026-11-17 (`docs/PLANO.md`): Parte 1 migração (M1 a M8, marcos A, B e C), Parte 2 catálogo de 18 melhorias, Parte 3 rodadas R1 a R8. Regra de foco: melhorias só depois do Marco B, salvo pedido do RM.
 
-1. M1: entrar no tile 12_03 com o login automático e andar (zona livre já convertida; servidor e pontes locais).
+1. M1 PASSOU (Marco A): no mundo pelo navegador, com movimento no servidor (`tests/bench/2026-11-17-m1-mundo/`). Abertos: travadas longas (carga síncrona), shaders toon e área rosa, 163 NullReferenceException, fontes e skins.
 2. M2: motor nos grupos PaidZone.
 3. M3: portar as 18 famílias de shader (2 de 188 feitos), com o gabarito que o RM escolher.
 
