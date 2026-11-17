@@ -393,6 +393,150 @@ public static partial class S5
             return an;
         }
 
+        // ---- Partículas legadas (classes 15, 12 e 26) → ParticleSystem (spike 2026-11-17-spike-particulas).
+        // Os componentes de compatibilidade com os nomes antigos ficam no mesmo objeto e repassam os comandos.
+        static ParticleSystem SistemaDe(GameObject obj)
+        {
+            var ps = obj.GetComponent<ParticleSystem>();
+            if (ps != null) return ps;
+            ps = obj.AddComponent<ParticleSystem>();
+            var m = ps.main; m.startSpeed = 0f; m.playOnAwake = true; m.loop = true;
+            var em = ps.emission; em.enabled = true;
+            var sh = ps.shape; sh.enabled = false;
+            return ps;
+        }
+
+        static Color Rgba(object v)
+        {
+            uint u = Convert.ToUInt32(v is Dict dd && dd.TryGetValue("rgba", out object x) ? x : v);
+            return new Color32((byte)(u & 0xFF), (byte)((u >> 8) & 0xFF), (byte)((u >> 16) & 0xFF), (byte)((u >> 24) & 0xFF));
+        }
+
+        Component Emissor(GameObject obj, Dict d, bool ativo)
+        {
+            float Fl(string k) => d.TryGetValue(k, out object v) ? F(v) : 0f;
+            Vector3 Ve(string k) => d.TryGetValue(k, out object v) ? V3(v) : Vector3.zero;
+            bool Bo(string k) => d.TryGetValue(k, out object v) && Convert.ToBoolean(v);
+            var ps = SistemaDe(obj);
+            var e = obj.AddComponent<ParticleEmitter>();
+            e.emit = Bo("m_Emit") && ativo; e.minSize = Fl("minSize"); e.maxSize = Fl("maxSize");
+            e.minEnergy = Fl("minEnergy"); e.maxEnergy = Fl("maxEnergy"); e.minEmission = Fl("minEmission"); e.maxEmission = Fl("maxEmission");
+            e.worldVelocity = Ve("worldVelocity"); e.localVelocity = Ve("localVelocity"); e.rndVelocity = Ve("rndVelocity");
+            e.useWorldSpace = Bo("Simulate in Worldspace?"); e.oneShot = Bo("m_OneShot");
+            var m = ps.main;
+            m.startLifetime = new ParticleSystem.MinMaxCurve(e.minEnergy, e.maxEnergy);
+            m.startSize = new ParticleSystem.MinMaxCurve(e.minSize, e.maxSize);
+            m.simulationSpace = e.useWorldSpace ? ParticleSystemSimulationSpace.World : ParticleSystemSimulationSpace.Local;
+            m.maxParticles = Mathf.Max(50, Mathf.CeilToInt(e.maxEmission * Mathf.Max(e.maxEnergy, 0.1f)) + 10);
+            m.playOnAwake = e.emit;
+            var em = ps.emission;
+            if (e.oneShot)
+            {
+                // disparo único: todas as partículas de uma vez
+                m.loop = false; m.duration = Mathf.Max(e.maxEnergy, 0.05f);
+                em.rateOverTime = 0f;
+                em.SetBursts(new[] { new ParticleSystem.Burst(0f, (short)Mathf.RoundToInt(e.minEmission), (short)Mathf.RoundToInt(e.maxEmission)) });
+            }
+            else em.rateOverTime = new ParticleSystem.MinMaxCurve(e.minEmission, e.maxEmission);
+            em.enabled = e.emit;
+            Vector3 elip = Ve("m_Ellipsoid");
+            var sh = ps.shape;
+            if (elip != Vector3.zero)
+            {
+                sh.enabled = true; sh.shapeType = ParticleSystemShapeType.Sphere; sh.radius = 1f; sh.scale = elip;
+                sh.radiusThickness = Mathf.Clamp01(1f - Fl("m_MinEmitterRange"));
+            }
+            Vector3 vel = e.localVelocity != Vector3.zero ? e.localVelocity : e.worldVelocity;
+            if (vel != Vector3.zero || e.rndVelocity != Vector3.zero)
+            {
+                var vol = ps.velocityOverLifetime; vol.enabled = true;
+                vol.space = e.localVelocity != Vector3.zero || e.worldVelocity == Vector3.zero ? ParticleSystemSimulationSpace.Local : ParticleSystemSimulationSpace.World;
+                vol.x = new ParticleSystem.MinMaxCurve(vel.x - e.rndVelocity.x, vel.x + e.rndVelocity.x);
+                vol.y = new ParticleSystem.MinMaxCurve(vel.y - e.rndVelocity.y, vel.y + e.rndVelocity.y);
+                vol.z = new ParticleSystem.MinMaxCurve(vel.z - e.rndVelocity.z, vel.z + e.rndVelocity.z);
+                if (e.localVelocity != Vector3.zero && e.worldVelocity != Vector3.zero) Soma("partícula: velocidades local e global juntas (local usada)");
+            }
+            float herda = Fl("emitterVelocityScale");
+            if (herda != 0f) { var iv = ps.inheritVelocity; iv.enabled = true; iv.mode = ParticleSystemInheritVelocityMode.Initial; iv.curve = herda; }
+            if (Ve("tangentVelocity") != Vector3.zero) Soma("partícula: tangentVelocity sem conversão");
+            if (!e.emit) ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            Soma("partículas: emissor");
+            return e;
+        }
+
+        Component Animador(GameObject obj, Dict d)
+        {
+            Vector3 Ve(string k) => d.TryGetValue(k, out object v) ? V3(v) : Vector3.zero;
+            float Fl(string k) => d.TryGetValue(k, out object v) ? F(v) : 0f;
+            var ps = SistemaDe(obj);
+            var a = obj.AddComponent<ParticleAnimator>();
+            a.doesAnimateColor = d.TryGetValue("Does Animate Color?", out object dc) && Convert.ToBoolean(dc);
+            for (int i = 0; i < 5; i++) a.colorAnimation[i] = d.TryGetValue($"colorAnimation[{i}]", out object c) ? Rgba(c) : Color.white;
+            a.worldRotationAxis = Ve("worldRotationAxis"); a.localRotationAxis = Ve("localRotationAxis");
+            a.sizeGrow = Fl("sizeGrow"); a.rndForce = Ve("rndForce"); a.force = Ve("force"); a.damping = Fl("damping");
+            a.autodestruct = d.TryGetValue("autodestruct", out object ad) && Convert.ToBoolean(ad);
+            if (a.doesAnimateColor)
+            {
+                var col = ps.colorOverLifetime; col.enabled = true;
+                var g = new Gradient();
+                g.SetKeys(Enumerable.Range(0, 5).Select(i => new GradientColorKey(a.colorAnimation[i], i / 4f)).ToArray(),
+                          Enumerable.Range(0, 5).Select(i => new GradientAlphaKey(a.colorAnimation[i].a, i / 4f)).ToArray());
+                col.color = g;
+            }
+            if (a.sizeGrow != 0f)
+            {
+                float vida = ps.main.startLifetime.constantMax;
+                float fim = Mathf.Max(0f, 1f + a.sizeGrow * vida);
+                var sz = ps.sizeOverLifetime; sz.enabled = true;
+                sz.size = new ParticleSystem.MinMaxCurve(1f, new AnimationCurve(new Keyframe(0f, 1f), new Keyframe(1f, fim)));
+            }
+            if (a.force != Vector3.zero || a.rndForce != Vector3.zero)
+            {
+                var fo = ps.forceOverLifetime; fo.enabled = true; fo.space = ParticleSystemSimulationSpace.World;
+                fo.x = new ParticleSystem.MinMaxCurve(a.force.x - a.rndForce.x, a.force.x + a.rndForce.x);
+                fo.y = new ParticleSystem.MinMaxCurve(a.force.y - a.rndForce.y, a.force.y + a.rndForce.y);
+                fo.z = new ParticleSystem.MinMaxCurve(a.force.z - a.rndForce.z, a.force.z + a.rndForce.z);
+            }
+            if (a.damping > 0f && a.damping < 1f)
+            {
+                var lv = ps.limitVelocityOverLifetime; lv.enabled = true; lv.drag = -Mathf.Log(a.damping); lv.limit = float.MaxValue;
+            }
+            if (a.worldRotationAxis != Vector3.zero || a.localRotationAxis != Vector3.zero) Soma("partícula: eixo de rotação sem conversão");
+            if (a.autodestruct) { var m = ps.main; m.stopAction = ParticleSystemStopAction.Destroy; }
+            Soma("partículas: animador");
+            return a;
+        }
+
+        Component Renderizador(SerializedFile sf, GameObject obj, Dict d, bool ativo)
+        {
+            float Fl(string k) => d.TryGetValue(k, out object v) ? F(v) : 0f;
+            var ps = SistemaDe(obj);
+            var psr = obj.GetComponent<ParticleSystemRenderer>();
+            var r = obj.AddComponent<ParticleRenderer>();
+            r.materials = d.TryGetValue("m_Materials", out object ms) ? A(ms).Select(x => MaterialDe(sf, x)).ToArray() : new Material[0];
+            r.lengthScale = Fl("m_LengthScale"); r.velocityScale = Fl("m_VelocityScale"); r.cameraVelocityScale = Fl("m_CameraVelocityScale");
+            r.maxParticleSize = Fl("m_MaxParticleSize");
+            int modo = d.TryGetValue("m_StretchParticles", out object st) ? Convert.ToInt32(st) : 0;
+            psr.renderMode = modo == 1 ? ParticleSystemRenderMode.Stretch : modo == 3 ? ParticleSystemRenderMode.HorizontalBillboard
+                           : modo == 4 ? ParticleSystemRenderMode.VerticalBillboard : ParticleSystemRenderMode.Billboard;
+            if (modo == 2) psr.sortMode = ParticleSystemSortMode.Distance;
+            psr.lengthScale = r.lengthScale; psr.velocityScale = r.velocityScale; psr.cameraVelocityScale = r.cameraVelocityScale;
+            if (r.maxParticleSize > 0f) psr.maxParticleSize = r.maxParticleSize;
+            if (r.materials.Length > 0) psr.sharedMaterial = r.materials[0];
+            psr.enabled = ativo;
+            if (d.TryGetValue("UV Animation", out object uv) && uv is Dict u)
+            {
+                r.uvAnimationXTile = Convert.ToInt32(u["x Tile"]); r.uvAnimationYTile = Convert.ToInt32(u["y Tile"]); r.uvAnimationCycles = F(u["cycles"]);
+                if (r.uvAnimationXTile * r.uvAnimationYTile > 1)
+                {
+                    var ts = ps.textureSheetAnimation; ts.enabled = true;
+                    ts.numTilesX = r.uvAnimationXTile; ts.numTilesY = r.uvAnimationYTile; ts.cycleCount = Mathf.Max(1, Mathf.RoundToInt(r.uvAnimationCycles));
+                }
+            }
+            Soma("partículas: renderizador");
+            return r;
+        }
+
         // Componentes nativos do motor usados pela cena inicial e pelos prefabs do jogo.
         Component Nativo(int classe, SerializedFile sf, GameObject obj, Dict d)
         {
@@ -457,6 +601,9 @@ public static partial class S5
                 case 131: { var g = obj.AddComponent<GUITexture>(); if (d.TryGetValue("m_Texture", out object tx)) g.texture = TexturaDe(sf, tx); if (d.TryGetValue("m_Color", out _)) g.color = Co("m_Color"); Soma("nativo GUITexture (compat)"); return g; }
                 case 132: { var g = obj.AddComponent<GUIText>(); if (d.TryGetValue("m_Text", out object tx)) g.text = tx as string; if (d.TryGetValue("m_Font", out object fo)) g.font = FonteDe(sf, fo); Soma("nativo GUIText (compat)"); return g; }
                 case 4: case 33: case 23: return null;
+                case 15: return Emissor(obj, d, Ativo());
+                case 12: return Animador(obj, d);
+                case 26: return Renderizador(sf, obj, d, Ativo());
                 default: Soma("nativo não convertido: classe " + classe); return null;
             }
         }
