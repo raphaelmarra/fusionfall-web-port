@@ -927,12 +927,42 @@ public static partial class S5
                 if (NomeDaPropriedade(p["first"]) != "_Color") continue;
                 var c = O(p["second"]); cor = new Color(F(c["r"]), F(c["g"]), F(c["b"]), F(c["a"]));
             }
-            // Aproximação de pré-visualização: o porte fiel das 21 famílias é a Fase 1.
-            string unity = shader.Contains("Test") ? "Legacy Shaders/Transparent/Cutout/Diffuse"
-                         : shader.Contains("blend") || shader.StartsWith("particle") ? "Legacy Shaders/Transparent/Diffuse"
-                         : "Legacy Shaders/Diffuse";
-            mat = new Material(Shader.Find(unity)) { name = (string)d["m_Name"] + " [" + shader + "]", color = cor };
-            if (tex != null) { mat.mainTexture = tex; mat.mainTextureScale = escala; mat.mainTextureOffset = desloc; }
+            // Shader original traduzido (tools/shaders/traduz.py, Assets/ShadersOriginais): mesmo nome do original,
+            // com todas as propriedades salvas. Sem tradução instalada, a aproximação legada continua (e é contada).
+            Shader original = Shader.Find(shader);
+            if (original != null)
+            {
+                mat = new Material(original) { name = (string)d["m_Name"] + " [" + shader + "]" };
+                foreach (object par in A(props["m_TexEnvs"]))
+                {
+                    var p = O(par); string nome = NomeDaPropriedade(p["first"]); var env = O(p["second"]);
+                    if (nome == null || !mat.HasProperty(nome)) continue;
+                    var t = TexturaDe(msf, env["m_Texture"]);
+                    if (t != null) mat.SetTexture(nome, t);
+                    mat.SetTextureScale(nome, V2(env["m_Scale"])); mat.SetTextureOffset(nome, V2(env["m_Offset"]));
+                }
+                foreach (object par in A(props["m_Colors"]))
+                {
+                    var p = O(par); string nome = NomeDaPropriedade(p["first"]); var c = O(p["second"]);
+                    if (nome != null && mat.HasProperty(nome)) mat.SetColor(nome, new Color(F(c["r"]), F(c["g"]), F(c["b"]), F(c["a"])));
+                }
+                if (props.TryGetValue("m_Floats", out object fl))
+                    foreach (object par in A(fl))
+                    {
+                        var p = O(par); string nome = NomeDaPropriedade(p["first"]);
+                        if (nome != null && mat.HasProperty(nome)) mat.SetFloat(nome, F(p["second"]));
+                    }
+                Soma("materiais com shader original");
+            }
+            else
+            {
+                string unity = shader.Contains("Test") ? "Legacy Shaders/Transparent/Cutout/Diffuse"
+                             : shader.Contains("blend") || shader.StartsWith("particle") ? "Legacy Shaders/Transparent/Diffuse"
+                             : "Legacy Shaders/Diffuse";
+                mat = new Material(Shader.Find(unity)) { name = (string)d["m_Name"] + " [" + shader + "]", color = cor };
+                if (tex != null) { mat.mainTexture = tex; mat.mainTextureScale = escala; mat.mainTextureOffset = desloc; }
+                Soma("material sem shader original: " + shader);
+            }
             materiais[(msf, mo.PathId)] = mat;
             Origem[mat] = loja.NomeDe(msf);
             Soma("materiais");
