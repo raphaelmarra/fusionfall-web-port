@@ -381,7 +381,10 @@ def traduz_passe(corpo_passe, avisos):
     nevoa = not re.search(r"Fog\s*\{\s*Mode\s+Off\s*\}", resto, re.I)
     n_t = max([n for n in tv.saidas if isinstance(n, int)] + [-1]) + 1
     n_t = max(n_t, len(estagios))
-    decl = "\n".join(f"\t\t\t{tipo} {nome};" for nome, tipo in sorted(uniformes.items()))
+    # variáveis que o Unity 6 já define (mesmo significado no 2.5); redeclarar dá erro de compilação
+    embutidas = {"_Time", "_SinTime", "_CosTime", "unity_DeltaTime", "_ProjectionParams", "_ScreenParams",
+                 "_WorldSpaceCameraPos", "_ZBufferParams", "_LightColor0", "_WorldSpaceLightPos0"}
+    decl = "\n".join(f"\t\t\t{tipo} {nome};" for nome, tipo in sorted(uniformes.items()) if nome not in embutidas)
     struct_v2f = "\n".join([f"\t\t\t\tfloat4 t{k} : TEXCOORD{k};" for k in range(n_t)] + ["\t\t\t\tfloat4 col : COLOR0;"])
     if nevoa:
         struct_v2f += f"\n\t\t\t\tUNITY_FOG_COORDS({n_t})"

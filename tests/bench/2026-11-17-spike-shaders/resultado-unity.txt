@@ -1,0 +1,6 @@
+C1 normal: erro=False suportado=True mensagens de erro=0
+C1 ToonShading: erro=False suportado=True mensagens de erro=0
+C1 Hidden/Grayscale Effect (traduzido): erro=False suportado=True mensagens de erro=0
+C2 cinza traduzido x portado à mão: diferença máxima 0/255 (limite 2); pixel do meio: RGBA(115, 92, 58, 255) x RGBA(115, 92, 58, 255)
+C3 normal: pixels rosa 0 de 262144; pixels do modelo 14812
+C3 ToonShading: pixels rosa 0 de 262144; pixels do modelo 15741

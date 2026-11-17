@@ -15,6 +15,26 @@ public static class SpikeShaders
     static readonly StringBuilder rel = new StringBuilder();
     static void R(string s) { rel.AppendLine(s); Debug.Log("[spike-shaders] " + s); }
 
+    // Escala: confere a compilação de todos os shaders instalados em Assets/ShadersOriginais.
+    public static void TestaTodos()
+    {
+        int codigo = 0, ok = 0, comErro = 0, naoSuportado = 0;
+        var sb = new StringBuilder();
+        foreach (string guid in AssetDatabase.FindAssets("t:Shader", new[] { "Assets/ShadersOriginais" }))
+        {
+            var s = AssetDatabase.LoadAssetAtPath<Shader>(AssetDatabase.GUIDToAssetPath(guid));
+            var erros = ShaderUtil.GetShaderMessages(s).Where(m => m.severity == UnityEditor.Rendering.ShaderCompilerMessageSeverity.Error).ToList();
+            if (ShaderUtil.ShaderHasError(s) || erros.Count > 0) { comErro++; sb.AppendLine($"ERRO {s.name}: " + string.Join(" | ", erros.Take(3).Select(m => $"linha {m.line}: {m.message}"))); }
+            else if (!s.isSupported) { naoSuportado++; sb.AppendLine($"NÃO SUPORTADO {s.name}"); }
+            else ok++;
+        }
+        sb.Insert(0, $"shaders: {ok} ok, {comErro} com erro, {naoSuportado} não suportados\n");
+        Directory.CreateDirectory(Saida);
+        File.WriteAllText(Path.Combine(Saida, "compilacao-todos.txt"), sb.ToString());
+        Debug.Log("[spike-shaders] " + sb);
+        EditorApplication.Exit(codigo);
+    }
+
     public static void Roda()
     {
         int codigo = 0;

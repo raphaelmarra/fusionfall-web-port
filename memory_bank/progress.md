@@ -5,6 +5,7 @@
 
 ## 2026-11-17
 
+- **[sucesso]** Spike do tradutor de shaders passou: 3 de 3 compilam, cinza traduzido idêntico ao portado à mão (0/255), toon e normal sem rosa. Escala: 188 traduzidos; 168 instalados (fora: 2 já portados à mão e 18 de terreno, item próprio do M3); 164 compilaram na primeira rodada, 4 com `_Time` redeclarado (regra corrigida, recompilação em curso).
 - **[medição]** Shaders originais: 147 de 188 são só função fixa (limpeza de texto); 41 têm ARB (terreno, pele, toon, água, brilho, cinza). Tradutor `tools/shaders/traduz.py` escrito; spike com `normal`, `ToonShading` e cinza (contra o portado à mão) em execução. Defeitos achados e corrigidos no spike: instruções com dígito (DP3/DP4), tipo de textura apagado pela limpeza, regras comentadas, variável repetida.
 - **[sucesso]** Ação preventiva 6: todas as classes sem nome identificadas pelo typetree (estado interno de cena, configurações globais, um NamedObject). Três configurações de física diferiam do original e foram ajustadas: passo fixo 0,0334 s, raycast sem trigger, velocidade angular máxima 7. As 6 ações preventivas estão concluídas.
 - **[sucesso]** Ação preventiva 5: a premissa da pesquisa (flag 3D no clip) não vale no 2.5; o 3D vem do rolloff da fonte, já tratado. Lacuna real achada e corrigida: as fontes de som das cenas eram convertidas sem clipe.
