@@ -55,7 +55,7 @@ Plano revisto em 2026-11-17 (`docs/PLANO.md`): Parte 1 migração (M1 a M8, marc
 
 Riscos registrados: aproximações do Compat (M5); prévia do Melhorado mostrou só clareamento (A/B passa a ter exposição igual).
 
-**Plano consolidado (2026-11-17):** `docs/PLANO.md` Parte 1 refeita a partir de 6 inventários (`tests/bench/2026-11-17-inventario/`, IDs A/C/B/J/I/P). Fases F0 (fundação: comando único com auditoria bloqueante, conversor dos tiles corrigido) → F1 (correções baratas) ‖ F2 (página e configurações) → F3 (Marco A2: zona livre jogável) → F4 spikes → F5 (Marco B) → F6 jornada → F7 (Marco C). Aguardando aprovação do RM para começar F0.
+**Contrato de execução (2026-11-17):** `docs/CONTRATO.md` manda na migração; aguarda aprovação do RM. Primeiro pacote: U01 (comando único com auditoria bloqueante), com L01 (robô) e L02 (servidor HTTP) em paralelo. Regra: um Unity, um projeto, sem cópias.
 
 ## Bloqueios / dúvidas abertas
 

@@ -65,8 +65,9 @@ Seis inventários feitos por subagentes, só com leitura e medição, estão em 
 
 | Sintoma | Causa | Estado | Itens |
 |---|---|---|---|
-| Área rosa no chão | Uma conversão parcial (só o 12_03) apagou dois contêineres compartilhados; 169 tiles ficaram com 44.989 materiais e 44.651 malhas nulos | MEDIDO | A01 |
-| Câmera errada | O conversor descarta o `Skybox` da câmera; o script da câmera falha a cada quadro | MEDIDO (ausência) | C01, A16 |
+| Área rosa no chão | Causa NÃO PROVADA. A captura do M1 (10:55) já mostrava o rosa antes da conversão parcial (11:41), e o 12_03 tem 0 materiais nulos. Suspeitos: terreno de 17 camadas e shaders pedidos por nome fora do build | HIPÓTESE | A01b, C04 (diagnóstico no U03) |
+| Tiles vizinhos sem geometria | Uma conversão parcial (só o 12_03) apagou dois contêineres compartilhados; 169 tiles ficaram com 44.989 materiais e 44.651 malhas nulos | MEDIDO | A01 |
+| Câmera errada | O conversor descarta o `Skybox` da câmera, e o script da câmera falha a cada quadro (MEDIDO). Esse trecho aplica neblina e céu, mas não move a câmera: a queixa visual segue sem causa; suspeito, o corte da página | HIPÓTESE (aparência) | C01, C01b, B01 |
 | Imagem deslocada e com zoom | A página fixa 1024×768 e centraliza fora da janela; o original usa 1020×638 | MEDIDO | B01, B02, B03 |
 | Botões e janelas sem a arte | O conversor lê o campo errado dos estilos; 293 texturas de fundo não convertidas | MEDIDO | C07, I (todas) |
 | Texto com fonte genérica e milhares de avisos | Fontes de 2010 são só imagem; o Unity 6 pede o arquivo da fonte | MEDIDO (origem) | C05, C06 |
@@ -93,36 +94,7 @@ Seis inventários feitos por subagentes, só com leitura e medição, estão em 
 
 **Migrado** significa isto: todo sistema que o OpenFusion trata funciona no navegador, com o visual do original, nos navegadores atuais.
 
-**Regras de execução** (valem para todas as fases):
-
-1. Um só caminho de conversão, rodado por um comando único: tiles → bundles → auditoria de conservação → amostragem → build.
-2. A auditoria bloqueia a rodada: divergência acima de zero falha o comando. Nada é mostrado ao RM antes de passar na auditoria.
-3. Cada fase tem `cenario.md` com critérios antes e `resultados.md` com a saída depois. Spike pequeno antes de escalar.
-4. Não editar `client/` com o Unity rodando.
-
-### Fases
-
-| Fase | O que faz | Itens | Pronto quando |
-|---|---|---|---|
-| **F0 — Fundação** | Comando único com auditoria bloqueante e pasta datada por rodada; `Conteiner()` reabre em vez de apagar; `Salva` grava tudo o que o conversor criou; tiles com scripts ligados; versão do conversor gravada em cada prefab; tempo por fase; robô de navegador que conta erros, FPS e tira captura | B30, B31, B34–B38, A01, A02, A05 | A auditoria dos 170 tiles dá 0 materiais nulos, 0 malhas nulas e scripts iguais ao original; o robô roda sem mão |
-| **F1 — Correções baratas do conversor** | `Skybox` e `FlareLayer`; estilos `customStyles` e as 293 texturas; eventos e curvas de animação; shaders embutidos do 2.x; campos da fonte; RenderTexture; malhas embutidas; contadores limpos; shaders pedidos por nome no build | C01, A16, C07, P01, P02, A17–A23, C06, C23, C03, C04, C15 | Cada correção com contagem original = convertido |
-| **F2 — Página e configurações** | Modelo de página próprio 1020×638 com faixas e DPR 1; dev e produção separados; compressão e servidor HTTP com cabeçalhos; nomes, `runInBackground`, Doppler, Input, qualidade e ambiente iguais ao original; senha de teste fora da pasta pública | B01–B05, B07, B10, B12–B14, B17–B21, C08, A15, A25 | A página escala sem cortar em qualquer janela; configurações conferidas por script contra o `mainData` |
-| **F3 — Zona livre e tutorial completos** | Reconversão dos 170 tiles e dos 42 bundles; build de produção; prova no navegador | A04, C18 | **Marco A2:** o RM joga a zona livre sem área rosa, com câmera, interface e efeitos; 0 erro de estilo; NRE contadas e em fila |
-| **F4 — Spikes de risco** | Fontes pelo TextCore (atlas e rects); carga assíncrona real; shader de terreno com lightmap e grama; sessão de login viva durante o tutorial | C05, C09, B27, A13, A14, P15 | Cada spike com veredito; os que passam escalam |
-| **F5 — Conteúdo completo** | 139 resourceFiles e 132 tiles da zona paga; Nano; PastMusic; medir e reduzir o tamanho dos bundles; descarga de cena e bundle | A26, A27, J04, P08, B15, C17, B25 | **Marco B:** os 170 tiles carregam no navegador, auditoria 0, memória medida ao cruzar 20 tiles |
-| **F6 — Jornada provada** | Login digitado, criação pelas telas, tutorial até `TutorialFlag=1`, combate, nanos, missões, itens, vendedores, troca, grupo, amigos, email, chat, transporte, corridas, ovos, música, GM, saída; todas as janelas; digitação, cursor, tela cheia, áudio; fila das NRE; lista de portabilidade corrigida e regenerada | J01–J22, I01–I26, P03–P15, C02, C24–C36, B39 | Cada item da lista dentro do teto em "provado no navegador", com evento e captura |
-| **F7 — Fechamento** | Aproximações restantes do Compat; desempenho e memória; Chrome, Safari e Firefox; perfis Original e Melhorado; subida da infraestrutura por script; acesso de outro aparelho | C10–C22, B08, B09, B11, B24, B26, B28, B29, B40–B46 | **Marco C:** migração completa — critérios de sucesso abaixo |
-
-F0 e F1 dependem só do conversor. F2 roda em paralelo com F0 e F1. F3 precisa de F0, F1 e F2. F4 pode começar junto com F3. F5 precisa de F0. F6 precisa de F3 e, para a zona paga, de F5.
-
-### Decisões que só o RM toma
-
-1. Os 32 tiles (x 16–23, y 12–15) dependem de 36 bundles que não existem nesta versão. O cliente nunca pede esses tiles. Proposta: fora do teto, salvo se o RM conseguir os bundles.
-2. O servidor antigo nas portas 23000 e 23001: parar ou manter.
-3. Nível da conta do RM (hoje toda conta nasce com nível de GM).
-4. Acesso de outro aparelho da rede (hoje tudo escuta só em 127.0.0.1).
-
-**Gabarito visual (pendência do RM):** a fidelidade dos shaders precisa de imagens do jogo original para comparar. Há três opções: o cliente original no Mac pelo Wine, imagens fornecidas pelo RM ou a conta do programa original como única referência.
+A execução segue o contrato `docs/CONTRATO.md`: pacotes, tipo de cada um (determinístico ou heurístico), trilhas, ordem obrigatória, portões, marcos e decisões do RM. O script `tools/contrato/confere.py` prova que cada item do inventário está em um pacote.
 
 ## Parte 2 — Catálogo de melhorias que eu consigo fazer
 
