@@ -35,3 +35,10 @@ Cada volta: (1) `cobertura.py` mede; (2) a maior lacuna ganha verificação por 
 | Volta | Data | Objetos com conteúdo verificado | Lacuna atacada | Resultado |
 |---|---|---|---|---|
 | 0 | 2026-11-18 | 70.400 de 1.791.372 (3,9%) | — | medição inicial |
+
+### Volta 2 (2026-11-18, rodada `tests/bench/2026-11-18-rodada-112958`)
+
+- P1b de assets: 74.491 de 74.548 iguais. Divergem 57 clipes: 56 por curvas de material sem equivalente direto no Unity 6 (`_MainTex.rotation`, `[n]._FatFactor` e curvas que a ligação descarta) e 1 no tempo (`t`).
+- Hash da árvore dos tiles (fase cena): 0 divergências em 1.596.274 registros.
+- Build pulado porque o P1b falhou. O `/warp` (C37) ainda não foi provado no navegador.
+- Próximo passo: ler cada um dos 57 clipes, criar o componente de compatibilidade para rotação de textura e material por índice, e repetir a rodada.
