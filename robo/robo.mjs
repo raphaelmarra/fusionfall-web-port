@@ -247,6 +247,7 @@ async function captura(momento) {
 const CODIGOS = { Enter: [13, "Enter"], Escape: [27, "Escape"], Tab: [9, "Tab"], Backspace: [8, "Backspace"], " ": [32, "Space"],
   ArrowUp: [38, "ArrowUp"], ArrowDown: [40, "ArrowDown"], ArrowLeft: [37, "ArrowLeft"], ArrowRight: [39, "ArrowRight"] };
 function tecla(k) {
+  if (k === "Enter") return { key: "Enter", code: "Enter", windowsVirtualKeyCode: 13, text: "\r" };   // o IMGUI do Unity só envia o chat com o caractere \r
   if (CODIGOS[k]) return { key: k, code: CODIGOS[k][1], windowsVirtualKeyCode: CODIGOS[k][0] };
   const u = k.toUpperCase();
   return { key: k, code: /^[A-Z]$/.test(u) ? "Key" + u : /^[0-9]$/.test(k) ? "Digit" + k : k, windowsVirtualKeyCode: u.charCodeAt(0), text: k.length === 1 ? k : undefined };
