@@ -1,4 +1,6 @@
 // Traduzido de Hidden_TerrainEngine_Details_BillboardWavingDoublePass.shader por tools/shaders/traduz.py
+// Adaptação ao motor (2026-11-18): o Unity 2.5 passava a extrusão do billboard e a altura da onda em texcoord1.xy;
+// o Unity 6 passa em tangent.xy (CGIncludes/TerrainEngine.cginc, WavingGrassBillboardVert). Com texcoord1 a grama sumia.
 // Avisos: 2 variantes de vértice e 0 de fragmento: usada a primeira
 Shader "Hidden/TerrainEngine/Details/BillboardWavingDoublePass" {
 	Properties {
@@ -60,7 +62,7 @@ Shader "Hidden/TerrainEngine/Details/BillboardWavingDoublePass" {
 				R0.xyz = ((v.vertex + (-c[3]))).xyz;
 				R0.x = (dot((R0).xyz, (R0).xyz).xxxx).x;
 				R0.x = ((float4)((c[2]).wwww < R0)).x;
-				R0.xy = (((-v.texcoord1) * (R0).xxxx + v.texcoord1)).xy;
+				R0.xy = (((-v.tangent) * (R0).xxxx + v.tangent)).xy;
 				R1.xyz = (((R0).xxxx * c[4] + v.vertex)).xyz;
 				R3.xyz = (((R0).yyyy * c[5] + R1)).xyz;
 				R0.x = (((R3).zzzz * (c[2]).yyyy)).x;
@@ -81,7 +83,7 @@ Shader "Hidden/TerrainEngine/Details/BillboardWavingDoublePass" {
 				R0 = (R1 * (c[12]).yyyy + R0);
 				R0 = (R0 * R0);
 				R0 = (R0 * R0);
-				R1 = (R0 * (v.texcoord1).yyyy);
+				R1 = (R0 * (v.tangent).yyyy);
 				R2.x = (dot(R1, c[14]).xxxx).x;
 				R2.y = (dot(R1, c[13]).xxxx).y;
 				R1.xz = (((-(R2).xyyw) * (c[2]).zzzz + R3)).xz;
@@ -176,7 +178,7 @@ Shader "Hidden/TerrainEngine/Details/BillboardWavingDoublePass" {
 				R0.xyz = ((v.vertex + (-c[3]))).xyz;
 				R0.x = (dot((R0).xyz, (R0).xyz).xxxx).x;
 				R0.x = ((float4)((c[2]).wwww < R0)).x;
-				R0.xy = (((-v.texcoord1) * (R0).xxxx + v.texcoord1)).xy;
+				R0.xy = (((-v.tangent) * (R0).xxxx + v.tangent)).xy;
 				R1.xyz = (((R0).xxxx * c[4] + v.vertex)).xyz;
 				R3.xyz = (((R0).yyyy * c[5] + R1)).xyz;
 				R0.x = (((R3).zzzz * (c[2]).yyyy)).x;
@@ -197,7 +199,7 @@ Shader "Hidden/TerrainEngine/Details/BillboardWavingDoublePass" {
 				R0 = (R1 * (c[12]).yyyy + R0);
 				R0 = (R0 * R0);
 				R0 = (R0 * R0);
-				R1 = (R0 * (v.texcoord1).yyyy);
+				R1 = (R0 * (v.tangent).yyyy);
 				R2.x = (dot(R1, c[14]).xxxx).x;
 				R2.y = (dot(R1, c[13]).xxxx).y;
 				R1.xz = (((-(R2).xyyw) * (c[2]).zzzz + R3)).xz;

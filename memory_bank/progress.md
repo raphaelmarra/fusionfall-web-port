@@ -5,6 +5,8 @@
 
 ## 2026-11-18
 
+- **[fracasso]** Quadrado preto seguindo o personagem (relatado pelo RM): o tradutor de shaders tirou o `TexGen` de 37 shaders. A sombra foi reescrita à mão (uv = `_TexGen` × vértice); o quadrado sumiu. Pendentes: 35 `_fade` (EyeLinear) e `ffWater` (CubeReflect).
+- **[sucesso]** Grama de detalhe convertida (98.182 tufos, igual ao original) e shader de grama adaptado (extrusão em `tangent` no Unity 6); grama provada no editor.
 - **[decisão]** Rodada completa 174316 parada de propósito (tiles com alfa vazio); nova rodada completa iniciada com as duas correções.
 - **[sucesso]** Correção do chão provada na zona livre: 20 de 20 tiles com mistura no original saem pintados; estrada e praça de asfalto visíveis em Peach Creek; hash e cena sem piora; 23311 publicada (`tests/bench/2026-11-18-terreno/resultados-correcao.md`).
 - **[fracasso]** Chão só com grama em 38 de 38 tiles: o Unity 6.3 grava os mapas de alfa de um TerrainData novo no padrão (só a camada 0) na 1ª gravação. Nenhuma auditoria conferia os alfas. Corrigido no commit f0882cc (2ª gravação com os pixels reescritos, peso por modo de camada, ajustes do Terrain original). Lição: hash de cena sem os alfas não prova o terreno.

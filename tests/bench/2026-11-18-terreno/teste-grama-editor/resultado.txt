@@ -1,0 +1,3 @@
+terreno Map_13_02_terreno: protótipos 24, resolução 512, distância 80, densidade 1
+tufos no TerrainData: 9069
+pixels diferentes com e sem grama: 176013 de 655360

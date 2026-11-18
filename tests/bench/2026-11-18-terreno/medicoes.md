@@ -20,3 +20,10 @@ Sintoma relatado pelo RM: «ainda tá sem textura no chão». No navegador, o ch
 ## Em aberto
 
 Por que as camadas de estrada (modo 1) e os caminhos não aparecem. Análise delegada a um agente só de leitura.
+
+## Grama de detalhe e sombra (2026-11-18, noite)
+
+- **Grama:** a conversão do DetailDatabase confere com o original: 98.182 tufos em 12 de 12 tiles da zona livre. O teste no editor (`teste-grama-editor/com-grama.png`) mostra a grama desenhada, com diferença de 176.013 pixels entre as imagens com e sem grama.
+- **Shader da grama:** o Unity 2.5 passava a extrusão do billboard em `texcoord1`, e o Unity 6 passa em `tangent` (`CGIncludes/TerrainEngine.cginc`). O shader foi adaptado. A prova no navegador está pendente: o envio do `/warp` pelo chat do robô falhou nestas rodadas, e o servidor não recebeu `PC_GOTO`.
+- **Quadrado preto embaixo do personagem (relatado pelo RM):** o tradutor de shaders tirou o `TexGen` («o Unity 5 ignora»). A sombra `shadow.shader` usa `TexGen ObjectLinear` com `matrix [_TexGen]`, e ficava sem a coordenada da textura. O shader foi reescrito à mão com a mesma conta, e no navegador o quadrado sumiu.
+- **Outros 36 shaders perderam o `TexGen`:** 35 shaders `normal_*_fade` (`_FogTex` com `TexGen EyeLinear`, esmaecimento pela distância) e `ffWater` (`TexGen CubeReflect`, reflexo). Estão pendentes.
