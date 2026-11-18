@@ -1237,21 +1237,21 @@ public static partial class S5
                 foreach (object par in A(props["m_TexEnvs"]))
                 {
                     var p = O(par); string nome = NomeDaPropriedade(p["first"]); var env = O(p["second"]);
-                    if (nome == null) continue;
-                    // E5: toda propriedade salva no original fica no material, mesmo a que o shader não declara
+                    // o Unity 6 descarta propriedade que o shader não declara (sobra de shader antigo no 2.5)
+                    if (nome == null || !mat.HasProperty(nome)) continue;
                     mat.SetTexture(nome, QualquerTexturaDe(msf, env["m_Texture"]));
                     mat.SetTextureScale(nome, V2(env["m_Scale"])); mat.SetTextureOffset(nome, V2(env["m_Offset"]));
                 }
                 foreach (object par in A(props["m_Colors"]))
                 {
                     var p = O(par); string nome = NomeDaPropriedade(p["first"]); var c = O(p["second"]);
-                    if (nome != null) mat.SetColor(nome, new Color(F(c["r"]), F(c["g"]), F(c["b"]), F(c["a"])));
+                    if (nome != null && mat.HasProperty(nome)) mat.SetColor(nome, new Color(F(c["r"]), F(c["g"]), F(c["b"]), F(c["a"])));
                 }
                 if (props.TryGetValue("m_Floats", out object fl))
                     foreach (object par in A(fl))
                     {
                         var p = O(par); string nome = NomeDaPropriedade(p["first"]);
-                        if (nome != null) mat.SetFloat(nome, F(p["second"]));
+                        if (nome != null && mat.HasProperty(nome)) mat.SetFloat(nome, F(p["second"]));
                     }
                 Soma("materiais com shader original");
             }

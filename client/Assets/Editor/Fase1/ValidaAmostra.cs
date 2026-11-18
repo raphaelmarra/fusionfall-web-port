@@ -116,7 +116,10 @@ public static class ValidaAmostra
                 Texture25 t25 = Texture25.From(d);
                 var ta = AssetDatabase.LoadAssetAtPath<Texture2D>(ConversorDeBundles.ArquivoDaTextura(bundle, caminho, t25.Name));
                 if (ta == null) return "textura ausente";
-                if ((int)ta.format != t25.Format || ta.width != t25.Width || ta.height != t25.Height) return $"formato ou tamanho {ta.format} {ta.width}x{ta.height} contra {t25.Format} {t25.Width}x{t25.Height}";
+                if (ta.width != t25.Width || ta.height != t25.Height) return $"tamanho {ta.width}x{ta.height} contra {t25.Width}x{t25.Height}";
+                // formato sem equivalente no Unity 6: compara os pixels decodificados do nível 0 (regra do P1b)
+                if ((int)ta.format != t25.Format)
+                    return ta.format == TextureFormat.RGBA32 && ta.GetPixelData<byte>(0).ToArray().SequenceEqual(S5.Mundo.NiveisDecodificados(t25)[0]) ? "ok" : $"formato {ta.format} contra {t25.Format}";
                 return ta.GetRawTextureData().SequenceEqual(t25.Data) ? "ok" : "bytes diferentes";
                 string arq = "";
                 byte[] orig = t25.ToRGBA32();

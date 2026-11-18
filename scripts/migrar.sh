@@ -28,7 +28,8 @@ mkdir -p "$RAIZ/$FF_RODADA" "$RAIZ/derived/logs"
 LOG="$RAIZ/derived/logs/$CARIMBO.log"
 echo "rodada $FF_RODADA; perfil $PERFIL; fases $FASES; log $LOG"
 
-"$UNITY" -batchmode -projectPath "$RAIZ/client" -executeMethod Migracao.Rodada -logFile "$LOG" -quit
+# caffeinate: o Mac não entra em repouso durante a rodada (uma rodada de 45 min durou 11 h com repouso)
+caffeinate -i "$UNITY" -batchmode -projectPath "$RAIZ/client" -executeMethod Migracao.Rodada -logFile "$LOG" -quit
 CODIGO=$?
 
 echo "--- fases"; cat "$RAIZ/$FF_RODADA/fases.tsv" 2>/dev/null || echo "(sem fases.tsv: veja $LOG)"

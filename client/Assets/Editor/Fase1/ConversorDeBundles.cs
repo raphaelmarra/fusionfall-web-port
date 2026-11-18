@@ -242,6 +242,8 @@ public static class ConversorDeBundles
             }
             AssetDatabase.AddObjectToAsset(kv.Key, cont); recursos++;
         }
+        // os materiais por caminho foram gravados antes das texturas internas que usam: grava de novo com a referência
+        foreach (var (e, m) in materiaisPorCaminho) EditorUtility.SetDirty(AssetDatabase.LoadAssetAtPath<Material>(e.Arquivo) ?? m);
         AssetDatabase.SaveAssets();
         R($"tabelas: {tabelas.Count}; recursos internos gravados: {recursos} em {conteineres.Count} contêineres");
 

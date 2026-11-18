@@ -1,0 +1,14 @@
+amostra de até 30 por classe, semente 1, bundles: LobbyMusic.resourceFile, CharacterCreation.resourceFile, TableData.resourceFile, CharTexture.resourceFile, CharacterSelection.resourceFile, Icons.resourceFile, Effects.resourceFile, Tutorial.resourceFile, NpcTexture.resourceFile, FutureMusic.resourceFile, Freearea_shared.resourceFile, FutureNano.resourceFile, FUSound.resourceFile, DongResources_10_00.resourceFile, DongResources_10_01.resourceFile, DongResources_10_02.resourceFile, DongResources_11_00.resourceFile, DongResources_11_01.resourceFile, DongResources_11_02.resourceFile, DongResources_11_03.resourceFile, DongResources_11_04.resourceFile, DongResources_12_00.resourceFile, DongResources_12_01.resourceFile, DongResources_12_02.resourceFile, DongResources_12_03.resourceFile, DongResources_12_04.resourceFile, DongResources_13_00.resourceFile, DongResources_13_01.resourceFile, DongResources_13_02.resourceFile, DongResources_13_03.resourceFile, DongResources_13_04.resourceFile, DongResources_14_00.resourceFile, DongResources_14_01.resourceFile, DongResources_14_02.resourceFile, DongResources_14_03.resourceFile, DongResources_15_00.resourceFile, DongResources_15_01.resourceFile, DongResources_15_02.resourceFile, DongResources_15_03.resourceFile, DongResources_14_14.resourceFile, DongResources_14_12.resourceFile, DongResources_15_12.resourceFile
+classe 1: 30 de 30 iguais ao original (de 4754 caminhos)
+classe 21: 30 de 30 iguais ao original (de 2831 caminhos)
+  DIVERGE classe 28 CharacterCreation.resourceFile charactercreationassets/ep_big_31.png: formato ou tamanho RGBA32 239x127 contra 12 239x127
+  DIVERGE classe 28 DongResources_12_03.resourceFile textures/sb_sbkn_treehouseobject05_a01.dds.asset: formato ou tamanho RGBA32 64x128 contra 11 64x128
+  DIVERGE classe 28 DongResources_13_01.resourceFile textures/etc_tree_08.dds.asset: formato ou tamanho RGBA32 128x128 contra 11 128x128
+  DIVERGE classe 28 Icons.resourceFile help/vehicle_vendor.jpg: formato ou tamanho RGBA32 350x262 contra 10 350x262
+classe 28: 26 de 30 iguais ao original (de 9518 caminhos)
+classe 48: sem comparação definida (338 caminhos)
+classe 83: 30 de 30 iguais ao original (de 4467 caminhos)
+classe 114: 30 de 30 iguais ao original (de 43 caminhos)
+classe 115: sem comparação definida (245 caminhos)
+classe 156: sem comparação definida (38 caminhos)
+RESULTADO: 146 de 150 amostras iguais ao original

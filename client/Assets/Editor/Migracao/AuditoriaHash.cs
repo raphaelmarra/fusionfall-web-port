@@ -66,7 +66,8 @@ public static class AuditoriaHash
         }
         string Identidade(UnityEngine.Object o)
         {
-            if (o == null) return "nulo";
+            // nulo no original = textura padrão do shader no Unity 6 (não é asset do projeto)
+            if (o == null || !AssetDatabase.Contains(o) || AssetDatabase.GetAssetPath(o).StartsWith("Resources/unity_builtin") || AssetDatabase.GetAssetPath(o).StartsWith("Library/")) return "nulo";
             return AssetDatabase.TryGetGUIDAndLocalFileIdentifier(o, out string g, out long lf) && porGuid.TryGetValue(g, out var m) && m.TryGetValue(lf, out string id) ? id : "fora-do-mapa:" + o.name;
         }
 
@@ -174,9 +175,15 @@ public static class AuditoriaHash
             case "material":
             {
                 var mat = (Material)conv;
-                o.S("shader", S5.Mundo.NomeNoUnity6(NomeDoShader(d, sf, loja))); c.S("shader", mat.shader ? mat.shader.name : "nulo");
+                // o shader é comparado pelo que o Unity resolve (o 6 aceita nomes antigos como apelido)
+                string so = S5.Mundo.NomeNoUnity6(NomeDoShader(d, sf, loja));
+                o.S("shader", Shader.Find(so) ? Shader.Find(so).name : so); c.S("shader", mat.shader ? mat.shader.name : "nulo");
                 var sp = (Dict)d["m_SavedProperties"];
-                foreach (object it in ((object[])sp["m_TexEnvs"]).OrderBy(x => Nome(((Dict)x)["first"]), StringComparer.Ordinal))
+                // conteúdo do material = propriedades que o shader declara; sobra de shader antigo do 2.5 não conta
+                var declaradas = new HashSet<string>();
+                if (mat.shader) for (int i = 0; i < mat.shader.GetPropertyCount(); i++) declaradas.Add(mat.shader.GetPropertyName(i));
+                bool Usa(object x) => declaradas.Contains(Nome(((Dict)x)["first"]));
+                foreach (object it in ((object[])sp["m_TexEnvs"]).Where(Usa).OrderBy(x => Nome(((Dict)x)["first"]), StringComparer.Ordinal))
                 {
                     var par = (Dict)it; string nome = Nome(par["first"]); var te = (Dict)par["second"];
                     var (tsf, to) = loja.Resolve(sf, te["m_Texture"]);
@@ -188,12 +195,12 @@ public static class AuditoriaHash
                     var cs = tem ? mat.GetTextureScale(nome) : Vector2.zero; var co = tem ? mat.GetTextureOffset(nome) : Vector2.zero;
                     c.F(nome + ".st", new[] { cs.x, cs.y, co.x, co.y });
                 }
-                foreach (object it in ((object[])sp["m_Floats"]).OrderBy(x => Nome(((Dict)x)["first"]), StringComparer.Ordinal))
+                foreach (object it in ((object[])sp["m_Floats"]).Where(Usa).OrderBy(x => Nome(((Dict)x)["first"]), StringComparer.Ordinal))
                 {
                     var par = (Dict)it; string nome = Nome(par["first"]);
                     o.F(nome, new[] { Convert.ToSingle(par["second"]) }); c.F(nome, new[] { mat.GetFloat(nome) });
                 }
-                foreach (object it in ((object[])sp["m_Colors"]).OrderBy(x => Nome(((Dict)x)["first"]), StringComparer.Ordinal))
+                foreach (object it in ((object[])sp["m_Colors"]).Where(Usa).OrderBy(x => Nome(((Dict)x)["first"]), StringComparer.Ordinal))
                 {
                     var par = (Dict)it; string nome = Nome(par["first"]); var k = (Dict)par["second"];
                     o.F(nome, new[] { (float)k["r"], (float)k["g"], (float)k["b"], (float)k["a"] });
