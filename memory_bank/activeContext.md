@@ -46,7 +46,7 @@ Plano aprovado pelo RM em 2026-11-16: `docs/PLANO.md`. Portar o cliente original
 
 ## Agora (2026-11-18)
 
-Build da volta 2 no ar (http://127.0.0.1:23311/?auto=1): 0 erros no console do robô, /warp e aviso de e-mail funcionando. Zona livre: P1b 74.491/74.548 (57 clipes pendentes, secundários por decisão do RM), cena 0 divergências. Em andamento: rodada do perfil completo (zona paga, nanos, música; scripts/migracao/completo.env). Depois: provar sistemas no navegador com o robô (combate, missões, nanos, itens, transporte, som); comparação visual com fotos do original para brilho e luz.
+Rodada do perfil completo (tests/bench/2026-11-18-rodada-130544, 3h20): 170 tiles; bundles 181 com 87.676 caminhos com asset. P1b 112.397 assets: malha, material, som e textura 100% iguais; 83 clipes divergem (75 curvas de material, 8 tempos; secundários por decisão do RM). Cena 0 divergências em 403.704 objetos. 43 caminhos sem asset: classe 1029 (NamedObject) `nano/*.nif` do Nano.resourceFile; o código só pede `nano/*.kfm` (classe 1), então não são usados — falta justificar no portão. Build do RM com o perfil completo gerado por `scripts/publica-rm.sh completo` (o script aceita o perfil). Depois: combate com o monstro visível, painel de equipamento vazio, missões, transporte, som, comparação visual de brilho e luz.
 
 ## Próximos passos
 

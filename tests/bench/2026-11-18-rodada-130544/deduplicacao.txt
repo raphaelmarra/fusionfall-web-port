@@ -1,0 +1,4 @@
+tiles: 170
+texturas únicas gravadas: 4415
+soma das texturas usadas por tile (com repetição): 11050
+prefabs externos (U04): 959; referências trocadas para o prefab: 4950; sem prefab: 0
