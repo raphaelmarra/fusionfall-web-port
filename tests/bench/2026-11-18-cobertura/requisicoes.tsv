@@ -1,0 +1,75 @@
+literal	em bundles	onde o código pede
+Actor/m.kfm	CharacterSelection.resourceFile	client/Assets/Plugins/FusionFall/ActorGenerator.cs:77
+Actor/w.kfm	CharacterSelection.resourceFile	client/Assets/Plugins/FusionFall/ActorGenerator.cs:80
+CharacterCreationAssets/CSBG.png	CharacterCreation.resourceFile	client/Assets/Scripts/FusionFall/CnGuiCharSelection.cs:147
+CharacterCreationAssets/HelpSmallBG.png	CharacterCreation.resourceFile	client/Assets/Scripts/FusionFall/cnGuiHelp.cs:81
+CharacterCreationAssets/RuleBack.png	CharacterCreation.resourceFile	client/Assets/Scripts/FusionFall/cnRule.cs:157
+CharacterCreationAssets/charcreationBG.png	CharacterCreation.resourceFile	client/Assets/Scripts/FusionFall/CnGuiCharCreation.cs:185
+CharacterCreationAssets/load.png	CharacterCreation.resourceFile	client/Assets/Scripts/FusionFall/GameFrame.cs:4919
+CharacterCreationAssets/login_screen_bg_16x10.png	CharacterCreation.resourceFile	client/Assets/Scripts/FusionFall/CnGuiLogin.cs:137
+Mob/etc_domeglass_04.kfm	Tutorial.resourceFile	client/Assets/Scripts/FusionFall/cntutorialscript.cs:597
+Mob/npc_computress.kfm	CharacterCreation.resourceFile,DongResources_06_05.resourceFile,DongResources_12_03.resourceFile	client/Assets/Scripts/FusionFall/cnDexterShipEventScene.cs:1216
+Mob/npc_deedee.kfm	CharacterCreation.resourceFile,DongResources_06_06.resourceFile	client/Assets/Scripts/FusionFall/cnDexterShipEventScene.cs:1172
+Mob/npc_dexter.kfm	CharacterCreation.resourceFile,DongResources_06_05.resourceFile,DongResources_12_13.resourceFile	client/Assets/Scripts/FusionFall/cnDexterShipEventScene.cs:1132
+Texture/char_shadow.dds	CharTexture.resourceFile	client/Assets/Plugins/FusionFall/ActorShadowCaster.cs:153
+TutorialAssets/Launcher_00.png	Tutorial.resourceFile	client/Assets/Scripts/FusionFall/cnAvatarThirdPersonMove.cs:269
+TutorialAssets/Launcher_01.png	Tutorial.resourceFile	client/Assets/Scripts/FusionFall/cnAvatarThirdPersonMove.cs:270
+TutorialAssets/Launcher_02.png	Tutorial.resourceFile	client/Assets/Scripts/FusionFall/cnAvatarThirdPersonMove.cs:271
+TutorialAssets/Mapframe.png	Tutorial.resourceFile	client/Assets/Scripts/FusionFall/WorldMapMode.cs:579
+TutorialAssets/MiniMap.mat	Tutorial.resourceFile	client/Assets/Scripts/FusionFall/cnGUINanocom.cs:760
+TutorialAssets/Skybox.mat	Tutorial.resourceFile	client/Assets/Scripts/FusionFall/cnPlayerCamera.cs:312
+TutorialAssets/Skybox_FreeZone.mat	Tutorial.resourceFile	client/Assets/Scripts/FusionFall/cnPlayerCamera.cs:313
+TutorialAssets/colthback.png	Tutorial.resourceFile	client/Assets/Scripts/FusionFall/Panel_UserClothes.cs:666
+TutorialAssets/colthback2.png	Tutorial.resourceFile	client/Assets/Scripts/FusionFall/Panel_UserClothes.cs:670
+TutorialAssets/darkland_002.psd	Tutorial.resourceFile	client/Assets/Scripts/FusionFall/cnTrans.cs:332
+TutorialAssets/emailnew.png	Tutorial.resourceFile	client/Assets/Scripts/FusionFall/Panel_NewEmail.cs:383
+TutorialAssets/freezone_002.psd	Tutorial.resourceFile	client/Assets/Scripts/FusionFall/cnTrans.cs:324
+TutorialAssets/fusionStar.mat	Tutorial.resourceFile	client/Assets/Scripts/FusionFall/cnPlayerCamera.cs:334
+TutorialAssets/fusionmeter.psd	Tutorial.resourceFile	client/Assets/Scripts/FusionFall/cnGUINanocom.cs:755
+TutorialAssets/fusionmeter_bonus.png	Tutorial.resourceFile	client/Assets/Scripts/FusionFall/cnGUINanocom.cs:749
+TutorialAssets/fusionmeter_bonus_right.png	Tutorial.resourceFile	client/Assets/Scripts/FusionFall/cnGUINanocom.cs:750
+TutorialAssets/fusionmeter_fatigued.png	Tutorial.resourceFile	client/Assets/Scripts/FusionFall/cnGUINanocom.cs:747
+TutorialAssets/fusionmeter_fatigued_right.png	Tutorial.resourceFile	client/Assets/Scripts/FusionFall/cnGUINanocom.cs:748
+TutorialAssets/fusionmeter_regular.png	Tutorial.resourceFile	client/Assets/Scripts/FusionFall/cnGUINanocom.cs:745
+TutorialAssets/fusionmeter_regular_right.png	Tutorial.resourceFile	client/Assets/Scripts/FusionFall/cnGUINanocom.cs:746
+TutorialAssets/launchcross.png	Tutorial.resourceFile	client/Assets/Scripts/FusionFall/CnGuiLauncher.cs:95
+TutorialAssets/no_map.psd	Tutorial.resourceFile	client/Assets/Scripts/FusionFall/WorldMapMode.cs:616
+TutorialAssets/panelback.png	Tutorial.resourceFile	client/Assets/Scripts/FusionFall/EmailMode.cs:369
+TutorialAssets/payzone_004.psd	Tutorial.resourceFile	client/Assets/Scripts/FusionFall/cnTrans.cs:337
+TutorialAssets/select back.psd	Tutorial.resourceFile	client/Assets/Scripts/FusionFall/cnGuideMode.cs:182
+TutorialAssets/tradeback.psd	Tutorial.resourceFile	client/Assets/Scripts/FusionFall/Panel_BankScript.cs:137
+TutorialAssets/userequipback.png	Tutorial.resourceFile	client/Assets/Scripts/FusionFall/Panel_UserClothes.cs:780
+TutorialAssets/vendorback.psd	Tutorial.resourceFile	client/Assets/Scripts/FusionFall/Panel_Cashmall.cs:529
+all_hnpc.asset	TableData.resourceFile	client/Assets/Scripts/FusionFall/NpcContainer.cs:360
+bullettable.asset	Effects.resourceFile	client/Assets/Plugins/FusionFall/ResourceLocator.cs:128
+texture/npc_computress.dds	CharacterCreation.resourceFile,NpcTexture.resourceFile	client/Assets/Scripts/FusionFall/cnDexterShipEventScene.cs:1235
+texture/npc_deedee.dds	CharacterCreation.resourceFile,NpcTexture.resourceFile	client/Assets/Scripts/FusionFall/cnDexterShipEventScene.cs:1191
+texture/npc_dexter.dds	CharacterCreation.resourceFile,NpcTexture.resourceFile	client/Assets/Scripts/FusionFall/cnDexterShipEventScene.cs:1146
+texture/npc_dexter_glass.dds	CharacterCreation.resourceFile,NpcTexture.resourceFile	client/Assets/Scripts/FusionFall/cnDexterShipEventScene.cs:1155
+wear/pistol_trolley.nif	CharacterSelection.resourceFile	client/Assets/Scripts/FusionFall/cnAvatarStatus.cs:2331
+worldname.asset	TableData.resourceFile	client/Assets/Scripts/FusionFall/WorldDataContainer.cs:67
+xdtdatas.asset	TableData.resourceFile	client/Assets/Plugins/FusionFall/ActorGenerator.cs:33
+CharacterCreationAssets/CSDarklandsBG_	(nenhum bundle)	client/Assets/Scripts/FusionFall/CnGuiCharSelection.cs:169
+CharacterCreationAssets/CSDowntownBG_	(nenhum bundle)	client/Assets/Scripts/FusionFall/CnGuiCharSelection.cs:161
+CharacterCreationAssets/CSFutureBG_	(nenhum bundle)	client/Assets/Scripts/FusionFall/CnGuiCharSelection.cs:153
+CharacterCreationAssets/CSSuburbsBG_	(nenhum bundle)	client/Assets/Scripts/FusionFall/CnGuiCharSelection.cs:157
+CharacterCreationAssets/CSWildsBG_	(nenhum bundle)	client/Assets/Scripts/FusionFall/CnGuiCharSelection.cs:165
+CharacterCreationAssets/EP_Big_	(nenhum bundle)	client/Assets/Scripts/FusionFall/cnRaceRankMode.cs:918
+CharacterCreationAssets/EP_Small_	(nenhum bundle)	client/Assets/Scripts/FusionFall/cnRaceRankMode.cs:919
+Effects/Effect	(nenhum bundle)	client/Assets/Scripts/FusionFall/ParticleEffect.cs:16
+Effects/SuccSampleEffect	(nenhum bundle)	client/Assets/Scripts/FusionFall/ParticleEffect.cs:37
+Effects/succSampleEffect	(nenhum bundle)	client/Assets/Scripts/FusionFall/ParticleEffect.cs:19
+Icon.png	(nenhum bundle)	client/Assets/Scripts/FusionFall/MenuChatScript.cs:2354
+MusicDataStorage.asset	(nenhum bundle)	client/Assets/Plugins/FusionFall/MusicController.cs:560
+Prefabs/EPs/EPElements/epe[	(nenhum bundle)	client/Assets/Plugins/FusionFall/EPController.cs:17
+Prefabs/Particle/EffectScripts	(nenhum bundle)	client/Assets/Plugins/FusionFall/ResourceLocator.cs:128
+TutorialAssets/TutorialPan_0	(nenhum bundle)	client/Assets/Scripts/FusionFall/cntutorialscript.cs:2627
+TutorialAssets/all_minimap_	(nenhum bundle)	client/Assets/Scripts/FusionFall/cnGUINanocom.cs:738
+TutorialAssets/darkland_00	(nenhum bundle)	client/Assets/Scripts/FusionFall/WorldMapMode.cs:596
+TutorialAssets/freezone_00	(nenhum bundle)	client/Assets/Scripts/FusionFall/WorldMapMode.cs:592
+TutorialAssets/payzone_00	(nenhum bundle)	client/Assets/Scripts/FusionFall/WorldMapMode.cs:585
+].prefab	(nenhum bundle)	client/Assets/Plugins/FusionFall/EPController.cs:17
+_a.dds	(nenhum bundle)	client/Assets/Plugins/FusionFall/ActorGenerator.cs:49
+_type01.nif	(nenhum bundle)	client/Assets/Plugins/FusionFall/ActorGenerator.cs:44
+male.bsd.asset	(nenhum bundle)	client/Assets/Scripts/FusionFall/CnGuiCharCreation.cs:165
+none.ogg	(nenhum bundle)	client/Assets/Plugins/FusionFall/MusicController.cs:163
