@@ -140,6 +140,7 @@ Em cada ponto de controle, o relato tem três linhas: o objetivo original, o que
 
 ## 9. Emendas
 
+- **2026-11-17, E5 (decisão do RM):** "o padrão de aceite é conteúdo bater byte a byte". Novo portão **P1b Hash canônico**: para cada asset convertido (malha, textura, clipe, som, material, campos de script), o SHA-256 da representação canônica do conteúdo lido de volta do Unity é igual ao do original decodificado. Divergência acima de zero falha a rodada. O formato de arquivo do Unity 6 difere do 2.5, então o hash é do conteúdo, não do arquivo. Shaders traduzidos e comportamento em execução continuam no P3. Consequência imediata: as texturas deixam de ser descomprimidas e recomprimidas; os blocos originais são copiados.
 - **2026-11-17, E4:** U12 (carga assíncrona) sobe para antes da prova P3 do U10. Motivo medido pelo robô (L01): a carga síncrona trava a página 41 a 88 s depois do login; o servidor de login derruba a sessão depois de 32 a 48 s sem resposta (`CNLoginServer.cpp:625-641`); 4 de 5 rodadas não chegaram ao mundo.
 - **2026-11-17, E3:** ordem da trilha U: U04 antes do U03. Motivo: o U03 compara editor e build, e o portão P1 bloqueia o build até os scripts dos tiles estarem ligados (U04).
 - **2026-11-17, E2:** U02, item A01: em vez de "o contêiner reabre", a conversão de tiles só roda completa (guarda contra `S5_TILES` no comando único e no método antigo) e cada contêiner é apagado uma vez por rodada. Motivo: reabrir somaria cópias a cada rodada e quebraria a idempotência.
