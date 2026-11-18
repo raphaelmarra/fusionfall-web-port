@@ -1,0 +1,37 @@
+Robô L01 — http://127.0.0.1:23311/?auto=1
+Início 2026-11-18T00:50:07.426Z  duração 36.6 s  GPU padrao (ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version))  janela 1020x638x1
+Espera: servidor:P_CL2FE_REQ_PC_LOADING_COMPLETE  →  alcançado aos 16 s  fim: página estável + 20 s
+P3: evento=true captura_nao_preta=true erros_novos=sem base passou=sem base
+
+A página levou 0.5 s para ficar estável depois do evento.
+FPS na janela 16.6–36.6 s (depois que a página ficou estável após o evento (30 quadros seguidos abaixo de 100 ms)): 1202 quadros em 20 s, FPS mediano 59.9, médio 60, p95 16.7 ms, máx 16.8 ms, travadas (>100 ms) 0 somando 0 s
+FPS na rodada inteira: 2116 quadros em 36.6 s, FPS mediano 59.9, médio 57.8, p95 16.8 ms, máx 316.7 ms, travadas (>100 ms) 5 somando 1.1 s
+Maiores travadas: 316.7 ms aos 1.2 s; 249.9 ms aos 11.2 s; 233.3 ms aos 3.5 s; 166.7 ms aos 9.7 s; 166.7 ms aos 15.7 s
+
+Servidor (linhas novas: 16): P_CL2LS 2, P_CL2FE 3, entradas 1, pedidos de login 1 (página enviou 1), recusas de login 0
+       1  P_CL2LS_REQ_LOGIN
+       1  P_CL2LS_REQ_CHAR_SELECT
+       1  P_CL2FE_REQ_PC_ENTER
+       1  P_CL2FE_REQ_PC_LOADING_COMPLETE
+       1  P_CL2FE_REQ_PC_STOP
+  eventos:
+       1  New login connection! 127.0.0.1
+       1  Login Server: Login success. Welcome ffteste44809d [4]
+       1  Login Server: Loaded 1 character
+       1  Login Server: Selected character [1]
+       1  Connecting to shard server
+       1  Login Server: Account [4] disconnected from login server
+       1  New shard connection! 127.0.0.1
+       1  (GM) Testeqok Webzrbn [1] has joined!
+       1  1 players
+
+Capturas:
+  fim pedida aos 36.6 s, pronta aos 36.7 s: captura-01-fim.png  canvas visível 850x638, claros 0.971, cores 89929, não preta=true
+
+Console: 0 erros em 0 grupos, 97 avisos em 3 grupos, 161 logs em 148 grupos
+window.ffLog (contagem da página): log 161 em 148 chaves, warn 3 em 1 chaves
+ERROS (0 grupos):
+AVISOS (3 grupos):
+      88  [1.6 s] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://127.0.0.1:23311/Build/webgl-rm.framework.js)
+       6  [1.2 s] WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://127.0.0.1:23311/Build/webgl-rm.framework.js)
+       3  [14.9 s] Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name:

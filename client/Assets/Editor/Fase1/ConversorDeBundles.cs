@@ -127,14 +127,12 @@ public static class ConversorDeBundles
             {
                 try
                 {
+                    // E5: asset com os bytes, o formato e os mipmaps originais (antes: PNG recomprimido pelo importador)
                     Texture25 t25 = Texture25.From(loja.Le(e.Sf, e.O));
-                    var t = new Texture2D(t25.Width, t25.Height, TextureFormat.RGBA32, false);
-                    t.SetPixelData(t25.ToRGBA32(), 0); t.Apply(false);
-                    e.Arquivo = ArquivoDaTextura(e.Bundle, e.Caminho, (string)loja.Le(e.Sf, e.O)["m_Name"]);
+                    var t = S5.Mundo.TexturaOriginal(t25);
+                    e.Arquivo = ArquivoDaTextura(e.Bundle, e.Caminho, t25.Name);
                     Directory.CreateDirectory(Path.GetDirectoryName(Disco(e.Arquivo)));
-                    File.WriteAllBytes(Disco(e.Arquivo), t.EncodeToPNG());
-                    UnityEngine.Object.DestroyImmediate(t);
-                    ajustes[e.Arquivo] = t25;
+                    AssetDatabase.CreateAsset(t, e.Arquivo);
                 }
                 catch (Exception x) { e.Falha = "textura: " + x.GetType().Name; }
             }
@@ -230,8 +228,6 @@ public static class ConversorDeBundles
         {
             if (kv.Key == null || AssetDatabase.Contains(kv.Key)) continue;
             if (kv.Key is Mesh m) m.UploadMeshData(false);
-            if (kv.Key is Texture2D t && t.width % 4 == 0 && t.height % 4 == 0 && t.format == TextureFormat.RGBA32)
-                EditorUtility.CompressTexture(t, t.GetPixels32().Any(c => c.a < 250) ? TextureFormat.DXT5 : TextureFormat.DXT1, TextureCompressionQuality.Normal);
             // partes de 64 objetos (ver ConverteMundo.Conteiner): a pré-carga é por arquivo
             partesRec.TryGetValue(kv.Value, out var pr);
             if (pr.n >= ConverteMundo.ObjetosPorParte) { pr.parte++; pr.n = 0; }
@@ -271,6 +267,8 @@ public static class ConversorDeBundles
             if (!AssetDatabase.CopyAsset(primeira.Arquivo, e.Arquivo)) e.Falha = "cópia do prefab falhou";
         }
         R($"modelos: {raizes.Count(kv => kv.Value.Falha == null)} de {raizes.Count}; caminhos repetidos no m_Container original: {repetidos.Count}; cópias para outro bundle ou caminho: {copias.Count}");
+        AssetDatabase.SaveAssets();
+        AuditoriaHash.GravaMapa(loja, "bundles");
 
         // Relatório: critério 1 do cenário
         int fora = entradas.Count(e => e.Falha != null && e.Falha.StartsWith("fora do passo"));
@@ -372,7 +370,7 @@ public static class ConversorDeBundles
 
     // A30: pasta = caminho original (com "_" no fim, para a pasta não terminar em extensão); arquivo = nome original.
     internal static string ArquivoDaTextura(string bundle, string caminho, string nomeOriginal) =>
-        $"{Pasta}/{bundle}/{Limpo(caminho, " _-./")}_/{Limpo(string.IsNullOrEmpty(nomeOriginal) ? "textura" : nomeOriginal, " _-.")}.png";
+        $"{Pasta}/{bundle}/{Limpo(caminho, " _-./")}_/{Limpo(string.IsNullOrEmpty(nomeOriginal) ? "textura" : nomeOriginal, " _-.")}.asset";
 
     internal static void Compila()
     {

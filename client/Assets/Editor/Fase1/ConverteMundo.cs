@@ -81,6 +81,7 @@ public static class ConverteMundo
             indice.Append("\n]\n");
             AssetDatabase.SaveAssets();
             File.WriteAllText(Path.Combine(Application.dataPath, "Convertido/indice-tiles.json"), indice.ToString());
+            AuditoriaHash.GravaMapa(loja, "tiles");
             // B31: versão do conversor que gerou estes prefabs (a auditoria compara com o código atual)
             File.WriteAllText(VersaoConversor.Arquivo, VersaoConversor.Atual() + "\t" + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + "\n");
             string pasta = pastaRelatorio;
@@ -241,8 +242,10 @@ public static class ConverteMundo
 
     static string OrigemDe(UnityEngine.Object o) => S5.Mundo.Origem.TryGetValue(o, out string n) ? n : "sem-origem";
 
+    // E5: a textura já tem os bytes e o formato originais; recomprimir perderia conteúdo.
     static void Comprime(Texture2D t)
     {
+        return;
         if (t.format == TextureFormat.DXT1 || t.format == TextureFormat.DXT5) return;
         if (t.width % 4 != 0 || t.height % 4 != 0) return;
         bool alfa = t.GetPixels32().Any(c => c.a < 250);

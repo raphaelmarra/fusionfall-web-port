@@ -303,10 +303,13 @@ public static partial class S5
             for (int i = 0; i < n; i++) uv[i] = new Vector2(m.UV[2 * i], m.UV[2 * i + 1]);
             mesh.uv = uv;
         }
+        if (m.UV1 != null && m.UV1.Length == n * 2) { var uv1 = new Vector2[n]; for (int i = 0; i < n; i++) uv1[i] = new Vector2(m.UV1[2 * i], m.UV1[2 * i + 1]); mesh.uv2 = uv1; }
+        if (m.Colors != null && m.Colors.Length == n * 4) { var cor = new Color32[n]; for (int i = 0; i < n; i++) cor[i] = new Color32(m.Colors[4 * i], m.Colors[4 * i + 1], m.Colors[4 * i + 2], m.Colors[4 * i + 3]); mesh.colors32 = cor; }
+        if (m.Tangents != null && m.Tangents.Length == n * 4) { var tg = new Vector4[n]; for (int i = 0; i < n; i++) tg[i] = new Vector4(m.Tangents[4 * i], m.Tangents[4 * i + 1], m.Tangents[4 * i + 2], m.Tangents[4 * i + 3]); mesh.tangents = tg; }
         mesh.subMeshCount = m.SubmeshTriangles.Length;
         for (int s = 0; s < m.SubmeshTriangles.Length; s++) mesh.SetTriangles(m.SubmeshTriangles[s], s, false);
-        if (mesh.normals == null || mesh.normals.Length != n) mesh.RecalculateNormals();
-        mesh.RecalculateBounds();
+        // conteúdo byte a byte (E5): sem normais inventadas; a caixa é a do original
+        mesh.bounds = new Bounds(new Vector3(m.AabbCenter[0], m.AabbCenter[1], m.AabbCenter[2]), 2f * new Vector3(m.AabbExtent[0], m.AabbExtent[1], m.AabbExtent[2]));
         return mesh;
     }
 

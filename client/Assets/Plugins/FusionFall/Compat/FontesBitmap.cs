@@ -137,7 +137,7 @@ public class FontesBitmap : MonoBehaviour
         var fi = new FaceInfo
         {
             familyName = f.name, styleName = "Regular",
-            pointSize = f.fontSize > 0 ? f.fontSize : Mathf.Max(1, Mathf.RoundToInt(ascendente)),
+            pointSize = Mathf.Max(1, Mathf.RoundToInt(ascendente)),   // = S5.Mundo.TamanhoBitmap, gravado no fontSize dos estilos
             scale = 1f, lineHeight = altura,
             ascentLine = ascendente, capLine = ascendente, meanLine = ascendente * 0.6f,
             baseline = 0f, descentLine = descendente,

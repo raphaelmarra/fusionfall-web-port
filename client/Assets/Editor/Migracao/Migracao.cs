@@ -13,7 +13,7 @@ using UnityEngine;
 
 public static class Migracao
 {
-    static readonly string[] Ordem = { "tiles", "bundles", "auditoria", "amostra", "build" };
+    static readonly string[] Ordem = { "tiles", "bundles", "auditoria", "hash", "amostra", "build" };
     static string Raiz => Path.GetFullPath(Path.Combine(Application.dataPath, "../.."));
 
     public static void Rodada()
@@ -92,6 +92,11 @@ public static class Migracao
                 {
                     int d = AuditoriaConservacao.Audita(pasta);
                     return d == 0 ? "ok" : $"FALHOU: divergência total {d} (auditoria-resumo.txt)";
+                }
+            case "hash":
+                {
+                    int d = AuditoriaHash.Audita(pasta);
+                    return d == 0 ? "ok" : $"FALHOU (P1b): {d} assets com conteúdo diferente do original (hash-resumo.txt)";
                 }
             case "amostra":
                 {

@@ -2,14 +2,14 @@
 # Comando único da migração (pacote U01 de docs/CONTRATO.md).
 # Uso: scripts/migrar.sh [perfil] [fases]
 #   perfil: arquivo scripts/migracao/<perfil>.env com FF_BUNDLES e FF_TILES (padrão: zona-livre)
-#   fases:  lista separada por vírgula entre tiles,bundles,auditoria,amostra,build (padrão: todas)
+#   fases:  lista separada por vírgula entre tiles,bundles,auditoria,hash,amostra,build (padrão: todas)
 #   FF_DEV=0 gera build de produção (padrão 1, desenvolvimento).
 # Saída: 0 passou; 1 portão falhou; 2 erro de execução; 3 outro Unity aberto.
 set -u
 RAIZ="$(cd "$(dirname "$0")/.." && pwd)"
 UNITY="/Applications/Unity/Hub/Editor/6000.3.28f1/Unity.app/Contents/MacOS/Unity"
 PERFIL="${1:-zona-livre}"
-FASES="${2:-tiles,bundles,auditoria,amostra,build}"
+FASES="${2:-tiles,bundles,auditoria,hash,amostra,build}"
 
 # Regra 1 do contrato: um Unity por vez.
 if pgrep -f "Unity.app/Contents/MacOS/Unity" >/dev/null; then

@@ -113,9 +113,12 @@ public static class ValidaAmostra
         {
             case 28:   // textura: pixels decodificados do original contra o PNG gravado
             {
-                string arq = Path.Combine(Raiz, "client", ConversorDeBundles.ArquivoDaTextura(bundle, caminho, (string)d["m_Name"]));
-                if (!File.Exists(arq)) return "PNG ausente";
                 Texture25 t25 = Texture25.From(d);
+                var ta = AssetDatabase.LoadAssetAtPath<Texture2D>(ConversorDeBundles.ArquivoDaTextura(bundle, caminho, t25.Name));
+                if (ta == null) return "textura ausente";
+                if ((int)ta.format != t25.Format || ta.width != t25.Width || ta.height != t25.Height) return $"formato ou tamanho {ta.format} {ta.width}x{ta.height} contra {t25.Format} {t25.Width}x{t25.Height}";
+                return ta.GetRawTextureData().SequenceEqual(t25.Data) ? "ok" : "bytes diferentes";
+                string arq = "";
                 byte[] orig = t25.ToRGBA32();
                 var t = new Texture2D(2, 2, TextureFormat.RGBA32, false);
                 t.LoadImage(File.ReadAllBytes(arq));

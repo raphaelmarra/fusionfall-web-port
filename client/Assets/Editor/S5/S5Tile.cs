@@ -827,6 +827,39 @@ public static partial class S5
         // A conversão por caminho grava texturas e áudios como arquivos importados; o cache passa a apontar
         // para o asset importado, e materiais e campos que usam o mesmo objeto original o reaproveitam.
         public static void UsaTextura(SerializedFile sf, long pid, Texture2D t) => texturas[(sf, pid)] = t;
+
+        // E5: a textura nasce no formato original com os bytes originais (mipmaps inclusos), sem descompressão nem
+        // recompressão; os códigos de formato do 2.5 (Alpha8, RGB24, RGBA32, ARGB32, DXT1, DXT5...) são os mesmos do Unity 6.
+        public static Texture2D TexturaOriginal(Texture25 t25)
+        {
+            Texture2D t;
+            try
+            {
+                t = new Texture2D(t25.Width, t25.Height, (TextureFormat)t25.Format, t25.MipMap) { name = t25.Name };
+                t.LoadRawTextureData(t25.Data);
+                t.Apply(false, false);
+            }
+            catch (Exception)
+            {
+                // formato que o Unity 6 não aceita: fica em RGBA32 (a auditoria de hash acusa a diferença)
+                t = new Texture2D(t25.Width, t25.Height, TextureFormat.RGBA32, t25.MipMap) { name = t25.Name };
+                t.SetPixelData(t25.ToRGBA32(), 0); t.Apply(t25.MipMap);
+            }
+            t.wrapMode = t25.WrapMode == 1 ? TextureWrapMode.Clamp : TextureWrapMode.Repeat;
+            t.filterMode = (FilterMode)Mathf.Clamp(t25.FilterMode, 0, 2);
+            return t;
+        }
+
+        // Tudo o que o conversor criou a partir de um objeto original (para o mapa do hash canônico).
+        public static IEnumerable<(string tipo, SerializedFile sf, long pid, UnityEngine.Object obj)> Convertidos()
+        {
+            foreach (var kv in texturas) yield return ("textura", kv.Key.Item1, kv.Key.Item2, kv.Value);
+            foreach (var kv in malhas) yield return ("malha", kv.Key.Item1, kv.Key.Item2, kv.Value);
+            foreach (var kv in malhasComPele) yield return ("malha", kv.Key.Item1, kv.Key.Item2, kv.Value);
+            foreach (var kv in materiais) yield return ("material", kv.Key.Item1, kv.Key.Item2, kv.Value);
+            foreach (var kv in audios) yield return ("som", kv.Key.Item1, kv.Key.Item2, kv.Value);
+            foreach (var kv in clipes) yield return ("clipe", kv.Key.Item1, kv.Key.Item2, kv.Value);
+        }
         public static void UsaAudio(SerializedFile sf, long pid, AudioClip c) => audios[(sf, pid)] = c;
         public Texture2D TexturaPublica(SerializedFile sf, object pptr) => TexturaDe(sf, pptr);
 
@@ -950,8 +983,33 @@ public static partial class S5
             foreach (string chave in new[] { "customStyles", "m_CustomStyles" })
                 if (d.TryGetValue(chave, out object cs) && cs is object[] arr) customs.AddRange(arr.OfType<Dict>().Select(st => Estilo(ssf, st)));
             skin.customStyles = customs.ToArray();
+            // U11: tamanho de cada estilo = tamanho natural da fonte de bitmap (o Unity zera m_FontSize da fonte)
+            foreach (var pr in typeof(GUISkin).GetProperties().Where(x => x.PropertyType == typeof(GUIStyle)))
+                AjustaTamanho((GUIStyle)pr.GetValue(skin), skin.font);
+            foreach (GUIStyle g in skin.customStyles) AjustaTamanho(g, skin.font);
             Soma("skins");
             return skin;
+        }
+
+        static void AjustaTamanho(GUIStyle g, Font daSkin)
+        {
+            if (g == null || g.fontSize > 0) return;
+            int t = TamanhoBitmap(g.font != null ? g.font : daSkin);
+            if (t > 0) g.fontSize = t;
+        }
+
+        // Tamanho natural de uma fonte de bitmap do 2.5: distância do topo da linha até a linha de base (eixo y
+        // cresce para baixo; a linha de base é a base mais comum das maiúsculas e dígitos). Mesma conta do FontesBitmap.
+        public static int TamanhoBitmap(Font f)
+        {
+            if (f == null || f.characterInfo == null || f.characterInfo.Length == 0) return 0;
+#pragma warning disable 618
+            var bases = f.characterInfo.Where(ci => (ci.index >= 'A' && ci.index <= 'Z' || ci.index >= '0' && ci.index <= '9') && ci.vert.height != 0)
+                .Select(ci => Mathf.Min(ci.vert.y, ci.vert.y + ci.vert.height)).ToList();
+            float linhaDeBase = bases.Count > 0 ? bases.GroupBy(x => x).OrderByDescending(gr => gr.Count()).First().Key
+                                                : f.characterInfo.Select(ci => Mathf.Min(ci.vert.y, ci.vert.y + ci.vert.height)).Max();
+#pragma warning restore 618
+            return Mathf.Max(1, Mathf.RoundToInt(-linhaDeBase));
         }
 
         GUIStyle Estilo(SerializedFile sf, Dict st)
@@ -1126,10 +1184,10 @@ public static partial class S5
             }
             // Shader original traduzido (tools/shaders/traduz.py, Assets/ShadersOriginais): mesmo nome do original,
             // com todas as propriedades salvas. Sem tradução instalada, a aproximação legada continua (e é contada).
-            Shader original = Shader.Find(shader);
+            Shader original = Shader.Find(NomeNoUnity6(shader));
             if (original != null)
             {
-                mat = new Material(original) { name = (string)d["m_Name"] + " [" + shader + "]" };
+                mat = new Material(original) { name = (string)d["m_Name"] };
                 foreach (object par in A(props["m_TexEnvs"]))
                 {
                     var p = O(par); string nome = NomeDaPropriedade(p["first"]); var env = O(p["second"]);
@@ -1178,6 +1236,15 @@ public static partial class S5
 
         static string NomeDaPropriedade(object o) => o is string s ? s : (o is Dict d && d.TryGetValue("name", out object n) ? n as string : null);
 
+        // Nome que o próprio Unity deu, a partir do 5, aos shaders internos do 2.x (mesmo shader, nome novo).
+        public static string NomeNoUnity6(string nome)
+        {
+            if (string.IsNullOrEmpty(nome) || Shader.Find(nome) != null) return nome;
+            if (nome == "RenderFX/Skybox") return "Skybox/6 Sided";
+            if (nome == "RenderFX/Skybox Cubed") return "Skybox/Cubemap";
+            return Shader.Find("Legacy Shaders/" + nome) != null ? "Legacy Shaders/" + nome : nome;
+        }
+
         Texture2D TexturaDe(SerializedFile sf, object pptr)
         {
             var (tsf, to) = loja.Resolve(sf, pptr);
@@ -1185,12 +1252,7 @@ public static partial class S5
             if (texturas.TryGetValue((tsf, to.PathId), out Texture2D t)) return t;
             try
             {
-                Texture25 t25 = Texture25.From(loja.Le(tsf, to));
-                t = new Texture2D(t25.Width, t25.Height, TextureFormat.RGBA32, true) { name = t25.Name + "#f" + t25.Format };
-                t.SetPixelData(t25.ToRGBA32(), 0);
-                t.Apply(true);
-                t.wrapMode = t25.WrapMode == 1 ? TextureWrapMode.Clamp : TextureWrapMode.Repeat;
-                t.filterMode = FilterMode.Bilinear;
+                t = TexturaOriginal(Texture25.From(loja.Le(tsf, to)));
                 Soma("texturas");
             }
             catch (Exception e) { Soma("textura com erro: " + e.GetType().Name); t = null; }

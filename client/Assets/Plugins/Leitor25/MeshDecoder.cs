@@ -13,6 +13,7 @@ namespace OpenFusion.Convert
         public float[] Positions;          // xyz
         public float[] Normals;            // xyz (puede ser null)
         public float[] UVs;                // uv (puede ser null)
+        public float[] UV1s;               // segunda uv, cuando m_UV trae 4 floats por vértice (puede ser null)
         public uint[] Indices;
         public int[] BoneIdx;              // 4 por vértice (null si no hay skin)
         public float[] BoneW;              // 4 por vértice
@@ -43,6 +44,7 @@ namespace OpenFusion.Convert
             {
                 var uv = PackedVectors.UnpackFloats(cm.UV); int n = Math.Min(nv, uv.Length / 2);
                 r.UVs = new float[n * 2]; Array.Copy(uv, r.UVs, n * 2);
+                if (uv.Length >= nv * 4) { r.UV1s = new float[nv * 2]; Array.Copy(uv, nv * 2, r.UV1s, 0, nv * 2); }
             }
             r.Indices = PackedVectors.UnpackInts(cm.Triangles);
             if (Has(cm.Weights))

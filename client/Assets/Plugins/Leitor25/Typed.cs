@@ -44,6 +44,7 @@ namespace OpenFusion.Unity25
     public sealed class Mesh25
     {
         public string Name; public float[] Positions, Normals, UV, UV1, Tangents; public int[] BoneIdx; public float[] BoneW;
+        public byte[] Colors;   // m_Colors: RGBA de 8 bits por vértice (ColorRGBA32 do 2.5)
         public float[][] BindPose;   // matrices 4x4 (16 floats, orden e00..e33)
         public int[][] SubmeshTriangles; public float[] AabbCenter, AabbExtent;
 
@@ -59,7 +60,7 @@ namespace OpenFusion.Unity25
                 var cm = new CompressedMeshData { Vertices = D.PB(c["m_Vertices"]), Normals = D.PB(c["m_Normals"]), NormalSigns = D.PB(c["m_NormalSigns"]),
                     UV = D.PB(c["m_UV"]), Triangles = D.PB(c["m_Triangles"]), Weights = D.PB(c["m_Weights"]), BoneIndices = D.PB(c["m_BoneIndices"]) };
                 var r = MeshDecoder.Decompress(cm);
-                m.Positions = r.Positions; m.Normals = r.Normals; m.UV = r.UVs; m.BoneIdx = r.BoneIdx; m.BoneW = r.BoneW;
+                m.Positions = r.Positions; m.Normals = r.Normals; m.UV = r.UVs; m.UV1 = r.UV1s; m.BoneIdx = r.BoneIdx; m.BoneW = r.BoneW;
                 // índices comprimidos: lista de triángulos única; los submeshes indexan por (firstByte/2, indexCount)
                 var all = new int[r.Indices.Length]; for (int i = 0; i < all.Length; i++) all[i] = (int)r.Indices[i];
                 m.SubmeshTriangles = new int[subs.Length][];
@@ -91,6 +92,11 @@ namespace OpenFusion.Unity25
                 }
             }
             var ab = D.O(v["m_LocalAABB"]); m.AabbCenter = D.V3(ab["m_Center"]); m.AabbExtent = D.V3(ab["m_Extent"]);
+            if (v.ContainsKey("m_Colors"))
+            {
+                var cs = D.A(v["m_Colors"]);
+                if (cs.Length > 0) { m.Colors = new byte[cs.Length * 4]; for (int i = 0; i < cs.Length; i++) { uint x = System.Convert.ToUInt32(D.O(cs[i])["rgba"]); m.Colors[4 * i] = (byte)x; m.Colors[4 * i + 1] = (byte)(x >> 8); m.Colors[4 * i + 2] = (byte)(x >> 16); m.Colors[4 * i + 3] = (byte)(x >> 24); } }
+            }
             return m;
         }
         static float[][] Mat(object[] a)
