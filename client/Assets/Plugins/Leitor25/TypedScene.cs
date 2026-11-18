@@ -25,6 +25,7 @@ namespace OpenFusion.Unity25
         public PPtr25 Lightmap; public int DetailPrototypes, TreePrototypes, TreeInstances, Shifts;
         public List<DetailProto25> DetailProtos = new List<DetailProto25>();
         public int DetailPatchCount, DetailPatchSamples;
+        public float[] WavingTint = {1,1,1,1}; public float WavingStrength = .5f, WavingAmount = .5f, WavingSpeed = .5f;
         public byte[][] DetailLayerIndices, DetailCounts;   // por parche (índice a*PatchCount+b): índice de prototipo por ranura y recuentos (ranura*S*S + muestra)
         public const float HeightDiv = 32766f;
         public float HeightMeters(int x, int z) => Heights[x * Height + z] / HeightDiv * ScaleY;
@@ -33,6 +34,7 @@ namespace OpenFusion.Unity25
         static void ParseDetail(Terrain25 t, Dict dd)
         {
             t.DetailPatchCount = D.I(dd["m_PatchCount"]); t.DetailPatchSamples = D.I(dd["m_PatchSamples"]);
+            if (dd.ContainsKey("m_WavingGrassTint")) { t.WavingTint = Col(dd["m_WavingGrassTint"]); t.WavingStrength = D.F(dd["m_WavingGrassStrength"]); t.WavingAmount = D.F(dd["m_WavingGrassAmount"]); t.WavingSpeed = D.F(dd["m_WavingGrassSpeed"]); }
             foreach (var po in D.A(dd["m_DetailPrototypes"]))
             {
                 var p = D.O(po);

@@ -1450,6 +1450,49 @@ public static partial class S5
                 td.SetAlphamaps(0, 0, alfa);
                 Relatorio.AppendLine($"camadas usadas: {usa.Count(u => u)} de {nl}: " + string.Join(", ", camadas.Select(c => c.diffuseTexture ? c.diffuseTexture.name + Media(c.diffuseTexture) : "-")));
             }
+            // Grama de detalhe (DetailDatabase do 2.5): antes não era convertida (88 de 161 terrenos têm).
+            // Os 1.672 protótipos originais são GrassBillboard sem malha, com no máximo 1 objeto por amostra.
+            // Orientação medida no 13_02 (grama quase zero sobre a estrada só com esta ordem): patch i = a*P + b,
+            // a = linha (z), b = coluna (x); amostras [z][x] dentro do patch (tests/bench/2026-11-18-terreno).
+            if (t.DetailProtos.Count > 0 && t.DetailPatchCount > 0 && t.DetailLayerIndices != null)
+            {
+                int P = t.DetailPatchCount, S = t.DetailPatchSamples, dres = P * S;
+                Color Cor4(float[] c) => new Color(c[0], c[1], c[2], c[3]);
+                td.SetDetailScatterMode(DetailScatterMode.InstanceCountMode);
+                td.SetDetailResolution(dres, Math.Min(128, Math.Max(8, S)));
+                td.detailPrototypes = t.DetailProtos.Select(p => new DetailPrototype
+                {
+                    prototypeTexture = TexturaDe(sf, PPtr(p.Texture)), usePrototypeMesh = false,
+                    minWidth = p.MinW, maxWidth = p.MaxW, minHeight = p.MinH, maxHeight = p.MaxH, noiseSpread = p.Noise,
+                    healthyColor = Cor4(p.Healthy), dryColor = Cor4(p.Dry),
+                    renderMode = p.RenderMode == 1 ? DetailRenderMode.VertexLit : p.RenderMode == 2 ? DetailRenderMode.Grass : DetailRenderMode.GrassBillboard,
+                }).ToArray();
+                var camadasDet = new int[t.DetailProtos.Count][,];
+                for (int k = 0; k < camadasDet.Length; k++) camadasDet[k] = new int[dres, dres];
+                long objetos = 0;
+                for (int i = 0; i < t.DetailLayerIndices.Length; i++)
+                {
+                    byte[] li = t.DetailLayerIndices[i], n = t.DetailCounts[i];
+                    if (li == null || li.Length == 0 || n == null) continue;
+                    int a = i / P, b = i % P;
+                    for (int slot = 0; slot < li.Length; slot++)
+                    {
+                        int proto = li[slot]; if (proto >= camadasDet.Length) continue;
+                        for (int s1 = 0; s1 < S; s1++)
+                            for (int s2 = 0; s2 < S; s2++)
+                            {
+                                int v = n[slot * S * S + s1 * S + s2];
+                                if (v == 0) continue;
+                                camadasDet[proto][a * S + s1, b * S + s2] += v; objetos += v;
+                            }
+                    }
+                }
+                for (int k = 0; k < camadasDet.Length; k++) td.SetDetailLayer(0, 0, k, camadasDet[k]);
+                td.wavingGrassTint = Cor4(t.WavingTint); td.wavingGrassStrength = t.WavingStrength;
+                td.wavingGrassAmount = t.WavingAmount; td.wavingGrassSpeed = t.WavingSpeed;
+                Relatorio.AppendLine($"grama de detalhe: {t.DetailProtos.Count} protótipos, {objetos} objetos, resolução {dres}");
+                Soma("terrenos com grama de detalhe");
+            }
             // No original o terreno é um componente do próprio objeto; MapAttributeTable e TerrainDetailManager
             // pedem GetComponent(typeof(Terrain)) nesse objeto (antes: objeto filho novo, NRE no OnEnable).
             Terrain ter = pai.gameObject.AddComponent<Terrain>();
