@@ -5,6 +5,7 @@
 
 ## 2026-11-18
 
+- **[sucesso]** Build da volta 2 no ar (23311): console com 0 erros no robô; /warp provado (servidor recebe PC_GOTO); aviso de e-mail volta a sair (estrutura vazia $PRIVATE$ medida com 0 bytes, como no Mono antigo); alerta da trava do ponteiro removido. Capturas em tests/bench/2026-11-18-auditoria-visual/visitas6..8. Chão: shader de terreno confere com o ARB original; brilho sem gabarito visual.
 - **[sucesso]** Volta 2 do laço (rodada `2026-11-18-rodada-112958`): cena dos tiles 0 divergências em 1,6 milhão de registros; P1b 74.491/74.548. Causas provadas por spike: `EnsureQuaternionContinuity` recalculava tangentes (792/2007 chaves); etiquetas só eram carregadas depois dos tiles; setter de `localRotation` normaliza (1 ULP); `.mat` gravado antes da textura (minimapa nulo). Curvas de material convertidas com ligação `Renderer` "material.". `/warp` (C37): comparação por conteúdo no lugar de `IsInterned` (11 locais, 436 comparações), prova no navegador pendente.
 - **[decisão]** RM: clipes são secundários; prioridade é textura, iluminação e o resto visível. Os 57 clipes pendentes (162 `_MainTex.rotation`, 40 `[n]._FatFactor`, 1 com chave a mais) ficam registrados em `docs/COBERTURA.md`.
 - **[lição]** Hash só por tipo não prova nada: o hash real dos clipes revelou 2.263 divergências que a contagem escondia.
