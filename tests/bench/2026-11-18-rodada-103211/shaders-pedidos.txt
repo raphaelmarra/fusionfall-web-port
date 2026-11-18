@@ -1,0 +1,2 @@
+pedidos por nome: 29; incluídos nesta rodada: 0; sem shader no projeto: 1
+  SkinnedToonShading_vertexColorAD  (não existe no original)

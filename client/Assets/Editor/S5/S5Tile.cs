@@ -387,6 +387,9 @@ public static partial class S5
                 c.SetCurve(sc.Path, typeof(Transform), sc.Property, new AnimationCurve(keys));
             }
             c.EnsureQuaternionContinuity();
+            // modo de repetição e taxa de quadros do clipe original (o hash de conteúdo confere os dois)
+            c.wrapMode = (WrapMode)c25.WrapMode;
+            if (c25.SampleRate > 0f) c.frameRate = c25.SampleRate;
             if (c25.Events.Count > 0)
             {
                 // P01/A20: o evento "end" encadeia as animações (AnimationEventHandler); "sound" e "particle" tocam efeitos
