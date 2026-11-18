@@ -210,7 +210,7 @@ public static partial class S5
         static readonly Dictionary<(SerializedFile, long), Material> materiais = new Dictionary<(SerializedFile, long), Material>();
         static readonly Dictionary<(SerializedFile, long), Texture2D> texturas = new Dictionary<(SerializedFile, long), Texture2D>();
         public static readonly Dictionary<UnityEngine.Object, string> Origem = new Dictionary<UnityEngine.Object, string>();
-        public static void LimpaCaches() { audios.Clear(); malhasComPele.Clear(); clipes.Clear(); malhas.Clear(); materiais.Clear(); texturas.Clear(); Origem.Clear(); assetsExtras.Clear(); }
+        public static void LimpaCaches() { rendertexturas.Clear(); audios.Clear(); malhasComPele.Clear(); clipes.Clear(); malhas.Clear(); materiais.Clear(); texturas.Clear(); Origem.Clear(); assetsExtras.Clear(); }
         readonly Dictionary<long, Transform> transforms = new Dictionary<long, Transform>();
         readonly List<Terrain> terrenos = new List<Terrain>();
         public readonly StringBuilder Relatorio = new StringBuilder();
@@ -841,13 +841,58 @@ public static partial class S5
             }
             catch (Exception)
             {
-                // formato que o Unity 6 não aceita: fica em RGBA32 (a auditoria de hash acusa a diferença)
-                t = new Texture2D(t25.Width, t25.Height, TextureFormat.RGBA32, t25.MipMap) { name = t25.Name };
-                t.SetPixelData(t25.ToRGBA32(), 0); t.Apply(t25.MipMap);
+                // formato que o Unity 6 não aceita (DXT3; DXT com lado fora de múltiplo de 4): cada nível original
+                // é decodificado sem perda para RGBA32; os mipmaps são os do original, não regenerados
+                var niveis = NiveisDecodificados(t25);
+                t = new Texture2D(t25.Width, t25.Height, TextureFormat.RGBA32, niveis.Count > 1) { name = t25.Name };
+                for (int l = 0; l < niveis.Count && l < t.mipmapCount; l++) t.SetPixelData(niveis[l], l);
+                t.Apply(false, false);
             }
             t.wrapMode = t25.WrapMode == 1 ? TextureWrapMode.Clamp : TextureWrapMode.Repeat;
             t.filterMode = (FilterMode)Mathf.Clamp(t25.FilterMode, 0, 2);
             return t;
+        }
+
+        // Níveis de mipmap do original, cada um decodificado para RGBA32 (o nível 0 primeiro).
+        public static List<byte[]> NiveisDecodificados(Texture25 t25)
+        {
+            var r = new List<byte[]>();
+            int w = t25.Width, h = t25.Height, pos = 0;
+            int niveis = t25.MipMap ? (int)Math.Floor(Math.Log(Math.Max(w, h), 2)) + 1 : 1;
+            for (int l = 0; l < niveis; l++)
+            {
+                int lw = Math.Max(1, w >> l), lh = Math.Max(1, h >> l);
+                int bytes = TamanhoDoNivel(t25.Format, lw, lh);
+                if (bytes <= 0 || pos + bytes > t25.Data.Length) break;
+                var fatia = new byte[bytes]; Array.Copy(t25.Data, pos, fatia, 0, bytes); pos += bytes;
+                r.Add(OpenFusion.Unity25.TextureDecoder.ToRGBA32(lw, lh, t25.Format, fatia));
+            }
+            return r;
+        }
+
+        static int TamanhoDoNivel(int formato, int w, int h)
+        {
+            int blocos = Math.Max(1, (w + 3) / 4) * Math.Max(1, (h + 3) / 4);
+            switch (formato)
+            {
+                case 10: return blocos * 8;
+                case 11: case 12: return blocos * 16;
+                case 1: return w * h;
+                case 2: case 7: case 13: return w * h * 2;
+                case 3: return w * h * 3;
+                case 4: case 5: return w * h * 4;
+                default: return -1;
+            }
+        }
+
+        // Shaders internos do Unity 2.5 ("library/unity default resources"), pelo identificador. Só os certos.
+        static readonly Dictionary<long, string> ShadersInternos = new Dictionary<long, string> { [10101] = "GUI/Text Shader", [104] = "RenderFX/Skybox" };
+        public static string NomeInterno(SerializedFile sf, object pptr)
+        {
+            if (!(pptr is Dict d)) return null;
+            int fid = Convert.ToInt32(d["m_FileID"]);
+            if (fid <= 0 || fid - 1 >= sf.Externals.Count || !sf.Externals[fid - 1].ToString().ToLowerInvariant().Contains("default resources")) return null;
+            return ShadersInternos.TryGetValue(Convert.ToInt64(d["m_PathID"]), out string n) ? n : null;
         }
 
         // Tudo o que o conversor criou a partir de um objeto original (para o mapa do hash canônico).
@@ -859,6 +904,7 @@ public static partial class S5
             foreach (var kv in materiais) yield return ("material", kv.Key.Item1, kv.Key.Item2, kv.Value);
             foreach (var kv in audios) yield return ("som", kv.Key.Item1, kv.Key.Item2, kv.Value);
             foreach (var kv in clipes) yield return ("clipe", kv.Key.Item1, kv.Key.Item2, kv.Value);
+            foreach (var kv in rendertexturas) yield return ("rendertextura", kv.Key.Item1, kv.Key.Item2, kv.Value);
         }
         public static void UsaAudio(SerializedFile sf, long pid, AudioClip c) => audios[(sf, pid)] = c;
         public Texture2D TexturaPublica(SerializedFile sf, object pptr) => TexturaDe(sf, pptr);
@@ -1191,21 +1237,21 @@ public static partial class S5
                 foreach (object par in A(props["m_TexEnvs"]))
                 {
                     var p = O(par); string nome = NomeDaPropriedade(p["first"]); var env = O(p["second"]);
-                    if (nome == null || !mat.HasProperty(nome)) continue;
-                    var t = TexturaDe(msf, env["m_Texture"]);
-                    if (t != null) mat.SetTexture(nome, t);
+                    if (nome == null) continue;
+                    // E5: toda propriedade salva no original fica no material, mesmo a que o shader não declara
+                    mat.SetTexture(nome, QualquerTexturaDe(msf, env["m_Texture"]));
                     mat.SetTextureScale(nome, V2(env["m_Scale"])); mat.SetTextureOffset(nome, V2(env["m_Offset"]));
                 }
                 foreach (object par in A(props["m_Colors"]))
                 {
                     var p = O(par); string nome = NomeDaPropriedade(p["first"]); var c = O(p["second"]);
-                    if (nome != null && mat.HasProperty(nome)) mat.SetColor(nome, new Color(F(c["r"]), F(c["g"]), F(c["b"]), F(c["a"])));
+                    if (nome != null) mat.SetColor(nome, new Color(F(c["r"]), F(c["g"]), F(c["b"]), F(c["a"])));
                 }
                 if (props.TryGetValue("m_Floats", out object fl))
                     foreach (object par in A(fl))
                     {
                         var p = O(par); string nome = NomeDaPropriedade(p["first"]);
-                        if (nome != null && mat.HasProperty(nome)) mat.SetFloat(nome, F(p["second"]));
+                        if (nome != null) mat.SetFloat(nome, F(p["second"]));
                     }
                 Soma("materiais com shader original");
             }
@@ -1227,7 +1273,7 @@ public static partial class S5
         string NomeDoShader(SerializedFile sf, object pptr)
         {
             var (ssf, so) = loja.Resolve(sf, pptr);
-            if (so == null) return "?";
+            if (so == null) return NomeInterno(sf, pptr) ?? "?";
             Dict d = loja.Le(ssf, so);
             string script = d.TryGetValue("m_Script", out object s) ? s as string : null;
             Match m = Regex.Match(script ?? "", "Shader\\s+\"([^\"]+)\"");
@@ -1243,6 +1289,23 @@ public static partial class S5
             if (nome == "RenderFX/Skybox") return "Skybox/6 Sided";
             if (nome == "RenderFX/Skybox Cubed") return "Skybox/Cubemap";
             return Shader.Find("Legacy Shaders/" + nome) != null ? "Legacy Shaders/" + nome : nome;
+        }
+
+        // Textura de material: Texture2D ou RenderTexture (classe 84, ex.: minimapa).
+        static readonly Dictionary<(SerializedFile, long), RenderTexture> rendertexturas = new Dictionary<(SerializedFile, long), RenderTexture>();
+        Texture QualquerTexturaDe(SerializedFile sf, object pptr)
+        {
+            var (tsf, to) = loja.Resolve(sf, pptr);
+            if (to == null || to.ClassId != 84) return TexturaDe(sf, pptr);
+            if (rendertexturas.TryGetValue((tsf, to.PathId), out RenderTexture rt)) return rt;
+            Dict d = loja.Le(tsf, to);
+            int w = d.TryGetValue("m_Width", out object ow) ? Convert.ToInt32(ow) : 256, h = d.TryGetValue("m_Height", out object oh) ? Convert.ToInt32(oh) : 256;
+            int prof = d.TryGetValue("m_DepthFormat", out object df) && Convert.ToInt32(df) > 0 ? 24 : 0;
+            rt = new RenderTexture(w, h, prof) { name = (string)d["m_Name"] };
+            rendertexturas[(tsf, to.PathId)] = rt;
+            Origem[rt] = loja.NomeDe(tsf);
+            Soma("render textures");
+            return rt;
         }
 
         Texture2D TexturaDe(SerializedFile sf, object pptr)

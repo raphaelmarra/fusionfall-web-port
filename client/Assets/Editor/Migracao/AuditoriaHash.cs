@@ -118,6 +118,17 @@ public static class AuditoriaHash
             case "textura":
             {
                 var t25 = Texture25.From(d); var t = (Texture2D)conv;
+                if ((int)t.format != t25.Format && t.format == TextureFormat.RGBA32)
+                {
+                    // formato sem equivalente no Unity 6: conteúdo = pixels decodificados de cada nível original
+                    var nv = S5.Mundo.NiveisDecodificados(t25);
+                    o.I("niveis", nv.Count); c.I("niveis", t.mipmapCount);
+                    for (int l = 0; l < nv.Count; l++) { o.B("pixels" + l, nv[l]); c.B("pixels" + l, l < t.mipmapCount ? t.GetPixelData<byte>(l).ToArray() : new byte[0]); }
+                    o.I("largura", t25.Width); c.I("largura", t.width); o.I("altura", t25.Height); c.I("altura", t.height);
+                    o.I("filtro", Mathf.Clamp(t25.FilterMode, 0, 2)); c.I("filtro", (int)t.filterMode);
+                    o.I("repeticao", t25.WrapMode == 1 ? 1 : 0); c.I("repeticao", (int)t.wrapMode);
+                    break;
+                }
                 o.I("formato", t25.Format); c.I("formato", (int)t.format);
                 o.I("largura", t25.Width); c.I("largura", t.width);
                 o.I("altura", t25.Height); c.I("altura", t.height);
@@ -170,24 +181,32 @@ public static class AuditoriaHash
                     var par = (Dict)it; string nome = Nome(par["first"]); var te = (Dict)par["second"];
                     var (tsf, to) = loja.Resolve(sf, te["m_Texture"]);
                     o.S(nome, to == null ? "nulo" : loja.NomeDe(tsf) + "#" + to.PathId);
-                    c.S(nome, mat.HasProperty(nome) ? identidade(mat.GetTexture(nome)) : "propriedade ausente");
+                    bool tem = mat.GetTexturePropertyNames().Contains(nome);
+                    c.S(nome, tem ? identidade(mat.GetTexture(nome)) : "propriedade ausente");
                     var es = (Dict)te["m_Scale"]; var of = (Dict)te["m_Offset"];
                     o.F(nome + ".st", new[] { (float)es["x"], (float)es["y"], (float)of["x"], (float)of["y"] });
-                    var cs = mat.HasProperty(nome) ? mat.GetTextureScale(nome) : Vector2.zero; var co = mat.HasProperty(nome) ? mat.GetTextureOffset(nome) : Vector2.zero;
+                    var cs = tem ? mat.GetTextureScale(nome) : Vector2.zero; var co = tem ? mat.GetTextureOffset(nome) : Vector2.zero;
                     c.F(nome + ".st", new[] { cs.x, cs.y, co.x, co.y });
                 }
                 foreach (object it in ((object[])sp["m_Floats"]).OrderBy(x => Nome(((Dict)x)["first"]), StringComparer.Ordinal))
                 {
                     var par = (Dict)it; string nome = Nome(par["first"]);
-                    o.F(nome, new[] { Convert.ToSingle(par["second"]) }); c.F(nome, new[] { mat.HasProperty(nome) ? mat.GetFloat(nome) : float.NaN });
+                    o.F(nome, new[] { Convert.ToSingle(par["second"]) }); c.F(nome, new[] { mat.GetFloat(nome) });
                 }
                 foreach (object it in ((object[])sp["m_Colors"]).OrderBy(x => Nome(((Dict)x)["first"]), StringComparer.Ordinal))
                 {
                     var par = (Dict)it; string nome = Nome(par["first"]); var k = (Dict)par["second"];
                     o.F(nome, new[] { (float)k["r"], (float)k["g"], (float)k["b"], (float)k["a"] });
-                    var cc = mat.HasProperty(nome) ? mat.GetColor(nome) : new Color(float.NaN, 0, 0, 0);
+                    var cc = mat.GetColor(nome);
                     c.F(nome, new[] { cc.r, cc.g, cc.b, cc.a });
                 }
+                break;
+            }
+            case "rendertextura":
+            {
+                var rt = (RenderTexture)conv;
+                o.I("largura", Convert.ToInt32(d["m_Width"])); c.I("largura", rt.width);
+                o.I("altura", Convert.ToInt32(d["m_Height"])); c.I("altura", rt.height);
                 break;
             }
             default:
@@ -202,7 +221,7 @@ public static class AuditoriaHash
     static string NomeDoShader(Dict d, SerializedFile sf, S5.Loja loja)
     {
         var (ssf, so) = loja.Resolve(sf, d["m_Shader"]);
-        if (so == null) return "nulo";
+        if (so == null) return S5.Mundo.NomeInterno(sf, d["m_Shader"]) ?? "nulo";
         Dict s = loja.Le(ssf, so);
         string texto = s.TryGetValue("m_Script", out object sc) ? sc as string : null;
         var m = texto == null ? null : System.Text.RegularExpressions.Regex.Match(texto, "Shader\\s+\"([^\"]+)\"");
