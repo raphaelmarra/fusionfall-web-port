@@ -1,0 +1,11 @@
+Hash canônico (P1b): 74481 assets; veredito FALHOU; divergentes ou ausentes 57
+tipo	total	iguais	divergem	ausentes
+clipe	2374	2317	57	0
+malha	48407	48407	0	0
+material	9579	9579	0	0
+som	2859	2859	0	0
+textura	11262	11262	0	0
+
+motivos (amostra até 3000):
+  56	clipe: curvas_de_material
+  1	clipe: t

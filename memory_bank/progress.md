@@ -5,6 +5,7 @@
 
 ## 2026-11-18
 
+- **[sucesso]** Correção do chão provada na zona livre: 20 de 20 tiles com mistura no original saem pintados; estrada e praça de asfalto visíveis em Peach Creek; hash e cena sem piora; 23311 publicada (`tests/bench/2026-11-18-terreno/resultados-correcao.md`).
 - **[fracasso]** Chão só com grama em 38 de 38 tiles: o Unity 6.3 grava os mapas de alfa de um TerrainData novo no padrão (só a camada 0) na 1ª gravação. Nenhuma auditoria conferia os alfas. Corrigido no commit f0882cc (2ª gravação com os pixels reescritos, peso por modo de camada, ajustes do Terrain original). Lição: hash de cena sem os alfas não prova o terreno.
 - **[sucesso]** Descoberta do que falta, em 3 frentes paralelas: `tests/bench/2026-11-18-descoberta/lista-unica.md`. As 4.054 «texturas não resolvidas» são PPtr nulos do original.
 - **[sucesso]** Spike do bundle dono (zona livre, `tests/bench/2026-11-18-spike-bundle-dono`): 0 dependências fora do original; `characterselection` cai de 405 MB para 191 MB; hash e cena sem piora; robô entra no mundo em 23310 e 23311. A 23311 voltou ao build de lançamento.

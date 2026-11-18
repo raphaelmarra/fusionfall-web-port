@@ -15,4 +15,4 @@ for b in sorted(glob.glob(sys.argv[1]+'/map_*')):
     default = nonzero_other < 1e-6 and any(n=='SplatAlpha 0' and abs(m[0]-1)<1e-6 for n,m in al)
     if default: bad+=1; badl.append(os.path.basename(b))
     else: ok+=1
-print('tiles com alfa padrao (so camada 0):', bad, ' com alfa pintado:', ok); print(badl[:8])
+print('tiles com alfa padrao (so camada 0):', bad, ' com alfa pintado:', ok); print(badl)
