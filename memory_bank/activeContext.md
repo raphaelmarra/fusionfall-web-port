@@ -46,7 +46,7 @@ Plano aprovado pelo RM em 2026-11-16: `docs/PLANO.md`. Portar o cliente original
 
 ## Agora (2026-11-18)
 
-Laço de migração (`docs/COBERTURA.md`): volta 2 com cena 0 divergências e P1b 74.491/74.548 (57 clipes pendentes, secundários por decisão do RM). Foco do RM: textura, iluminação e resto visível. Em andamento: build da rodada 5 (`migrar.sh zona-livre build` + `publica-rm.sh`), depois captura dos tiles com o robô e diagnóstico do chão escuro (hipóteses: brilho do lightmap do terreno; camadas 5 a 17 pela AddPass). Depois: provar `/warp` (C37) no navegador; perfil `completo`.
+Build da volta 2 no ar (http://127.0.0.1:23311/?auto=1): 0 erros no console do robô, /warp e aviso de e-mail funcionando. Zona livre: P1b 74.491/74.548 (57 clipes pendentes, secundários por decisão do RM), cena 0 divergências. Em andamento: rodada do perfil completo (zona paga, nanos, música; scripts/migracao/completo.env). Depois: provar sistemas no navegador com o robô (combate, missões, nanos, itens, transporte, som); comparação visual com fotos do original para brilho e luz.
 
 ## Próximos passos
 
