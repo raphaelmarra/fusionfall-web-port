@@ -1,0 +1,66 @@
+Robô L01 — http://127.0.0.1:23311/?auto=1
+Início 2026-11-18T19:44:46.755Z  duração 240.5 s  GPU padrao (ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version))  janela 1020x638x1
+Espera: servidor:P_CL2FE_REQ_PC_LOADING_COMPLETE  →  NÃO alcançado (tempo-limite 240 s)  fim: tempo-limite
+P3: evento=false captura_nao_preta=true erros_novos=sem base passou=sem base
+
+FPS na janela 220.5–240.5 s (últimos segundos (evento não alcançado)): 1200 quadros em 20 s, FPS mediano 59.9, médio 60, p95 16.7 ms, máx 16.8 ms, travadas (>100 ms) 0 somando 0 s
+FPS na rodada inteira: 14394 quadros em 240.5 s, FPS mediano 59.9, médio 59.9, p95 16.7 ms, máx 166.7 ms, travadas (>100 ms) 4 somando 0.6 s
+Maiores travadas: 166.7 ms aos 2.4 s; 166.6 ms aos 0.2 s; 133.3 ms aos 3.8 s; 100.1 ms aos 3.3 s
+
+Servidor (linhas novas: 19): P_CL2LS 16, P_CL2FE 0, entradas 0, pedidos de login 1 (página enviou 1), recusas de login 0
+      15  P_CL2LS_REP_LIVE_CHECK
+       1  P_CL2LS_REQ_LOGIN
+  eventos:
+       1  New login connection! 127.0.0.1
+       1  Login Server: Login success. Welcome ffteste44809d [4]
+       1  Login Server: Loaded 1 character
+
+Capturas:
+  fim pedida aos 240.5 s, pronta aos 240.6 s: captura-01-fim.png  canvas visível 850x638, claros 0.764, cores 100000, não preta=true
+
+Console: 4852 erros em 148 grupos, 606 avisos em 2 grupos, 202 logs em 140 grupos
+window.ffLog (contagem da página): log 202 em 140 chaves, error 1 em 1 chaves
+ERROS (148 grupos, mostrando 40):
+      33  [2.9 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23311/bundles/dongresources_01_12.resourcefile)
+      33  [2.9 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23311/bundles/dongresources_01_11.resourcefile)
+      33  [2.9 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23311/bundles/dongresources_01_03.resourcefile)
+      33  [2.9 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23311/bundles/dongresources_02_04.resourcefile)
+      33  [2.9 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23311/bundles/dongresources_02_03.resourcefile)
+      33  [2.9 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23311/bundles/dongresources_02_13.resourcefile)
+      33  [2.9 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23311/bundles/dongresources_02_11.resourcefile)
+      33  [2.9 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23311/bundles/dongresources_03_04.resourcefile)
+      33  [2.9 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23311/bundles/dongresources_03_06.resourcefile)
+      33  [2.9 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23311/bundles/dongresources_03_05.resourcefile)
+      33  [2.9 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23311/bundles/dongresources_03_12.resourcefile)
+      33  [2.9 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23311/bundles/dongresources_02_12.resourcefile)
+      33  [2.9 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23311/bundles/dongresources_03_13.resourcefile)
+      33  [2.9 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23311/bundles/dongresources_04_02.resourcefile)
+      33  [2.9 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23311/bundles/dongresources_04_04.resourcefile)
+      33  [2.9 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23311/bundles/dongresources_04_03.resourcefile)
+      33  [2.9 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23311/bundles/dongresources_04_01.resourcefile)
+      33  [2.9 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23311/bundles/dongresources_04_05.resourcefile)
+      33  [2.9 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23311/bundles/dongresources_04_06.resourcefile)
+      33  [2.9 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23311/bundles/dongresources_04_12.resourcefile)
+      33  [2.9 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23311/bundles/dongresources_04_07.resourcefile)
+      33  [2.9 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23311/bundles/dongresources_05_02.resourcefile)
+      33  [2.9 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23311/bundles/dongresources_05_03.resourcefile)
+      33  [2.9 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23311/bundles/dongresources_04_13.resourcefile)
+      33  [2.9 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23311/bundles/dongresources_05_05.resourcefile)
+      33  [2.9 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23311/bundles/dongresources_05_07.resourcefile)
+      33  [2.9 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23311/bundles/dongresources_05_06.resourcefile)
+      33  [2.9 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23311/bundles/dongresources_05_11.resourcefile)
+      33  [2.9 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23311/bundles/dongresources_05_10.resourcefile)
+      33  [2.9 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23311/bundles/dongresources_05_09.resourcefile)
+      33  [2.9 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23311/bundles/dongresources_05_04.resourcefile)
+      33  [2.9 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23311/bundles/dongresources_05_12.resourcefile)
+      33  [2.9 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23311/bundles/dongresources_06_03.resourcefile)
+      33  [2.9 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23311/bundles/dongresources_06_05.resourcefile)
+      33  [2.9 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23311/bundles/dongresources_06_06.resourcefile)
+      33  [2.9 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23311/bundles/dongresources_06_09.resourcefile)
+      33  [2.9 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23311/bundles/dongresources_06_10.resourcefile)
+      33  [2.9 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23311/bundles/dongresources_07_08.resourcefile)
+      33  [2.9 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23311/bundles/dongresources_06_04.resourcefile)
+      33  [2.9 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23311/bundles/dongresources_07_06.resourcefile)
+AVISOS (2 grupos):
+     600  [0.6 s] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://127.0.0.1:23311/Build/webgl-rm.framework.js)
+       6  [0.2 s] WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://127.0.0.1:23311/Build/webgl-rm.framework.js)

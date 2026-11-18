@@ -1,0 +1,33 @@
+Robô L01 — http://127.0.0.1:23311/?auto=1
+Início 2026-11-18T19:38:37.743Z  duração 240.5 s  GPU padrao (ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version))  janela 1020x638x1
+Espera: servidor:P_CL2FE_REQ_PC_LOADING_COMPLETE  →  NÃO alcançado (tempo-limite 240 s)  fim: tempo-limite
+P3: evento=false captura_nao_preta=true erros_novos=sem base passou=sem base
+
+FPS na janela 220.5–240.5 s (últimos segundos (evento não alcançado)): 1200 quadros em 20 s, FPS mediano 59.9, médio 60, p95 16.7 ms, máx 16.8 ms, travadas (>100 ms) 0 somando 0 s
+FPS na rodada inteira: 14375 quadros em 240.5 s, FPS mediano 59.9, médio 59.8, p95 16.7 ms, máx 266.7 ms, travadas (>100 ms) 4 somando 0.8 s
+Maiores travadas: 266.7 ms aos 12.7 s; 216.7 ms aos 14.1 s; 183.3 ms aos 2.8 s; 166.7 ms aos 0.6 s
+
+Servidor (linhas novas: 39): P_CL2LS 13, P_CL2FE 0, entradas 0, pedidos de login 1 (página enviou 1), recusas de login 0
+      11  P_CL2LS_REQ_CHAR_SELECT
+       1  P_CL2LS_REQ_LOGIN
+       1  P_CL2LS_REP_LIVE_CHECK
+  eventos:
+      11  Login Server: Selected character [1]
+      11  Connecting to shard server
+       1  New login connection! 127.0.0.1
+       1  Login Server: Login success. Welcome ffteste44809d [4]
+       1  Login Server: Loaded 1 character
+       1  Login Server: Account [4] disconnected from login server
+
+Capturas:
+  fim pedida aos 240.5 s, pronta aos 240.6 s: captura-01-fim.png  canvas visível 850x638, claros 0.764, cores 100000, não preta=true
+
+Console: 2 erros em 2 grupos, 605 avisos em 2 grupos, 143 logs em 84 grupos
+window.ffLog (contagem da página): log 143 em 84 chaves, error 1 em 1 chaves
+ERROS (2 grupos):
+       1  [15.2 s] OOM
+       1  [15.2 s] diálogo alert: An error occurred running the Unity content on this page. See your browser JavaScript console for more info. The error was:
+          ↳ abort("OOM") at Error
+AVISOS (2 grupos):
+     599  [1 s] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://127.0.0.1:23311/Build/webgl-rm.framework.js)
+       6  [0.6 s] WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://127.0.0.1:23311/Build/webgl-rm.framework.js)

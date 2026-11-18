@@ -5,6 +5,9 @@
 
 ## 2026-11-18
 
+- **[fracasso]** Build do perfil completo publicado na 23311 sem teste: OOM aos 15 s. A deduplicação criou 1.368 dependências entre resourceFiles; a seleção de personagem puxa 1.569 MB. Nenhum portão media o fecho de dependências.
+- **[fracasso]** A restauração da 23311 falhou duas vezes: o servidor de páginas servia o `.gz` do manifesto completo para o manifesto antigo (memória por versão, arquivo `.gz` único por caminho). Corrigido: a memória confere a assinatura em disco. Lição: depois de trocar pasta servida, conferir o conteúdo servido com `Accept-Encoding: gzip`, não só o disco.
+- **[sucesso]** Rodada completa: textura 14.912, malha 61.054, material 14.965 e som 12.716 iguais ao original byte a byte; cena 0 divergências em 403.704 objetos.
 - **[sucesso]** Build da volta 2 no ar (23311): console com 0 erros no robô; /warp provado (servidor recebe PC_GOTO); aviso de e-mail volta a sair (estrutura vazia $PRIVATE$ medida com 0 bytes, como no Mono antigo); alerta da trava do ponteiro removido. Capturas em tests/bench/2026-11-18-auditoria-visual/visitas6..8. Chão: shader de terreno confere com o ARB original; brilho sem gabarito visual.
 - **[sucesso]** Volta 2 do laço (rodada `2026-11-18-rodada-112958`): cena dos tiles 0 divergências em 1,6 milhão de registros; P1b 74.491/74.548. Causas provadas por spike: `EnsureQuaternionContinuity` recalculava tangentes (792/2007 chaves); etiquetas só eram carregadas depois dos tiles; setter de `localRotation` normaliza (1 ULP); `.mat` gravado antes da textura (minimapa nulo). Curvas de material convertidas com ligação `Renderer` "material.". `/warp` (C37): comparação por conteúdo no lugar de `IsInterned` (11 locais, 436 comparações), prova no navegador pendente.
 - **[decisão]** RM: clipes são secundários; prioridade é textura, iluminação e o resto visível. Os 57 clipes pendentes (162 `_MainTex.rotation`, 40 `[n]._FatFactor`, 1 com chave a mais) ficam registrados em `docs/COBERTURA.md`.

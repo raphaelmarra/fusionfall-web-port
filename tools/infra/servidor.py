@@ -128,15 +128,18 @@ class CacheGzip:
         """Caminho do .gz, ou None quando o arquivo sai sem compressão."""
         if st.st_size < self.minimo:
             return None
+        # O .gz é um só por caminho: outra versão do arquivo (troca de pasta, volta de versão) o sobrescreve.
+        # Por isso a memória só vale se a assinatura gravada ao lado do .gz ainda é desta versão
+        # (defeito de 2026-11-18: a volta do manifesto antigo serviu o .gz do manifesto novo).
         chave = (rel, st.st_size, st.st_mtime_ns)
-        if chave in self.memo:
+        destino = os.path.join(self.pasta, rel + '.gz')
+        sig = destino + '.sig'
+        assinatura = '%d %d' % (st.st_size, st.st_mtime_ns)
+        if chave in self.memo and self._ler_sig(sig, assinatura, destino) != 'refazer':
             return self.memo[chave]
         with self._trava(rel):
-            if chave in self.memo:
+            if chave in self.memo and self._ler_sig(sig, assinatura, destino) != 'refazer':
                 return self.memo[chave]
-            destino = os.path.join(self.pasta, rel + '.gz')
-            sig = destino + '.sig'
-            assinatura = '%d %d' % (st.st_size, st.st_mtime_ns)
             resultado = self._ler_sig(sig, assinatura, destino)
             if resultado == 'refazer':
                 resultado = self._comprimir(caminho, st, destino, sig, assinatura)

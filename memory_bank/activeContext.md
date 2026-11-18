@@ -46,7 +46,11 @@ Plano aprovado pelo RM em 2026-11-16: `docs/PLANO.md`. Portar o cliente original
 
 ## Agora (2026-11-18)
 
-Rodada do perfil completo (tests/bench/2026-11-18-rodada-130544, 3h20): 170 tiles; bundles 181 com 87.676 caminhos com asset. P1b 112.397 assets: malha, material, som e textura 100% iguais; 83 clipes divergem (75 curvas de material, 8 tempos; secundários por decisão do RM). Cena 0 divergências em 403.704 objetos. 43 caminhos sem asset: classe 1029 (NamedObject) `nano/*.nif` do Nano.resourceFile; o código só pede `nano/*.kfm` (classe 1), então não são usados — falta justificar no portão. Build do RM com o perfil completo gerado por `scripts/publica-rm.sh completo` (o script aceita o perfil). Depois: combate com o monstro visível, painel de equipamento vazio, missões, transporte, som, comparação visual de brilho e luz.
+Rodada do perfil completo (tests/bench/2026-11-18-rodada-130544, 3h20): textura, malha, material e som 100% iguais ao original; cena 0 divergências em 403.704 objetos; 83 clipes divergem (secundários). 43 caminhos sem asset são `nano/*.nif` (classe 1029), que o código não pede.
+
+**O build completo NÃO roda:** OOM aos 15 s no login. Causa medida: a deduplicação pôs cada asset num só bundle, e os `*.resourcefile` passaram a depender uns dos outros (1.368 arestas recurso→recurso). O `WWWCached` carrega `GetAllDependencies`; `characterselection` puxa 178 bundles e 1.569 MB contra o teto de 2.048 MB. Sem as arestas recurso→recurso o fecho cai para 3 bundles e 47 MB. Próximo: spike na zona livre com cada resourceFile autossuficiente (como o original, decisão D2) e um portão de tamanho de fecho. Pendente de decidir: o `DownloadGroup` original mantém todo bundle baixado aberto (2,5 GB no completo), o que não cabe no navegador.
+
+Porta 23311 restaurada às 16h58 com o build de TRABALHO da zona livre (13h00, console de desenvolvimento) e os bundles das 12h03; robô entra no mundo aos 15 s. O build de lançamento da zona livre se perdeu (sobrescrito). Defeito achado e corrigido no `tools/infra/servidor.py`: o cache gzip servia o `.gz` de outra versão do arquivo depois de uma troca de pasta.
 
 ## Próximos passos
 

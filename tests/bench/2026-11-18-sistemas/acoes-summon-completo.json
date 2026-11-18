@@ -1,0 +1,2 @@
+[{"espera":3},
+ {"aperta":"Enter"},{"espera":1},{"texto":"/summon 1 3"},{"clique":[307,625]},{"espera":8},{"captura":"summon"},{"espera":6},{"captura":"summon-2"}]
