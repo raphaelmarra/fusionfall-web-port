@@ -5,6 +5,8 @@
 
 ## 2026-11-18
 
+- **[fracasso]** Chão só com grama em 38 de 38 tiles: o Unity 6.3 grava os mapas de alfa de um TerrainData novo no padrão (só a camada 0) na 1ª gravação. Nenhuma auditoria conferia os alfas. Corrigido no commit f0882cc (2ª gravação com os pixels reescritos, peso por modo de camada, ajustes do Terrain original). Lição: hash de cena sem os alfas não prova o terreno.
+- **[sucesso]** Descoberta do que falta, em 3 frentes paralelas: `tests/bench/2026-11-18-descoberta/lista-unica.md`. As 4.054 «texturas não resolvidas» são PPtr nulos do original.
 - **[sucesso]** Spike do bundle dono (zona livre, `tests/bench/2026-11-18-spike-bundle-dono`): 0 dependências fora do original; `characterselection` cai de 405 MB para 191 MB; hash e cena sem piora; robô entra no mundo em 23310 e 23311. A 23311 voltou ao build de lançamento.
 - **[fracasso]** Build do perfil completo publicado na 23311 sem teste: OOM aos 15 s. A deduplicação criou 1.368 dependências entre resourceFiles; a seleção de personagem puxa 1.569 MB. Nenhum portão media o fecho de dependências.
 - **[fracasso]** A restauração da 23311 falhou duas vezes: o servidor de páginas servia o `.gz` do manifesto completo para o manifesto antigo (memória por versão, arquivo `.gz` único por caminho). Corrigido: a memória confere a assinatura em disco. Lição: depois de trocar pasta servida, conferir o conteúdo servido com `Accept-Encoding: gzip`, não só o disco.
