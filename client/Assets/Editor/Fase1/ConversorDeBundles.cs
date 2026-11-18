@@ -366,7 +366,10 @@ public static class ConversorDeBundles
             "#unity-footer{display:none}</style>\n" +
             "<script>function ffAjusta(){var c=document.querySelector('#unity-canvas');if(!c)return;var w=c.width||1020,h=c.height||638;" +
             "var s=Math.min(innerWidth/w,innerHeight/h);c.style.width=Math.floor(w*s)+'px';c.style.height=Math.floor(h*s)+'px';}" +
-            "addEventListener('resize',ffAjusta);setInterval(ffAjusta,500);</script>\n</head>");
+            "addEventListener('resize',ffAjusta);setInterval(ffAjusta,500);" +
+            // Screen.lockCursor do original: o navegador recusa a trava fora de um gesto do usuário; a recusa vira log, não alerta fatal
+            "(function(){var p=Element.prototype.requestPointerLock;if(!p)return;Element.prototype.requestPointerLock=function(){try{var r=p.apply(this,arguments);" +
+            "if(r&&r.catch)r.catch(function(e){console.warn('[pagina] trava do ponteiro recusada: '+e.name);});return r;}catch(e){console.warn('[pagina] trava do ponteiro recusada: '+e.name);}};})();</script>\n</head>");
         return pagina;
     }
 

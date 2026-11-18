@@ -1,0 +1,3 @@
+[{"espera":3},{"captura":"inicio"},
+ {"aperta":"Enter"},{"espera":1},{"texto":"/warp 13 2"},{"clique":[307,625]},{"espera":35},{"captura":"tile-13-02"},
+ {"aperta":"Enter"},{"espera":1},{"texto":"/warp 11 1"},{"clique":[307,625]},{"espera":35},{"captura":"tile-11-01"}]

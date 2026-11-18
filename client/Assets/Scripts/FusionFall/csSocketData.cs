@@ -58,16 +58,29 @@ public class csSocketData
 		{
 			return;
 		}
-		int num = Marshal.SizeOf(o.GetType());
+		int num = TamanhoMono(o.GetType());
 		if (num != 0)
 		{
 			if (m_iPacketSize - offset - typeSkip < num)
 			{
-				throw new Exception();
+				// mensagem de diagnóstico (porte); o original lançava Exception() sem texto
+				throw new Exception($"SetStruct: {o.GetType().Name} tem {num} bytes; pacote de {m_iPacketSize - typeSkip} bytes, deslocamento {offset}");
 			}
 			Marshal.StructureToPtr(o, m_pBuff, fDeleteOld: true);
 			Marshal.Copy(m_pBuff, m_PacketData, offset + typeSkip, num);
 		}
+	}
+
+	// Porte: o compilador Mono antigo punha o campo $PRIVATE$ nas estruturas vazias, e o Mono do Unity 2.5 as media com 0 bytes
+	// (o original envia P_CL2FE_REQ_PC_EMAIL_UPDATE_CHECK com tamanho 0). No IL2CPP o mesmo campo mede 1 byte.
+	static readonly System.Collections.Generic.Dictionary<Type, int> tamanhos = new System.Collections.Generic.Dictionary<Type, int>();
+	static int TamanhoMono(Type t)
+	{
+		if (tamanhos.TryGetValue(t, out int n)) return n;
+		var campos = t.GetFields(System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic);
+		n = campos.Length == 1 && campos[0].Name.Contains("PRIVATE") ? 0 : Marshal.SizeOf(t);
+		tamanhos[t] = n;
+		return n;
 	}
 
 	public void SetStructParam(params object[] o)
