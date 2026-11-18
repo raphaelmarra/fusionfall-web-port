@@ -13,3 +13,13 @@ Comando: `node robo/robo.mjs --saida tests/bench/2026-11-18-sistemas/gm2 --log-s
 | Aviso de e-mail | servidor recebe `P_CL2FE_REQ_PC_EMAIL_UPDATE_CHECK` | passou |
 | Item `/itemN 0 2 0` | servidor não recebeu `GIVE_ITEM` | aberto |
 | Console | 0 erros (gm1); 9 erros (gm2), todos de assets do monstro fora do perfil | aberto até o perfil completo |
+
+## Segunda corrida (`revive/`, `acoes-revive-item.json`)
+
+| Sistema | Prova | Resultado |
+|---|---|---|
+| Ressurreição | clique em GO → servidor recebe `P_CL2FE_REQ_PC_REGEN`; personagem volta em Grim's Gardens com 1000/1000 de vida | passou |
+| Item `/itemN 0 2 1` | servidor recebe `P_CL2FE_REQ_PC_GIVE_ITEM` (o original exige iOpt > 0; o teste anterior usou 0) | passou no protocolo |
+| Janela de personagem (My Stuff) | modelo 3D, nano equipado, atributos, nível, vida | passou |
+| Painel de equipamento e nanos | aparece vazio e esmaecido depois do item | aberto |
+| `SendMessage("SetAvatar", null)` | Unity 6 recusa a chamada sem parâmetro; comportamento do 2.5 não provado | aberto |
