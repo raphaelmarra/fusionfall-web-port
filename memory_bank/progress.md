@@ -5,6 +5,7 @@
 
 ## 2026-11-18
 
+- **[marco]** Rodada 3 passou em todos os portões: hash canônico 74.548/74.548 (malhas 48.407, texturas 11.262, sons 2.926, materiais 9.579, clipes 2.374 pelo tipo), amostra 150/150. Build publicado: 0 erros no console, mundo em 8 s, TEXTO visível (nome, nível, setor, chat do servidor, diálogos). QualidadeOriginal.cs (B20/B21) e hash real de clipes aplicados (a validar na rodada 4). Achado: duas sessões da mesma conta derrubam uma ("Network Close"): robô deve usar conta própria.
 - **[decisão]** Estudo (`tests/bench/2026-11-18-estudo-rea/`): sem porte pronto nem skill; mantém o caminho. Medido: fog dos shaders OK (29/29 com macros); distâncias de visão do jogo = original; causas de luz = ambiente (B21) e qualidade "Good" (B20), patch `derived/pendente/QualidadeOriginal.cs`; falta o gabarito visual (decisão do RM).
 
 ## 2026-11-17
