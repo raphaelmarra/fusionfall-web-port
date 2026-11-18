@@ -48,9 +48,9 @@ Plano aprovado pelo RM em 2026-11-16: `docs/PLANO.md`. Portar o cliente original
 
 Rodada do perfil completo (tests/bench/2026-11-18-rodada-130544, 3h20): textura, malha, material e som 100% iguais ao original; cena 0 divergências em 403.704 objetos; 83 clipes divergem (secundários). 43 caminhos sem asset são `nano/*.nif` (classe 1029), que o código não pede.
 
-**O build completo NÃO roda:** OOM aos 15 s no login. Causa medida: a deduplicação pôs cada asset num só bundle, e os `*.resourcefile` passaram a depender uns dos outros (1.368 arestas recurso→recurso). O `WWWCached` carrega `GetAllDependencies`; `characterselection` puxa 178 bundles e 1.569 MB contra o teto de 2.048 MB. Sem as arestas recurso→recurso o fecho cai para 3 bundles e 47 MB. Próximo: spike na zona livre com cada resourceFile autossuficiente (como o original, decisão D2) e um portão de tamanho de fecho. Pendente de decidir: o `DownloadGroup` original mantém todo bundle baixado aberto (2,5 GB no completo), o que não cabe no navegador.
+**OOM do completo:** causa medida e corrigida na zona livre (spike bundle dono, PASSOU). Regra: o asset referenciado fica no bundle dono do arquivo original; os outros bundles recebem cópia. Novo portão: dependências entre resourceFiles que o original não tinha falham a fase de bundles. Em andamento: rodada completa com a regra. Pendente de medir: o `DownloadGroup` original mantém todo bundle baixado aberto.
 
-Porta 23311 restaurada às 16h58 com o build de TRABALHO da zona livre (13h00, console de desenvolvimento) e os bundles das 12h03; robô entra no mundo aos 15 s. O build de lançamento da zona livre se perdeu (sobrescrito). Defeito achado e corrigido no `tools/infra/servidor.py`: o cache gzip servia o `.gz` de outra versão do arquivo depois de uma troca de pasta.
+Porta 23311: build de lançamento da zona livre com a regra do bundle dono (17h55); robô entra no mundo aos 17,5 s. Defeito achado e corrigido no `tools/infra/servidor.py`: o cache gzip servia o `.gz` de outra versão do arquivo depois de uma troca de pasta.
 
 ## Próximos passos
 

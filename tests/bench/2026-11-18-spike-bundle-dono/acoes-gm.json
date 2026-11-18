@@ -1,0 +1,4 @@
+[{"espera":3},
+ {"aperta":"Enter"},{"espera":1},{"texto":"/nano 1"},{"clique":[307,625]},{"espera":4},{"captura":"nano-1"},
+ {"aperta":"Enter"},{"espera":1},{"texto":"/itemN 0 2 0"},{"clique":[307,625]},{"espera":4},{"captura":"item"},
+ {"aperta":"Enter"},{"espera":1},{"texto":"/summon 1 3"},{"clique":[307,625]},{"espera":6},{"captura":"summon"}]
