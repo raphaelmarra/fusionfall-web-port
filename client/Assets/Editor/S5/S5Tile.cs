@@ -1264,19 +1264,15 @@ public static partial class S5
             pai.gameObject.AddComponent<TerrainCollider>().terrainData = td;
             // O shader padrão lê o alfa da textura como brilho especular; as texturas de 2010
             // guardam outra coisa no alfa. O difuso legado ignora o alfa, como o Unity 2.5.
-            string modo = Environment.GetEnvironmentVariable("S5_TERRENO") ?? "difuso";
-            if (modo != "padrao") ter.materialTemplate = new Material(Shader.Find("Nature/Terrain/Diffuse"));
-            // Lightmap do terreno do Unity 2.x. Pelo caminho de lightmap do Unity ele estoura (codificação de alta\n            // faixa no alvo WebGL). Fica para o shader de terreno próprio da Fase 1; modo "difuso+lightmap" só para teste.
-            Texture2D lm = (modo == "difuso+lightmap") ? TexturaDe(sf, PPtr(t.Lightmap)) : null;
-            if (lm != null)
-            {
-                var lista = LightmapSettings.lightmaps.ToList();
-                lista.Add(new LightmapData { lightmapColor = lm });
-                LightmapSettings.lightmaps = lista.ToArray();
-                ter.lightmapIndex = lista.Count - 1;
-                ter.lightmapScaleOffset = new Vector4(1f, 1f, 0f, 0f);
-                Relatorio.AppendLine($"lightmap do terreno: {lm.name} {lm.width}x{lm.height}");
-            }
+            // U13: o shader de terreno ORIGINAL (traduzido do ARB do 2.5): 4 camadas por passe pela textura de
+            // controle, multiplicadas pela luz pré-calculada do terreno (_LightMap). Antes: Nature/Terrain/Diffuse
+            // do Unity 6, sem lightmap (substituição: terreno escuro e ruas apagadas).
+            var matTerreno = new Material(Shader.Find("Hidden/TerrainEngine/Splatmap/Lightmap-FirstPass") ?? Shader.Find("Nature/Terrain/Diffuse"));
+            Texture2D lm = TexturaDe(sf, PPtr(t.Lightmap));
+            if (lm != null) { matTerreno.SetTexture("_LightMap", lm); Relatorio.AppendLine($"lightmap do terreno: {lm.name} {lm.width}x{lm.height}"); }
+            else Soma("terreno sem lightmap");
+            ter.materialTemplate = matTerreno;
+            Origem[matTerreno] = loja.NomeDe(sf);
             terrenos.Add(ter);
             Soma("terrenos");
             Relatorio.AppendLine($"terreno: {t.Name} {t.Width}x{t.Height}, escala ({t.ScaleX}, {t.ScaleY}, {t.ScaleZ}), camadas {camadas.Count}, alfa {t.AlphaTextures.Count}");

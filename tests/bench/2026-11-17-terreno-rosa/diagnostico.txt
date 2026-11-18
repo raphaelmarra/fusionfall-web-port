@@ -170,29 +170,46 @@ Map_15_14 terreno: material=Map_15_14_terreno_mat shader=Nature/Terrain/Diffuse 
 Map_15_15 terreno: material=Map_15_15_terreno_mat shader=Nature/Terrain/Diffuse camadas=17
 
 SHADERS RUINS:
-  44989 (material nulo) [MeshRenderer]
 
 TODOS OS SHADERS:
-  69021 Legacy Shaders/Transparent/Diffuse
-  44989 (material nulo)
-  12479 Legacy Shaders/Transparent/Cutout/Diffuse
-  691 normal_blendSrcalphaInvsrcalpha
-  270 Legacy Shaders/Diffuse
+  49252 normal_blendSrcalphaInvsrcalpha
+  19704 normal_blendSrcalphaInvsrcalphaTest_cullOff
+  12213 normal_blendSrcalphaInvsrcalpha_vertexColorAD
+  8260 normal_blendOneOne_zwriteOff_cullOff
+  8087 normal_blendSrcalphaOne_zwriteOff
+  7609 normal_blendOneOne_zwriteOff
+  6864 normal_blendSrcalphaOne_zwriteOff_cullOff
+  4517 normal_blendSrcalphaInvsrcalpha_cullOff
+  2981 normal_blendSrcalphaInvsrcalphaTest
+  2624 normal_blendSrcalphaInvsrccolor
+  2337 normal_blendSrcalphaInvsrcalpha_cullOff_vertexColorAD
+  1944 normal_blendSrcalphaInvsrcalphaTest_zwriteOff_cullOff
+  1800 normal_blendSrcalphaInvsrcalphaTest_cullOff_vertexColorAD
+  1517 normal_blendSrcalphaOne
+  1003 normal_blendSrcalphaInvsrcalpha_zwriteOff
+  600 normal_blendSrcalphaInvsrcalpha_zwriteOff_cullOff
+  565 normal
+  525 normal_blendOneOne
+  340 ffWater
+  315 normal_blendSrcalphaOne_zwriteOff_cullOff_vertexColorAD
+  259 normal_blendOneOne_cullOff
   170 Nature/Terrain/Diffuse
-  170 normal_blendSrcalphaInvsrcalphaTest_cullOff
-  167 normal_blendOneOne_zwriteOff_cullOff
-  125 normal_blendSrcalphaOne_zwriteOff
-  105 normal_blendSrcalphaInvsrcalphaTest
-  76 normal_blendOneOne_cullOff
-  67 normal_blendSrcalphaInvsrcalpha_cullOff_vertexColorAD
-  57 normal_blendSrcalphaInvsrcalpha_cullOff
-  37 normal_blendOneOne_zwriteOff
-  29 normal_blendSrcalphaInvsrcalpha_zwriteOff
-  27 normal_blendSrcalphaInvsrcalpha_vertexColorAD
-  8 normal
-  5 normal_blendSrcalphaOne_zwriteOff_cullOff
-  3 normal_blendSrcalphaInvsrcalpha_zwriteOff_cullOff
-  2 ffWater
-  2 normal_blendOneOne
-  1 normal_glow_blendSrcalphaInvsrcalpha
-  1 normal_blendSrcalphaInvsrcalphaTest_cullOff_vertexColorAD
+  162 normal_blendOneOneTest
+  139 normal_glow_blendSrcalphaInvsrcalpha
+  119 normal_blendOneOne_vertexColorAD
+  112 normal_blendSrcalphaOne_zwriteOff_vertexColorAD
+  90 normal_blendSrcalphaOne_vertexColorAD
+  74 normal_blendSrcalphaInvsrcalphaTest_vertexColorAD
+  58 normal_blendOneOne_zwriteOff_cullOff_vertexColorAD
+  36 normal_blendOneOneTest_zwriteOff_cullOff
+  33 normal_blendSrcalphaInvsrcalpha_zwriteOff_cullOff_vertexColorAD
+  30 normal_blendOneOne_zwriteOff_vertexColorAD
+  26 normal_blendOneOneTest_cullOff
+  23 normal_blendOneOne_cullOff_vertexColorAD
+  8 normal_blendSrcalphaZero
+  8 normal_blendSrccolorInvsrcalpha_zwriteOff_cullOff
+  3 normal_glow_blendOneOne_zwriteOff_vertexColorAD
+  3 normal_glow_blendSrcalphaInvsrcalphaTest_cullOff
+  2 normal_blendSrcalphaOne_cullOff
+  1 normal_glow_blendSrcalphaInvsrcalphaTest_cullOff_vertexColorAD
+  1 normal_blendSrcalphaInvsrcalphaTest_zwriteOff
