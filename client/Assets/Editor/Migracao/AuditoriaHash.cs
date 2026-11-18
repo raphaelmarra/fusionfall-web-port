@@ -236,7 +236,19 @@ public static class AuditoriaHash
                 foreach (var e in AnimationUtility.GetAnimationEvents(clip).OrderBy(x => x.time).ThenBy(x => x.functionName, StringComparer.Ordinal)) { c.S("evento", e.functionName + "|" + (e.stringParameter ?? "")); c.F("tempo", new[] { e.time }); }
                 o.I("repeticao", c25.WrapMode); c.I("repeticao", (int)clip.wrapMode);
                 o.F("taxa", new[] { c25.SampleRate }); c.F("taxa", new[] { clip.frameRate });
-                o.I("curvas_de_material", c25.Floats.Count); c.I("curvas_de_material", AnimationUtility.GetCurveBindings(clip).Count(b => b.type != typeof(Transform)));
+                // curvas de material: cada curva do original pelo nome traduzido; sem equivalente entra com o nome original e diverge
+                var mo = new SortedDictionary<string, Curva>(StringComparer.Ordinal);
+                foreach (var f in c25.Floats.Where(f => f.T != null && f.T.Length > 0))
+                    mo[(f.Path ?? "") + "|" + (S5.Mundo.PropriedadeDeMaterial(f.Attribute) ?? "sem equivalente " + f.Attribute)] = new Curva { T = f.T, V = f.V, In = f.In ?? new float[f.T.Length], Out = f.Out ?? new float[f.T.Length] };
+                var mc = new SortedDictionary<string, Curva>(StringComparer.Ordinal);
+                foreach (EditorCurveBinding b in AnimationUtility.GetCurveBindings(clip).Where(b => b.type != typeof(Transform)))
+                {
+                    var ks = AnimationUtility.GetEditorCurve(clip, b).keys;
+                    mc[b.path + "|" + b.propertyName] = new Curva { T = ks.Select(k => k.time).ToArray(), V = ks.Select(k => k.value).ToArray(), In = ks.Select(k => k.inTangent).ToArray(), Out = ks.Select(k => k.outTangent).ToArray() };
+                }
+                o.I("curvas_de_material", mo.Count); c.I("curvas_de_material", mc.Count);
+                foreach (var kv in mo) { o.S("curva", kv.Key); o.F("t", kv.Value.T); o.F("v", kv.Value.V); o.F("i", kv.Value.In); o.F("o", kv.Value.Out); }
+                foreach (var kv in mc) { c.S("curva", kv.Key); c.F("t", kv.Value.T); c.F("v", kv.Value.V); c.F("i", kv.Value.In); c.F("o", kv.Value.Out); }
                 break;
             }
             default:
@@ -304,7 +316,17 @@ public static class AuditoriaHash
                 if (i >= a.campos.Count || i >= b.campos.Count) return "campos a mais ou a menos";
                 if (a.campos[i].nome != b.campos[i].nome) return "ordem dos campos: " + a.campos[i].nome;
                 if (!a.campos[i].bytes.SequenceEqual(b.campos[i].bytes))
-                    return $"{a.campos[i].nome} ({a.campos[i].bytes.Length} bytes no original, {b.campos[i].bytes.Length} no convertido)";
+                {
+                    // contexto: o último campo de texto antes deste (por exemplo, o nome da curva) e o primeiro float diferente
+                    string ctx = "";
+                    for (int j = i - 1; j >= 0; j--) if (a.campos[j].nome == "curva") { ctx = " em " + Encoding.UTF8.GetString(a.campos[j].bytes); break; }
+                    byte[] x = a.campos[i].bytes, y = b.campos[i].bytes;
+                    if (x.Length == y.Length && x.Length % 4 == 0)
+                        for (int k = 0; k < x.Length; k += 4)
+                            if (BitConverter.ToInt32(x, k) != BitConverter.ToInt32(y, k))
+                            { ctx += $"; índice {k / 4}: {BitConverter.ToSingle(x, k):R} no original, {BitConverter.ToSingle(y, k):R} no convertido"; break; }
+                    return $"{a.campos[i].nome} ({x.Length} bytes no original, {y.Length} no convertido){ctx}";
+                }
             }
             return "igual";
         }

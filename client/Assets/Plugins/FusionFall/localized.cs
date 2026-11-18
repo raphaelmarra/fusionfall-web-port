@@ -100,8 +100,8 @@ public class localized
 		{
 			return;
 		}
-		text = string.IsInterned(text);
-		if ((object)text == "Local")
+		/* C37: text = string.IsInterned(text); comparação por conteúdo abaixo */
+		if (text == "Local")
 		{
 			int num = Convert.ToInt32(array[1]);
 			local = (eLocal)num;

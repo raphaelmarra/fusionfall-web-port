@@ -1,0 +1,4 @@
+Material _Color.r: ligações 1 (Material _Color.r); bloco vazio True; _Color.r no bloco 0; material 0.25
+MeshRenderer material._Color.r: ligações 1 (MeshRenderer material._Color.r); bloco vazio False; _Color.r no bloco 0.25; material 1
+Renderer material._Color.r: ligações 1 (Renderer material._Color.r); bloco vazio False; _Color.r no bloco 0.25; material 1
+MeshRenderer material._MainTex_ST.z: ligações 1 (MeshRenderer material._MainTex_ST.z); bloco vazio False; _Color.r no bloco 0; material 1

@@ -266,7 +266,16 @@ public static partial class S5
             if (g.TryGetValue("m_Tag", out object tg)) { string tag = NomeDaTag(Convert.ToInt32(tg)); if (tag != null) try { obj.tag = tag; } catch (UnityException) { Soma("tag sem cadastro: " + tag); } }
             obj.transform.SetParent(pai, false);
             obj.transform.localPosition = V3(d["m_LocalPosition"]);
-            obj.transform.localRotation = Q(d["m_LocalRotation"]);
+            Quaternion qo = Q(d["m_LocalRotation"]);
+            obj.transform.localRotation = qo;
+            if (obj.transform.localRotation != qo || !MesmosBits(obj.transform.localRotation, qo))
+            {
+                // o setter normaliza (diferença de 1 ULP em 4163 transforms): grava o valor original no campo serializado
+                var so = new SerializedObject(obj.transform);
+                so.FindProperty("m_LocalRotation").quaternionValue = qo;
+                so.ApplyModifiedPropertiesWithoutUndo();
+                Soma("rotação gravada sem normalizar");
+            }
             obj.transform.localScale = V3(d["m_LocalScale"]);
             transforms[t.PathId] = obj.transform;
             criados[(sf, t.PathId)] = obj.transform;
@@ -386,7 +395,19 @@ public static partial class S5
                 for (int k = 0; k < keys.Length; k++) keys[k] = new Keyframe(sc.T[k], sc.V[k], sc.In != null ? sc.In[k] : 0f, sc.Out != null ? sc.Out[k] : 0f);
                 c.SetCurve(sc.Path, typeof(Transform), sc.Property, new AnimationCurve(keys));
             }
-            c.EnsureQuaternionContinuity();
+            // curvas de material (m_FloatCurves, classe 21): por renderer, no bloco de propriedades (spike 2026-11-18-spike-curva-material)
+            foreach (var f in c25.Floats)
+            {
+                if (f.T == null || f.T.Length == 0) continue;
+                string prop = PropriedadeDeMaterial(f.Attribute);
+                if (prop == null) { Soma("curva de material sem equivalente: " + f.Attribute); continue; }
+                var keys = new Keyframe[f.T.Length];
+                for (int k = 0; k < keys.Length; k++) keys[k] = new Keyframe(f.T[k], f.V[k], f.In != null ? f.In[k] : 0f, f.Out != null ? f.Out[k] : 0f);
+                c.SetCurve(f.Path ?? "", typeof(Renderer), prop, new AnimationCurve(keys));
+                Soma("curvas de material");
+            }
+            // sem EnsureQuaternionContinuity: o ClipCurves já alinha o sinal dos quatérnions, e a chamada recalculava as
+            // tangentes de 792 das 2007 chaves do clipe stand2 (spike 2026-11-18-spike-tangentes)
             // modo de repetição e taxa de quadros do clipe original (o hash de conteúdo confere os dois)
             c.wrapMode = (WrapMode)c25.WrapMode;
             if (c25.SampleRate > 0f) c.frameRate = c25.SampleRate;
@@ -401,6 +422,23 @@ public static partial class S5
             Origem[c] = loja.NomeDe(csf);
             Soma("clipes de animação");
             return c;
+        }
+
+        // atributo do 2.5 → propriedade de material do Unity 6. null: sem equivalente direto (_MainTex.rotation, "[n]." por índice de material)
+        public static string PropriedadeDeMaterial(string a)
+        {
+            if (string.IsNullOrEmpty(a) || a[0] != '_') return null;
+            int i = a.IndexOf('.'); if (i <= 0) return null;
+            string nome = a.Substring(0, i), resto = a.Substring(i + 1);
+            switch (resto)
+            {
+                case "r": case "g": case "b": case "a": return "material." + nome + "." + resto;
+                case "scale.x": return "material." + nome + "_ST.x";
+                case "scale.y": return "material." + nome + "_ST.y";
+                case "offset.x": return "material." + nome + "_ST.z";
+                case "offset.y": return "material." + nome + "_ST.w";
+            }
+            return null;
         }
 
         Component Animacao(SerializedFile sf, GameObject obj, Dict d)
@@ -1427,6 +1465,9 @@ public static partial class S5
         static float F(object o) => Convert.ToSingle(o);
         static Vector2 V2(object o) { var d = O(o); return new Vector2(F(d["x"]), F(d["y"])); }
         static Vector3 V3(object o) { var d = O(o); return new Vector3(F(d["x"]), F(d["y"]), F(d["z"])); }
+        static bool MesmosBits(Quaternion a, Quaternion b) =>
+            BitConverter.SingleToInt32Bits(a.x) == BitConverter.SingleToInt32Bits(b.x) && BitConverter.SingleToInt32Bits(a.y) == BitConverter.SingleToInt32Bits(b.y) &&
+            BitConverter.SingleToInt32Bits(a.z) == BitConverter.SingleToInt32Bits(b.z) && BitConverter.SingleToInt32Bits(a.w) == BitConverter.SingleToInt32Bits(b.w);
         static Quaternion Q(object o) { var d = O(o); return new Quaternion(F(d["x"]), F(d["y"]), F(d["z"]), F(d["w"])); }
     }
 }

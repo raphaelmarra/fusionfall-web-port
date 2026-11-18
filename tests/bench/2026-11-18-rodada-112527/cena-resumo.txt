@@ -1,0 +1,14 @@
+Hash da árvore dos tiles (P1b, objetos de cena): veredito FALHOU; registros divergentes 32648
+registro	total	iguais	divergem
+Animation	17801	17801	0
+MeshCollider	59530	59530	0
+MeshFilter	211172	211172	0
+MeshRenderer	128304	128304	0
+Rigidbody	1533	1533	0
+Script	35879	35879	0
+SkinnedMeshRenderer	5940	5940	0
+SphereCollider	4367	4367	0
+Terrain	170	170	0
+TerrainCollider	170	170	0
+objeto	403704	375219	28485
+transform	403704	399541	4163

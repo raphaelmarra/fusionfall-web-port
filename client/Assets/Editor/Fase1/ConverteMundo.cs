@@ -57,6 +57,8 @@ public static class ConverteMundo
             ExternosGravados = ReferenciasTrocadas = ReferenciasSemPrefab = 0;
             AssetDatabase.DeleteAsset(PastaExternos);   // rodada completa: os prefabs externos nascem de novo
             var loja = new S5.Loja(Path.Combine(Raiz, "derived/beta-20100104/indice-bundles.tsv"));
+            // etiquetas e camadas do original antes dos tiles (antes só a fase de bundles as configurava: os tiles saíam sem etiqueta)
+            ConfiguraTagsECamadas(loja);
             bool primeiro = true;
             foreach (string tile in tiles)
             {

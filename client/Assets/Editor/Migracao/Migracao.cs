@@ -13,7 +13,7 @@ using UnityEngine;
 
 public static class Migracao
 {
-    static readonly string[] Ordem = { "tiles", "bundles", "auditoria", "hash", "amostra", "build" };
+    static readonly string[] Ordem = { "tiles", "bundles", "auditoria", "hash", "cena", "amostra", "build" };
     static string Raiz => Path.GetFullPath(Path.Combine(Application.dataPath, "../.."));
 
     public static void Rodada()
@@ -98,6 +98,11 @@ public static class Migracao
                     int d = AuditoriaHash.Audita(pasta);
                     return d == 0 ? "ok" : $"FALHOU (P1b): {d} assets com conteúdo diferente do original (hash-resumo.txt)";
                 }
+            case "cena":
+                {
+                    int dv = AuditoriaCena.Audita(pasta);
+                    return dv == 0 ? "ok" : $"FALHOU (P1b, cena): {dv} registros diferentes do original (cena-resumo.txt)";
+                }
             case "amostra":
                 {
                     int d = ValidaAmostra.ValidaEm(pasta);
@@ -122,6 +127,12 @@ public static class Migracao
     static string IncluiShadersPedidos(string pasta)
     {
         var nomes = new SortedSet<string>(StringComparer.Ordinal);
+        // lista fechada: todo shader que o jogo original podia pedir por nome (ScriptMapper do mainData)
+        var lojaSm = new S5.Loja(Path.Combine(Raiz, "derived/beta-20100104/indice-bundles.tsv"));
+        var md = lojaSm.Arquivo("maindata");
+        var sm = md?.Objects.FirstOrDefault(x => x.ClassId == 94);
+        if (sm != null && lojaSm.Le(md, sm)["m_Shaders"] is Dictionary<string, object> mapa && mapa["m_ObjectToName"] is object[] pares)
+            foreach (object par in pares) nomes.Add(((Dictionary<string, object>)par)["second"] as string);
         foreach (string dir in new[] { "Scripts", "Plugins/FusionFall" })
             foreach (string f in Directory.GetFiles(Path.Combine(Application.dataPath, dir), "*.cs", SearchOption.AllDirectories))
                 foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(File.ReadAllText(f), "Shader\\.Find\\(\"([^\"]+)\"\\)"))
@@ -142,7 +153,7 @@ public static class Migracao
         int incluidos = 0;
         foreach (string n in nomes)
         {
-            Shader s = Shader.Find(n);
+            Shader s = Shader.Find(n) ?? Shader.Find(S5.Mundo.NomeNoUnity6(n));
             if (s == null) { faltam.Add(n); continue; }
             if (DoEditor(s)) continue;   // shader interno do motor: o player já tem o próprio
             if (!ja.Add(s)) continue;

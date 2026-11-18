@@ -214,19 +214,15 @@ public static class ConversorDeBundles
             if (AssetDatabase.Contains(so)) AssetDatabase.CopyAsset(AssetDatabase.GetAssetPath(so), e.Arquivo);
             else AssetDatabase.CreateAsset(so, e.Arquivo);
         }
-        foreach (var (e, m) in materiaisPorCaminho)
-        {
-            e.Arquivo = ArquivoDe(e, ".mat");
-            Directory.CreateDirectory(Path.GetDirectoryName(Disco(e.Arquivo)));
-            // o mesmo material listado em outro bundle ou caminho ganha uma cópia própria
-            AssetDatabase.CreateAsset(AssetDatabase.Contains(m) ? new Material(m) { name = m.name } : m, e.Arquivo);
-        }
+        // os materiais por caminho são gravados depois das texturas internas (abaixo): gravados antes, a referência
+        // à textura ainda sem asset podia sair nula no disco (rodada 4: minimap.mat sem _MainTex)
+        var matsPorCaminho = new HashSet<UnityEngine.Object>(materiaisPorCaminho.Select(x => (UnityEngine.Object)x.m));
         int recursos = 0;
         var conteineres = new Dictionary<string, string>();
         var partesRec = new Dictionary<string, (int parte, int n)>();
         foreach (var kv in S5.Mundo.Origem.ToList())
         {
-            if (kv.Key == null || AssetDatabase.Contains(kv.Key)) continue;
+            if (kv.Key == null || AssetDatabase.Contains(kv.Key) || matsPorCaminho.Contains(kv.Key)) continue;
             if (kv.Key is Mesh m) m.UploadMeshData(false);
             // partes de 64 objetos (ver ConverteMundo.Conteiner): a pré-carga é por arquivo
             partesRec.TryGetValue(kv.Value, out var pr);
@@ -242,8 +238,14 @@ public static class ConversorDeBundles
             }
             AssetDatabase.AddObjectToAsset(kv.Key, cont); recursos++;
         }
-        // os materiais por caminho foram gravados antes das texturas internas que usam: grava de novo com a referência
-        foreach (var (e, m) in materiaisPorCaminho) EditorUtility.SetDirty(AssetDatabase.LoadAssetAtPath<Material>(e.Arquivo) ?? m);
+        AssetDatabase.SaveAssets();
+        foreach (var (e, m) in materiaisPorCaminho)
+        {
+            e.Arquivo = ArquivoDe(e, ".mat");
+            Directory.CreateDirectory(Path.GetDirectoryName(Disco(e.Arquivo)));
+            // o mesmo material listado em outro bundle ou caminho ganha uma cópia própria
+            AssetDatabase.CreateAsset(AssetDatabase.Contains(m) ? new Material(m) { name = m.name } : m, e.Arquivo);
+        }
         AssetDatabase.SaveAssets();
         R($"tabelas: {tabelas.Count}; recursos internos gravados: {recursos} em {conteineres.Count} contêineres");
 

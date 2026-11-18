@@ -252,8 +252,8 @@ public class NanoAnimation : MonoBehaviour
 		string szSequenceName = aniscript.m_pNanoData[iAni].m_szSequenceName;
 		if (szSequenceName != null)
 		{
-			szSequenceName = string.IsInterned(szSequenceName);
-			if (((object)szSequenceName == "dance1" || (object)szSequenceName == "dance2" || (object)szSequenceName == "dance3" || (object)szSequenceName == "dance4" || (object)szSequenceName == "dance5") && status != null && (float)status.iCurHP / (float)status.iMaxHP < 0.2f)
+			/* C37: szSequenceName = string.IsInterned(szSequenceName); comparação por conteúdo abaixo */
+			if ((szSequenceName == "dance1" || szSequenceName == "dance2" || szSequenceName == "dance3" || szSequenceName == "dance4" || szSequenceName == "dance5") && status != null && (float)status.iCurHP / (float)status.iMaxHP < 0.2f)
 			{
 				return;
 			}
@@ -350,8 +350,8 @@ public class NanoAnimation : MonoBehaviour
 			string text = strCurName;
 			if (text != null)
 			{
-				text = string.IsInterned(text);
-				if ((object)text == "dance1" || (object)text == "dance2" || (object)text == "dance3" || (object)text == "dance4" || (object)text == "dance5")
+				/* C37: text = string.IsInterned(text); comparação por conteúdo abaixo */
+				if (text == "dance1" || text == "dance2" || text == "dance3" || text == "dance4" || text == "dance5")
 				{
 					((Component)pModel).GetComponent<Animation>().Play(strCurName);
 					goto IL_020d;

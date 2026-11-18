@@ -66,23 +66,23 @@ public class XDB : AssetData
 			string text2 = text;
 			if (text2 != null)
 			{
-				text2 = string.IsInterned(text2);
-				if ((object)text2 == "FLOAT")
+				/* C37: text2 = string.IsInterned(text2); comparação por conteúdo abaixo */
+				if (text2 == "FLOAT")
 				{
 					list2.Add(2);
 					continue;
 				}
-				if ((object)text2 == "INT")
+				if (text2 == "INT")
 				{
 					list2.Add(1);
 					continue;
 				}
-				if ((object)text2 == "VARCHAR")
+				if (text2 == "VARCHAR")
 				{
 					list2.Add(3);
 					continue;
 				}
-				if ((object)text2 == "TEXT" || (object)text2 == "BLOB")
+				if (text2 == "TEXT" || text2 == "BLOB")
 				{
 					list2.Add(4);
 					continue;
@@ -108,20 +108,20 @@ public class XDB : AssetData
 				string text4 = text3;
 				if (text4 != null)
 				{
-					text4 = string.IsInterned(text4);
-					if ((object)text4 == "FLOAT")
+					/* C37: text4 = string.IsInterned(text4); comparação por conteúdo abaixo */
+					if (text4 == "FLOAT")
 					{
 						float value2 = float.Parse(dataReader[k].ToString());
 						list4.AddRange(BitConverter.GetBytes(value2));
 						continue;
 					}
-					if ((object)text4 == "INT")
+					if (text4 == "INT")
 					{
 						int value3 = int.Parse(dataReader[k].ToString());
 						list4.AddRange(BitConverter.GetBytes(value3));
 						continue;
 					}
-					if ((object)text4 == "VARCHAR")
+					if (text4 == "VARCHAR")
 					{
 						string s = (((object)dataReader[k].GetType() == typeof(DBNull)) ? "null" : ((string)dataReader[k]));
 						byte[] bytes3 = Encoding.ASCII.GetBytes(s);
@@ -130,7 +130,7 @@ public class XDB : AssetData
 						list4.AddRange(bytes3);
 						continue;
 					}
-					if ((object)text4 == "TEXT" || (object)text4 == "BLOB")
+					if (text4 == "TEXT" || text4 == "BLOB")
 					{
 						string s2 = (((object)dataReader[k].GetType() == typeof(DBNull)) ? "null" : ((string)dataReader[k]));
 						byte[] bytes5 = Encoding.Unicode.GetBytes(s2);
@@ -197,636 +197,636 @@ public class XDB : AssetData
 		string text = tableName;
 		if (text != null)
 		{
-			text = string.IsInterned(text);
-			if ((object)text == "ChatTable1st")
+			/* C37: text = string.IsInterned(text); comparação por conteúdo abaixo */
+			if (text == "ChatTable1st")
 			{
 				return 1;
 			}
-			if ((object)text == "ChatTable2nd")
+			if (text == "ChatTable2nd")
 			{
 				return 1;
 			}
-			if ((object)text == "ChatTable3rd")
+			if (text == "ChatTable3rd")
 			{
 				return 1;
 			}
-			if ((object)text == "AITable")
+			if (text == "AITable")
 			{
 				return 1;
 			}
-			if ((object)text == "AvatarGrowTable")
-			{
-				return 4;
-			}
-			if ((object)text == "AvatarTable")
-			{
-				return 3;
-			}
-			if ((object)text == "BarkerTable")
-			{
-				return 2;
-			}
-			if ((object)text == "ChatTable")
-			{
-				return 1;
-			}
-			if ((object)text == "ChatString")
-			{
-				return 1;
-			}
-			if ((object)text == "ChestChangeTable")
-			{
-				return 2;
-			}
-			if ((object)text == "ChestIconTable")
-			{
-				return 1;
-			}
-			if ((object)text == "ClassIcon")
-			{
-				return 1;
-			}
-			if ((object)text == "ClassSkill_BuffEffect")
-			{
-				return 2;
-			}
-			if ((object)text == "ClassSkill_Charging")
-			{
-				return 1;
-			}
-			if ((object)text == "ClassSkill_Icon")
-			{
-				return 1;
-			}
-			if ((object)text == "ClassSkill_Manager")
-			{
-				return 1;
-			}
-			if ((object)text == "ClassSkill_Skill")
-			{
-				return 5;
-			}
-			if ((object)text == "ClassSkill_Sound")
-			{
-				return 1;
-			}
-			if ((object)text == "ClassSkill_String")
-			{
-				return 1;
-			}
-			if ((object)text == "ClassString")
-			{
-				return 1;
-			}
-			if ((object)text == "ClassTable")
-			{
-				return 1;
-			}
-			if ((object)text == "ClassType")
-			{
-				return 1;
-			}
-			if ((object)text == "ClassWpnType")
-			{
-				return 1;
-			}
-			if ((object)text == "CombatAggroTable")
-			{
-				return 1;
-			}
-			if ((object)text == "CombatConstantsTable")
-			{
-				return 3;
-			}
-			if ((object)text == "CombiningTable")
-			{
-				return 1;
-			}
-			if ((object)text == "Condition_Character")
-			{
-				return 1;
-			}
-			if ((object)text == "CutSceneText")
-			{
-				return 1;
-			}
-			if ((object)text == "Description")
-			{
-				return 1;
-			}
-			if ((object)text == "DescriptionString")
-			{
-				return 1;
-			}
-			if ((object)text == "DescriptionTable")
-			{
-				return 1;
-			}
-			if ((object)text == "EmoteLink")
-			{
-				return 1;
-			}
-			if ((object)text == "EmoteTable")
-			{
-				return 1;
-			}
-			if ((object)text == "EmoteTexture")
-			{
-				return 1;
-			}
-			if ((object)text == "EnchantStuffItem")
-			{
-				return 1;
-			}
-			if ((object)text == "EnchantTable")
-			{
-				return 1;
-			}
-			if ((object)text == "FilterTable")
-			{
-				return 1;
-			}
-			if ((object)text == "FirstNameTable")
-			{
-				return 1;
-			}
-			if ((object)text == "FirstUseString")
-			{
-				return 1;
-			}
-			if ((object)text == "FirstUseTable")
-			{
-				return 1;
-			}
-			if ((object)text == "FreeZoneTable")
-			{
-				return 1;
-			}
-			if ((object)text == "GroupConstantsTable")
-			{
-				return 1;
-			}
-			if ((object)text == "GuideStringTable")
-			{
-				return 1;
-			}
-			if ((object)text == "GuideTable")
-			{
-				return 2;
-			}
-			if ((object)text == "HelpString")
-			{
-				return 1;
-			}
-			if ((object)text == "HelpTable")
-			{
-				return 1;
-			}
-			if ((object)text == "InstanceTable")
-			{
-				return 5;
-			}
-			if ((object)text == "ItemBackIcon")
-			{
-				return 1;
-			}
-			if ((object)text == "ItemBackMesh")
-			{
-				return 2;
-			}
-			if ((object)text == "ItemBackSound")
-			{
-				return 1;
-			}
-			if ((object)text == "ItemBackString")
-			{
-				return 1;
-			}
-			if ((object)text == "ItemBackTable")
-			{
-				return 9;
-			}
-			if ((object)text == "ItemChestString")
-			{
-				return 1;
-			}
-			if ((object)text == "ItemChestTable")
+			if (text == "AvatarGrowTable")
 			{
 				return 4;
 			}
-			if ((object)text == "ItemCreationTable")
-			{
-				return 2;
-			}
-			if ((object)text == "ItemDropTable")
+			if (text == "AvatarTable")
 			{
 				return 3;
 			}
-			if ((object)text == "ItemFaceIcon")
-			{
-				return 1;
-			}
-			if ((object)text == "ItemFaceMesh")
+			if (text == "BarkerTable")
 			{
 				return 2;
 			}
-			if ((object)text == "ItemFaceSound")
+			if (text == "ChatTable")
 			{
 				return 1;
 			}
-			if ((object)text == "ItemFaceString")
+			if (text == "ChatString")
 			{
 				return 1;
 			}
-			if ((object)text == "ItemFaceTable")
+			if (text == "ChestChangeTable")
 			{
-				return 9;
+				return 2;
 			}
-			if ((object)text == "ItemGeneralIcon")
-			{
-				return 1;
-			}
-			if ((object)text == "ItemGeneralString")
+			if (text == "ChestIconTable")
 			{
 				return 1;
 			}
-			if ((object)text == "ItemGeneralTable")
+			if (text == "ClassIcon")
+			{
+				return 1;
+			}
+			if (text == "ClassSkill_BuffEffect")
+			{
+				return 2;
+			}
+			if (text == "ClassSkill_Charging")
+			{
+				return 1;
+			}
+			if (text == "ClassSkill_Icon")
+			{
+				return 1;
+			}
+			if (text == "ClassSkill_Manager")
+			{
+				return 1;
+			}
+			if (text == "ClassSkill_Skill")
 			{
 				return 5;
 			}
-			if ((object)text == "ItemGlassIcon")
+			if (text == "ClassSkill_Sound")
 			{
 				return 1;
 			}
-			if ((object)text == "ItemGlassMesh")
+			if (text == "ClassSkill_String")
+			{
+				return 1;
+			}
+			if (text == "ClassString")
+			{
+				return 1;
+			}
+			if (text == "ClassTable")
+			{
+				return 1;
+			}
+			if (text == "ClassType")
+			{
+				return 1;
+			}
+			if (text == "ClassWpnType")
+			{
+				return 1;
+			}
+			if (text == "CombatAggroTable")
+			{
+				return 1;
+			}
+			if (text == "CombatConstantsTable")
+			{
+				return 3;
+			}
+			if (text == "CombiningTable")
+			{
+				return 1;
+			}
+			if (text == "Condition_Character")
+			{
+				return 1;
+			}
+			if (text == "CutSceneText")
+			{
+				return 1;
+			}
+			if (text == "Description")
+			{
+				return 1;
+			}
+			if (text == "DescriptionString")
+			{
+				return 1;
+			}
+			if (text == "DescriptionTable")
+			{
+				return 1;
+			}
+			if (text == "EmoteLink")
+			{
+				return 1;
+			}
+			if (text == "EmoteTable")
+			{
+				return 1;
+			}
+			if (text == "EmoteTexture")
+			{
+				return 1;
+			}
+			if (text == "EnchantStuffItem")
+			{
+				return 1;
+			}
+			if (text == "EnchantTable")
+			{
+				return 1;
+			}
+			if (text == "FilterTable")
+			{
+				return 1;
+			}
+			if (text == "FirstNameTable")
+			{
+				return 1;
+			}
+			if (text == "FirstUseString")
+			{
+				return 1;
+			}
+			if (text == "FirstUseTable")
+			{
+				return 1;
+			}
+			if (text == "FreeZoneTable")
+			{
+				return 1;
+			}
+			if (text == "GroupConstantsTable")
+			{
+				return 1;
+			}
+			if (text == "GuideStringTable")
+			{
+				return 1;
+			}
+			if (text == "GuideTable")
 			{
 				return 2;
 			}
-			if ((object)text == "ItemGlassSound")
+			if (text == "HelpString")
 			{
 				return 1;
 			}
-			if ((object)text == "ItemGlassString")
+			if (text == "HelpTable")
 			{
 				return 1;
 			}
-			if ((object)text == "ItemGlassTable")
-			{
-				return 9;
-			}
-			if ((object)text == "ItemHatIcon")
-			{
-				return 1;
-			}
-			if ((object)text == "ItemHatMesh")
-			{
-				return 2;
-			}
-			if ((object)text == "ItemHatSound")
-			{
-				return 1;
-			}
-			if ((object)text == "ItemHatString")
-			{
-				return 1;
-			}
-			if ((object)text == "ItemHatTable")
-			{
-				return 9;
-			}
-			if ((object)text == "ItemHeadIcon")
-			{
-				return 1;
-			}
-			if ((object)text == "ItemHeadMesh")
-			{
-				return 2;
-			}
-			if ((object)text == "ItemHeadSound")
-			{
-				return 1;
-			}
-			if ((object)text == "ItemHeadString")
-			{
-				return 1;
-			}
-			if ((object)text == "ItemHeadTable")
-			{
-				return 9;
-			}
-			if ((object)text == "ItemPantsIcon")
-			{
-				return 1;
-			}
-			if ((object)text == "ItemPantsMesh")
-			{
-				return 2;
-			}
-			if ((object)text == "ItemPantsSound")
-			{
-				return 1;
-			}
-			if ((object)text == "ItemPantsString")
-			{
-				return 1;
-			}
-			if ((object)text == "ItemPantsTable")
-			{
-				return 9;
-			}
-			if ((object)text == "ItemQuestIcon")
-			{
-				return 1;
-			}
-			if ((object)text == "ItemQuestString")
-			{
-				return 1;
-			}
-			if ((object)text == "ItemQuestTable")
-			{
-				return 2;
-			}
-			if ((object)text == "ItemShirtIcon")
-			{
-				return 1;
-			}
-			if ((object)text == "ItemShirtMesh")
-			{
-				return 2;
-			}
-			if ((object)text == "ItemShirtSound")
-			{
-				return 1;
-			}
-			if ((object)text == "ItemShirtString")
-			{
-				return 1;
-			}
-			if ((object)text == "ItemShirtTable")
-			{
-				return 9;
-			}
-			if ((object)text == "ItemShoesIcon")
-			{
-				return 1;
-			}
-			if ((object)text == "ItemShoesMesh")
-			{
-				return 2;
-			}
-			if ((object)text == "ItemShoesSound")
-			{
-				return 1;
-			}
-			if ((object)text == "ItemShoesString")
-			{
-				return 1;
-			}
-			if ((object)text == "ItemShoesTable")
-			{
-				return 9;
-			}
-			if ((object)text == "ItemSkillBookIcon")
-			{
-				return 1;
-			}
-			if ((object)text == "ItemSkillBookString")
-			{
-				return 1;
-			}
-			if ((object)text == "ItemSkillBookTable")
+			if (text == "InstanceTable")
 			{
 				return 5;
 			}
-			if ((object)text == "ItemVehicleIcon")
+			if (text == "ItemBackIcon")
 			{
 				return 1;
 			}
-			if ((object)text == "ItemVehicleMesh")
+			if (text == "ItemBackMesh")
 			{
 				return 2;
 			}
-			if ((object)text == "ItemVehicleSound")
+			if (text == "ItemBackSound")
 			{
 				return 1;
 			}
-			if ((object)text == "ItemVehicleString")
+			if (text == "ItemBackString")
 			{
 				return 1;
 			}
-			if ((object)text == "ItemVehicleTable")
+			if (text == "ItemBackTable")
 			{
 				return 9;
 			}
-			if ((object)text == "ItemWpnIcon")
+			if (text == "ItemChestString")
 			{
 				return 1;
 			}
-			if ((object)text == "ItemWpnMesh")
+			if (text == "ItemChestTable")
+			{
+				return 4;
+			}
+			if (text == "ItemCreationTable")
 			{
 				return 2;
 			}
-			if ((object)text == "ItemWpnSound")
+			if (text == "ItemDropTable")
+			{
+				return 3;
+			}
+			if (text == "ItemFaceIcon")
 			{
 				return 1;
 			}
-			if ((object)text == "ItemWpnString")
+			if (text == "ItemFaceMesh")
+			{
+				return 2;
+			}
+			if (text == "ItemFaceSound")
 			{
 				return 1;
 			}
-			if ((object)text == "ItemWpnTable")
+			if (text == "ItemFaceString")
+			{
+				return 1;
+			}
+			if (text == "ItemFaceTable")
 			{
 				return 9;
 			}
-			if ((object)text == "Journal_ID")
+			if (text == "ItemGeneralIcon")
 			{
 				return 1;
 			}
-			if ((object)text == "LastNameTable")
+			if (text == "ItemGeneralString")
 			{
 				return 1;
 			}
-			if ((object)text == "LVDiffRevise")
+			if (text == "ItemGeneralTable")
+			{
+				return 5;
+			}
+			if (text == "ItemGlassIcon")
 			{
 				return 1;
 			}
-			if ((object)text == "M")
+			if (text == "ItemGlassMesh")
+			{
+				return 2;
+			}
+			if (text == "ItemGlassSound")
 			{
 				return 1;
 			}
-			if ((object)text == "MiddleNameTable")
+			if (text == "ItemGlassString")
 			{
 				return 1;
 			}
-			if ((object)text == "MissionField")
+			if (text == "ItemGlassTable")
+			{
+				return 9;
+			}
+			if (text == "ItemHatIcon")
+			{
+				return 1;
+			}
+			if (text == "ItemHatMesh")
+			{
+				return 2;
+			}
+			if (text == "ItemHatSound")
+			{
+				return 1;
+			}
+			if (text == "ItemHatString")
+			{
+				return 1;
+			}
+			if (text == "ItemHatTable")
+			{
+				return 9;
+			}
+			if (text == "ItemHeadIcon")
+			{
+				return 1;
+			}
+			if (text == "ItemHeadMesh")
+			{
+				return 2;
+			}
+			if (text == "ItemHeadSound")
+			{
+				return 1;
+			}
+			if (text == "ItemHeadString")
+			{
+				return 1;
+			}
+			if (text == "ItemHeadTable")
+			{
+				return 9;
+			}
+			if (text == "ItemPantsIcon")
+			{
+				return 1;
+			}
+			if (text == "ItemPantsMesh")
+			{
+				return 2;
+			}
+			if (text == "ItemPantsSound")
+			{
+				return 1;
+			}
+			if (text == "ItemPantsString")
+			{
+				return 1;
+			}
+			if (text == "ItemPantsTable")
+			{
+				return 9;
+			}
+			if (text == "ItemQuestIcon")
+			{
+				return 1;
+			}
+			if (text == "ItemQuestString")
+			{
+				return 1;
+			}
+			if (text == "ItemQuestTable")
+			{
+				return 2;
+			}
+			if (text == "ItemShirtIcon")
+			{
+				return 1;
+			}
+			if (text == "ItemShirtMesh")
+			{
+				return 2;
+			}
+			if (text == "ItemShirtSound")
+			{
+				return 1;
+			}
+			if (text == "ItemShirtString")
+			{
+				return 1;
+			}
+			if (text == "ItemShirtTable")
+			{
+				return 9;
+			}
+			if (text == "ItemShoesIcon")
+			{
+				return 1;
+			}
+			if (text == "ItemShoesMesh")
+			{
+				return 2;
+			}
+			if (text == "ItemShoesSound")
+			{
+				return 1;
+			}
+			if (text == "ItemShoesString")
+			{
+				return 1;
+			}
+			if (text == "ItemShoesTable")
+			{
+				return 9;
+			}
+			if (text == "ItemSkillBookIcon")
+			{
+				return 1;
+			}
+			if (text == "ItemSkillBookString")
+			{
+				return 1;
+			}
+			if (text == "ItemSkillBookTable")
+			{
+				return 5;
+			}
+			if (text == "ItemVehicleIcon")
+			{
+				return 1;
+			}
+			if (text == "ItemVehicleMesh")
+			{
+				return 2;
+			}
+			if (text == "ItemVehicleSound")
+			{
+				return 1;
+			}
+			if (text == "ItemVehicleString")
+			{
+				return 1;
+			}
+			if (text == "ItemVehicleTable")
+			{
+				return 9;
+			}
+			if (text == "ItemWpnIcon")
+			{
+				return 1;
+			}
+			if (text == "ItemWpnMesh")
+			{
+				return 2;
+			}
+			if (text == "ItemWpnSound")
+			{
+				return 1;
+			}
+			if (text == "ItemWpnString")
+			{
+				return 1;
+			}
+			if (text == "ItemWpnTable")
+			{
+				return 9;
+			}
+			if (text == "Journal_ID")
+			{
+				return 1;
+			}
+			if (text == "LastNameTable")
+			{
+				return 1;
+			}
+			if (text == "LVDiffRevise")
+			{
+				return 1;
+			}
+			if (text == "M")
+			{
+				return 1;
+			}
+			if (text == "MiddleNameTable")
+			{
+				return 1;
+			}
+			if (text == "MissionField")
 			{
 				return 8;
 			}
-			if ((object)text == "MissionStringTable")
+			if (text == "MissionStringTable")
 			{
 				return 1;
 			}
-			if ((object)text == "Mob")
+			if (text == "Mob")
 			{
 				return 1;
 			}
-			if ((object)text == "NamefilterTable")
+			if (text == "NamefilterTable")
 			{
 				return 1;
 			}
-			if ((object)text == "NameString")
+			if (text == "NameString")
 			{
 				return 1;
 			}
-			if ((object)text == "Nano")
+			if (text == "Nano")
 			{
 				return 1;
 			}
-			if ((object)text == "NanoIcon")
+			if (text == "NanoIcon")
 			{
 				return 1;
 			}
-			if ((object)text == "NanoMesh")
+			if (text == "NanoMesh")
 			{
 				return 2;
 			}
-			if ((object)text == "NanoString")
+			if (text == "NanoString")
 			{
 				return 1;
 			}
-			if ((object)text == "NanoTable")
+			if (text == "NanoTable")
 			{
 				return 4;
 			}
-			if ((object)text == "NanoTuneIcon")
+			if (text == "NanoTuneIcon")
 			{
 				return 1;
 			}
-			if ((object)text == "NanoTuneString")
+			if (text == "NanoTuneString")
 			{
 				return 1;
 			}
-			if ((object)text == "NanoTuneTable")
+			if (text == "NanoTuneTable")
 			{
 				return 3;
 			}
-			if ((object)text == "NpcGroup")
+			if (text == "NpcGroup")
 			{
 				return 1;
 			}
-			if ((object)text == "NpcIcon")
+			if (text == "NpcIcon")
 			{
 				return 1;
 			}
-			if ((object)text == "NpcMesh")
+			if (text == "NpcMesh")
 			{
 				return 2;
 			}
-			if ((object)text == "NpcString")
+			if (text == "NpcString")
 			{
 				return 3;
 			}
-			if ((object)text == "NpcTable")
+			if (text == "NpcTable")
 			{
 				return 17;
 			}
-			if ((object)text == "Reward")
+			if (text == "Reward")
 			{
 				return 1;
 			}
-			if ((object)text == "RulesString")
+			if (text == "RulesString")
 			{
 				return 1;
 			}
-			if ((object)text == "RulesTable")
+			if (text == "RulesTable")
 			{
 				return 1;
 			}
-			if ((object)text == "ServiceString")
+			if (text == "ServiceString")
 			{
 				return 1;
 			}
-			if ((object)text == "ShinyMesh")
+			if (text == "ShinyMesh")
 			{
 				return 2;
 			}
-			if ((object)text == "ShinyString")
+			if (text == "ShinyString")
 			{
 				return 1;
 			}
-			if ((object)text == "ShinyTable")
+			if (text == "ShinyTable")
 			{
 				return 1;
 			}
-			if ((object)text == "SkillBuffEffect")
+			if (text == "SkillBuffEffect")
 			{
 				return 3;
 			}
-			if ((object)text == "SkillConstantsTable")
+			if (text == "SkillConstantsTable")
 			{
 				return 1;
 			}
-			if ((object)text == "SkillIcon")
+			if (text == "SkillIcon")
 			{
 				return 1;
 			}
-			if ((object)text == "SkillString")
+			if (text == "SkillString")
 			{
 				return 1;
 			}
-			if ((object)text == "SkillTable")
+			if (text == "SkillTable")
 			{
 				return 5;
 			}
-			if ((object)text == "StatusTable")
+			if (text == "StatusTable")
 			{
 				return 1;
 			}
-			if ((object)text == "SystemMessage")
+			if (text == "SystemMessage")
 			{
 				return 1;
 			}
-			if ((object)text == "TransIcon")
+			if (text == "TransIcon")
 			{
 				return 1;
 			}
-			if ((object)text == "TransportationMesh")
+			if (text == "TransportationMesh")
 			{
 				return 2;
 			}
-			if ((object)text == "TransportationTable")
+			if (text == "TransportationTable")
 			{
 				return 2;
 			}
-			if ((object)text == "TransportationWarpString")
+			if (text == "TransportationWarpString")
 			{
 				return 1;
 			}
-			if ((object)text == "TransportationWyvernString")
+			if (text == "TransportationWyvernString")
 			{
 				return 1;
 			}
-			if ((object)text == "UnfilterTable")
+			if (text == "UnfilterTable")
 			{
 				return 1;
 			}
-			if ((object)text == "VendorTable")
+			if (text == "VendorTable")
 			{
 				return 4;
 			}
-			if ((object)text == "WarpLocationTable")
+			if (text == "WarpLocationTable")
 			{
 				return 3;
 			}
-			if ((object)text == "WarpTable")
+			if (text == "WarpTable")
 			{
 				return 4;
 			}
-			if ((object)text == "WyvernLocationTable")
+			if (text == "WyvernLocationTable")
 			{
 				return 3;
 			}
-			if ((object)text == "XComTable")
+			if (text == "XComTable")
 			{
 				return 1;
 			}

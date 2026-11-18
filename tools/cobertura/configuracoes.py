@@ -22,7 +22,7 @@ def original(classe):
 
 def yaml(arq, chave):
     s = open(os.path.join(PS, arq), encoding="utf-8").read()
-    m = re.search(r"^\s*" + re.escape(chave) + r":\s*(.+)$", s, re.M)
+    m = re.search(r"^\s*" + re.escape(chave) + r":[ \t]*(.*)$", s, re.M)
     return m.group(1).strip() if m else None
 
 
@@ -73,7 +73,7 @@ def main():
             linhas.append(f"InputManager\t{ax['m_Name']}\texiste\tausente\tNÃO")
             continue
         for campo in ("dead", "sensitivity", "gravity", "type", "axis", "negativeButton", "positiveButton", "altNegativeButton", "altPositiveButton", "snap", "invert"):
-            m = re.search(r"^\s*" + campo + r":\s*(.*)$", b, re.M)
+            m = re.search(r"^\s*" + campo + r":[ \t]*(.*)$", b, re.M)
             vp = m.group(1).strip() if m else None
             vo = ax[campo]
             if isinstance(vo, bool):

@@ -1,0 +1,5 @@
+  Bip01/Bip01 NonAccum/Bip01 Pelvis/Bip01 Spine|localRotation.x[0] v -0.00195694715/-0.00195694715 in 0.149274454/0.113172852 out 0.149274454/0.113172852
+  Bip01/Bip01 NonAccum/Bip01 Pelvis/Bip01 Spine|localRotation.x[1] v 0.0919765159/0.0919765159 in -0.0136732971/0.0565864258 out -0.0136732971/0.0565864258
+  Bip01/Bip01 NonAccum/Bip01 Pelvis/Bip01 Spine|localRotation.x[2] v 0.0919765159/0.0919765159 in 0.008053071/-0.0434877165 out 0.008053071/-0.0434877165
+customassetbundle-bd5f53480423447d7bcaed95cb2a96c8#168 EnsureQuaternionContinuity=True: chaves 2007; diferentes 792, das quais só sinal trocado 0
+customassetbundle-bd5f53480423447d7bcaed95cb2a96c8#168 EnsureQuaternionContinuity=False: chaves 2007; diferentes 0, das quais só sinal trocado 0

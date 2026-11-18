@@ -849,40 +849,40 @@ public class cnAvatarAnimation : MonoBehaviour
 		string text = name;
 		if (text != null)
 		{
-			text = string.IsInterned(text);
-			if ((object)text == "run" || (object)text == "runback" || (object)text == "runpose" || (object)text == "runbackpose")
+			/* C37: text = string.IsInterned(text); comparação por conteúdo abaixo */
+			if (text == "run" || text == "runback" || text == "runpose" || text == "runbackpose")
 			{
 				result = ((iVehicle <= 0) ? RunName(name) : StrModifyForVehicle(name));
 			}
-			else if ((object)text == "stand1" || (object)text == "stand2" || (object)text == "stand3" || (object)text == "stand4")
+			else if (text == "stand1" || text == "stand2" || text == "stand3" || text == "stand4")
 			{
 				result = ((iVehicle <= 0) ? StandName(name) : StrModifyForVehicle("stand1"));
 			}
-			else if ((object)text == "ready")
+			else if (text == "ready")
 			{
 				result = ReadyName(name);
 			}
-			else if ((object)text == "attack1" || (object)text == "attack1upper" || (object)text == "attack2" || (object)text == "attack2upper" || (object)text == "attack3" || (object)text == "attack3upper")
+			else if (text == "attack1" || text == "attack1upper" || text == "attack2" || text == "attack2upper" || text == "attack3" || text == "attack3upper")
 			{
 				result = RunName(name);
 			}
-			else if ((object)text == "jump" || (object)text == "jumpend" || (object)text == "jumplandrun" || (object)text == "jumpstart" || (object)text == "jumpstartr" || (object)text == "jumpstartl")
+			else if (text == "jump" || text == "jumpend" || text == "jumplandrun" || text == "jumpstart" || text == "jumpstartr" || text == "jumpstartl")
 			{
 				result = ((iVehicle <= 0) ? ReadyName(name) : StrModifyForVehicle(name));
 			}
-			else if ((object)text == "swim" || (object)text == "swimback" || (object)text == "swimidle" || (object)text == "swimleft" || (object)text == "swimright")
+			else if (text == "swim" || text == "swimback" || text == "swimidle" || text == "swimleft" || text == "swimright")
 			{
 				result = name;
 			}
-			else if ((object)text == "dodge" || (object)text == "dodgeupper")
+			else if (text == "dodge" || text == "dodgeupper")
 			{
 				result = ReadyName(name);
 			}
-			else if ((object)text == "wound" || (object)text == "woundupper")
+			else if (text == "wound" || text == "woundupper")
 			{
 				result = ReadyName(name);
 			}
-			else if ((object)text == "dash" || (object)text == "dashback" || (object)text == "readyspell" || (object)text == "powershot")
+			else if (text == "dash" || text == "dashback" || text == "readyspell" || text == "powershot")
 			{
 				result = RunName(name);
 			}

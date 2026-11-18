@@ -302,8 +302,8 @@ public class EventNanoAnimation : MonoBehaviour
 			string text = strCurName;
 			if (text != null)
 			{
-				text = string.IsInterned(text);
-				if ((object)text == "dance1" || (object)text == "dance2" || (object)text == "dance3" || (object)text == "dance4" || (object)text == "dance5")
+				/* C37: text = string.IsInterned(text); comparação por conteúdo abaixo */
+				if (text == "dance1" || text == "dance2" || text == "dance3" || text == "dance4" || text == "dance5")
 				{
 					((Component)pModel).GetComponent<Animation>().Play(strCurName);
 					break;

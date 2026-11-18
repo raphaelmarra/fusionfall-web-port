@@ -1,0 +1,7 @@
+fase	segundos	resultado
+tiles	335	ok
+bundles	1931	ok
+auditoria	21	ok
+hash	141	FALHOU (P1b): 2264 assets com conteúdo diferente do original (hash-resumo.txt)
+amostra	17	ok
+build	0	pulada: portão P1 falhou

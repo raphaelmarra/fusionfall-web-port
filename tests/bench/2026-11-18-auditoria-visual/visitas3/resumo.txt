@@ -1,0 +1,47 @@
+Robô L01 — http://127.0.0.1:23311/?auto=1
+Início 2026-11-18T13:46:19.232Z  duração 54.6 s  GPU padrao (ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version))  janela 1020x638x1
+Espera: servidor:P_CL2FE_REQ_PC_LOADING_COMPLETE  →  alcançado aos 8 s  fim: ações + 3 s
+P3: evento=true captura_nao_preta=true erros_novos=sem base passou=sem base
+
+A página levou 0.5 s para ficar estável depois do evento.
+FPS na janela 8.5–54.6 s (depois que a página ficou estável após o evento (30 quadros seguidos abaixo de 100 ms)): 2764 quadros em 46.1 s, FPS mediano 59.9, médio 60, p95 16.8 ms, máx 16.8 ms, travadas (>100 ms) 0 somando 0 s
+FPS na rodada inteira: 3220 quadros em 54.6 s, FPS mediano 59.9, médio 59, p95 16.8 ms, máx 216.6 ms, travadas (>100 ms) 5 somando 0.9 s
+Maiores travadas: 216.6 ms aos 4 s; 199.9 ms aos 6.6 s; 166.7 ms aos 2.4 s; 166.6 ms aos 0.2 s; 116.7 ms aos 3.4 s
+
+Servidor (linhas novas: 21): P_CL2LS 2, P_CL2FE 6, entradas 1, pedidos de login 1 (página enviou 1), recusas de login 0
+       1  P_CL2LS_REQ_LOGIN
+       1  P_CL2LS_REQ_CHAR_SELECT
+       3  P_CL2FE_REQ_SEND_FREECHAT_MESSAGE
+       1  P_CL2FE_REQ_PC_ENTER
+       1  P_CL2FE_REQ_PC_LOADING_COMPLETE
+       1  P_CL2FE_REQ_PC_STOP
+  eventos:
+       1  New login connection! 127.0.0.1
+       1  Login Server: Login success. Welcome ffteste44809d [4]
+       1  Login Server: Loaded 1 character
+       1  Login Server: Selected character [1]
+       1  Connecting to shard server
+       1  Login Server: Account [4] disconnected from login server
+       1  New shard connection! 127.0.0.1
+       1  (GM) Testeqok Webzrbn [1] has joined!
+       1  1 players
+       1  [INFO] Saving 1 players to DB...
+       1  [INFO] Done.
+
+Capturas:
+  evento pedida aos 8.5 s, pronta aos 8.7 s: captura-01-evento.png  canvas visível 850x638, claros 0.972, cores 69646, não preta=true
+  tile-11-01 pedida aos 24.1 s, pronta aos 24.3 s: captura-02-tile-11-01.png  canvas visível 850x638, claros 0.954, cores 74570, não preta=true
+  tile-12-01 pedida aos 37.6 s, pronta aos 37.8 s: captura-03-tile-12-01.png  canvas visível 850x638, claros 0.957, cores 67481, não preta=true
+  tile-13-02 pedida aos 51.1 s, pronta aos 51.3 s: captura-04-tile-13-02.png  canvas visível 850x638, claros 0.956, cores 75122, não preta=true
+  fim pedida aos 54.6 s, pronta aos 54.7 s: captura-05-fim.png  canvas visível 850x638, claros 0.957, cores 67323, não preta=true
+
+Console: 2 erros em 2 grupos, 31 avisos em 3 grupos, 168 logs em 150 grupos
+window.ffLog (contagem da página): log 168 em 150 chaves, warn 4 em 1 chaves
+ERROS (2 grupos):
+       1  [8.8 s] diálogo alert: An error occurred running the Unity content on this page. See your browser JavaScript console for more info. The error was:
+          ↳ WrongDocumentError: The root document of this element is not valid for pointer lock.
+       1  [8.8 s] WrongDocumentError: The root document of this element is not valid for pointer lock.
+AVISOS (3 grupos):
+      21  [0.7 s] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://127.0.0.1:23311/Build/webgl-rm.framework.js)
+       6  [0.3 s] WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://127.0.0.1:23311/Build/webgl-rm.framework.js)
+       4  [6.7 s] Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name:

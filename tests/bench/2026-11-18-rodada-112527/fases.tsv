@@ -1,0 +1,3 @@
+fase	segundos	resultado
+hash	89	FALHOU (P1b): 2264 assets com conteúdo diferente do original (hash-resumo.txt)
+cena	44	FALHOU (P1b, cena): 32648 registros diferentes do original (cena-resumo.txt)

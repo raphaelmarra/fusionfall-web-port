@@ -2190,8 +2190,8 @@ public class CnGuiChat : MonoBehaviour
 			string text = array[0];
 			if (text != null)
 			{
-				text = string.IsInterned(text);
-				if ((object)text == "/rule")
+				/* C37: text = string.IsInterned(text); comparação por conteúdo abaixo */
+				if (text == "/rule")
 				{
 					cnEvent cnEvent2 = new cnEvent(2, 0);
 					cnEvent2[0] = 30;
@@ -2201,7 +2201,7 @@ public class CnGuiChat : MonoBehaviour
 					cnEvent.SendEvent(cnEvent2);
 					return true;
 				}
-				if ((object)text == "/motd")
+				if (text == "/motd")
 				{
 					sP_CL2FE_GM_REQ_PC_MOTD_REGISTER sP_CL2FE_GM_REQ_PC_MOTD_REGISTER2 = new sP_CL2FE_GM_REQ_PC_MOTD_REGISTER
 					{
@@ -2212,7 +2212,7 @@ public class CnGuiChat : MonoBehaviour
 					cnEvent.SendPacket(Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_PC_MOTD_REGISTER)), 318767218, sP_CL2FE_GM_REQ_PC_MOTD_REGISTER2);
 					return true;
 				}
-				if ((object)text == "/announce" || (object)text == "/bcast")
+				if (text == "/announce" || text == "/bcast")
 				{
 					sP_CL2FE_GM_REQ_PC_ANNOUNCE sP_CL2FE_GM_REQ_PC_ANNOUNCE2 = new sP_CL2FE_GM_REQ_PC_ANNOUNCE
 					{
@@ -2225,7 +2225,7 @@ public class CnGuiChat : MonoBehaviour
 					cnEvent.SendPacket(Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_PC_ANNOUNCE)), 318767215, sP_CL2FE_GM_REQ_PC_ANNOUNCE2);
 					return true;
 				}
-				if ((object)text == "/nano_equip")
+				if (text == "/nano_equip")
 				{
 					cnEvent.SendPacket(Packet: new sP_CL2FE_REQ_NANO_EQUIP
 					{
@@ -2234,7 +2234,7 @@ public class CnGuiChat : MonoBehaviour
 					}, iSize: Marshal.SizeOf(typeof(sP_CL2FE_REQ_NANO_EQUIP)), iPackID: 318767117);
 					return true;
 				}
-				if ((object)text == "/nano_unequip")
+				if (text == "/nano_unequip")
 				{
 					cnEvent.SendPacket(Packet: new sP_CL2FE_REQ_NANO_UNEQUIP
 					{
@@ -2242,7 +2242,7 @@ public class CnGuiChat : MonoBehaviour
 					}, iSize: Marshal.SizeOf(typeof(sP_CL2FE_REQ_NANO_UNEQUIP)), iPackID: 318767118);
 					return true;
 				}
-				if ((object)text == "/nano_active")
+				if (text == "/nano_active")
 				{
 					cnEvent.SendPacket(Packet: new sP_CL2FE_REQ_NANO_ACTIVE
 					{
@@ -2250,7 +2250,7 @@ public class CnGuiChat : MonoBehaviour
 					}, iSize: Marshal.SizeOf(typeof(sP_CL2FE_REQ_NANO_ACTIVE)), iPackID: 318767119);
 					return true;
 				}
-				if ((object)text == "/speed")
+				if (text == "/speed")
 				{
 					cnEvent.SendPacket(Packet: new sP_CL2FE_GM_REQ_PC_SET_VALUE
 					{
@@ -2260,7 +2260,7 @@ public class CnGuiChat : MonoBehaviour
 					}, iSize: Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_PC_SET_VALUE)), iPackID: 318767211);
 					return true;
 				}
-				if ((object)text == "/jump")
+				if (text == "/jump")
 				{
 					cnEvent.SendPacket(Packet: new sP_CL2FE_GM_REQ_PC_SET_VALUE
 					{
@@ -2270,7 +2270,7 @@ public class CnGuiChat : MonoBehaviour
 					}, iSize: Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_PC_SET_VALUE)), iPackID: 318767211);
 					return true;
 				}
-				if ((object)text == "/warp")
+				if (text == "/warp")
 				{
 					int num = int.Parse(array[1]) * 512 + 256;
 					int num2 = int.Parse(array[2]) * 512 + 256;
@@ -2285,7 +2285,7 @@ public class CnGuiChat : MonoBehaviour
 					cnAvatarThirdPersonMove2.bEnableSendPacket = false;
 					return true;
 				}
-				if ((object)text == "/goto")
+				if (text == "/goto")
 				{
 					int num3 = int.Parse(array[1]) * 100;
 					int num4 = int.Parse(array[2]) * 100;
@@ -2301,7 +2301,7 @@ public class CnGuiChat : MonoBehaviour
 					cnAvatarThirdPersonMove3.bEnableSendPacket = false;
 					return true;
 				}
-				if ((object)text == "/warptopc")
+				if (text == "/warptopc")
 				{
 					cnEvent.SendPacket(Packet: new sP_CL2FE_REQ_PC_WARP_TO_PC
 					{
@@ -2311,7 +2311,7 @@ public class CnGuiChat : MonoBehaviour
 					cnAvatarThirdPersonMove4.bEnableSendPacket = false;
 					return true;
 				}
-				if ((object)text == "/itemN")
+				if (text == "/itemN")
 				{
 					cnEvent cnEvent3 = new cnEvent(5, 15);
 					cnEvent3[0] = 1;
@@ -2338,7 +2338,7 @@ public class CnGuiChat : MonoBehaviour
 					}
 					return true;
 				}
-				if ((object)text == "/itemQ")
+				if (text == "/itemQ")
 				{
 					cnEvent cnEvent4 = new cnEvent(5, 15);
 					cnEvent4[0] = 2;
@@ -2361,7 +2361,7 @@ public class CnGuiChat : MonoBehaviour
 					}
 					return true;
 				}
-				if ((object)text == "/nano")
+				if (text == "/nano")
 				{
 					cnEvent.SendPacket(Packet: new sP_CL2FE_REQ_PC_GIVE_NANO
 					{
@@ -2369,7 +2369,7 @@ public class CnGuiChat : MonoBehaviour
 					}, iSize: Marshal.SizeOf(typeof(sP_CL2FE_REQ_PC_GIVE_NANO)), iPackID: 318767172);
 					return true;
 				}
-				if ((object)text == "/nanoArr")
+				if (text == "/nanoArr")
 				{
 					int num6 = int.Parse(array[1]);
 					if (num6 > mystatus.iLevel && num6 < 37)
@@ -2381,7 +2381,7 @@ public class CnGuiChat : MonoBehaviour
 					}
 					return true;
 				}
-				if ((object)text == "/summon")
+				if (text == "/summon")
 				{
 					sP_CL2FE_REQ_NPC_SUMMON sP_CL2FE_REQ_NPC_SUMMON2 = new sP_CL2FE_REQ_NPC_SUMMON
 					{
@@ -2398,7 +2398,7 @@ public class CnGuiChat : MonoBehaviour
 					cnEvent.SendPacket(Marshal.SizeOf(typeof(sP_CL2FE_REQ_NPC_SUMMON)), 318767173, sP_CL2FE_REQ_NPC_SUMMON2);
 					return true;
 				}
-				if ((object)text == "/groupsummon")
+				if (text == "/groupsummon")
 				{
 					cnEvent.SendPacket(Packet: new sP_CL2FE_REQ_NPC_GROUP_SUMMON
 					{
@@ -2406,7 +2406,7 @@ public class CnGuiChat : MonoBehaviour
 					}, iSize: Marshal.SizeOf(typeof(sP_CL2FE_REQ_NPC_GROUP_SUMMON)), iPackID: 318767190);
 					return true;
 				}
-				if ((object)text == "/summonshiny")
+				if (text == "/summonshiny")
 				{
 					if (myuser == null)
 					{
@@ -2423,7 +2423,7 @@ public class CnGuiChat : MonoBehaviour
 					cnEvent.SendPacket(Marshal.SizeOf(typeof(sP_CL2FE_REQ_SHINY_SUMMON)), 318767201, sP_CL2FE_REQ_SHINY_SUMMON2);
 					return true;
 				}
-				if ((object)text == "/unsummon")
+				if (text == "/unsummon")
 				{
 					CnGuiMonster_info cnGuiMonster_info = GetComponent(typeof(CnGuiMonster_info)) as CnGuiMonster_info;
 					if (cnGuiMonster_info == null)
@@ -2449,7 +2449,7 @@ public class CnGuiChat : MonoBehaviour
 					}, iSize: Marshal.SizeOf(typeof(sP_CL2FE_REQ_NPC_UNSUMMON)), iPackID: 318767174);
 					return true;
 				}
-				if ((object)text == "/nanoskill")
+				if (text == "/nanoskill")
 				{
 					cnEvent.SendPacket(Packet: new sP_CL2FE_REQ_PC_GIVE_NANO_SKILL
 					{
@@ -2458,7 +2458,7 @@ public class CnGuiChat : MonoBehaviour
 					}, iSize: Marshal.SizeOf(typeof(sP_CL2FE_REQ_PC_GIVE_NANO_SKILL)), iPackID: 318767176);
 					return true;
 				}
-				if ((object)text == "/mission")
+				if (text == "/mission")
 				{
 					cnEvent.SendPacket(Packet: new sP_CL2FE_REQ_PC_MISSION_COMPLETE
 					{
@@ -2466,7 +2466,7 @@ public class CnGuiChat : MonoBehaviour
 					}, iSize: Marshal.SizeOf(typeof(sP_CL2FE_REQ_PC_MISSION_COMPLETE)), iPackID: 318767222);
 					return true;
 				}
-				if ((object)text == "/task")
+				if (text == "/task")
 				{
 					cnEvent.SendPacket(Packet: new sP_CL2FE_REQ_PC_TASK_COMPLETE
 					{
@@ -2474,7 +2474,7 @@ public class CnGuiChat : MonoBehaviour
 					}, iSize: Marshal.SizeOf(typeof(sP_CL2FE_REQ_PC_TASK_COMPLETE)), iPackID: 318767223);
 					return true;
 				}
-				if ((object)text == "/unstick_n")
+				if (text == "/unstick_n")
 				{
 					sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT2 = new sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT
 					{
@@ -2495,7 +2495,7 @@ public class CnGuiChat : MonoBehaviour
 					cnEvent.SendPacket(Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT)), 318767213, sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT2);
 					return true;
 				}
-				if ((object)text == "/unstick_i")
+				if (text == "/unstick_i")
 				{
 					cnEvent.SendPacket(Packet: new sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT
 					{
@@ -2506,7 +2506,7 @@ public class CnGuiChat : MonoBehaviour
 					}, iSize: Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT)), iPackID: 318767213);
 					return true;
 				}
-				if ((object)text == "/unstick_ui")
+				if (text == "/unstick_ui")
 				{
 					cnEvent.SendPacket(Packet: new sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT
 					{
@@ -2517,7 +2517,7 @@ public class CnGuiChat : MonoBehaviour
 					}, iSize: Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT)), iPackID: 318767213);
 					return true;
 				}
-				if ((object)text == "/unstick")
+				if (text == "/unstick")
 				{
 					cnEvent.SendPacket(Packet: new sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT
 					{
@@ -2528,7 +2528,7 @@ public class CnGuiChat : MonoBehaviour
 					}, iSize: Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT)), iPackID: 318767213);
 					return true;
 				}
-				if ((object)text == "/locate_i")
+				if (text == "/locate_i")
 				{
 					cnEvent.SendPacket(Packet: new sP_CL2FE_GM_REQ_PC_LOCATION
 					{
@@ -2537,7 +2537,7 @@ public class CnGuiChat : MonoBehaviour
 					}, iSize: Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_PC_LOCATION)), iPackID: 318767214);
 					return true;
 				}
-				if ((object)text == "/locate_ui")
+				if (text == "/locate_ui")
 				{
 					cnEvent.SendPacket(Packet: new sP_CL2FE_GM_REQ_PC_LOCATION
 					{
@@ -2546,7 +2546,7 @@ public class CnGuiChat : MonoBehaviour
 					}, iSize: Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_PC_LOCATION)), iPackID: 318767214);
 					return true;
 				}
-				if ((object)text == "/locate_n")
+				if (text == "/locate_n")
 				{
 					sP_CL2FE_GM_REQ_PC_LOCATION sP_CL2FE_GM_REQ_PC_LOCATION2 = new sP_CL2FE_GM_REQ_PC_LOCATION
 					{
@@ -2565,7 +2565,7 @@ public class CnGuiChat : MonoBehaviour
 					cnEvent.SendPacket(Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_PC_LOCATION)), 318767214, sP_CL2FE_GM_REQ_PC_LOCATION2);
 					return true;
 				}
-				if ((object)text == "/teleport2me_n")
+				if (text == "/teleport2me_n")
 				{
 					sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT3 = new sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT
 					{
@@ -2586,7 +2586,7 @@ public class CnGuiChat : MonoBehaviour
 					cnEvent.SendPacket(Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT)), 318767213, sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT3);
 					return true;
 				}
-				if ((object)text == "/teleport2me_i")
+				if (text == "/teleport2me_i")
 				{
 					cnEvent.SendPacket(Packet: new sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT
 					{
@@ -2597,7 +2597,7 @@ public class CnGuiChat : MonoBehaviour
 					}, iSize: Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT)), iPackID: 318767213);
 					return true;
 				}
-				if ((object)text == "/teleport2me_ui")
+				if (text == "/teleport2me_ui")
 				{
 					cnEvent.SendPacket(Packet: new sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT
 					{
@@ -2608,7 +2608,7 @@ public class CnGuiChat : MonoBehaviour
 					}, iSize: Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT)), iPackID: 318767213);
 					return true;
 				}
-				if ((object)text == "/teleportXYZ_i")
+				if (text == "/teleportXYZ_i")
 				{
 					cnEvent.SendPacket(Packet: new sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT
 					{
@@ -2622,7 +2622,7 @@ public class CnGuiChat : MonoBehaviour
 					}, iSize: Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT)), iPackID: 318767213);
 					return true;
 				}
-				if ((object)text == "/teleportXYZ_ui")
+				if (text == "/teleportXYZ_ui")
 				{
 					cnEvent.SendPacket(Packet: new sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT
 					{
@@ -2636,7 +2636,7 @@ public class CnGuiChat : MonoBehaviour
 					}, iSize: Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT)), iPackID: 318767213);
 					return true;
 				}
-				if ((object)text == "/teleportXYZ_n")
+				if (text == "/teleportXYZ_n")
 				{
 					sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT4 = new sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT
 					{
@@ -2660,7 +2660,7 @@ public class CnGuiChat : MonoBehaviour
 					cnEvent.SendPacket(Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT)), 318767213, sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT4);
 					return true;
 				}
-				if ((object)text == "/teleportMapXYZ_i")
+				if (text == "/teleportMapXYZ_i")
 				{
 					cnEvent.SendPacket(Packet: new sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT
 					{
@@ -2675,7 +2675,7 @@ public class CnGuiChat : MonoBehaviour
 					}, iSize: Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT)), iPackID: 318767213);
 					return true;
 				}
-				if ((object)text == "/teleportMapXYZ_n")
+				if (text == "/teleportMapXYZ_n")
 				{
 					sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT5 = new sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT
 					{
@@ -2700,7 +2700,7 @@ public class CnGuiChat : MonoBehaviour
 					cnEvent.SendPacket(Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT)), 318767213, sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT5);
 					return true;
 				}
-				if ((object)text == "/teleportMapXYZ_ui")
+				if (text == "/teleportMapXYZ_ui")
 				{
 					cnEvent.SendPacket(Packet: new sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT
 					{
@@ -2715,7 +2715,7 @@ public class CnGuiChat : MonoBehaviour
 					}, iSize: Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT)), iPackID: 318767213);
 					return true;
 				}
-				if ((object)text == "/teleport_i_i")
+				if (text == "/teleport_i_i")
 				{
 					cnEvent.SendPacket(Packet: new sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT
 					{
@@ -2728,7 +2728,7 @@ public class CnGuiChat : MonoBehaviour
 					}, iSize: Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT)), iPackID: 318767213);
 					return true;
 				}
-				if ((object)text == "/teleport_ui_ui")
+				if (text == "/teleport_ui_ui")
 				{
 					cnEvent.SendPacket(Packet: new sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT
 					{
@@ -2741,7 +2741,7 @@ public class CnGuiChat : MonoBehaviour
 					}, iSize: Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT)), iPackID: 318767213);
 					return true;
 				}
-				if ((object)text == "/teleport_i_n")
+				if (text == "/teleport_i_n")
 				{
 					sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT6 = new sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT
 					{
@@ -2764,7 +2764,7 @@ public class CnGuiChat : MonoBehaviour
 					cnEvent.SendPacket(Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT)), 318767213, sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT6);
 					return true;
 				}
-				if ((object)text == "/teleport_n_n")
+				if (text == "/teleport_n_n")
 				{
 					sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT7 = new sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT
 					{
@@ -2799,7 +2799,7 @@ public class CnGuiChat : MonoBehaviour
 					cnEvent.SendPacket(Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT)), 318767213, sP_CL2FE_GM_REQ_TARGET_PC_TELEPORT7);
 					return true;
 				}
-				if ((object)text == "/kick_i")
+				if (text == "/kick_i")
 				{
 					cnEvent.SendPacket(Packet: new sP_CL2FE_GM_REQ_KICK_PLAYER
 					{
@@ -2809,7 +2809,7 @@ public class CnGuiChat : MonoBehaviour
 					}, iSize: Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_KICK_PLAYER)), iPackID: 318767212);
 					return true;
 				}
-				if ((object)text == "/kick_ui")
+				if (text == "/kick_ui")
 				{
 					cnEvent.SendPacket(Packet: new sP_CL2FE_GM_REQ_KICK_PLAYER
 					{
@@ -2819,7 +2819,7 @@ public class CnGuiChat : MonoBehaviour
 					}, iSize: Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_KICK_PLAYER)), iPackID: 318767212);
 					return true;
 				}
-				if ((object)text == "/kick_n")
+				if (text == "/kick_n")
 				{
 					sP_CL2FE_GM_REQ_KICK_PLAYER sP_CL2FE_GM_REQ_KICK_PLAYER2 = new sP_CL2FE_GM_REQ_KICK_PLAYER
 					{
@@ -2839,7 +2839,7 @@ public class CnGuiChat : MonoBehaviour
 					cnEvent.SendPacket(Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_KICK_PLAYER)), 318767212, sP_CL2FE_GM_REQ_KICK_PLAYER2);
 					return true;
 				}
-				if ((object)text == "/invisible")
+				if (text == "/invisible")
 				{
 					cnEvent.SendPacket(Packet: new sP_CL2FE_GM_REQ_PC_SPECIAL_STATE_SWITCH
 					{
@@ -2848,7 +2848,7 @@ public class CnGuiChat : MonoBehaviour
 					}, iSize: Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_PC_SPECIAL_STATE_SWITCH)), iPackID: 318767210);
 					return true;
 				}
-				if ((object)text == "/invulnerable")
+				if (text == "/invulnerable")
 				{
 					cnEvent.SendPacket(Packet: new sP_CL2FE_GM_REQ_PC_SPECIAL_STATE_SWITCH
 					{
@@ -2857,7 +2857,7 @@ public class CnGuiChat : MonoBehaviour
 					}, iSize: Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_PC_SPECIAL_STATE_SWITCH)), iPackID: 318767210);
 					return true;
 				}
-				if ((object)text == "/health")
+				if (text == "/health")
 				{
 					cnEvent.SendPacket(Packet: new sP_CL2FE_GM_REQ_PC_SET_VALUE
 					{
@@ -2867,7 +2867,7 @@ public class CnGuiChat : MonoBehaviour
 					}, iSize: Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_PC_SET_VALUE)), iPackID: 318767211);
 					return true;
 				}
-				if ((object)text == "/batteryW")
+				if (text == "/batteryW")
 				{
 					cnEvent.SendPacket(Packet: new sP_CL2FE_GM_REQ_PC_SET_VALUE
 					{
@@ -2877,7 +2877,7 @@ public class CnGuiChat : MonoBehaviour
 					}, iSize: Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_PC_SET_VALUE)), iPackID: 318767211);
 					return true;
 				}
-				if ((object)text == "/batteryN")
+				if (text == "/batteryN")
 				{
 					cnEvent.SendPacket(Packet: new sP_CL2FE_GM_REQ_PC_SET_VALUE
 					{
@@ -2887,7 +2887,7 @@ public class CnGuiChat : MonoBehaviour
 					}, iSize: Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_PC_SET_VALUE)), iPackID: 318767211);
 					return true;
 				}
-				if ((object)text == "/fusionmatter")
+				if (text == "/fusionmatter")
 				{
 					cnEvent.SendPacket(Packet: new sP_CL2FE_GM_REQ_PC_SET_VALUE
 					{
@@ -2897,7 +2897,7 @@ public class CnGuiChat : MonoBehaviour
 					}, iSize: Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_PC_SET_VALUE)), iPackID: 318767211);
 					return true;
 				}
-				if ((object)text == "/taros")
+				if (text == "/taros")
 				{
 					cnEvent.SendPacket(Packet: new sP_CL2FE_GM_REQ_PC_SET_VALUE
 					{
@@ -2907,7 +2907,7 @@ public class CnGuiChat : MonoBehaviour
 					}, iSize: Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_PC_SET_VALUE)), iPackID: 318767211);
 					return true;
 				}
-				if ((object)text == "/gmmarker")
+				if (text == "/gmmarker")
 				{
 					sP_CL2FE_GM_REQ_PC_SPECIAL_STATE_SWITCH sP_CL2FE_GM_REQ_PC_SPECIAL_STATE_SWITCH2 = default;
 					sP_CL2FE_GM_REQ_PC_SPECIAL_STATE_SWITCH2.iPC_ID = status.iID;
@@ -2915,7 +2915,7 @@ public class CnGuiChat : MonoBehaviour
 					cnEvent.SendPacket(Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_PC_SPECIAL_STATE_SWITCH)), 318767210, sP_CL2FE_GM_REQ_PC_SPECIAL_STATE_SWITCH2);
 					return true;
 				}
-				if ((object)text == "/equipitem")
+				if (text == "/equipitem")
 				{
 					cnEvent cnEvent5 = new cnEvent(5, 16, 11);
 					cnEvent5[0] = int.Parse(array[1]);
@@ -2928,12 +2928,12 @@ public class CnGuiChat : MonoBehaviour
 					}
 					return true;
 				}
-				if ((object)text == "/viewloc")
+				if (text == "/viewloc")
 				{
 					bViewCharLoc = !bViewCharLoc;
 					return true;
 				}
-				if ((object)text == "/mute_i_on")
+				if (text == "/mute_i_on")
 				{
 					cnEvent.SendPacket(Packet: new sP_CL2FE_GM_REQ_TARGET_PC_SPECIAL_STATE_ONOFF
 					{
@@ -2944,7 +2944,7 @@ public class CnGuiChat : MonoBehaviour
 					}, iSize: Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_TARGET_PC_SPECIAL_STATE_ONOFF)), iPackID: 318767234);
 					return true;
 				}
-				if ((object)text == "/mute_i_off")
+				if (text == "/mute_i_off")
 				{
 					cnEvent.SendPacket(Packet: new sP_CL2FE_GM_REQ_TARGET_PC_SPECIAL_STATE_ONOFF
 					{
@@ -2955,7 +2955,7 @@ public class CnGuiChat : MonoBehaviour
 					}, iSize: Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_TARGET_PC_SPECIAL_STATE_ONOFF)), iPackID: 318767234);
 					return true;
 				}
-				if ((object)text == "/mute_ui_on")
+				if (text == "/mute_ui_on")
 				{
 					cnEvent.SendPacket(Packet: new sP_CL2FE_GM_REQ_TARGET_PC_SPECIAL_STATE_ONOFF
 					{
@@ -2966,7 +2966,7 @@ public class CnGuiChat : MonoBehaviour
 					}, iSize: Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_TARGET_PC_SPECIAL_STATE_ONOFF)), iPackID: 318767234);
 					return true;
 				}
-				if ((object)text == "/mute_ui_off")
+				if (text == "/mute_ui_off")
 				{
 					cnEvent.SendPacket(Packet: new sP_CL2FE_GM_REQ_TARGET_PC_SPECIAL_STATE_ONOFF
 					{
@@ -2977,7 +2977,7 @@ public class CnGuiChat : MonoBehaviour
 					}, iSize: Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_TARGET_PC_SPECIAL_STATE_ONOFF)), iPackID: 318767234);
 					return true;
 				}
-				if ((object)text == "/mute_n_on")
+				if (text == "/mute_n_on")
 				{
 					sP_CL2FE_GM_REQ_TARGET_PC_SPECIAL_STATE_ONOFF sP_CL2FE_GM_REQ_TARGET_PC_SPECIAL_STATE_ONOFF2 = new sP_CL2FE_GM_REQ_TARGET_PC_SPECIAL_STATE_ONOFF
 					{
@@ -2998,7 +2998,7 @@ public class CnGuiChat : MonoBehaviour
 					cnEvent.SendPacket(Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_TARGET_PC_SPECIAL_STATE_ONOFF)), 318767234, sP_CL2FE_GM_REQ_TARGET_PC_SPECIAL_STATE_ONOFF2);
 					return true;
 				}
-				if ((object)text == "/mute_n_off")
+				if (text == "/mute_n_off")
 				{
 					sP_CL2FE_GM_REQ_TARGET_PC_SPECIAL_STATE_ONOFF sP_CL2FE_GM_REQ_TARGET_PC_SPECIAL_STATE_ONOFF3 = new sP_CL2FE_GM_REQ_TARGET_PC_SPECIAL_STATE_ONOFF
 					{
@@ -3019,13 +3019,13 @@ public class CnGuiChat : MonoBehaviour
 					cnEvent.SendPacket(Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_TARGET_PC_SPECIAL_STATE_ONOFF)), 318767234, sP_CL2FE_GM_REQ_TARGET_PC_SPECIAL_STATE_ONOFF3);
 					return true;
 				}
-				if ((object)text == "/hideui")
+				if (text == "/hideui")
 				{
 					cnEvent sendevent2 = new cnEvent(2, 3, 20);
 					cnEvent.SendEvent(sendevent2);
 					return true;
 				}
-				if ((object)text == "/viewcol")
+				if (text == "/viewcol")
 				{
 					bToggleViewCollision = !bToggleViewCollision;
 					UnityEngine.Object[] array7 = UnityEngine.Object.FindObjectsOfTypeAll(typeof(Collider));
@@ -3044,7 +3044,7 @@ public class CnGuiChat : MonoBehaviour
 					}
 					return true;
 				}
-				if ((object)text == "/qinven")
+				if (text == "/qinven")
 				{
 					OCSlotEntity[] array9 = null;
 					cnEvent cnEvent6 = new cnEvent(5, 16, 1);
@@ -3062,17 +3062,17 @@ public class CnGuiChat : MonoBehaviour
 					}
 					return true;
 				}
-				if ((object)text == "/chnum")
+				if (text == "/chnum")
 				{
 					cnEvent.SendPacket(Marshal.SizeOf(typeof(sP_CL2FE_REQ_PC_CHANNEL_NUM)), 318767243, default(sP_CL2FE_REQ_PC_CHANNEL_NUM));
 					return true;
 				}
-				if ((object)text == "/chinfo")
+				if (text == "/chinfo")
 				{
 					cnEvent.SendPacket(Marshal.SizeOf(typeof(sP_CL2FE_REQ_CHANNEL_INFO)), 318767242, default(sP_CL2FE_REQ_CHANNEL_INFO));
 					return true;
 				}
-				if ((object)text == "/chwarp")
+				if (text == "/chwarp")
 				{
 					cnEvent.SendPacket(Packet: new sP_CL2FE_REQ_PC_WARP_CHANNEL
 					{
@@ -3081,17 +3081,17 @@ public class CnGuiChat : MonoBehaviour
 					}, iSize: Marshal.SizeOf(typeof(sP_CL2FE_REQ_PC_WARP_CHANNEL)), iPackID: 318767244);
 					return true;
 				}
-				if ((object)text == "/shwarp")
+				if (text == "/shwarp")
 				{
 					OnShardWarp(int.Parse(array[1]));
 					return true;
 				}
-				if ((object)text == "/viewid")
+				if (text == "/viewid")
 				{
 					NpcContainer.bViewMOBId = !NpcContainer.bViewMOBId;
 					return true;
 				}
-				if ((object)text == "/cashmall")
+				if (text == "/cashmall")
 				{
 					cnEvent sendevent3 = new cnEvent(2, 0);
 					cnEvent.SendEvent(sendevent3, 27);
@@ -3099,7 +3099,7 @@ public class CnGuiChat : MonoBehaviour
 					cnEvent.SendEvent(sendevent3);
 					return true;
 				}
-				if ((object)text == "/Store")
+				if (text == "/Store")
 				{
 					cnEvent sendevent4 = new cnEvent(2, 0);
 					cnEvent.SendEvent(sendevent4, 28);
@@ -3107,7 +3107,7 @@ public class CnGuiChat : MonoBehaviour
 					cnEvent.SendEvent(sendevent4, 0);
 					return true;
 				}
-				if ((object)text == "/rateT")
+				if (text == "/rateT")
 				{
 					sP_CL2FE_GM_REQ_REWARD_RATE sP_CL2FE_GM_REQ_REWARD_RATE2 = default;
 					int iGetSet = 0;
@@ -3134,7 +3134,7 @@ public class CnGuiChat : MonoBehaviour
 					cnEvent.SendPacket(Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_REWARD_RATE)), 318767267, sP_CL2FE_GM_REQ_REWARD_RATE2);
 					return true;
 				}
-				if ((object)text == "/rateF")
+				if (text == "/rateF")
 				{
 					sP_CL2FE_GM_REQ_REWARD_RATE sP_CL2FE_GM_REQ_REWARD_RATE3 = default;
 					int iGetSet2 = 0;
@@ -3161,7 +3161,7 @@ public class CnGuiChat : MonoBehaviour
 					cnEvent.SendPacket(Marshal.SizeOf(typeof(sP_CL2FE_GM_REQ_REWARD_RATE)), 318767267, sP_CL2FE_GM_REQ_REWARD_RATE3);
 					return true;
 				}
-				if ((object)text == "/tasklog")
+				if (text == "/tasklog")
 				{
 					Debug.Log("/tasklog_begin");
 					cnEvent cnEvent7 = new cnEvent(12, 0);
@@ -3175,7 +3175,7 @@ public class CnGuiChat : MonoBehaviour
 					Debug.Log("/tasklog_end");
 					return true;
 				}
-				if ((object)text == "/shardwarp")
+				if (text == "/shardwarp")
 				{
 					int num13 = int.Parse(array[1]);
 					cnEvent cnEvent8 = new cnEvent(2, 4, 11);
@@ -3203,8 +3203,8 @@ public class CnGuiChat : MonoBehaviour
 			string text2 = array11[0];
 			if (text2 != null)
 			{
-				text2 = string.IsInterned(text2);
-				if ((object)text2 == "/chwarp" || (object)text2 == "/chnum" || (object)text2 == "/chinfo" || (object)text2 == "/qinven" || (object)text2 == "/emote" || (object)text2 == "/dance" || (object)text2 == "/motd" || (object)text2 == "/announce" || (object)text2 == "/bcast" || (object)text2 == "/nano_equip" || (object)text2 == "/nano_unequip" || (object)text2 == "nano_active" || (object)text2 == "/speed" || (object)text2 == "/jump" || (object)text2 == "/warp" || (object)text2 == "/goto" || (object)text2 == "/warptopc" || (object)text2 == "/itemN" || (object)text2 == "/itemQ" || (object)text2 == "/mapwarp" || (object)text2 == "/nano" || (object)text2 == "/nanoArr" || (object)text2 == "/summon" || (object)text2 == "/groupsummon" || (object)text2 == "/summonshiny" || (object)text2 == "/unsummon" || (object)text2 == "/nanoskill" || (object)text2 == "/mission" || (object)text2 == "/task" || (object)text2 == "/unstick_n" || (object)text2 == "/unstick_i" || (object)text2 == "/unstick_ui" || (object)text2 == "/locate_i" || (object)text2 == "/locate_ui" || (object)text2 == "/locate_n" || (object)text2 == "/teleport2me_n" || (object)text2 == "/teleport2me_i" || (object)text2 == "/teleport2me_ui" || (object)text2 == "/teleportXYZ_i" || (object)text2 == "/teleportXYZ_ui" || (object)text2 == "/teleportXYZ_n" || (object)text2 == "/teleportMapXYZ_i" || (object)text2 == "/teleportMapXYZ_n" || (object)text2 == "/teleportMapXYZ_ui" || (object)text2 == "/teleport_i_i" || (object)text2 == "/teleport_ui_ui" || (object)text2 == "/teleport_i_n" || (object)text2 == "/teleport_n_n" || (object)text2 == "/kick_i" || (object)text2 == "/kick_ui" || (object)text2 == "/kick_n" || (object)text2 == "/invisible" || (object)text2 == "/invulnerable" || (object)text2 == "/health" || (object)text2 == "/batteryW" || (object)text2 == "/batteryN" || (object)text2 == "/fusionmatter" || (object)text2 == "/taros" || (object)text2 == "/gmmarker" || (object)text2 == "/equipitem" || (object)text2 == "/viewloc" || (object)text2 == "/mute_i_on" || (object)text2 == "/mute_i_off" || (object)text2 == "/mute_ui_on" || (object)text2 == "/mute_ui_off" || (object)text2 == "/mute_n_on" || (object)text2 == "/mute_n_off" || (object)text2 == "/hideui" || (object)text2 == "/viewcol" || (object)text2 == "/shwarp" || (object)text2 == "/viewid" || (object)text2 == "/rateF" || (object)text2 == "/rateT" || (object)text2 == "/tasklog")
+				/* C37: text2 = string.IsInterned(text2); comparação por conteúdo abaixo */
+				if (text2 == "/chwarp" || text2 == "/chnum" || text2 == "/chinfo" || text2 == "/qinven" || text2 == "/emote" || text2 == "/dance" || text2 == "/motd" || text2 == "/announce" || text2 == "/bcast" || text2 == "/nano_equip" || text2 == "/nano_unequip" || text2 == "nano_active" || text2 == "/speed" || text2 == "/jump" || text2 == "/warp" || text2 == "/goto" || text2 == "/warptopc" || text2 == "/itemN" || text2 == "/itemQ" || text2 == "/mapwarp" || text2 == "/nano" || text2 == "/nanoArr" || text2 == "/summon" || text2 == "/groupsummon" || text2 == "/summonshiny" || text2 == "/unsummon" || text2 == "/nanoskill" || text2 == "/mission" || text2 == "/task" || text2 == "/unstick_n" || text2 == "/unstick_i" || text2 == "/unstick_ui" || text2 == "/locate_i" || text2 == "/locate_ui" || text2 == "/locate_n" || text2 == "/teleport2me_n" || text2 == "/teleport2me_i" || text2 == "/teleport2me_ui" || text2 == "/teleportXYZ_i" || text2 == "/teleportXYZ_ui" || text2 == "/teleportXYZ_n" || text2 == "/teleportMapXYZ_i" || text2 == "/teleportMapXYZ_n" || text2 == "/teleportMapXYZ_ui" || text2 == "/teleport_i_i" || text2 == "/teleport_ui_ui" || text2 == "/teleport_i_n" || text2 == "/teleport_n_n" || text2 == "/kick_i" || text2 == "/kick_ui" || text2 == "/kick_n" || text2 == "/invisible" || text2 == "/invulnerable" || text2 == "/health" || text2 == "/batteryW" || text2 == "/batteryN" || text2 == "/fusionmatter" || text2 == "/taros" || text2 == "/gmmarker" || text2 == "/equipitem" || text2 == "/viewloc" || text2 == "/mute_i_on" || text2 == "/mute_i_off" || text2 == "/mute_ui_on" || text2 == "/mute_ui_off" || text2 == "/mute_n_on" || text2 == "/mute_n_off" || text2 == "/hideui" || text2 == "/viewcol" || text2 == "/shwarp" || text2 == "/viewid" || text2 == "/rateF" || text2 == "/rateT" || text2 == "/tasklog")
 				{
 					return true;
 				}
