@@ -27,3 +27,11 @@ Descoberta é do script, não do RM. O RM não precisa apontar defeito para a li
 
 O robô visita cada tile por teleporte de GM (`/instance`, warp) e registra erros, avisos e capturas. Todo achado entra na lista
 com ID novo. A varredura roda a cada rodada, antes de qualquer "pronto".
+
+## Laço de migração (decisão do RM, 2026-11-18: "fechar os 1.7 milhões de itens primeiro antes de declarar concluído")
+
+Cada volta: (1) `cobertura.py` mede; (2) a maior lacuna ganha verificação por conteúdo; (3) rodada completa; (4) cada divergência é corrigida até zero; (5) registro da volta abaixo. O laço só termina com 100% verificado ou excluído com razão.
+
+| Volta | Data | Objetos com conteúdo verificado | Lacuna atacada | Resultado |
+|---|---|---|---|---|
+| 0 | 2026-11-18 | 70.400 de 1.791.372 (3,9%) | — | medição inicial |
