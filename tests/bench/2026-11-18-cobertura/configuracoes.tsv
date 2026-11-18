@@ -1,0 +1,55 @@
+gerenciador	campo	original	projeto	igual
+TimeManager	Fixed Timestep	0.033399999141693115	0.0334	sim
+TimeManager	m_TimeScale	1.0	1	sim
+AudioManager	m_Volume	1.0	1	sim
+AudioManager	Doppler Factor	0.0	1	NÃO
+PhysicsManager	m_Gravity.y	-9.8100004196167	-9.81	sim
+PhysicsManager	m_BounceThreshold	2.0	2	sim
+PhysicsManager	m_MaxAngularVelocity	7.0	7	sim
+PhysicsManager	m_SolverIterationCount	6	6	sim
+PhysicsManager	m_RaycastsHitTriggers	0	0	sim
+InputManager	Mouse X.dead	0.009999999776482582	0	NÃO
+InputManager	Mouse X.sensitivity	0.029999999329447746	0.1	NÃO
+InputManager	Mouse X.gravity	0.0	0	sim
+InputManager	Mouse X.type	1	1	sim
+InputManager	Mouse X.axis	0	0	sim
+InputManager	Mouse X.negativeButton		positiveButton:	NÃO
+InputManager	Mouse X.positiveButton		altNegativeButton:	NÃO
+InputManager	Mouse X.altNegativeButton		altPositiveButton:	NÃO
+InputManager	Mouse X.altPositiveButton		gravity: 0	NÃO
+InputManager	Mouse X.snap	0	0	sim
+InputManager	Mouse X.invert	0	0	sim
+InputManager	Mouse Y.dead	0.009999999776482582	0	NÃO
+InputManager	Mouse Y.sensitivity	0.029999999329447746	0.1	NÃO
+InputManager	Mouse Y.gravity	0.0	0	sim
+InputManager	Mouse Y.type	1	1	sim
+InputManager	Mouse Y.axis	1	1	sim
+InputManager	Mouse Y.negativeButton		positiveButton:	NÃO
+InputManager	Mouse Y.positiveButton		altNegativeButton:	NÃO
+InputManager	Mouse Y.altNegativeButton		altPositiveButton:	NÃO
+InputManager	Mouse Y.altPositiveButton		gravity: 0	NÃO
+InputManager	Mouse Y.snap	0	0	sim
+InputManager	Mouse Y.invert	0	0	sim
+InputManager	Mouse ScrollWheel.dead	0.009999999776482582	0	NÃO
+InputManager	Mouse ScrollWheel.sensitivity	0.10000000149011612	0.1	sim
+InputManager	Mouse ScrollWheel.gravity	0.0	0	sim
+InputManager	Mouse ScrollWheel.type	1	1	sim
+InputManager	Mouse ScrollWheel.axis	2	2	sim
+InputManager	Mouse ScrollWheel.negativeButton		positiveButton:	NÃO
+InputManager	Mouse ScrollWheel.positiveButton		altNegativeButton:	NÃO
+InputManager	Mouse ScrollWheel.altNegativeButton		altPositiveButton:	NÃO
+InputManager	Mouse ScrollWheel.altPositiveButton		gravity: 0	NÃO
+InputManager	Mouse ScrollWheel.snap	0	0	sim
+InputManager	Mouse ScrollWheel.invert	0	0	sim
+InputManager	Joy X	existe	ausente	NÃO
+InputManager	Joy Y	existe	ausente	NÃO
+InputManager	Joy 3	existe	ausente	NÃO
+InputManager	Joy 4	existe	ausente	NÃO
+InputManager	Joy 5	existe	ausente	NÃO
+InputManager	Joy 6	existe	ausente	NÃO
+InputManager	Joy 7	existe	ausente	NÃO
+InputManager	Joy 8	existe	ausente	NÃO
+InputManager	Joy 9	existe	ausente	NÃO
+InputManager	Joy 10	existe	ausente	NÃO
+InputManager	eixos a mais no projeto	0	8: Horizontal, Vertical, Fire1, Fire2, Fire3, Jump, Submit, Cancel	NÃO
+ScriptMapper	shaders instalados	272	174	NÃO

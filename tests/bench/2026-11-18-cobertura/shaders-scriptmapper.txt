@@ -1,0 +1,99 @@
+ScriptMapper do original: 272 nomes; instalados no projeto: 174; faltam: 98
+Bumped Diffuse
+Bumped Specular
+Decal
+Default
+Diffuse
+Diffuse Detail
+Diffuse Fast
+FX/Flare
+FX/Glass/Stained BumpDistort
+FX/Glass/Stained BumpDistorted Specular
+FX/Projector Multiply
+FX/Water
+FX/Water (simple)
+GUI/Text Shader
+Hidden/Contrast Stretch Adaptation
+Hidden/Contrast Stretch Apply
+Hidden/Contrast Stretch Luminance
+Hidden/Contrast Stretch Reduction
+Hidden/Edge Detect X
+Hidden/GenerateLightmap/DirectLighting
+Hidden/GenerateLightmapAO
+Hidden/MotionBlur
+Hidden/Noise Shader RGB
+Hidden/Noise Shader YUV
+Hidden/Sepiatone Effect
+Hidden/Shadow-ScreenBlur
+Hidden/TerrainEngine/BillboardTree
+Hidden/TerrainEngine/Details/BillboardWavingDoublePass
+Hidden/TerrainEngine/Details/Vertexlit
+Hidden/TerrainEngine/Details/WavingDoublePass
+Hidden/TerrainEngine/Soft Occlusion Bark rendertex
+Hidden/TerrainEngine/Soft Occlusion Leaves rendertex
+Hidden/TerrainEngine/Splatmap/Realtime-AddPass
+Hidden/TerrainEngine/Splatmap/Realtime-BaseMap
+Hidden/TerrainEngine/Splatmap/Realtime-BlendPass
+Hidden/TerrainEngine/Splatmap/Realtime-FirstPass
+Hidden/TerrainEngine/Splatmap/Realtime-UnfilteredPass
+Hidden/TerrainEngine/Splatmap/VertexLit-BaseMap
+Hidden/TerrainEngine/Splatmap/Vertexlit-AddPass
+Hidden/TerrainEngine/Splatmap/Vertexlit-BlendPass
+Hidden/TerrainEngine/Splatmap/Vertexlit-FirstPass
+Hidden/TerrainEngine/Splatmap/Vertexlit-UnfilteredPass
+Hidden/Twirt Effect Shader
+Hidden/Twist Effect
+Lightmapped/Bumped Diffuse
+Lightmapped/Bumped Specular
+Lightmapped/Diffuse
+Lightmapped/Specular
+Lightmapped/VertexLit
+Nature/Soft Occlusion Bark
+Nature/Soft Occlusion Leaves
+Nature/Vegetation Two Pass unlit
+Parallax Diffuse
+Parallax Specular
+Particles/Additive
+Particles/Additive (Soft)
+Particles/Alpha Blended
+Particles/Alpha Blended Premultiply
+Particles/Multiply
+Particles/Multiply (Double)
+Particles/VertexLit Blended
+Particles/~Additive-Multiply
+Reflective/Bumped Diffuse
+Reflective/Bumped Specular
+Reflective/Bumped Unlit
+Reflective/Bumped VertexLit
+Reflective/Diffuse
+Reflective/Parallax Diffuse
+Reflective/Parallax Specular
+Reflective/Specular
+Reflective/VertexLit
+RenderFX/Skybox
+RenderFX/Skybox Cubed
+Self-Illumin/Bumped Diffuse
+Self-Illumin/Bumped Specular
+Self-Illumin/Diffuse
+Self-Illumin/Parallax Diffuse
+Self-Illumin/Parallax Specular
+Self-Illumin/Specular
+Self-Illumin/VertexLit
+Specular
+Toon/Basic
+Toon/Basic Outline
+Toon/Lighted
+Transparent/Bumped Diffuse
+Transparent/Bumped Specular
+Transparent/Cutout/Bumped Diffuse
+Transparent/Cutout/Bumped Specular
+Transparent/Cutout/Diffuse
+Transparent/Cutout/Specular
+Transparent/Cutout/VertexLit
+Transparent/Diffuse
+Transparent/Parallax Diffuse
+Transparent/Parallax Specular
+Transparent/Specular
+Transparent/VertexLit
+VertexLit
+shadowcast

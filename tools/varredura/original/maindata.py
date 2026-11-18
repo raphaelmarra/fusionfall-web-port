@@ -42,6 +42,6 @@ for pid, ini, tam, tid, cid in objs:
         try:
             val, p = le(tipos[tid], b, 0)
             print(f"== classe {cid} ({tipos[tid]['tipo']}) lido {p}/{tam}")
-            print(json.dumps(val, ensure_ascii=False, default=str)[:6000])
+            texto = json.dumps(val, ensure_ascii=False, default=str); print(texto if __import__("os").environ.get("FF_COMPLETO") else texto[:6000])
         except Exception as ex:
             print("erro", cid, ex)
