@@ -34,6 +34,31 @@ GraphicsSettings:
   - {fileID: 10753, guid: 0000000000000000f000000000000000, type: 0}
   - {fileID: 10770, guid: 0000000000000000f000000000000000, type: 0}
   - {fileID: 10783, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 10502, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 10500, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 10501, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 10503, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 10505, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 4800000, guid: 270ec5deea1b24bcc8b46cbf0e877daf, type: 3}
+  - {fileID: 4800000, guid: 386bb285a9a4c415d8168bce85cc1dbe, type: 3}
+  - {fileID: 4800000, guid: 1c95dd36597c744eeba52dba858163fc, type: 3}
+  - {fileID: 4800000, guid: 94330b8a94a274ea5a6ac469c252b058, type: 3}
+  - {fileID: 4800000, guid: ec3d09424716f4063a0b2e81901a9541, type: 3}
+  - {fileID: 4800000, guid: be06a08a74661439ba70df769e1a291f, type: 3}
+  - {fileID: 4800000, guid: 4a0e3a754fbf646b5a4e14925af6d0e6, type: 3}
+  - {fileID: 4800000, guid: 78e95d57b76f041839a03eb15286de6b, type: 3}
+  - {fileID: 4800000, guid: 01477ef40a1034d7288bf1e50fd3fc54, type: 3}
+  - {fileID: 4800000, guid: c3596e5dfa4c84a7494c7a1b81742b1e, type: 3}
+  - {fileID: 4800000, guid: f4672188fb1f24a53aeb8df45a9841e8, type: 3}
+  - {fileID: 4800000, guid: 25ab83e55d54b42f995742a8c07e58fd, type: 3}
+  - {fileID: 4800000, guid: 83e874a71809243e2b51cf4c9bdd0b9d, type: 3}
+  - {fileID: 4800000, guid: e2dab46d6f5d04efda04bba151ea665f, type: 3}
+  - {fileID: 4800000, guid: 42497edab148c4e2e909902b613af2cf, type: 3}
+  - {fileID: 4800000, guid: 29883b08238e64db8b7f50fa960a028d, type: 3}
+  - {fileID: 4800000, guid: 49ecc7c2cc8aa4387ab31f4d9b641526, type: 3}
+  - {fileID: 4800000, guid: 5994daa2564614099b5972b02a342710, type: 3}
+  - {fileID: 4800000, guid: 6989f429a0e5c4fce80a3a3fd0050484, type: 3}
+  - {fileID: 4800000, guid: d7f942b0f5a514fec8f2c09a9abd8d48, type: 3}
   m_PreloadedShaders: []
   m_PreloadShadersBatchTimeLimit: -1
   m_SpritesDefaultMaterial: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
