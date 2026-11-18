@@ -3,6 +3,10 @@
 > Registro cronológico de tudo que aconteceu: sucessos, fracassos, versões, decisões.
 > Novas entradas NO TOPO. Nunca apagar entradas — a história é o ativo.
 
+## 2026-11-18
+
+- **[decisão]** Estudo (`tests/bench/2026-11-18-estudo-rea/`): sem porte pronto nem skill; mantém o caminho. Medido: fog dos shaders OK (29/29 com macros); distâncias de visão do jogo = original; causas de luz = ambiente (B21) e qualidade "Good" (B20), patch `derived/pendente/QualidadeOriginal.cs`; falta o gabarito visual (decisão do RM).
+
 ## 2026-11-17
 
 - **[medição]** P1b rodada 1 (rodada-215101): 74.548 assets; malhas 48.407/48.407 e sons 2.926/2.926 iguais; 937 texturas (DXT3 e DXT fora de múltiplo de 4) e 8 materiais divergentes. Rodada 2 (bc0fc08): níveis de mipmap originais decodificados, shaders internos 10101/104, todas as propriedades salvas, RenderTexture; em andamento. Pendente sem chute: shader interno 200 (SwordTrail).

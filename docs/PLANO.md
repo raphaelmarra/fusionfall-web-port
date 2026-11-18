@@ -90,6 +90,32 @@ Seis inventários feitos por subagentes, só com leitura e medição, estão em 
 - "Textura não resolvida 3313" não é dado perdido: são slots nulos no original e uma contagem em dobro (A22).
 - `tools/varredura/inventario_dados.py` marca partículas e MeshCollider como "sem conversor" (dado velho); `scripts/gerar-checklist.py` corta o "s" dos nomes de pacote; a lista de portabilidade não marca o que o M1 provou e não lista 19 janelas desenhadas por outros scripts.
 
+## Plano consolidado e simplificado (2026-11-18)
+
+**O que o estudo concluiu (`tests/bench/2026-11-18-estudo-rea/`):** não existe porte público do FusionFall, nem emulador do Unity Web Player, nem fluxo pronto de porte por engenharia reversa. Nenhuma ferramenta externa substitui o nosso motor (o AssetRipper exige Unity 3.5 ou mais novo e o uTinyRipper está parado). Nenhuma skill do catálogo serve. **Decisão: manter o caminho atual.** O que simplifica o trabalho é cortar o que já está provado e atacar os defeitos por medição.
+
+**Descartado por medição:**
+- Fog dos shaders: os 29 shaders com HLSL têm `multi_compile_fog` e `UNITY_APPLY_FOG`; os 144 de função fixa recebem a neblina do Unity 6.
+- Distância de visão: o código do jogo já define 300 (câmera), 175 (objetos), 130 (pequenos) e 80 (detalhe) por `cnOption`; a `MainCamera` convertida tem `clear 1`, perto 0,15 e longe 300 como no original.
+- Lightmap de cenário: as 203 cenas originais não têm lightmap nos materiais. Só o terreno tem, e já usa o shader original com `_LightMap`.
+
+**Causas medidas de luz e brilho, em correção:**
+1. Luz ambiente: original chapada em 0,2; a nossa cena usava céu padrão (B21).
+2. Qualidade gráfica: original no nível "Good" (textura total, sombra dura a 100, 2 luzes por pixel); o nosso, no nível 5 de outro conjunto (B20). Patch `QualidadeOriginal.cs`.
+3. Cor de vértice perdida em 92 de 795 malhas (corrigida na rodada atual).
+4. Textura: recompressão em DXT (corrigida: bytes originais; 11.262 de 11.262 iguais no hash).
+
+**Ordem granular (cada passo só avança com a prova anterior verde):**
+1. Rodada 3 passa nos portões P1, P1b e amostra (8 materiais da rodada 2 corrigidos).
+2. Aplicar `QualidadeOriginal.cs`; build; robô confere 0 erro no console.
+3. Portão visual P4: comparar a captura do jogo com o original no mesmo ponto de câmera, por região (céu, chão, distância), com diff tolerante.
+4. Grama do terreno, shader do rastro da espada, texto nas falas (fontes), partículas na tela.
+5. Zona paga, nanos e músicas (perfil `completo`).
+6. Provas de jogo pelo robô com `--acoes`: login digitado, tutorial, combate, nano, missão, itens, chat, transporte.
+7. Carga assíncrona, memória, Safari e Firefox, senha de teste fora da pasta pública.
+
+**Decisão do RM que destrava o passo 3:** o gabarito visual. Opções: (a) o RM manda capturas do original em pontos conhecidos; (b) o RM aprova instalar o Wine para rodar o cliente original neste Mac; (c) o RM julga A/B lado a lado. Sem uma delas, o passo 3 só mede números (cor ambiente, distância), não a imagem.
+
 ## Parte 1 — Migração
 
 **Migrado** significa isto: todo sistema que o OpenFusion trata funciona no navegador, com o visual do original, nos navegadores atuais.
