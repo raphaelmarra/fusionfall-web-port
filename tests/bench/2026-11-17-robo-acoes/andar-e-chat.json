@@ -1,0 +1,1 @@
+[{"espera":2},{"tecla":"w","ms":2000},{"espera":1},{"captura":"depois-de-andar"},{"aperta":"Enter"},{"espera":1},{"texto":"/help"},{"aperta":"Enter"},{"espera":3},{"captura":"chat"}]

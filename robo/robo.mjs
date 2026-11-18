@@ -29,6 +29,9 @@ Opções da rodada:
   --janela <LxA>           tamanho da janela (padrão 1020x638, o do jogo original)
   --rascunho <pasta>       pasta do perfil temporário do Chrome (padrão: pasta de rascunho da sessão ou o tmp do sistema)
   --forcar                 roda mesmo com jogador no servidor (derruba a sessão da mesma conta)
+  --acoes <arq.json>       depois que a página fica estável no mundo, executa uma lista de ações e mede:
+                           [{"espera":2},{"tecla":"w","ms":1500},{"aperta":"Enter"},{"texto":"/help"},
+                            {"clique":[510,319]},{"captura":"nome"}]; o fim da rodada é o fim das ações + --depois
   --perfil                 grava o perfil de CPU da página (perfil.cpuprofile.gz e perfil-topo.txt):
                            tempo próprio por função, para achar a causa de uma travada
 Saída: código 0 quando a rodada termina; 3 quando o robô recusa (jogador no servidor ou outra rodada); 1 em falha do robô.
@@ -240,6 +243,46 @@ async function captura(momento) {
   console.log(`[${String(reg.pronta_s ?? s()).padStart(6)} s] captura ${momento} (pedida aos ${reg.aos_s} s): ${reg.arquivo ?? "falhou: " + reg.erro}${reg.estatistica ? ` (não preta=${reg.estatistica.nao_preta}, cores ${reg.estatistica.cores_distintas})` : ""}`);
 }
 
+// ---------- ações no jogo (teclado, texto, clique) pelo DevTools ----------
+const CODIGOS = { Enter: [13, "Enter"], Escape: [27, "Escape"], Tab: [9, "Tab"], Backspace: [8, "Backspace"], " ": [32, "Space"],
+  ArrowUp: [38, "ArrowUp"], ArrowDown: [40, "ArrowDown"], ArrowLeft: [37, "ArrowLeft"], ArrowRight: [39, "ArrowRight"] };
+function tecla(k) {
+  if (CODIGOS[k]) return { key: k, code: CODIGOS[k][1], windowsVirtualKeyCode: CODIGOS[k][0] };
+  const u = k.toUpperCase();
+  return { key: k, code: /^[A-Z]$/.test(u) ? "Key" + u : /^[0-9]$/.test(k) ? "Digit" + k : k, windowsVirtualKeyCode: u.charCodeAt(0), text: k.length === 1 ? k : undefined };
+}
+async function executaAcoes(lista) {
+  const reg = [];
+  for (const a of lista) {
+    const t0 = agora();
+    if (a.espera) await dorme(a.espera * 1000);
+    else if (a.tecla) {
+      const k = tecla(a.tecla);
+      await chrome.cdp.envia("Input.dispatchKeyEvent", { type: "keyDown", ...k }, sid);
+      await dorme(a.ms ?? 100);
+      await chrome.cdp.envia("Input.dispatchKeyEvent", { type: "keyUp", ...k, text: undefined }, sid);
+    } else if (a.aperta) {
+      const k = tecla(a.aperta);
+      await chrome.cdp.envia("Input.dispatchKeyEvent", { type: "keyDown", ...k }, sid);
+      await chrome.cdp.envia("Input.dispatchKeyEvent", { type: "keyUp", ...k, text: undefined }, sid);
+    } else if (a.texto) {
+      for (const ch of a.texto) {
+        const k = tecla(ch);
+        await chrome.cdp.envia("Input.dispatchKeyEvent", { type: "keyDown", ...k, text: ch }, sid);
+        await chrome.cdp.envia("Input.dispatchKeyEvent", { type: "keyUp", ...k, text: undefined }, sid);
+        await dorme(30);
+      }
+    } else if (a.clique) {
+      const [x, y] = a.clique;
+      for (const type of ["mouseMoved", "mousePressed", "mouseReleased"])
+        await chrome.cdp.envia("Input.dispatchMouseEvent", { type, x, y, button: "left", clickCount: 1 }, sid);
+    } else if (a.captura) await captura(a.captura);
+    reg.push({ ...a, aos_s: +((t0 - meta.t_navegacao) / 1000).toFixed(1) });
+    console.log(`[${((agora() - meta.t_navegacao) / 1000).toFixed(1).padStart(6)} s] ação ${JSON.stringify(a)}`);
+  }
+  return reg;
+}
+
 let codigo = 0;
 try {
   chrome = await abreChrome({ rascunho, largura, altura, gpu: args.gpu });
@@ -284,10 +327,17 @@ try {
         meta.t_responde = agora();
         console.log(`[${((meta.t_responde - meta.t_navegacao) / 1000).toFixed(1).padStart(6)} s] página estável ${((meta.t_responde - tEvento) / 1000).toFixed(1)} s depois do evento; medindo ${args.depois} s`);
         if (momentos.includes("evento")) enfileira("evento");
+        if (args.acoes) {
+          const lista = JSON.parse(readFileSync(args.acoes, "utf8"));
+          // o clique no canvas dá o foco do teclado ao jogo
+          fila = fila.then(() => executaAcoes([{ clique: [Math.round(largura / 2), Math.round(altura / 2)] }, ...lista]))
+            .then((r) => { meta.acoes = r; meta.t_acoes_fim = agora(); });
+        }
       }).catch((e) => { meta.responde_erro = e.message; if (momentos.includes("evento")) capturas.push({ momento: "evento", erro: "a página não ficou estável: " + e.message }); });
     }
     while (segundosCaptura.length && dec >= segundosCaptura[0]) enfileira(String(segundosCaptura.shift()));
-    if (meta.t_responde && agora() >= meta.t_responde + args.depois * 1000) { meta.motivo_fim = `página estável + ${args.depois} s`; break; }
+    if (!args.acoes && meta.t_responde && agora() >= meta.t_responde + args.depois * 1000) { meta.motivo_fim = `página estável + ${args.depois} s`; break; }
+    if (args.acoes && meta.t_acoes_fim && agora() >= meta.t_acoes_fim + args.depois * 1000) { meta.motivo_fim = `ações + ${args.depois} s`; break; }
     if (dec >= args.tempo) { meta.motivo_fim = "tempo-limite"; break; }
     if (dec >= proximoRelato) {
       proximoRelato += 10;
