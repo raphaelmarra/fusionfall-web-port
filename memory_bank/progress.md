@@ -5,6 +5,7 @@
 
 ## 2026-11-18
 
+- **[sucesso]** Água: o subshader principal do `ffWater` estava comentado pelo atualizador do Unity (`_ObjectSpaceCameraPos`); o tradutor agora calcula o valor e o shader compila para gles3. Os 35 `_fade` sem TexGen não mudam a imagem (`_FogTex` padrão branca no original).
 - **[fracasso]** Quadrado preto seguindo o personagem (relatado pelo RM): o tradutor de shaders tirou o `TexGen` de 37 shaders. A sombra foi reescrita à mão (uv = `_TexGen` × vértice); o quadrado sumiu. Pendentes: 35 `_fade` (EyeLinear) e `ffWater` (CubeReflect).
 - **[sucesso]** Grama de detalhe convertida (98.182 tufos, igual ao original) e shader de grama adaptado (extrusão em `tangent` no Unity 6); grama provada no editor.
 - **[decisão]** Rodada completa 174316 parada de propósito (tiles com alfa vazio); nova rodada completa iniciada com as duas correções.

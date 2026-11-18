@@ -27,3 +27,9 @@ Por que as camadas de estrada (modo 1) e os caminhos não aparecem. Análise del
 - **Shader da grama:** o Unity 2.5 passava a extrusão do billboard em `texcoord1`, e o Unity 6 passa em `tangent` (`CGIncludes/TerrainEngine.cginc`). O shader foi adaptado. A prova no navegador está pendente: o envio do `/warp` pelo chat do robô falhou nestas rodadas, e o servidor não recebeu `PC_GOTO`.
 - **Quadrado preto embaixo do personagem (relatado pelo RM):** o tradutor de shaders tirou o `TexGen` («o Unity 5 ignora»). A sombra `shadow.shader` usa `TexGen ObjectLinear` com `matrix [_TexGen]`, e ficava sem a coordenada da textura. O shader foi reescrito à mão com a mesma conta, e no navegador o quadrado sumiu.
 - **Outros 36 shaders perderam o `TexGen`:** 35 shaders `normal_*_fade` (`_FogTex` com `TexGen EyeLinear`, esmaecimento pela distância) e `ffWater` (`TexGen CubeReflect`, reflexo). Estão pendentes.
+
+## Shaders que perderam o TexGen (2026-11-18, noite)
+
+- **35 shaders `normal_*_fade`:** medido nos originais, nenhum material define `_FogTex`, e o código também não a define. Assim, o 2.5 usava a textura padrão «white», com alfa 1. O esmaecimento nunca teve efeito visível, e a perda do TexGen não muda a imagem. Nada a corrigir.
+- **`ffWater`:** o problema real era outro. O atualizador de API do Unity comentou o subshader principal (ondas com bump, cor de reflexo e fresnel), porque o tradutor declarava `_ObjectSpaceCameraPos`. O tradutor agora calcula o valor por `unity_WorldToObject × _WorldSpaceCameraPos`, e o shader compila para gles3 sem erro. O 2º subshader é ATIfs, para placas de 2005, e continua fora. A prova visual da água está pendente.
+- **Pendência sem efeito no jogo:** os shaders `Hidden/TerrainEngine/Splatmap/Realtime-*` não compilam (`UNITY_LIGHTMODEL_AMBIENT` declarado de novo pelo tradutor), mas nenhum terreno os usa.

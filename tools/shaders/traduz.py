@@ -459,6 +459,12 @@ def traduz(nome_arquivo, sufixo=""):
         t = saida + t[pos:]
     if sufixo:
         t = re.sub(r'^Shader\s+"([^"]+)"', lambda m: f'Shader "{m.group(1)}{sufixo}"', t, count=1)
+    # O Unity 2.5 fornecia _ObjectSpaceCameraPos (câmera no espaço do objeto); o Unity 6 tirou o nome, e o atualizador
+    # de API comentava o subshader inteiro (água sem ondas nem reflexo). Mesmo valor a partir das matrizes atuais.
+    if "_ObjectSpaceCameraPos" in t:
+        t = re.sub(r"[ \t]*float4 _ObjectSpaceCameraPos;\n", "", t)
+        t = t.replace("_ObjectSpaceCameraPos", "float4(mul(unity_WorldToObject, float4(_WorldSpaceCameraPos, 1)).xyz, 1)")
+        avisos.append("_ObjectSpaceCameraPos calculado de unity_WorldToObject e _WorldSpaceCameraPos")
     cab = "// Traduzido de " + nome_arquivo + " por tools/shaders/traduz.py"
     if avisos:
         cab += "\n// Avisos: " + "; ".join(sorted(set(avisos)))

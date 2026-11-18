@@ -1,5 +1,5 @@
 // Traduzido de ffWater.shader por tools/shaders/traduz.py
-// Avisos: TexGen removido (o Unity 5 ignora)
+// Avisos: TexGen removido (o Unity 5 ignora); _ObjectSpaceCameraPos calculado de unity_WorldToObject e _WorldSpaceCameraPos
 Shader "ffWater" { 
 Properties {
 	_WaveScale ("Wave scale", Range (0.001,0.15)) = 0.063
@@ -22,8 +22,7 @@ Properties {
 // -----------------------------------------------------------
 // Fragment program cards
 
-#warning Upgrade NOTE: SubShader commented out; uses _ObjectSpaceCameraPos which was removed. You can try computing that from _WorldSpaceCameraPos.
-/*Subshader {
+Subshader {
 	Tags {
 		"WaterMode" = "Reflective"
 		"Queue" = "Transparent+2" // foam uses -110
@@ -42,7 +41,6 @@ Properties {
 			sampler2D _BumpMap;
 			float4 _FoamColor;
 			float4 _HorizonColor;
-			float4 _ObjectSpaceCameraPos;
 			sampler2D _ReflectiveColor;
 			float _WaveScale;
 		struct entrada { float4 vertex : POSITION; float3 normal : NORMAL; float4 texcoord : TEXCOORD0; float4 texcoord1 : TEXCOORD1; float4 color : COLOR; float4 tangent : TANGENT; };
@@ -60,7 +58,7 @@ Properties {
 				float4 c[9];
 				c[0] = float4(0.40000001, 0.44999999, 0, 1);
 				c[1] = _Time;
-				c[2] = _ObjectSpaceCameraPos;
+				c[2] = float4(mul(unity_WorldToObject, float4(_WorldSpaceCameraPos, 1)).xyz, 1);
 				c[3] = WaveSpeed;
 				c[4] = float4(_WaveScale, 0, 0, 0);
 				c[5] = UNITY_MATRIX_MVP[0];
@@ -109,7 +107,7 @@ Properties {
 		}
 		ENDCG
 }
-}*/
+}
 
 // -----------------------------------------------------------
 // Radeon 9000 cards
@@ -169,7 +167,6 @@ EndPass;
 		#include "UnityCG.cginc"
 			float4 WaveSpeed;
 			sampler2D _BumpMap;
-			float4 _ObjectSpaceCameraPos;
 			sampler2D _ReflectiveColor;
 			float _WaveScale;
 		struct entrada { float4 vertex : POSITION; float3 normal : NORMAL; float4 texcoord : TEXCOORD0; float4 texcoord1 : TEXCOORD1; float4 color : COLOR; float4 tangent : TANGENT; };
@@ -188,7 +185,7 @@ EndPass;
 				c[0] = float4(0, 0.5, 0.40000001, 0.44999999);
 				c[1] = _Time;
 				c[2] = _ProjectionParams;
-				c[3] = _ObjectSpaceCameraPos;
+				c[3] = float4(mul(unity_WorldToObject, float4(_WorldSpaceCameraPos, 1)).xyz, 1);
 				c[4] = WaveSpeed;
 				c[5] = float4(_WaveScale, 0, 0, 0);
 				c[6] = UNITY_MATRIX_MVP[0];
