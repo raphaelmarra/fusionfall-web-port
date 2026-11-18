@@ -1,0 +1,64 @@
+classe	nome	total	com hash verificado	bytes zero	como é verificada	status
+4	Transform	563811	0	0	contagem por tile e amostragem (P1)	CONTAGEM
+1	GameObject	563811	0	0	contagem por tile e amostragem (P1)	CONTAGEM
+33	MeshFilter	271793	0	0	contagem por tile e amostragem (P1)	CONTAGEM
+23	MeshRenderer	144986	0	0	contagem por tile e amostragem (P1)	CONTAGEM
+64	MeshCollider	64878	0	0	contagem por tile e amostragem (P1)	CONTAGEM
+43	Mesh	51358	46465	0	hash canônico (malha)	PARCIAL: 46465 de 51358
+114	MonoBehaviour	44708	0	0	contagem por tile e amostragem (P1)	CONTAGEM
+111	Animation	24169	0	0	contagem por tile e amostragem (P1)	CONTAGEM
+83	AudioClip	12716	2926	0	hash canônico (som)	PARCIAL: 2926 de 12716
+28	Texture2D	11630	10347	0	hash canônico (textura)	PARCIAL: 10347 de 11630
+21	Material	9090	8391	0	hash canônico (material)	PARCIAL: 8391 de 9090
+74	AnimationClip	8291	2271	0	hash canônico (clipe)	PARCIAL: 2271 de 8291
+137	SkinnedMeshRenderer	8007	0	0	contagem por tile e amostragem (P1)	CONTAGEM
+135	SphereCollider	4776	0	0	contagem por tile e amostragem (P1)	CONTAGEM
+54	Rigidbody	1984	0	0	contagem por tile e amostragem (P1)	CONTAGEM
+26	ParticleRenderer	682	0	0	contagem por tile e amostragem (P1)	CONTAGEM
+12	ParticleAnimator	682	0	0	contagem por tile e amostragem (P1)	CONTAGEM
+15	EllipsoidParticleEmitter	682	0	0	contagem por tile e amostragem (P1)	CONTAGEM
+115	MonoScript	331	0	0	MonoScript: código já compilado (Assembly-CSharp)	FORA (razão provada)
+48	Shader	274	0	0	Shader: traduzido por tools/shaders/traduz.py (compilação provada; conteúdo não é hash)	FORA (razão provada)
+29	classe 29	203	0	203	todos os objetos têm 0 bytes (sem conteúdo)	FORA (razão provada)
+7	classe 7	203	0	203	todos os objetos têm 0 bytes (sem conteúdo)	FORA (razão provada)
+46	classe 46	203	0	203	todos os objetos têm 0 bytes (sem conteúdo)	FORA (razão provada)
+35	classe 35	203	0	203	todos os objetos têm 0 bytes (sem conteúdo)	FORA (razão provada)
+63	classe 63	203	0	203	todos os objetos têm 0 bytes (sem conteúdo)	FORA (razão provada)
+31	classe 31	203	0	203	todos os objetos têm 0 bytes (sem conteúdo)	FORA (razão provada)
+104	RenderSettings	203	0	0	RenderSettings: valores lidos do original (QualidadeOriginal.cs)	FORA (razão provada)
+127	GameManager	203	0	203	todos os objetos têm 0 bytes (sem conteúdo)	FORA (razão provada)
+157	LightmapSettings	203	0	0	LightmapSettings: as 203 cenas originais têm 0 lightmaps	FORA (razão provada)
+150	PreloadData	203	0	0	PreloadData: dado de pré-carga do Unity 2.5	FORA (razão provada)
+154	TerrainCollider	202	0	0	contagem por tile e amostragem (P1)	CONTAGEM
+142	AssetBundle	181	0	0	AssetBundle: índice lido pelo motor de bundles	FORA (razão provada)
+156	TerrainData	170	0	0	contagem por tile e amostragem (P1)	CONTAGEM
+1029	NamedObject	43	0	0	nenhuma	SEM COBERTURA
+20	Camera	26	0	0	contagem por tile e amostragem (P1)	CONTAGEM
+128	Font	24	0	0	contagem por tile e amostragem (P1)	CONTAGEM
+82	AudioSource	7	0	0	contagem por tile e amostragem (P1)	CONTAGEM
+143	CharacterController	3	0	0	contagem por tile e amostragem (P1)	CONTAGEM
+49	TextAsset	2	0	0	contagem por tile e amostragem (P1)	CONTAGEM
+109	classe 109	2	0	0	nenhuma	SEM COBERTURA
+129	PlayerSettings	1	0	0	PlayerSettings: valores lidos do original (build.md B02, B12)	FORA (razão provada)
+13	classe 13	1	0	0	nenhuma	SEM COBERTURA
+78	TagManager	1	0	0	TagManager: aplicado em ProjectSettings (ConfiguraTagsECamadas)	FORA (razão provada)
+11	classe 11	1	0	0	nenhuma	SEM COBERTURA
+94	classe 94	1	0	0	nenhuma	SEM COBERTURA
+116	classe 116	1	0	0	nenhuma	SEM COBERTURA
+30	classe 30	1	0	1	todos os objetos têm 0 bytes (sem conteúdo)	FORA (razão provada)
+5	classe 5	1	0	0	nenhuma	SEM COBERTURA
+71	classe 71	1	0	1	todos os objetos têm 0 bytes (sem conteúdo)	FORA (razão provada)
+98	classe 98	1	0	1	todos os objetos têm 0 bytes (sem conteúdo)	FORA (razão provada)
+55	classe 55	1	0	0	nenhuma	SEM COBERTURA
+141	classe 141	1	0	0	nenhuma	SEM COBERTURA
+52	classe 52	1	0	1	todos os objetos têm 0 bytes (sem conteúdo)	FORA (razão provada)
+47	classe 47	1	0	0	nenhuma	SEM COBERTURA
+147	ResourceManager	1	0	0	ResourceManager: lido pelo conversor (pasta Resources)	FORA (razão provada)
+149	classe 149	1	0	0	nenhuma	SEM COBERTURA
+155	classe 155	1	0	1	todos os objetos têm 0 bytes (sem conteúdo)	FORA (razão provada)
+108	Light	1	0	0	contagem por tile e amostragem (P1)	CONTAGEM
+92	GUILayer	1	0	0	contagem por tile e amostragem (P1)	CONTAGEM
+124	FlareLayer	1	0	0	contagem por tile e amostragem (P1)	CONTAGEM
+81	AudioListener	1	0	0	contagem por tile e amostragem (P1)	CONTAGEM
+45	Skybox	1	0	0	contagem por tile e amostragem (P1)	CONTAGEM
+84	RenderTexture	1	0	0	hash canônico (rendertextura)	PARCIAL: 0 de 1
