@@ -23,7 +23,7 @@ public static class ConversorDeBundles
     static readonly string[] TilesPadrao = { "Map_00_00", "Map_01_00", "Map_02_00", "Map_00_01", "Map_01_01", "Map_02_01", "Map_00_02", "Map_01_02", "Map_02_02" };
     // Classes que não viram asset neste passo: MonoScript (código já compilado), Shader (passo 5),
     // TerrainData (o terreno vem dentro do prefab do tile; o código não o carrega por caminho).
-    static readonly Dictionary<int, string> ForaDoPasso = new Dictionary<int, string> { [115] = "script (código já compilado)", [48] = "shader (passo 5)", [156] = "TerrainData (vem no prefab do tile)" };
+    static readonly Dictionary<int, string> ForaDoPasso = new Dictionary<int, string> { [115] = "script (código já compilado)", [48] = "shader (passo 5)", [156] = "TerrainData (vem no prefab do tile)", [1029] = "NamedObject .nif do Nano (o código pede o .kfm, classe 1)" };
     static string Raiz => Path.GetFullPath(Path.Combine(Application.dataPath, "../.."));
     // O comando único (Migracao.Rodada) troca a saída do build e a pasta do relatório.
     internal static string Saida = Path.Combine(Raiz, "derived/webgl-login");
@@ -33,6 +33,18 @@ public static class ConversorDeBundles
 
     // Ajustes de importação das texturas gravadas em PNG (lidos pelo AssetPostprocessor abaixo).
     internal static readonly Dictionary<string, Texture25> ajustes = new Dictionary<string, Texture25>();
+
+    // Dono de cada objeto original: o bundle que contém o arquivo serializado dele (indice-bundles.tsv).
+    // O asset que os outros objetos referenciam fica no bundle dono (ou no rec/ do arquivo do dono);
+    // os outros bundles que listam o mesmo caminho recebem cópia. Assim um bundle convertido só depende
+    // dos bundles de que o original dependia (rodada completa 130544: a regra "primeiro bundle fica com o
+    // asset" criou 1.368 dependências entre resourceFiles e o OOM no login).
+    static Dictionary<string, string> donoDe = new Dictionary<string, string>();
+    static S5.Loja lojaAtual;
+    static bool EhDono(Entrada e) => e.Sf != null && lojaAtual != null && donoDe.TryGetValue(lojaAtual.NomeDe(e.Sf), out string d) && string.Equals(d, e.Bundle, StringComparison.OrdinalIgnoreCase);
+    // Dependências permitidas de cada bundle (minúsculas): fecho dos arquivos externos do original.
+    internal static Dictionary<string, HashSet<string>> Permitidas = new Dictionary<string, HashSet<string>>();
+    internal static int DependenciasForaDoOriginal;
 
     internal sealed class Entrada
     {
@@ -91,6 +103,28 @@ public static class ConversorDeBundles
         S5.Mundo.LimpaCaches();
         var loja = new S5.Loja(tsv);
         var mundo = new S5.Mundo(loja) { LigarScripts = true };
+        lojaAtual = loja;
+        donoDe = File.ReadAllLines(tsv).Select(l => l.Split('\t')).Where(p => p.Length == 2)
+            .GroupBy(p => p[0].ToLowerInvariant()).ToDictionary(g => g.Key, g => g.First()[1]);
+        Permitidas = new Dictionary<string, HashSet<string>>();
+        HashSet<string> Externos(string bundle)
+        {
+            var r = new HashSet<string>();
+            foreach (string interno in internos.TryGetValue(bundle, out var li) ? li : new List<string>())
+            {
+                SerializedFile xsf = loja.Arquivo(interno);
+                if (xsf == null) continue;
+                foreach (string ex in xsf.Externals)
+                    if (donoDe.TryGetValue(Path.GetFileName(ex).ToLowerInvariant(), out string d) && d != bundle) r.Add(d);
+            }
+            return r;
+        }
+        foreach (string b in bundles)
+        {
+            var fecho = new HashSet<string>(); var pilha = new Stack<string>(Externos(b));
+            while (pilha.Count > 0) { string x = pilha.Pop(); if (fecho.Add(x)) foreach (string y in Externos(x)) pilha.Push(y); }
+            Permitidas[b.ToLowerInvariant()] = new HashSet<string>(fecho.Select(x => x.ToLowerInvariant()));
+        }
 
         // 1. Índice: caminho original → objeto original
         var entradas = new List<Entrada>();
@@ -142,7 +176,7 @@ public static class ConversorDeBundles
         foreach (var e in texs.Where(e => e.Falha == null))
         {
             var t = AssetDatabase.LoadAssetAtPath<Texture2D>(e.Arquivo);
-            if (t == null) e.Falha = "textura não importou"; else S5.Mundo.UsaTextura(e.Sf, e.O.PathId, t);
+            if (t == null) e.Falha = "textura não importou"; else if (EhDono(e)) S5.Mundo.UsaTextura(e.Sf, e.O.PathId, t);
         }
         R($"texturas: {texs.Count(e => e.Falha == null)} de {texs.Count}");
 
@@ -155,7 +189,7 @@ public static class ConversorDeBundles
         foreach (var e in sons.Where(e => e.Falha == null))
         {
             var c = AssetDatabase.LoadAssetAtPath<AudioClip>(e.Arquivo);
-            if (c == null) e.Falha = "áudio não importou"; else S5.Mundo.UsaAudio(e.Sf, e.O.PathId, c);
+            if (c == null) e.Falha = "áudio não importou"; else if (EhDono(e)) S5.Mundo.UsaAudio(e.Sf, e.O.PathId, c);
         }
         R($"áudios: {sons.Count(e => e.Falha == null)} de {sons.Count}");
 
@@ -195,6 +229,7 @@ public static class ConversorDeBundles
                     // cópia própria, porque no Unity 6 um asset só pode estar em um bundle e o
                     // ResourceLocator original procura o caminho no índice de cada bundle.
                     if (raizes[go].Caminho == e.Caminho && raizes[go].Bundle == e.Bundle) repetidos.Add((e, raizes[go]));
+                    else if (!EhDono(raizes[go]) && EhDono(e)) { copias.Add((raizes[go], e)); raizes[go] = e; }   // o prefab principal fica no dono
                     else copias.Add((e, raizes[go]));
                     continue;
                 }
@@ -216,7 +251,8 @@ public static class ConversorDeBundles
         }
         // os materiais por caminho são gravados depois das texturas internas (abaixo): gravados antes, a referência
         // à textura ainda sem asset podia sair nula no disco (rodada 4: minimap.mat sem _MainTex)
-        var matsPorCaminho = new HashSet<UnityEngine.Object>(materiaisPorCaminho.Select(x => (UnityEngine.Object)x.m));
+        // material sem entrada no bundle dono vai para o rec/ do dono (fica fora deste conjunto)
+        var matsPorCaminho = new HashSet<UnityEngine.Object>(materiaisPorCaminho.Where(x => EhDono(x.e)).Select(x => (UnityEngine.Object)x.m));
         int recursos = 0;
         var conteineres = new Dictionary<string, string>();
         var partesRec = new Dictionary<string, (int parte, int n)>();
@@ -243,8 +279,8 @@ public static class ConversorDeBundles
         {
             e.Arquivo = ArquivoDe(e, ".mat");
             Directory.CreateDirectory(Path.GetDirectoryName(Disco(e.Arquivo)));
-            // o mesmo material listado em outro bundle ou caminho ganha uma cópia própria
-            AssetDatabase.CreateAsset(AssetDatabase.Contains(m) ? new Material(m) { name = m.name } : m, e.Arquivo);
+            // o material principal fica na entrada do bundle dono; outro bundle ou outro caminho ganha cópia própria
+            AssetDatabase.CreateAsset(EhDono(e) && !AssetDatabase.Contains(m) ? m : new Material(m) { name = m.name }, e.Arquivo);
         }
         AssetDatabase.SaveAssets();
         R($"tabelas: {tabelas.Count}; recursos internos gravados: {recursos} em {conteineres.Count} contêineres");
@@ -262,7 +298,6 @@ public static class ConversorDeBundles
             if (!ok) e.Falha = "prefab não gravou";
             UnityEngine.Object.DestroyImmediate(go);
         }
-        foreach (var (e, primeira) in repetidos) e.Arquivo = primeira.Arquivo;
         foreach (var (e, primeira) in copias)
         {
             if (primeira.Arquivo == null || primeira.Falha != null) { e.Falha = "cópia sem original: " + primeira.Caminho; continue; }
@@ -270,6 +305,8 @@ public static class ConversorDeBundles
             Directory.CreateDirectory(Path.GetDirectoryName(Disco(e.Arquivo)));
             if (!AssetDatabase.CopyAsset(primeira.Arquivo, e.Arquivo)) e.Falha = "cópia do prefab falhou";
         }
+        // depois das cópias: a primeira entrada de um caminho repetido pode ter virado cópia
+        foreach (var (e, primeira) in repetidos) e.Arquivo = primeira.Arquivo;
         R($"modelos: {raizes.Count(kv => kv.Value.Falha == null)} de {raizes.Count}; caminhos repetidos no m_Container original: {repetidos.Count}; cópias para outro bundle ou caminho: {copias.Count}");
         AssetDatabase.SaveAssets();
         AuditoriaHash.GravaMapa(loja, "bundles");
@@ -341,6 +378,17 @@ public static class ConversorDeBundles
         if (m == null) throw new Exception("BuildAssetBundles falhou");
         foreach (string b in m.GetAllAssetBundles().Where(b => !b.StartsWith("rec/") && !b.StartsWith("mundo/")))
             R($"bundle {b}: {new FileInfo(Path.Combine(pasta, b)).Length / 1024} KB; dependências: {string.Join(", ", m.GetAllDependencies(b))}");
+        // Portão: um resourceFile convertido só depende (direto ou pelo rec/) dos resourceFiles de que o original dependia.
+        DependenciasForaDoOriginal = 0;
+        foreach (string b in m.GetAllAssetBundles().Where(b => b.EndsWith(".resourcefile")))
+        {
+            Permitidas.TryGetValue(b, out var ok);
+            var fora = m.GetAllDependencies(b).Where(d => d.EndsWith(".resourcefile") && (ok == null || !ok.Contains(d))).ToList();
+            long mb = (m.GetAllDependencies(b).Append(b).Sum(d => new FileInfo(Path.Combine(pasta, d)).Length)) / 1048576;
+            if (fora.Count > 0) { DependenciasForaDoOriginal += fora.Count; R($"DEPENDÊNCIA FORA DO ORIGINAL: {b} → {string.Join(", ", fora)}"); }
+            R($"fecho {b}: {m.GetAllDependencies(b).Length} bundles, {mb} MB");
+        }
+        R($"dependências fora do original: {DependenciasForaDoOriginal}");
         long total = Directory.GetFiles(pasta, "*", SearchOption.AllDirectories).Where(f => !f.EndsWith(".manifest")).Sum(f => new FileInfo(f).Length);
         R($"bundles: {m.GetAllAssetBundles().Length}; total {total / 1048576} MB");
     }

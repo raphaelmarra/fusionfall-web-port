@@ -86,6 +86,7 @@ public static class Migracao
                     File.WriteAllText(Path.Combine(pasta, "conversao-bundles.txt"), ConversorDeBundles.rel.ToString());
                     int fora = entradas.Count(e => e.Falha != null && e.Falha.StartsWith("fora do passo"));
                     int sem = entradas.Count(e => e.Falha != null || e.Arquivo == null) - fora;
+                    if (ConversorDeBundles.DependenciasForaDoOriginal > 0) return $"FALHOU: {ConversorDeBundles.DependenciasForaDoOriginal} dependências entre resourceFiles que o original não tinha (conversao-bundles.txt)";
                     return sem == 0 ? "ok" : $"FALHOU: {sem} caminhos sem asset";
                 }
             case "auditoria":
