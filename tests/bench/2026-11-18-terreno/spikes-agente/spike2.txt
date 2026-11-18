@@ -1,0 +1,8 @@
+D-antes SplatAlpha 0 fmt=RGBA32 readable=True meanCPU=(32,32,32,32)
+D-antes SplatAlpha 1 fmt=RGBA32 readable=True meanCPU=(32,32,32,32)
+D-depois-Sync SplatAlpha 0 fmt=RGBA32 readable=True meanCPU=(32,32,32,32)
+D-depois-Sync SplatAlpha 1 fmt=RGBA32 readable=True meanCPU=(32,32,32,32)
+D render faixas: 0:RGBA(255, 0, 0, 255) | 1:RGBA(0, 255, 0, 255) | 2:RGBA(0, 0, 255, 255) | 3:RGBA(255, 235, 4, 255) | 4:RGBA(0, 255, 255, 255) | 5:RGBA(255, 0, 255, 255) | 6:RGBA(255, 128, 0, 255) | 7:RGBA(255, 255, 255, 255)
+E-apply SplatAlpha 0 fmt=RGBA32 readable=True meanCPU=(32,32,32,32)
+E-apply SplatAlpha 1 fmt=RGBA32 readable=True meanCPU=(32,32,32,32)
+E render faixas: 0:RGBA(255, 0, 0, 255) | 1:RGBA(0, 255, 0, 255) | 2:RGBA(0, 0, 255, 255) | 3:RGBA(255, 235, 4, 255) | 4:RGBA(0, 255, 255, 255) | 5:RGBA(255, 0, 255, 255) | 6:RGBA(255, 128, 0, 255) | 7:RGBA(255, 255, 255, 255)

@@ -187,13 +187,26 @@ public static class ConverteMundo
             jaSalvos.Add(o);
         }
         int i = 0;
+        var alfasDoTerreno = new List<(TerrainData td, Color32[][] px)>();
         foreach (Terrain ter in raiz.GetComponentsInChildren<Terrain>(true))
         {
             TerrainData td = ter.terrainData;
+            alfasDoTerreno.Add((td, td.alphamapTextures.Select(x => x.GetPixels32()).ToArray()));
             foreach (TerrainLayer l in td.terrainLayers) if (l && !AssetDatabase.Contains(l)) { l.name = $"{tile}_camada{i++}"; AssetDatabase.AddObjectToAsset(l, doTile); }
             td.name = $"{tile}_terreno";
             if (!AssetDatabase.Contains(td)) AssetDatabase.AddObjectToAsset(td, doTile);
             if (ter.materialTemplate && !AssetDatabase.Contains(ter.materialTemplate)) { ter.materialTemplate.name = $"{tile}_terreno_mat"; AssetDatabase.AddObjectToAsset(ter.materialTemplate, doTile); }
+        }
+        // Unity 6.3: a primeira gravação de um TerrainData novo grava os mapas de alfa no padrão (só a camada 0),
+        // e o chão saía só com a 1ª camada (38 de 38 tiles, 2026-11-18). Reescrever os pixels e gravar de novo
+        // preserva os alfas (reproduzido num projeto à parte, spikes K/L em tests/bench/2026-11-18-terreno).
+        if (alfasDoTerreno.Count > 0)
+        {
+            AssetDatabase.SaveAssets();
+            foreach (var (td, px) in alfasDoTerreno)
+                for (int k = 0; k < px.Length && k < td.alphamapTextures.Length; k++)
+                { var x = td.alphamapTextures[k]; x.SetPixels32(px[k]); x.Apply(); EditorUtility.SetDirty(x); }
+            AssetDatabase.SaveAssets();
         }
         GuardaExternos(mundo, raiz, tile);
         PrefabUtility.SaveAsPrefabAsset(raiz, $"{Pasta}/{tile}.prefab");

@@ -1210,6 +1210,21 @@ public static partial class S5
                 var (tsf, to) = loja.Resolve(sf, d["m_TerrainData"]);
                 if (to == null) { Soma("terreno não resolvido"); return comp; }
                 Terreno(tsf, Terrain25.From(loja.Le(tsf, to)), obj.transform);
+                // Ajustes do componente Terrain original (MonoBehaviour no 2.5): antes ficavam os padrões do Unity 6.
+                Terrain ter = obj.GetComponent<Terrain>();
+                if (ter != null)
+                {
+                    float Fd(string k, float p) => d.TryGetValue(k, out object v) ? F(v) : p;
+                    ter.basemapDistance = Fd("m_SplatMapDistance", ter.basemapDistance);
+                    ter.heightmapPixelError = Fd("m_HeightmapPixelError", ter.heightmapPixelError);
+                    ter.detailObjectDistance = Fd("m_DetailObjectDistance", ter.detailObjectDistance);
+                    ter.treeDistance = Fd("m_TreeDistance", ter.treeDistance);
+                    ter.treeBillboardDistance = Fd("m_TreeBillboardDistance", ter.treeBillboardDistance);
+                    ter.treeCrossFadeLength = Fd("m_TreeCrossFadeLength", ter.treeCrossFadeLength);
+                    ter.treeMaximumFullLODCount = (int)Fd("m_TreeMaximumFullLODCount", ter.treeMaximumFullLODCount);
+                    ter.heightmapMaximumLOD = (int)Fd("m_HeightmapMaximumLOD", ter.heightmapMaximumLOD);
+                    Soma("ajustes do terreno copiados");
+                }
             }
             return comp;
         }
@@ -1409,16 +1424,28 @@ public static partial class S5
                         for (int l = 0; l < nl; l++)
                         {
                             int ti = l / 4, ch = l % 4; float v = 0f;
-                            if (usa[l] && ti < px.Length && px[ti] != null)
+                            if (ti < px.Length && px[ti] != null)   // a camada placeholder também pesa, como no original
                             {
                                 int sx = Math.Min(x * lw[ti] / res, lw[ti] - 1), sy = Math.Min(y * lh[ti] / res, lh[ti] - 1);
                                 v = px[ti][(sy * lw[ti] + sx) * 4 + ch] / 255f;
                             }
                             al[l] = v;
                         }
-                        float sobra = 1f;
-                        for (int l = nl - 1; l >= 1; l--) { alfa[y, x, l] = al[l] * sobra; sobra *= 1f - al[l]; }
-                        alfa[y, x, 0] = sobra;
+                        // Regra medida nos 161 terrenos originais: as camadas de modo 0 somam 1 em todo pixel;
+                        // os grupos de 4 camadas de modo 1 são pintados por cima (BlendPass do 2.5: lerp em cadeia
+                        // s0→s1→s2→s3, alfa r+g+b+a, Blend SrcAlpha OneMinusSrcAlpha). Peso equivalente no Unity 6:
+                        // o grupo de modo 1 cobre s = min(1, r+g+b+a) e o que está por baixo fica com (1 - s).
+                        // Antes: regra "cada camada por cima da anterior" do OpenFusion-Pocket, sem modo (tests/bench/2026-11-18-terreno).
+                        for (int l = 0; l < nl; l++) alfa[y, x, l] = t.Splats[l].Mode == 0 ? al[l] : 0f;
+                        for (int g0 = 0; g0 < nl; g0 += 4)
+                        {
+                            if (t.Splats[g0].Mode != 1) continue;
+                            float A(int k) => g0 + k < nl ? al[g0 + k] : 0f;
+                            float r = A(0), g = A(1), b = A(2), a = A(3), s = Math.Min(1f, r + g + b + a);
+                            for (int l = 0; l < nl; l++) alfa[y, x, l] *= 1f - s;
+                            float[] w = { (1 - g) * (1 - b) * (1 - a), g * (1 - b) * (1 - a), b * (1 - a), a };
+                            for (int k = 0; k < 4 && g0 + k < nl; k++) alfa[y, x, g0 + k] += s * w[k];
+                        }
                     }
                 td.SetAlphamaps(0, 0, alfa);
                 Relatorio.AppendLine($"camadas usadas: {usa.Count(u => u)} de {nl}: " + string.Join(", ", camadas.Select(c => c.diffuseTexture ? c.diffuseTexture.name + Media(c.diffuseTexture) : "-")));

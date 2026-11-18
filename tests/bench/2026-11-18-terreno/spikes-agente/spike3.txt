@@ -1,0 +1,6 @@
+Assets/Out/d.asset recarregado: layers=8 a[0,15,7]=0 a[0,0,0]=1 a[0,8,4]=0
+  SplatAlpha 0 meanCPU=(255,0,0,0)
+  SplatAlpha 1 meanCPU=(0,0,0,0)
+Assets/Out/e.asset recarregado: layers=8 a[0,15,7]=0 a[0,0,0]=1 a[0,8,4]=0
+  SplatAlpha 0 meanCPU=(255,0,0,0)
+  SplatAlpha 1 meanCPU=(0,0,0,0)

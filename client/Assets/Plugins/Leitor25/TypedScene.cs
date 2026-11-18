@@ -12,7 +12,7 @@ namespace OpenFusion.Unity25
 
     public sealed class DetailProto25 { public PPtr25 Texture; public float MinW, MaxW, MinH, MaxH, Noise, Bend; public float[] Healthy = {1,1,1,1}, Dry = {1,1,1,1}; public int RenderMode; }
 
-    public sealed class SplatLayer25 { public PPtr25 Texture; public float TileX, TileY; }
+    public sealed class SplatLayer25 { public PPtr25 Texture; public float TileX, TileY; public int Mode; }   // Mode 1: grupo de 4 pintado por cima (BlendPass)
 
     /// TerrainData: mapa de alturas 16 bit, capas de splat, mapas alfa, lightmap y detalle.
     public sealed class Terrain25
@@ -56,7 +56,7 @@ namespace OpenFusion.Unity25
             for (int i = 0; i < hs.Length; i++) t.Heights[i] = (ushort)D.I(hs[i]);
             foreach (var s in D.A(sd["m_Splats"])) { var d = D.O(s); var ts = d["tileSize"];
                 float tx = 0, ty = 0; if (ts is Dict td) { tx = D.F(td["x"]); ty = D.F(td["y"]); }
-                t.Splats.Add(new SplatLayer25 { Texture = PPtr25.From(d["texture"]), TileX = tx, TileY = ty }); }
+                t.Splats.Add(new SplatLayer25 { Texture = PPtr25.From(d["texture"]), TileX = tx, TileY = ty, Mode = d.ContainsKey("mode") ? D.I(d["mode"]) : 0 }); }
             try { ParseDetail(t, dd); } catch (Exception) { }
             foreach (var a in D.A(sd["m_AlphaTextures"])) t.AlphaTextures.Add(PPtr25.From(a));
             return t;

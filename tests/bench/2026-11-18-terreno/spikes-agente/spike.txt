@@ -1,0 +1,13 @@
+memoria: GetAlphamaps[0,15,7]=1 [0,0,0]=1; alphaTex0 px(15,0)=RGBA(0.000, 0.000, 0.000, 0.000) tex1 px(15,0)=RGBA(0.000, 0.000, 0.000, 1.000)
+A: subassets=Texture2D:SplatAlpha 1,Texture2D:SplatAlpha 0,Cont:a,TerrainLayer:,TerrainLayer:,TerrainLayer:,TerrainLayer:,TerrainLayer:,TerrainLayer:,TerrainLayer:,TerrainLayer:,Texture2D:c7,Texture2D:c6,Texture2D:c5,Texture2D:c4,Texture2D:c3,Texture2D:c2,Texture2D:c1,Texture2D:c0,TerrainData:
+memoria: GetAlphamaps[0,15,7]=1 [0,0,0]=1; alphaTex0 px(15,0)=RGBA(0.000, 0.000, 0.000, 0.000) tex1 px(15,0)=RGBA(0.000, 0.000, 0.000, 1.000)
+C: shader=Hidden/TerrainEngine/Splatmap/Lightmap-FirstPass supported=True add=True
+drawInstanced default? (setado false); basemapDistance=10000
+faixa camada 0 (esperado RGBA(1.000, 0.000, 0.000, 1.000)): pixel=RGBA(1.000, 0.000, 0.000, 1.000)
+faixa camada 1 (esperado RGBA(0.000, 1.000, 0.000, 1.000)): pixel=RGBA(1.000, 0.000, 0.000, 1.000)
+faixa camada 2 (esperado RGBA(0.000, 0.000, 1.000, 1.000)): pixel=RGBA(1.000, 0.000, 0.000, 1.000)
+faixa camada 3 (esperado RGBA(1.000, 0.922, 0.016, 1.000)): pixel=RGBA(1.000, 0.000, 0.000, 1.000)
+faixa camada 4 (esperado RGBA(0.000, 1.000, 1.000, 1.000)): pixel=RGBA(1.000, 0.000, 0.000, 1.000)
+faixa camada 5 (esperado RGBA(1.000, 0.000, 1.000, 1.000)): pixel=RGBA(1.000, 0.000, 0.000, 1.000)
+faixa camada 6 (esperado RGBA(1.000, 0.500, 0.000, 1.000)): pixel=RGBA(1.000, 0.000, 0.000, 1.000)
+faixa camada 7 (esperado RGBA(1.000, 1.000, 1.000, 1.000)): pixel=RGBA(1.000, 0.000, 0.000, 1.000)

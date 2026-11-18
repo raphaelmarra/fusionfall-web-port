@@ -1,0 +1,1 @@
+J logo após AddObjectToAsset, memória: a[0,15,7]=1 alphamapTextures=2 res=16
