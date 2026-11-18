@@ -5,6 +5,10 @@
 
 ## 2026-11-18
 
+- **[sucesso]** Volta 2 do laço (rodada `2026-11-18-rodada-112958`): cena dos tiles 0 divergências em 1,6 milhão de registros; P1b 74.491/74.548. Causas provadas por spike: `EnsureQuaternionContinuity` recalculava tangentes (792/2007 chaves); etiquetas só eram carregadas depois dos tiles; setter de `localRotation` normaliza (1 ULP); `.mat` gravado antes da textura (minimapa nulo). Curvas de material convertidas com ligação `Renderer` "material.". `/warp` (C37): comparação por conteúdo no lugar de `IsInterned` (11 locais, 436 comparações), prova no navegador pendente.
+- **[decisão]** RM: clipes são secundários; prioridade é textura, iluminação e o resto visível. Os 57 clipes pendentes (162 `_MainTex.rotation`, 40 `[n]._FatFactor`, 1 com chave a mais) ficam registrados em `docs/COBERTURA.md`.
+- **[lição]** Hash só por tipo não prova nada: o hash real dos clipes revelou 2.263 divergências que a contagem escondia.
+
 - **[marco]** Rodada 3 passou em todos os portões: hash canônico 74.548/74.548 (malhas 48.407, texturas 11.262, sons 2.926, materiais 9.579, clipes 2.374 pelo tipo), amostra 150/150. Build publicado: 0 erros no console, mundo em 8 s, TEXTO visível (nome, nível, setor, chat do servidor, diálogos). QualidadeOriginal.cs (B20/B21) e hash real de clipes aplicados (a validar na rodada 4). Achado: duas sessões da mesma conta derrubam uma ("Network Close"): robô deve usar conta própria.
 - **[decisão]** Estudo (`tests/bench/2026-11-18-estudo-rea/`): sem porte pronto nem skill; mantém o caminho. Medido: fog dos shaders OK (29/29 com macros); distâncias de visão do jogo = original; causas de luz = ambiente (B21) e qualidade "Good" (B20), patch `derived/pendente/QualidadeOriginal.cs`; falta o gabarito visual (decisão do RM).
 

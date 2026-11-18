@@ -3,7 +3,7 @@
 > ONDE ESTAMOS AGORA. O agente lê este arquivo no início de TODA sessão e o atualiza no fim.
 > Manter curto (máx. ~30 linhas) — detalhes vão para progress.md, ADRs e postmortems.
 
-**Última atualização:** 2026-11-17
+**Última atualização:** 2026-11-18
 **Versão atual:** nenhuma (Fase 0 concluída; Fase 1 em estudo antes do passo 4)
 
 ## Foco atual
@@ -43,6 +43,10 @@ Plano aprovado pelo RM em 2026-11-16: `docs/PLANO.md`. Portar o cliente original
 
 - Fase 1 em andamento: cifra sem vazamento (equivalência em 20.000 pacotes); login → criação de personagem → shard → `PC_ENTER_SUCC` pelo navegador com a rede original (`F1Mundo`).
 - Mundo em bundles: 170 tiles convertidos, 4.114 texturas únicas (eram 10.957), 443 bundles / 287 MB; `CarregadorDeTiles` carrega e descarrega por distância. Medição de travadas inconclusiva (painel escondido); refazer com o painel visível.
+
+## Agora (2026-11-18)
+
+Laço de migração (`docs/COBERTURA.md`): volta 2 com cena 0 divergências e P1b 74.491/74.548 (57 clipes pendentes, secundários por decisão do RM). Foco do RM: textura, iluminação e resto visível. Em andamento: build da rodada 5 (`migrar.sh zona-livre build` + `publica-rm.sh`), depois captura dos tiles com o robô e diagnóstico do chão escuro (hipóteses: brilho do lightmap do terreno; camadas 5 a 17 pela AddPass). Depois: provar `/warp` (C37) no navegador; perfil `completo`.
 
 ## Próximos passos
 
