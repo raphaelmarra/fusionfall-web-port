@@ -1,0 +1,2663 @@
+{
+ "meta": {
+  "url": "http://127.0.0.1:23311/?auto=1",
+  "ate": "console:login aceito",
+  "tempo_s": 1700,
+  "depois_s": 20,
+  "gpu": "padrao",
+  "saida": "r1",
+  "servidor_log": "run/infra/openfusion.log",
+  "robo_pid": 20879,
+  "chrome": "Chrome/157.0.8103.79",
+  "chrome_args": [
+   "--headless=new",
+   "--remote-debugging-port=0",
+   "--window-size=1020,638",
+   "--no-first-run",
+   "--no-default-browser-check",
+   "--mute-audio",
+   "--disable-background-timer-throttling",
+   "--disable-renderer-backgrounding",
+   "--disable-backgrounding-occluded-windows",
+   "--disable-extensions",
+   "--disable-sync",
+   "--disable-component-update",
+   "about:blank"
+  ],
+  "webgl_renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
+  "credencial": "fusionfall-teste2.env",
+  "servidor_offset": 139923,
+  "t_navegacao": 1795073382234,
+  "t_evento": 1795073386049,
+  "t_responde": 1795073386781,
+  "fila": [
+   {
+    "arquivo": "p01.json",
+    "acoes": [
+     {
+      "espera": 8,
+      "aos_s": 16.7
+     },
+     {
+      "captura": "tela-inicial",
+      "aos_s": 24.7
+     }
+    ]
+   },
+   {
+    "arquivo": "p02.json",
+    "acoes": [
+     {
+      "clique": [
+       739,
+       335
+      ],
+      "aos_s": 36.2
+     },
+     {
+      "espera": 1.5,
+      "aos_s": 36.3
+     },
+     {
+      "captura": "nome-random",
+      "aos_s": 37.8
+     }
+    ]
+   },
+   {
+    "arquivo": "p03.json",
+    "acoes": [
+     {
+      "clique": [
+       722,
+       447
+      ],
+      "aos_s": 43.6
+     },
+     {
+      "espera": 4,
+      "aos_s": 43.6
+     },
+     {
+      "captura": "depois-continue",
+      "aos_s": 47.6
+     }
+    ]
+   },
+   {
+    "arquivo": "p04.json",
+    "acoes": [
+     {
+      "clique": [
+       598,
+       99
+      ],
+      "aos_s": 53.8
+     },
+     {
+      "espera": 2,
+      "aos_s": 53.8
+     },
+     {
+      "clique": [
+       656,
+       254
+      ],
+      "aos_s": 55.8
+     },
+     {
+      "espera": 1,
+      "aos_s": 55.8
+     },
+     {
+      "clique": [
+       752,
+       401
+      ],
+      "aos_s": 56.8
+     },
+     {
+      "espera": 2,
+      "aos_s": 56.8
+     },
+     {
+      "captura": "aparencia-mudada",
+      "aos_s": 58.8
+     }
+    ]
+   },
+   {
+    "arquivo": "p05.json",
+    "acoes": [
+     {
+      "clique": [
+       278,
+       526
+      ],
+      "aos_s": 65.6
+     },
+     {
+      "espera": 3,
+      "aos_s": 65.6
+     },
+     {
+      "captura": "pos-criacao-3s",
+      "aos_s": 68.6
+     },
+     {
+      "espera": 7,
+      "aos_s": 68.7
+     },
+     {
+      "captura": "pos-criacao-10s",
+      "aos_s": 75.7
+     },
+     {
+      "espera": 10,
+      "aos_s": 75.8
+     },
+     {
+      "captura": "pos-criacao-20s",
+      "aos_s": 85.8
+     }
+    ]
+   },
+   {
+    "arquivo": "p06.json",
+    "acoes": [
+     {
+      "espera": 8,
+      "aos_s": 95.3
+     },
+     {
+      "captura": "intro-a",
+      "aos_s": 103.3
+     },
+     {
+      "espera": 8,
+      "aos_s": 103.4
+     },
+     {
+      "captura": "intro-b",
+      "aos_s": 111.4
+     },
+     {
+      "espera": 8,
+      "aos_s": 111.5
+     },
+     {
+      "captura": "intro-c",
+      "aos_s": 119.6
+     },
+     {
+      "espera": 8,
+      "aos_s": 119.7
+     },
+     {
+      "captura": "intro-d",
+      "aos_s": 127.7
+     },
+     {
+      "espera": 8,
+      "aos_s": 127.8
+     },
+     {
+      "captura": "intro-e",
+      "aos_s": 135.8
+     },
+     {
+      "espera": 8,
+      "aos_s": 135.9
+     },
+     {
+      "captura": "intro-f",
+      "aos_s": 143.9
+     }
+    ]
+   },
+   {
+    "arquivo": "p07.json",
+    "acoes": [
+     {
+      "clique": [
+       510,
+       300
+      ],
+      "aos_s": 173.9
+     },
+     {
+      "tecla": "e",
+      "ms": 1200,
+      "aos_s": 173.9
+     },
+     {
+      "espera": 2,
+      "aos_s": 175.1
+     },
+     {
+      "captura": "tut-girou-e",
+      "aos_s": 177.1
+     },
+     {
+      "tecla": "e",
+      "ms": 1200,
+      "aos_s": 177.3
+     },
+     {
+      "espera": 3,
+      "aos_s": 178.5
+     },
+     {
+      "captura": "tut-girou-e2",
+      "aos_s": 181.5
+     }
+    ]
+   },
+   {
+    "arquivo": "p08.json",
+    "acoes": [
+     {
+      "espera": 15,
+      "aos_s": 206.8
+     },
+     {
+      "captura": "tut-passo-a",
+      "aos_s": 221.8
+     },
+     {
+      "espera": 15,
+      "aos_s": 222
+     },
+     {
+      "captura": "tut-passo-b",
+      "aos_s": 237
+     },
+     {
+      "espera": 15,
+      "aos_s": 237.1
+     },
+     {
+      "captura": "tut-passo-c",
+      "aos_s": 252.1
+     },
+     {
+      "espera": 15,
+      "aos_s": 252.3
+     },
+     {
+      "captura": "tut-passo-d",
+      "aos_s": 267.3
+     }
+    ]
+   },
+   {
+    "arquivo": "p09.json",
+    "acoes": [
+     {
+      "tecla": "e",
+      "ms": 3000,
+      "aos_s": 277.5
+     },
+     {
+      "espera": 1,
+      "aos_s": 280.5
+     },
+     {
+      "captura": "e3s",
+      "aos_s": 281.5
+     },
+     {
+      "tecla": "e",
+      "ms": 3000,
+      "aos_s": 281.7
+     },
+     {
+      "espera": 1,
+      "aos_s": 284.7
+     },
+     {
+      "captura": "e6s",
+      "aos_s": 285.7
+     },
+     {
+      "tecla": "e",
+      "ms": 3000,
+      "aos_s": 285.8
+     },
+     {
+      "espera": 2,
+      "aos_s": 288.9
+     },
+     {
+      "captura": "e9s",
+      "aos_s": 290.9
+     }
+    ]
+   },
+   {
+    "arquivo": "p10.json",
+    "acoes": [
+     {
+      "aperta": "Escape",
+      "aos_s": 296.8
+     },
+     {
+      "espera": 1.5,
+      "aos_s": 296.8
+     },
+     {
+      "captura": "esc",
+      "aos_s": 298.3
+     }
+    ]
+   }
+  ],
+  "t_acoes_fim": 1795073697586,
+  "motivo_fim": "ações + 20 s",
+  "t_fim": 1795073718084,
+  "time_origin": 1795073382236.2,
+  "janela": [
+   1020,
+   638,
+   1
+  ],
+  "servidor_linhas_novas": 87,
+  "servidor_truncado": false,
+  "textos_distintos": 174,
+  "textos_caracteres": 12039,
+  "fechamento": {
+   "processosRestantes": [],
+   "perfilApagado": true
+  },
+  "duracao_s": 335.9,
+  "evento_aos_s": 3.8
+ },
+ "p3": {
+  "evento_alcancado": true,
+  "captura_nao_preta": true,
+  "erros_novos": null,
+  "passou": null,
+  "aviso_conta": [
+   "2 entradas no shard",
+   "3 REQ_LOGIN no servidor e 1 logins enviados pela página"
+  ]
+ },
+ "console": {
+  "totais": {
+   "erros": 3202,
+   "avisos": 97,
+   "logs": 287,
+   "detalhes": 0
+  },
+  "erros": [
+   {
+    "mensagem": "DrawGUITexture: texture is null",
+    "pilha": "",
+    "chaveNorm": "DrawGUITexture: texture is null | ",
+    "n": 3201,
+    "primeiro_s": 8.4,
+    "ultimo_s": 104.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Failed to load Sound/windUser-04.wav - URL Asset bundle has not been loaded WAS: invalid.resourceFile",
+    "pilha": "",
+    "chaveNorm": "Failed to load Sound/windUser-#.wav - URL Asset bundle has not been loaded WAS: invalid.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 128.4,
+    "ultimo_s": 128.4,
+    "fonte": "console"
+   }
+  ],
+  "avisos": [
+   {
+    "mensagem": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://127.0.0.1:23311/Build/webgl-rm.framework.js)",
+    "pilha": "",
+    "chaveNorm": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://#.#.#.#:#/Build/webgl-rm.framework.js) | ",
+    "n": 89,
+    "primeiro_s": 0.7,
+    "ultimo_s": 35.9,
+    "fonte": "log:other"
+   },
+   {
+    "mensagem": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://127.0.0.1:23311/Build/webgl-rm.framework.js)",
+    "pilha": "",
+    "chaveNorm": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://#.#.#.#:#/Build/webgl-rm.framework.js) | ",
+    "n": 6,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "log:rendering"
+   },
+   {
+    "mensagem": "Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name: collision",
+    "pilha": "",
+    "chaveNorm": "Detected one or more triangles where the distance between any # vertices is greater than # units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name: collision | ",
+    "n": 1,
+    "primeiro_s": 107.9,
+    "ultimo_s": 107.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] trava do ponteiro recusada: WrongDocumentError",
+    "pilha": "(anônima)@?auto=1:9",
+    "chaveNorm": "[pagina] trava do ponteiro recusada: WrongDocumentError | (anônima)@?auto=#:#",
+    "n": 1,
+    "primeiro_s": 173.9,
+    "ultimo_s": 173.9,
+    "fonte": "console"
+   }
+  ],
+  "logs": [
+   {
+    "mensagem": "Trying to get length of sound which is not loaded yet.",
+    "pilha": "",
+    "chaveNorm": "Trying to get length of sound which is not loaded yet. | ",
+    "n": 70,
+    "primeiro_s": 4,
+    "ultimo_s": 143.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] Play",
+    "pilha": "",
+    "chaveNorm": "[pagina] Play | ",
+    "n": 59,
+    "primeiro_s": 6.5,
+    "ultimo_s": 180.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Setting resolution 1024 768 to Windowed",
+    "pilha": "",
+    "chaveNorm": "Setting resolution # # to Windowed | ",
+    "n": 5,
+    "primeiro_s": 0.4,
+    "ultimo_s": 142.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "After Setting resolution 1024 768 to Windowed False",
+    "pilha": "",
+    "chaveNorm": "After Setting resolution # # to Windowed False | ",
+    "n": 5,
+    "primeiro_s": 0.4,
+    "ultimo_s": 142.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[UnityCache] 'http://127.0.0.1:23311/Build/webgl-rm.data' successfully downloaded and stored in the browser cache",
+    "pilha": "",
+    "chaveNorm": "[UnityCache] 'http://#.#.#.#:#/Build/webgl-rm.data' successfully downloaded and stored in the browser cache | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[UnityMemory] Configuration Parameters - Can be set up in boot.config",
+    "pilha": "",
+    "chaveNorm": "[UnityMemory] Configuration Parameters - Can be set up in boot.config | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-allocator-temp-initial-block-size-main=262144\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-allocator-temp-initial-block-size-main=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-allocator-temp-initial-block-size-worker=262144\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-allocator-temp-initial-block-size-worker=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-temp-allocator-size-audio-worker=65536\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-temp-allocator-size-audio-worker=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-remapper-allocator-initial-capacity=32768\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-remapper-allocator-initial-capacity=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-temp-allocator-size-background-worker=32768\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-temp-allocator-size-background-worker=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-bucket-allocator-granularity=16\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-bucket-allocator-granularity=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-bucket-allocator-bucket-count=8\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-bucket-allocator-bucket-count=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-bucket-allocator-block-size=4194304\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-bucket-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-bucket-allocator-block-count=1\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-bucket-allocator-block-count=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-main-allocator-block-size=16777216\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-main-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-thread-allocator-block-size=16777216\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-thread-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-gfx-main-allocator-block-size=16777216\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-gfx-main-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-gfx-thread-allocator-block-size=16777216\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-gfx-thread-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-cache-allocator-block-size=4194304\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-cache-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-typetree-allocator-block-size=2097152\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-typetree-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-bucket-allocator-granularity=16\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-bucket-allocator-granularity=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-bucket-allocator-bucket-count=8\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-bucket-allocator-bucket-count=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-bucket-allocator-block-size=4194304\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-bucket-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-bucket-allocator-block-count=1\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-bucket-allocator-block-count=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-allocator-block-size=16777216\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-editor-allocator-block-size=1048576\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-editor-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-temp-allocator-size-main=4194304\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-temp-allocator-size-main=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-job-temp-allocator-block-size=2097152\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-job-temp-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-job-temp-allocator-block-size-background=1048576\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-job-temp-allocator-block-size-background=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-job-temp-allocator-reduction-small-platforms=262144\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-job-temp-allocator-reduction-small-platforms=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Initialized fallback backend.",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Initialized fallback backend. | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Id: 0xdecafbad",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Id: #x# | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Loading player data from data.unity3d",
+    "pilha": "",
+    "chaveNorm": "Loading player data from data.unity#d | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Initialize engine version: 6000.3.28f1 (8f082d2fe476)",
+    "pilha": "",
+    "chaveNorm": "Initialize engine version: #.#.#f# (#f#d#fe#) | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Creating WebGL 2.0 context.",
+    "pilha": "",
+    "chaveNorm": "Creating WebGL #.# context. | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Renderer: WebKit WebGL",
+    "pilha": "",
+    "chaveNorm": "Renderer: WebKit WebGL | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Vendor:   WebKit",
+    "pilha": "",
+    "chaveNorm": "Vendor:   WebKit | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Version:  OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))",
+    "pilha": "",
+    "chaveNorm": "Version:  OpenGL ES #.# (WebGL #.# (OpenGL ES #.# Chromium)) | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "GLES:     3",
+    "pilha": "",
+    "chaveNorm": "GLES:     # | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "EXT_clip_control EXT_color_buffer_float EXT_color_buffer_half_float EXT_conservative_depth EXT_depth_clamp EXT_disjoint_timer_query_webgl2 EXT_float_blend EXT_polygon_offset_clamp EXT_render_snorm EXT_texture_compression_bptc EXT_texture_compression_rgtc EXT_texture_filter_anisotropic EXT_texture_mi",
+    "pilha": "",
+    "chaveNorm": "EXT_clip_control EXT_color_buffer_float EXT_color_buffer_half_float EXT_conservative_depth EXT_depth_clamp EXT_disjoint_timer_query_webgl# EXT_float_blend EXT_polygon_offset_clamp EXT_render_snorm EXT_texture_compression_bptc EXT_texture_compression_rgtc EXT_texture_filter_anisotropic EXT_texture_mi | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "depth GL_EXT_depth_clamp GL_EXT_disjoint_timer_query_webgl2 GL_EXT_float_blend GL_EXT_polygon_offset_clamp GL_EXT_render_snorm GL_EXT_texture_compression_bptc GL_EXT_texture_compression_rgtc GL_EXT_texture_filter_anisotropic GL_EXT_texture_mirror_clamp_to_edge GL_EXT_texture_norm16 GL_KHR_parallel_s",
+    "pilha": "",
+    "chaveNorm": "depth GL_EXT_depth_clamp GL_EXT_disjoint_timer_query_webgl# GL_EXT_float_blend GL_EXT_polygon_offset_clamp GL_EXT_render_snorm GL_EXT_texture_compression_bptc GL_EXT_texture_compression_rgtc GL_EXT_texture_filter_anisotropic GL_EXT_texture_mirror_clamp_to_edge GL_EXT_texture_norm# GL_KHR_parallel_s | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "OPENGL LOG: Creating OpenGL ES 3.0 graphics device ; Context level  <OpenGL ES 3.0> ; Context handle 1",
+    "pilha": "",
+    "chaveNorm": "OPENGL LOG: Creating OpenGL ES #.# graphics device ; Context level  <OpenGL ES #.#> ; Context handle # | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Selected backend.",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Selected backend. | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Name: PhysX",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Name: PhysX | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Id: 0xf2b8ea05",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Id: #x# | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] SDK Version: 4.1.2",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] SDK Version: #.#.# | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Integration Version: 1.0.0",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Integration Version: #.#.# | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Threading Mode: Single-Threaded",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Threading Mode: Single-Threaded | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Input Manager initialize...",
+    "pilha": "",
+    "chaveNorm": "Input Manager initialize... | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "UnloadTime: 0.300001 ms",
+    "pilha": "",
+    "chaveNorm": "UnloadTime: #.# ms | ",
+    "n": 1,
+    "primeiro_s": 0.4,
+    "ultimo_s": 0.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] MarkProgress 1",
+    "pilha": "window.<computed>@?auto=1:12",
+    "chaveNorm": "[pagina] MarkProgress # | window.<computed>@?auto=#:#",
+    "n": 1,
+    "primeiro_s": 0.4,
+    "ultimo_s": 0.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SetTEGid ffteste4c1c4b",
+    "pilha": "",
+    "chaveNorm": "SetTEGid ffteste#c#c#b | ",
+    "n": 1,
+    "primeiro_s": 0.5,
+    "ultimo_s": 0.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SetAuthid [senha]",
+    "pilha": "",
+    "chaveNorm": "SetAuthid [senha] | ",
+    "n": 1,
+    "primeiro_s": 0.5,
+    "ultimo_s": 0.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] login automático enviado",
+    "pilha": "",
+    "chaveNorm": "[pagina] login automático enviado | ",
+    "n": 1,
+    "primeiro_s": 0.5,
+    "ultimo_s": 0.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "local data Local:0",
+    "pilha": "",
+    "chaveNorm": "local data Local:# | ",
+    "n": 1,
+    "primeiro_s": 2.5,
+    "ultimo_s": 2.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SetLocalState",
+    "pilha": "",
+    "chaveNorm": "SetLocalState | ",
+    "n": 1,
+    "primeiro_s": 2.5,
+    "ultimo_s": 2.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SetLocalState: Local:0",
+    "pilha": "",
+    "chaveNorm": "SetLocalState: Local:# | ",
+    "n": 1,
+    "primeiro_s": 2.5,
+    "ultimo_s": 2.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LocalState",
+    "pilha": "",
+    "chaveNorm": "LocalState | ",
+    "n": 1,
+    "primeiro_s": 2.5,
+    "ultimo_s": 2.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Local US",
+    "pilha": "",
+    "chaveNorm": "Local US | ",
+    "n": 1,
+    "primeiro_s": 2.5,
+    "ultimo_s": 2.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Load GameTips Text : US",
+    "pilha": "",
+    "chaveNorm": "Load GameTips Text : US | ",
+    "n": 1,
+    "primeiro_s": 2.6,
+    "ultimo_s": 2.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] authDoCallback LoginMode(Clone) (UnityEngine.GameObject)",
+    "pilha": "window.<computed>@?auto=1:12",
+    "chaveNorm": "[pagina] authDoCallback LoginMode(Clone) (UnityEngine.GameObject) | window.<computed>@?auto=#:#",
+    "n": 1,
+    "primeiro_s": 2.6,
+    "ultimo_s": 2.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "English Skin",
+    "pilha": "",
+    "chaveNorm": "English Skin | ",
+    "n": 1,
+    "primeiro_s": 3.5,
+    "ultimo_s": 3.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[FFWS] abrindo ws://127.0.0.1:23200/",
+    "pilha": "",
+    "chaveNorm": "[FFWS] abrindo ws://#.#.#.#:#/ | ",
+    "n": 1,
+    "primeiro_s": 3.5,
+    "ultimo_s": 3.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "loginid : ffteste4c1c4b",
+    "pilha": "",
+    "chaveNorm": "loginid : ffteste#c#c#b | ",
+    "n": 1,
+    "primeiro_s": 3.5,
+    "ultimo_s": 3.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 5 Unused Serialized files (Serialized files now loaded: 13)",
+    "pilha": "",
+    "chaveNorm": "Unloading # Unused Serialized files (Serialized files now loaded: #) | ",
+    "n": 1,
+    "primeiro_s": 3.5,
+    "ultimo_s": 3.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 379 unused Assets to reduce memory usage. Loaded Objects now: 2512.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 3.6,
+    "ultimo_s": 3.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 17.700000 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.000000 ms MarkObjects: 16.300000 ms  DeleteObjects: 0.900000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 3.6,
+    "ultimo_s": 3.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_00_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 3.6,
+    "ultimo_s": 3.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_01_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 3.7,
+    "ultimo_s": 3.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_02_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 3.7,
+    "ultimo_s": 3.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_00_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 3.7,
+    "ultimo_s": 3.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_01_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 3.8,
+    "ultimo_s": 3.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_02_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 3.8,
+    "ultimo_s": 3.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] login aceito",
+    "pilha": "",
+    "chaveNorm": "[pagina] login aceito | ",
+    "n": 1,
+    "primeiro_s": 3.8,
+    "ultimo_s": 3.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Us_sP_LS2CL_REP_LOGIN_SUCC:",
+    "pilha": "",
+    "chaveNorm": "Us_sP_LS#CL_REP_LOGIN_SUCC: | ",
+    "n": 1,
+    "primeiro_s": 3.8,
+    "ultimo_s": 3.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_00_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 4,
+    "ultimo_s": 4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_01_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 4,
+    "ultimo_s": 4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_02_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 4.1,
+    "ultimo_s": 4.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 1 Unused Serialized files (Serialized files now loaded: 51)",
+    "pilha": "",
+    "chaveNorm": "Unloading # Unused Serialized files (Serialized files now loaded: #) | ",
+    "n": 1,
+    "primeiro_s": 4.2,
+    "ultimo_s": 4.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 486 unused Assets to reduce memory usage. Loaded Objects now: 3189.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 4.2,
+    "ultimo_s": 4.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 48.100001 ms (FindLiveObjects: 0.100001 ms CreateObjectMapping: 0.099999 ms MarkObjects: 47.500000 ms  DeleteObjects: 0.400001 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 4.2,
+    "ultimo_s": 4.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_13_00.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 4.5,
+    "ultimo_s": 4.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_13_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 4.5,
+    "ultimo_s": 4.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_12_00.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 4.6,
+    "ultimo_s": 4.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_12_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 4.6,
+    "ultimo_s": 4.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_00.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 4.7,
+    "ultimo_s": 4.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 4.7,
+    "ultimo_s": 4.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_13_01.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 4.7,
+    "ultimo_s": 4.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_13_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 4.8,
+    "ultimo_s": 4.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_12_01.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 4.8,
+    "ultimo_s": 4.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_12_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 4.9,
+    "ultimo_s": 4.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_01.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 4.9,
+    "ultimo_s": 4.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5,
+    "ultimo_s": 5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_11_00.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.1,
+    "ultimo_s": 5.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_11_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.1,
+    "ultimo_s": 5.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_15_00.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.1,
+    "ultimo_s": 5.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_15_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.1,
+    "ultimo_s": 5.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_11_01.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.2,
+    "ultimo_s": 5.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_11_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.2,
+    "ultimo_s": 5.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_15_01.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.3,
+    "ultimo_s": 5.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_15_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.3,
+    "ultimo_s": 5.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_13_02.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.3,
+    "ultimo_s": 5.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_13_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.4,
+    "ultimo_s": 5.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_12_02.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.4,
+    "ultimo_s": 5.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_12_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.5,
+    "ultimo_s": 5.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_02.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.5,
+    "ultimo_s": 5.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.6,
+    "ultimo_s": 5.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_10_00.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.6,
+    "ultimo_s": 5.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_10_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.6,
+    "ultimo_s": 5.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_11_02.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.7,
+    "ultimo_s": 5.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_11_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.7,
+    "ultimo_s": 5.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_15_02.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.7,
+    "ultimo_s": 5.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_15_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.7,
+    "ultimo_s": 5.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_10_01.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.8,
+    "ultimo_s": 5.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_10_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.8,
+    "ultimo_s": 5.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_13_03.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.8,
+    "ultimo_s": 5.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_13_03.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.8,
+    "ultimo_s": 5.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_12_03.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.9,
+    "ultimo_s": 5.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_12_03.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.9,
+    "ultimo_s": 5.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_03.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 6,
+    "ultimo_s": 6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_03.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6,
+    "ultimo_s": 6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_10_02.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 6,
+    "ultimo_s": 6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_10_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6,
+    "ultimo_s": 6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_11_03.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 6.1,
+    "ultimo_s": 6.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_11_03.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6.1,
+    "ultimo_s": 6.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_15_03.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 6.1,
+    "ultimo_s": 6.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_15_03.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6.1,
+    "ultimo_s": 6.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_13_04.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 6.2,
+    "ultimo_s": 6.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_13_04.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6.2,
+    "ultimo_s": 6.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_12_04.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 6.2,
+    "ultimo_s": 6.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_12_04.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6.2,
+    "ultimo_s": 6.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_11_04.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 6.3,
+    "ultimo_s": 6.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_11_04.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6.3,
+    "ultimo_s": 6.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_12.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 6.3,
+    "ultimo_s": 6.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_12.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6.3,
+    "ultimo_s": 6.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_15_12.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 6.4,
+    "ultimo_s": 6.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_15_12.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6.5,
+    "ultimo_s": 6.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_14.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 6.5,
+    "ultimo_s": 6.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_14.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6.6,
+    "ultimo_s": 6.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Audio context resumed after 36.026 seconds.",
+    "pilha": "",
+    "chaveNorm": "Audio context resumed after #.# seconds. | ",
+    "n": 1,
+    "primeiro_s": 36.3,
+    "ultimo_s": 36.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadPosition :(547.00, -105.40, 655.00)",
+    "pilha": "",
+    "chaveNorm": "LoadPosition :(#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 107.8,
+    "ultimo_s": 107.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 3 Unused Serialized files (Serialized files now loaded: 244)",
+    "pilha": "",
+    "chaveNorm": "Unloading # Unused Serialized files (Serialized files now loaded: #) | ",
+    "n": 1,
+    "primeiro_s": 108.4,
+    "ultimo_s": 108.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 2046 unused Assets to reduce memory usage. Loaded Objects now: 18696.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 108.5,
+    "ultimo_s": 108.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 51.600000 ms (FindLiveObjects: 0.900000 ms CreateObjectMapping: 0.200000 ms MarkObjects: 47.000000 ms  DeleteObjects: 3.500000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 108.5,
+    "ultimo_s": 108.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 13 position : (902.00, 10.93, 726.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, #.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 123.9,
+    "ultimo_s": 123.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 15 position : (903.00, 10.93, 723.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, #.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 123.9,
+    "ultimo_s": 123.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 14 position : (885.00, -33.74, 692.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 124.1,
+    "ultimo_s": 124.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 14 position : (883.00, -33.74, 694.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 124.2,
+    "ultimo_s": 124.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 14 position : (905.00, 10.93, 727.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, #.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 124.2,
+    "ultimo_s": 124.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 13 position : (884.00, -33.74, 694.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 124.5,
+    "ultimo_s": 124.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 13 position : (904.00, 10.93, 719.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, #.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 124.6,
+    "ultimo_s": 124.6,
+    "fonte": "console"
+   }
+  ],
+  "detalhes": []
+ },
+ "ffLog": {
+  "log": {
+   "chaves": 152,
+   "n": 287
+  },
+  "error": {
+   "chaves": 2,
+   "n": 3202
+  },
+  "warn": {
+   "chaves": 2,
+   "n": 2
+  }
+ },
+ "servidor": {
+  "pacotes": {
+   "P_CL2LS": {
+    "P_CL2LS_REQ_LOGIN": 3,
+    "P_CL2LS_REP_LIVE_CHECK": 21,
+    "P_CL2LS_REQ_CHAR_SELECT": 2,
+    "P_CL2LS_REQ_CHECK_CHAR_NAME": 1,
+    "P_CL2LS_REQ_SAVE_CHAR_NAME": 1,
+    "P_CL2LS_REQ_CHAR_CREATE": 1
+   },
+   "P_CL2FE": {
+    "P_CL2FE_REQ_PC_ENTER": 2,
+    "P_CL2FE_REQ_PC_LOADING_COMPLETE": 2,
+    "P_CL2FE_REQ_PC_STOP": 2,
+    "P_CL2FE_REQ_PC_SPECIAL_STATE_SWITCH": 3
+   },
+   "outros": {}
+  },
+  "totais": {
+   "P_CL2LS": 29,
+   "P_CL2FE": 9,
+   "outros": 0
+  },
+  "eventos": {
+   "New login connection! 127.0.0.1": 3,
+   "Login Server: Login success. Welcome ffteste4c1c4b [6]": 1,
+   "Login Server: Login success. Welcome ffteste44809d [4]": 2,
+   "Login Server: Loaded 1 character": 2,
+   "Login Server: Selected character [1]": 2,
+   "Connecting to shard server": 2,
+   "Login Server: Account [4] disconnected from login server": 2,
+   "New shard connection! 127.0.0.1": 2,
+   "(GM) Testeqok Webzrbn [1] has joined!": 2,
+   "1 players": 2,
+   "[INFO] Saving 1 players to DB...": 1,
+   "[INFO] Done.": 1,
+   "(GM) Testeqok Webzrbn [1] has left!": 2,
+   "0 players": 2,
+   "Login Server: new character created": 1,
+   "Login Server: Character creation completed": 1
+  },
+  "entradas": 2,
+  "playersFinal": 0,
+  "loginFalhas": 0,
+  "pedidosDeLogin": 3,
+  "contaminacao": {
+   "suspeita": true,
+   "motivos": [
+    "2 entradas no shard",
+    "3 REQ_LOGIN no servidor e 1 logins enviados pela página"
+   ],
+   "loginsDaPagina": 1
+  }
+ },
+ "fps": {
+  "janela": {
+   "de_s": 4.5,
+   "ate_s": 335.9,
+   "referencia": "depois que a página ficou estável após o evento (30 quadros seguidos abaixo de 100 ms)"
+  },
+  "travada_apos_evento_s": 0.7,
+  "na_janela": {
+   "quadros": 19862,
+   "duracao_s": 331.3,
+   "fps_medio": 60,
+   "fps_mediano": 59.9,
+   "quadro_p95_ms": 16.7,
+   "quadro_max_ms": 100.1,
+   "travadas": 1,
+   "tempo_travado_s": 0.1
+  },
+  "rodada_inteira": {
+   "quadros": 20096,
+   "duracao_s": 335.8,
+   "fps_medio": 59.8,
+   "fps_mediano": 59.9,
+   "quadro_p95_ms": 16.7,
+   "quadro_max_ms": 166.7,
+   "travadas": 4,
+   "tempo_travado_s": 0.6
+  },
+  "maiores_travadas": [
+   {
+    "aos_s": 0.2,
+    "duracao_ms": 166.7
+   },
+   {
+    "aos_s": 2.4,
+    "duracao_ms": 166.6
+   },
+   {
+    "aos_s": 3.8,
+    "duracao_ms": 149.9
+   },
+   {
+    "aos_s": 107.8,
+    "duracao_ms": 100.1
+   }
+  ]
+ },
+ "capturas": [
+  {
+   "momento": "evento",
+   "aos_s": 4.5,
+   "pronta_s": 4.6,
+   "arquivo": "captura-01-evento.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.002,
+    "luminancia_media": 0,
+    "cores_distintas": 362,
+    "nao_preta": false
+   }
+  },
+  {
+   "momento": "tela-inicial",
+   "aos_s": 24.7,
+   "pronta_s": 24.8,
+   "arquivo": "captura-02-tela-inicial.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.943,
+    "luminancia_media": 92,
+    "cores_distintas": 61605,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "nome-random",
+   "aos_s": 37.8,
+   "pronta_s": 37.9,
+   "arquivo": "captura-03-nome-random.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.944,
+    "luminancia_media": 92,
+    "cores_distintas": 61694,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "depois-continue",
+   "aos_s": 47.6,
+   "pronta_s": 47.8,
+   "arquivo": "captura-04-depois-continue.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.868,
+    "luminancia_media": 69,
+    "cores_distintas": 69098,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "aparencia-mudada",
+   "aos_s": 58.8,
+   "pronta_s": 59,
+   "arquivo": "captura-05-aparencia-mudada.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.869,
+    "luminancia_media": 70,
+    "cores_distintas": 68290,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "pos-criacao-3s",
+   "aos_s": 68.6,
+   "pronta_s": 68.7,
+   "arquivo": "captura-06-pos-criacao-3s.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.695,
+    "luminancia_media": 90,
+    "cores_distintas": 53968,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "pos-criacao-10s",
+   "aos_s": 75.7,
+   "pronta_s": 75.8,
+   "arquivo": "captura-07-pos-criacao-10s.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.697,
+    "luminancia_media": 90,
+    "cores_distintas": 53979,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "pos-criacao-20s",
+   "aos_s": 85.9,
+   "pronta_s": 85.9,
+   "arquivo": "captura-08-pos-criacao-20s.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.69,
+    "luminancia_media": 89,
+    "cores_distintas": 53771,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "intro-a",
+   "aos_s": 103.3,
+   "pronta_s": 103.4,
+   "arquivo": "captura-09-intro-a.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.691,
+    "luminancia_media": 92,
+    "cores_distintas": 53219,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "intro-b",
+   "aos_s": 111.4,
+   "pronta_s": 111.5,
+   "arquivo": "captura-10-intro-b.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.691,
+    "luminancia_media": 42,
+    "cores_distintas": 60117,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "intro-c",
+   "aos_s": 119.6,
+   "pronta_s": 119.7,
+   "arquivo": "captura-11-intro-c.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.653,
+    "luminancia_media": 65,
+    "cores_distintas": 100000,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "intro-d",
+   "aos_s": 127.7,
+   "pronta_s": 127.8,
+   "arquivo": "captura-12-intro-d.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.686,
+    "luminancia_media": 40,
+    "cores_distintas": 24296,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "intro-e",
+   "aos_s": 135.8,
+   "pronta_s": 135.9,
+   "arquivo": "captura-13-intro-e.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.687,
+    "luminancia_media": 49,
+    "cores_distintas": 56139,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "intro-f",
+   "aos_s": 143.9,
+   "pronta_s": 144.1,
+   "arquivo": "captura-14-intro-f.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.992,
+    "luminancia_media": 71,
+    "cores_distintas": 94697,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "tut-girou-e",
+   "aos_s": 177.1,
+   "pronta_s": 177.3,
+   "arquivo": "captura-15-tut-girou-e.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.992,
+    "luminancia_media": 72,
+    "cores_distintas": 100000,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "tut-girou-e2",
+   "aos_s": 181.5,
+   "pronta_s": 181.7,
+   "arquivo": "captura-16-tut-girou-e2.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.992,
+    "luminancia_media": 74,
+    "cores_distintas": 100000,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "tut-passo-a",
+   "aos_s": 221.8,
+   "pronta_s": 221.9,
+   "arquivo": "captura-17-tut-passo-a.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.992,
+    "luminancia_media": 74,
+    "cores_distintas": 100000,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "tut-passo-b",
+   "aos_s": 237,
+   "pronta_s": 237.1,
+   "arquivo": "captura-18-tut-passo-b.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.992,
+    "luminancia_media": 74,
+    "cores_distintas": 100000,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "tut-passo-c",
+   "aos_s": 252.1,
+   "pronta_s": 252.3,
+   "arquivo": "captura-19-tut-passo-c.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.992,
+    "luminancia_media": 74,
+    "cores_distintas": 100000,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "tut-passo-d",
+   "aos_s": 267.3,
+   "pronta_s": 267.5,
+   "arquivo": "captura-20-tut-passo-d.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.992,
+    "luminancia_media": 74,
+    "cores_distintas": 100000,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "e3s",
+   "aos_s": 281.5,
+   "pronta_s": 281.6,
+   "arquivo": "captura-21-e3s.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.992,
+    "luminancia_media": 74,
+    "cores_distintas": 100000,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "e6s",
+   "aos_s": 285.7,
+   "pronta_s": 285.8,
+   "arquivo": "captura-22-e6s.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.992,
+    "luminancia_media": 72,
+    "cores_distintas": 100000,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "e9s",
+   "aos_s": 290.9,
+   "pronta_s": 291,
+   "arquivo": "captura-23-e9s.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.992,
+    "luminancia_media": 71,
+    "cores_distintas": 100000,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "esc",
+   "aos_s": 298.3,
+   "pronta_s": 298.4,
+   "arquivo": "captura-24-esc.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.992,
+    "luminancia_media": 72,
+    "cores_distintas": 100000,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "fim",
+   "aos_s": 335.9,
+   "pronta_s": 336,
+   "arquivo": "captura-25-fim.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.992,
+    "luminancia_media": 72,
+    "cores_distintas": 100000,
+    "nao_preta": true
+   }
+  }
+ ]
+}

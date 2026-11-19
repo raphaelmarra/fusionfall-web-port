@@ -1,0 +1,38 @@
+[     0 s] navegando para http://127.0.0.1:23311/?auto=1 (Chrome Chrome/157.0.8103.79, ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)); espera console:login aceito até 1750 s
+[robô] autologin.json respondido com a credencial de fusionfall-teste2.env
+[   4.0 s] evento alcançado: console:login aceito; esperando a página ficar estável
+[   4.6 s] página estável 0.8 s depois do evento; medindo 20 s
+[   4.7 s] captura evento (pedida aos 4.6 s): captura-01-evento.png (não preta=true, cores 100000)
+[robô] sessão interativa: esperando ações em /Users/rm/Projects/fusionfall/tests/bench/2026-11-19-provas-sistemas/r2/fila
+[  10.0 s] console: 393 mensagens (162 textos distintos), 207 erros; servidor: 4 linhas novas
+[  15.4 s] ação {"espera":10}
+[  15.5 s] captura inicio (pedida aos 15.4 s): captura-02-inicio.png (não preta=true, cores 53979)
+[  15.5 s] ação {"captura":"inicio"}
+[  20.1 s] console: 1049 mensagens (169 textos distintos), 804 erros; servidor: 5 linhas novas
+[  24.2 s] ação {"aperta":" "}
+[  30.1 s] console: 1675 mensagens (183 textos distintos), 1377 erros; servidor: 6 linhas novas
+[  36.2 s] ação {"espera":12}
+[  36.3 s] captura pulou (pedida aos 36.2 s): captura-03-pulou.png (não preta=true, cores 53779)
+[  36.4 s] ação {"captura":"pulou"}
+[  37.7 s] ação {"move":{"de":[510,320],"para":[900,320],"passos":40}}
+[  38.7 s] ação {"espera":1}
+[  38.8 s] captura move-sem-botao (pedida aos 38.7 s): captura-04-move-sem-botao.png (não preta=true, cores 53914)
+[  38.9 s] ação {"captura":"move-sem-botao"}
+[  40.1 s] console: 2401 mensagens (233 textos distintos), 1970 erros; servidor: 6 linhas novas
+[  40.2 s] ação {"move":{"de":[510,320],"para":[900,320],"passos":40,"botao":"right"}}
+[  41.2 s] ação {"espera":1}
+[  41.3 s] captura move-direito (pedida aos 41.2 s): captura-05-move-direito.png (não preta=true, cores 53697)
+[  41.3 s] ação {"captura":"move-direito"}
+[  47.3 s] ação {"clique":[510,320]}
+[  47.3 s] ação {"aperta":" "}
+[  50.2 s] console: 3046 mensagens (247 textos distintos), 2491 erros; servidor: 7 linhas novas
+[  50.3 s] ação {"espera":3}
+[  50.3 s] ação {"aperta":" "}
+[  60.2 s] console: 3587 mensagens (258 textos distintos), 3013 erros; servidor: 8 linhas novas
+[  65.3 s] ação {"espera":15}
+[  65.4 s] captura pulou (pedida aos 65.3 s): captura-06-pulou.png (não preta=true, cores 53990)
+[  65.5 s] ação {"captura":"pulou"}
+[  70.2 s] console: 4216 mensagens (267 textos distintos), 3606 erros; servidor: 8 linhas novas
+[  80.2 s] console: 4862 mensagens (272 textos distintos), 4201 erros; servidor: 9 linhas novas
+[  90.2 s] console: 5535 mensagens (278 textos distintos), 4796 erros; servidor: 10 linhas novas
+[ 100.3 s] console: 5833 mensagens (292 textos distintos), 5025 erros; servidor: 10 linhas novas

@@ -1,0 +1,50 @@
+[
+ {
+  "espera": 8,
+  "aos_s": 95.3
+ },
+ {
+  "captura": "intro-a",
+  "aos_s": 103.3
+ },
+ {
+  "espera": 8,
+  "aos_s": 103.4
+ },
+ {
+  "captura": "intro-b",
+  "aos_s": 111.4
+ },
+ {
+  "espera": 8,
+  "aos_s": 111.5
+ },
+ {
+  "captura": "intro-c",
+  "aos_s": 119.6
+ },
+ {
+  "espera": 8,
+  "aos_s": 119.7
+ },
+ {
+  "captura": "intro-d",
+  "aos_s": 127.7
+ },
+ {
+  "espera": 8,
+  "aos_s": 127.8
+ },
+ {
+  "captura": "intro-e",
+  "aos_s": 135.8
+ },
+ {
+  "espera": 8,
+  "aos_s": 135.9
+ },
+ {
+  "captura": "intro-f",
+  "aos_s": 143.9
+ }
+]

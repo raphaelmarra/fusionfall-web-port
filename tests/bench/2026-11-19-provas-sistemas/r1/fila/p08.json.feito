@@ -1,0 +1,34 @@
+[
+ {
+  "espera": 15,
+  "aos_s": 206.8
+ },
+ {
+  "captura": "tut-passo-a",
+  "aos_s": 221.8
+ },
+ {
+  "espera": 15,
+  "aos_s": 222
+ },
+ {
+  "captura": "tut-passo-b",
+  "aos_s": 237
+ },
+ {
+  "espera": 15,
+  "aos_s": 237.1
+ },
+ {
+  "captura": "tut-passo-c",
+  "aos_s": 252.1
+ },
+ {
+  "espera": 15,
+  "aos_s": 252.3
+ },
+ {
+  "captura": "tut-passo-d",
+  "aos_s": 267.3
+ }
+]

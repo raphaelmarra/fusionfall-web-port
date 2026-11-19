@@ -1,0 +1,78 @@
+Robô L01 — http://127.0.0.1:23311/?auto=1
+Início 2026-11-19T07:29:42.234Z  duração 335.9 s  GPU padrao (ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version))  janela 1020x638x1
+Espera: console:login aceito  →  alcançado aos 3.8 s  fim: ações + 20 s
+P3: evento=true captura_nao_preta=true erros_novos=sem base passou=sem base
+AVISO: suspeita de outro cliente ou nova tentativa de login do jogo: 2 entradas no shard; 3 REQ_LOGIN no servidor e 1 logins enviados pela página
+
+A página levou 0.7 s para ficar estável depois do evento.
+FPS na janela 4.5–335.9 s (depois que a página ficou estável após o evento (30 quadros seguidos abaixo de 100 ms)): 19862 quadros em 331.3 s, FPS mediano 59.9, médio 60, p95 16.7 ms, máx 100.1 ms, travadas (>100 ms) 1 somando 0.1 s
+FPS na rodada inteira: 20096 quadros em 335.8 s, FPS mediano 59.9, médio 59.8, p95 16.7 ms, máx 166.7 ms, travadas (>100 ms) 4 somando 0.6 s
+Maiores travadas: 166.7 ms aos 0.2 s; 166.6 ms aos 2.4 s; 149.9 ms aos 3.8 s; 100.1 ms aos 107.8 s
+
+Servidor (linhas novas: 87): P_CL2LS 29, P_CL2FE 9, entradas 2, pedidos de login 3 (página enviou 1), recusas de login 0
+      21  P_CL2LS_REP_LIVE_CHECK
+       3  P_CL2LS_REQ_LOGIN
+       2  P_CL2LS_REQ_CHAR_SELECT
+       1  P_CL2LS_REQ_CHECK_CHAR_NAME
+       1  P_CL2LS_REQ_SAVE_CHAR_NAME
+       1  P_CL2LS_REQ_CHAR_CREATE
+       3  P_CL2FE_REQ_PC_SPECIAL_STATE_SWITCH
+       2  P_CL2FE_REQ_PC_ENTER
+       2  P_CL2FE_REQ_PC_LOADING_COMPLETE
+       2  P_CL2FE_REQ_PC_STOP
+  eventos:
+       3  New login connection! 127.0.0.1
+       2  Login Server: Login success. Welcome ffteste44809d [4]
+       2  Login Server: Loaded 1 character
+       2  Login Server: Selected character [1]
+       2  Connecting to shard server
+       2  Login Server: Account [4] disconnected from login server
+       2  New shard connection! 127.0.0.1
+       2  (GM) Testeqok Webzrbn [1] has joined!
+       2  1 players
+       2  (GM) Testeqok Webzrbn [1] has left!
+       2  0 players
+       1  Login Server: Login success. Welcome ffteste4c1c4b [6]
+       1  [INFO] Saving 1 players to DB...
+       1  [INFO] Done.
+       1  Login Server: new character created
+       1  Login Server: Character creation completed
+
+Capturas:
+  evento pedida aos 4.5 s, pronta aos 4.6 s: captura-01-evento.png  canvas visível 850x638, claros 0.002, cores 362, não preta=false
+  tela-inicial pedida aos 24.7 s, pronta aos 24.8 s: captura-02-tela-inicial.png  canvas visível 850x638, claros 0.943, cores 61605, não preta=true
+  nome-random pedida aos 37.8 s, pronta aos 37.9 s: captura-03-nome-random.png  canvas visível 850x638, claros 0.944, cores 61694, não preta=true
+  depois-continue pedida aos 47.6 s, pronta aos 47.8 s: captura-04-depois-continue.png  canvas visível 850x638, claros 0.868, cores 69098, não preta=true
+  aparencia-mudada pedida aos 58.8 s, pronta aos 59 s: captura-05-aparencia-mudada.png  canvas visível 850x638, claros 0.869, cores 68290, não preta=true
+  pos-criacao-3s pedida aos 68.6 s, pronta aos 68.7 s: captura-06-pos-criacao-3s.png  canvas visível 850x638, claros 0.695, cores 53968, não preta=true
+  pos-criacao-10s pedida aos 75.7 s, pronta aos 75.8 s: captura-07-pos-criacao-10s.png  canvas visível 850x638, claros 0.697, cores 53979, não preta=true
+  pos-criacao-20s pedida aos 85.9 s, pronta aos 85.9 s: captura-08-pos-criacao-20s.png  canvas visível 850x638, claros 0.69, cores 53771, não preta=true
+  intro-a pedida aos 103.3 s, pronta aos 103.4 s: captura-09-intro-a.png  canvas visível 850x638, claros 0.691, cores 53219, não preta=true
+  intro-b pedida aos 111.4 s, pronta aos 111.5 s: captura-10-intro-b.png  canvas visível 850x638, claros 0.691, cores 60117, não preta=true
+  intro-c pedida aos 119.6 s, pronta aos 119.7 s: captura-11-intro-c.png  canvas visível 850x638, claros 0.653, cores 100000, não preta=true
+  intro-d pedida aos 127.7 s, pronta aos 127.8 s: captura-12-intro-d.png  canvas visível 850x638, claros 0.686, cores 24296, não preta=true
+  intro-e pedida aos 135.8 s, pronta aos 135.9 s: captura-13-intro-e.png  canvas visível 850x638, claros 0.687, cores 56139, não preta=true
+  intro-f pedida aos 143.9 s, pronta aos 144.1 s: captura-14-intro-f.png  canvas visível 850x638, claros 0.992, cores 94697, não preta=true
+  tut-girou-e pedida aos 177.1 s, pronta aos 177.3 s: captura-15-tut-girou-e.png  canvas visível 850x638, claros 0.992, cores 100000, não preta=true
+  tut-girou-e2 pedida aos 181.5 s, pronta aos 181.7 s: captura-16-tut-girou-e2.png  canvas visível 850x638, claros 0.992, cores 100000, não preta=true
+  tut-passo-a pedida aos 221.8 s, pronta aos 221.9 s: captura-17-tut-passo-a.png  canvas visível 850x638, claros 0.992, cores 100000, não preta=true
+  tut-passo-b pedida aos 237 s, pronta aos 237.1 s: captura-18-tut-passo-b.png  canvas visível 850x638, claros 0.992, cores 100000, não preta=true
+  tut-passo-c pedida aos 252.1 s, pronta aos 252.3 s: captura-19-tut-passo-c.png  canvas visível 850x638, claros 0.992, cores 100000, não preta=true
+  tut-passo-d pedida aos 267.3 s, pronta aos 267.5 s: captura-20-tut-passo-d.png  canvas visível 850x638, claros 0.992, cores 100000, não preta=true
+  e3s pedida aos 281.5 s, pronta aos 281.6 s: captura-21-e3s.png  canvas visível 850x638, claros 0.992, cores 100000, não preta=true
+  e6s pedida aos 285.7 s, pronta aos 285.8 s: captura-22-e6s.png  canvas visível 850x638, claros 0.992, cores 100000, não preta=true
+  e9s pedida aos 290.9 s, pronta aos 291 s: captura-23-e9s.png  canvas visível 850x638, claros 0.992, cores 100000, não preta=true
+  esc pedida aos 298.3 s, pronta aos 298.4 s: captura-24-esc.png  canvas visível 850x638, claros 0.992, cores 100000, não preta=true
+  fim pedida aos 335.9 s, pronta aos 336 s: captura-25-fim.png  canvas visível 850x638, claros 0.992, cores 100000, não preta=true
+
+Console: 3202 erros em 2 grupos, 97 avisos em 4 grupos, 287 logs em 152 grupos
+window.ffLog (contagem da página): log 287 em 152 chaves, error 3202 em 2 chaves, warn 2 em 2 chaves
+ERROS (2 grupos):
+    3201  [8.4 s] DrawGUITexture: texture is null
+       1  [128.4 s] Failed to load Sound/windUser-04.wav - URL Asset bundle has not been loaded WAS: invalid.resourceFile
+AVISOS (4 grupos):
+      89  [0.7 s] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://127.0.0.1:23311/Build/webgl-rm.framework.js)
+       6  [0.3 s] WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://127.0.0.1:23311/Build/webgl-rm.framework.js)
+       1  [107.9 s] Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name: collision
+       1  [173.9 s] [pagina] trava do ponteiro recusada: WrongDocumentError
+          ↳ (anônima)@?auto=1:9

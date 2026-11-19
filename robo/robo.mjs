@@ -31,7 +31,7 @@ Opções da rodada:
   --forcar                 roda mesmo com jogador no servidor (derruba a sessão da mesma conta)
   --acoes <arq.json>       depois que a página fica estável no mundo, executa uma lista de ações e mede:
                            [{"espera":2},{"tecla":"w","ms":1500},{"aperta":"Enter"},{"texto":"/help"},
-                            {"clique":[510,319]},{"captura":"nome"},{"avalia":"<expressão JS>"}]; o fim da rodada é o fim das ações + --depois
+                            {"clique":[510,319]},{"move":{"de":[x,y],"para":[x,y],"botao":"right"}},{"captura":"nome"},{"avalia":"<expressão JS>"}]; o fim da rodada é o fim das ações + --depois
                            "avalia" grava o valor da expressão no log e em relatorio.json → meta.acoes;
                            window.__roboAudio guarda cada AudioContext criado pela página (ex.: {"avalia":"window.__roboAudio.map(c=>c.state)"})
   --credencial <arq.env>   entra com outra conta (FF_LOGIN e FF_SENHA do arquivo): o robô responde ao pedido
@@ -292,6 +292,19 @@ async function executaAcoes(lista) {
       const [x, y] = a.clique;
       for (const type of ["mouseMoved", "mousePressed", "mouseReleased"])
         await chrome.cdp.envia("Input.dispatchMouseEvent", { type, x, y, button: "left", clickCount: 1 }, sid);
+    } else if (a.move) {
+      // {"move":{"de":[x,y],"para":[x,y],"passos":20,"ms":15,"botao":"none|left|right"}}: mouse em passos (eixo Mouse X/Y)
+      const { de, para, passos = 20, ms = 15, botao = "none" } = a.move;
+      const ev = (type, x, y) => chrome.cdp.envia("Input.dispatchMouseEvent", { type, x, y, button: botao, buttons: botao === "left" ? 1 : botao === "right" ? 2 : 0, clickCount: botao === "none" ? 0 : 1 }, sid);
+      await ev("mouseMoved", de[0], de[1]);
+      if (botao !== "none") await ev("mousePressed", de[0], de[1]);
+      for (let i = 1; i <= passos; i++) { await ev("mouseMoved", Math.round(de[0] + (para[0] - de[0]) * i / passos), Math.round(de[1] + (para[1] - de[1]) * i / passos)); await dorme(ms); }
+      if (botao !== "none") await ev("mouseReleased", para[0], para[1]);
+    } else if (a.roda) {
+      // {"roda":[x,y],"dy":-120,"vezes":5,"ms":50}: roda do mouse (eixo Mouse ScrollWheel); dy < 0 = para cima
+      const [x, y] = a.roda, { dy = -120, vezes = 1, ms = 50 } = a;
+      await chrome.cdp.envia("Input.dispatchMouseEvent", { type: "mouseMoved", x, y }, sid);
+      for (let i = 0; i < vezes; i++) { await chrome.cdp.envia("Input.dispatchMouseEvent", { type: "mouseWheel", x, y, deltaX: 0, deltaY: dy }, sid); await dorme(ms); }
     } else if (a.captura) await captura(a.captura);
     else if (a.avalia) a = { ...a, valor: await avalia(a.avalia).catch((e) => "erro: " + e.message) };
     reg.push({ ...a, aos_s: +((t0 - meta.t_navegacao) / 1000).toFixed(1) });

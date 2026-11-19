@@ -1,0 +1,176 @@
+Map_00_00	DIVERGE	ok	ok	ok	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_00_01	DIVERGE	ok	ok	FALHA 6298 px em 4 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_00_02	DIVERGE	ok	ok	ok	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_00_09	DIVERGE	ok	ok	ok	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_01_00	DIVERGE	ok	ok	ok	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_01_01	DIVERGE	ok	ok	FALHA 197246 px em 12 camadas	FALHA (protótipos 16 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_01_02	DIVERGE	ok	ok	ok	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_01_03	DIVERGE	ok	ok	FALHA 9244 px em 5 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_01_04	DIVERGE	ok	ok	FALHA 61211 px em 5 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_01_11	DIVERGE	ok	ok	FALHA 112851 px em 5 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_01_12	DIVERGE	ok	ok	FALHA 46883 px em 4 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_01_13	DIVERGE	ok	ok	FALHA 98991 px em 4 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_01_14	DIVERGE	ok	ok	FALHA 135016 px em 5 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_02_00	DIVERGE	ok	ok	ok	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_02_01	DIVERGE	ok	ok	ok	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_02_02	DIVERGE	ok	ok	ok	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_02_03	DIVERGE	ok	ok	FALHA 72050 px em 6 camadas	FALHA (protótipos 4 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_02_04	DIVERGE	ok	ok	FALHA 237710 px em 12 camadas	FALHA (protótipos 24 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_02_05	DIVERGE	ok	ok	FALHA 104211 px em 6 camadas	FALHA (protótipos 4 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_02_11	DIVERGE	ok	ok	FALHA 81511 px em 5 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_02_12	DIVERGE	ok	ok	FALHA 207989 px em 11 camadas	FALHA (protótipos 4 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_02_13	DIVERGE	ok	ok	FALHA 201238 px em 12 camadas	FALHA (protótipos 4 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_02_14	DIVERGE	ok	ok	FALHA 136976 px em 6 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_03_01	DIVERGE	ok	ok	ok	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_03_02	DIVERGE	ok	ok	FALHA 354 px em 2 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_03_03	DIVERGE	ok	ok	FALHA 45731 px em 7 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_03_04	DIVERGE	ok	ok	FALHA 131144 px em 10 camadas	FALHA (protótipos 28 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_03_05	DIVERGE	ok	ok	FALHA 190916 px em 11 camadas	FALHA (protótipos 24 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_03_06	DIVERGE	ok	ok	FALHA 218455 px em 12 camadas	FALHA (protótipos 28 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_03_11	DIVERGE	ok	ok	FALHA 123927 px em 6 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_03_12	DIVERGE	ok	ok	FALHA 175845 px em 10 camadas	FALHA (protótipos 12 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_03_13	DIVERGE	ok	ok	FALHA 170801 px em 9 camadas	FALHA (protótipos 12 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_03_14	DIVERGE	ok	ok	FALHA 92913 px em 5 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_04_01	DIVERGE	ok	ok	FALHA 1222 px em 2 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_04_02	DIVERGE	ok	ok	FALHA 149880 px em 12 camadas	FALHA (protótipos 68 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_04_03	DIVERGE	ok	ok	FALHA 152409 px em 12 camadas	FALHA (protótipos 20 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_04_04	DIVERGE	ok	ok	FALHA 108138 px em 12 camadas	FALHA (protótipos 20 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_04_05	DIVERGE	ok	ok	FALHA 174009 px em 12 camadas	FALHA (protótipos 44 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_04_06	DIVERGE	ok	ok	FALHA 181872 px em 12 camadas	FALHA (protótipos 24 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_04_07	DIVERGE	ok	ok	FALHA 173908 px em 11 camadas	FALHA (protótipos 16 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_04_08	DIVERGE	ok	ok	FALHA 94899 px em 4 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_04_09	DIVERGE	ok	ok	FALHA 205992 px em 5 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_04_10	DIVERGE	ok	ok	FALHA 107214 px em 7 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_04_11	DIVERGE	ok	ok	FALHA 49031 px em 3 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_04_12	DIVERGE	ok	ok	FALHA 248424 px em 12 camadas	FALHA (protótipos 12 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_04_13	DIVERGE	ok	ok	FALHA 238297 px em 10 camadas	FALHA (protótipos 12 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_04_14	DIVERGE	ok	ok	FALHA 47295 px em 5 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_05_01	DIVERGE	ok	ok	FALHA 133862 px em 7 camadas	FALHA (protótipos 12 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_05_02	DIVERGE	ok	ok	FALHA 192000 px em 12 camadas	FALHA (protótipos 32 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_05_03	DIVERGE	ok	ok	FALHA 200696 px em 12 camadas	FALHA (protótipos 28 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_05_04	DIVERGE	ok	ok	FALHA 158384 px em 11 camadas	FALHA (protótipos 16 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_05_05	DIVERGE	ok	ok	FALHA 193570 px em 12 camadas	FALHA (protótipos 32 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_05_06	DIVERGE	ok	ok	FALHA 215142 px em 11 camadas	FALHA (protótipos 44 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_05_07	DIVERGE	ok	ok	FALHA 270392 px em 12 camadas	FALHA (protótipos 16 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_05_09	DIVERGE	ok	ok	FALHA 215339 px em 9 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_05_10	DIVERGE	ok	ok	FALHA 262227 px em 10 camadas	FALHA (protótipos 44 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_05_11	DIVERGE	ok	ok	FALHA 218327 px em 12 camadas	FALHA (protótipos 8 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_05_12	DIVERGE	ok	ok	FALHA 254612 px em 12 camadas	FALHA (protótipos 4 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_05_13	DIVERGE	ok	ok	FALHA 51336 px em 2 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_05_14	DIVERGE	ok	ok	FALHA 6158 px em 2 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_06_01	DIVERGE	ok	ok	FALHA 1804 px em 4 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_06_02	DIVERGE	ok	ok	FALHA 154790 px em 7 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_06_03	DIVERGE	ok	ok	FALHA 167243 px em 12 camadas	FALHA (protótipos 20 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_06_04	DIVERGE	ok	ok	FALHA 135803 px em 12 camadas	FALHA (protótipos 16 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_06_05	DIVERGE	ok	ok	FALHA 138090 px em 12 camadas	FALHA (protótipos 20 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_06_06	DIVERGE	ok	ok	FALHA 198540 px em 12 camadas	FALHA (protótipos 20 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_06_09	DIVERGE	ok	ok	FALHA 139328 px em 7 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_06_10	DIVERGE	ok	ok	FALHA 264533 px em 11 camadas	FALHA (protótipos 44 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_06_11	DIVERGE	ok	ok	FALHA 51879 px em 4 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_06_12	DIVERGE	ok	ok	FALHA 28695 px em 4 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_06_13	DIVERGE	ok	ok	FALHA 6212 px em 2 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_06_14	DIVERGE	ok	ok	FALHA 22250 px em 6 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_07_03	DIVERGE	ok	ok	FALHA 160843 px em 7 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_07_04	DIVERGE	ok	ok	FALHA 138103 px em 5 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_07_05	DIVERGE	ok	ok	FALHA 166351 px em 6 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_07_06	DIVERGE	ok	ok	FALHA 157350 px em 10 camadas	FALHA (protótipos 24 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_07_07	DIVERGE	ok	ok	FALHA 171086 px em 12 camadas	FALHA (protótipos 28 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_07_08	DIVERGE	ok	ok	FALHA 208196 px em 11 camadas	FALHA (protótipos 28 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_07_09	DIVERGE	ok	ok	FALHA 119709 px em 10 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_07_10	DIVERGE	ok	ok	FALHA 61561 px em 10 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_07_13	DIVERGE	ok	ok	FALHA 78672 px em 11 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_07_14	DIVERGE	ok	ok	FALHA 24130 px em 5 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_08_05	DIVERGE	ok	ok	FALHA 13514 px em 4 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_08_06	DIVERGE	ok	ok	FALHA 210562 px em 12 camadas	FALHA (protótipos 24 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_08_07	DIVERGE	ok	ok	FALHA 210270 px em 11 camadas	FALHA (protótipos 24 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_08_08	DIVERGE	ok	ok	FALHA 166652 px em 6 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_08_09	DIVERGE	ok	ok	FALHA 140777 px em 3 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_08_10	DIVERGE	ok	ok	FALHA 146206 px em 5 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_08_11	DIVERGE	ok	ok	FALHA 186737 px em 9 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_08_12	DIVERGE	ok	ok	FALHA 179975 px em 12 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_08_13	DIVERGE	ok	ok	FALHA 246565 px em 11 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_08_14	DIVERGE	ok	ok	FALHA 142943 px em 11 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_09_06	DIVERGE	ok	ok	FALHA 232375 px em 12 camadas	FALHA (protótipos 4 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_09_07	DIVERGE	ok	ok	FALHA 236551 px em 12 camadas	FALHA (protótipos 24 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_09_08	DIVERGE	ok	ok	FALHA 255449 px em 11 camadas	FALHA (protótipos 24 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_09_09	DIVERGE	ok	ok	FALHA 269665 px em 12 camadas	FALHA (protótipos 28 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_09_10	DIVERGE	ok	ok	FALHA 265277 px em 11 camadas	FALHA (protótipos 28 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_09_11	DIVERGE	ok	ok	FALHA 235042 px em 11 camadas	FALHA (protótipos 24 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_09_12	DIVERGE	ok	ok	FALHA 241541 px em 12 camadas	FALHA (protótipos 44 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_09_13	DIVERGE	ok	ok	FALHA 215864 px em 12 camadas	FALHA (protótipos 12 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_09_14	DIVERGE	ok	ok	FALHA 154003 px em 12 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_10_00	DIVERGE	ok	ok	FALHA 50531 px em 4 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_10_01	DIVERGE	ok	ok	ok	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_10_02	DIVERGE	ok	ok	ok	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_10_07	DIVERGE	ok	ok	FALHA 132260 px em 10 camadas	FALHA (protótipos 4 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_10_08	DIVERGE	ok	ok	FALHA 189776 px em 12 camadas	FALHA (protótipos 12 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_10_09	DIVERGE	ok	ok	FALHA 184353 px em 10 camadas	FALHA (protótipos 8 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_10_10	DIVERGE	ok	ok	FALHA 233162 px em 10 camadas	FALHA (protótipos 32 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_10_11	DIVERGE	ok	ok	FALHA 240898 px em 12 camadas	FALHA (protótipos 24 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_10_12	DIVERGE	ok	ok	FALHA 261552 px em 12 camadas	FALHA (protótipos 8 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_10_13	DIVERGE	ok	ok	FALHA 178630 px em 12 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_10_14	DIVERGE	ok	ok	FALHA 239544 px em 10 camadas	FALHA (protótipos 16 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_11_00	DIVERGE	ok	ok	ok	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_11_01	DIVERGE	ok	ok	FALHA 214797 px em 12 camadas	FALHA (protótipos 16 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_11_02	DIVERGE	ok	ok	FALHA 38345 px em 4 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_11_03	DIVERGE	ok	ok	ok	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_11_04	DIVERGE	ok	ok	ok	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_11_06	DIVERGE	ok	ok	FALHA 43077 px em 7 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_11_07	DIVERGE	ok	ok	FALHA 265592 px em 11 camadas	FALHA (protótipos 24 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_11_08	DIVERGE	ok	ok	FALHA 253308 px em 11 camadas	FALHA (protótipos 32 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_11_09	DIVERGE	ok	ok	FALHA 221312 px em 12 camadas	FALHA (protótipos 8 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_11_10	DIVERGE	ok	ok	FALHA 205879 px em 12 camadas	FALHA (protótipos 24 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_11_11	DIVERGE	ok	ok	FALHA 201110 px em 12 camadas	FALHA (protótipos 32 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_11_12	DIVERGE	ok	ok	FALHA 202654 px em 11 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_12_00	DIVERGE	ok	ok	FALHA 44226 px em 3 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_12_01	DIVERGE	ok	ok	FALHA 167975 px em 12 camadas	FALHA (protótipos 24 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_12_02	DIVERGE	ok	ok	FALHA 175164 px em 12 camadas	FALHA (protótipos 24 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_12_03	DIVERGE	ok	ok	FALHA 178682 px em 12 camadas	FALHA (protótipos 20 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_12_04	DIVERGE	ok	ok	ok	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_12_07	DIVERGE	ok	ok	FALHA 208382 px em 9 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_12_08	DIVERGE	ok	ok	FALHA 251254 px em 12 camadas	FALHA (protótipos 8 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_12_09	DIVERGE	ok	ok	FALHA 245689 px em 12 camadas	FALHA (protótipos 12 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_12_10	DIVERGE	ok	ok	FALHA 217326 px em 12 camadas	FALHA (protótipos 8 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_12_11	DIVERGE	ok	ok	FALHA 78635 px em 12 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_12_12	DIVERGE	ok	ok	FALHA 82226 px em 11 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_12_13	DIVERGE	ok	ok	FALHA 216981 px em 12 camadas	FALHA (protótipos 16 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_12_14	DIVERGE	ok	ok	FALHA 116273 px em 10 camadas	FALHA (protótipos 8 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_12_15	DIVERGE	ok	ok	FALHA 3700 px em 6 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_13_00	DIVERGE	ok	ok	ok	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_13_01	DIVERGE	ok	ok	FALHA 193059 px em 12 camadas	FALHA (protótipos 24 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_13_02	DIVERGE	ok	ok	FALHA 205902 px em 12 camadas	FALHA (protótipos 24 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_13_03	DIVERGE	ok	ok	FALHA 50531 px em 4 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_13_04	DIVERGE	ok	ok	ok	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_13_08	DIVERGE	ok	ok	FALHA 244656 px em 6 camadas	FALHA (protótipos 4 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_13_09	DIVERGE	ok	ok	FALHA 201807 px em 7 camadas	FALHA (protótipos 4 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_13_10	DIVERGE	ok	ok	FALHA 136446 px em 8 camadas	FALHA (protótipos 4 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_13_11	DIVERGE	ok	ok	FALHA 10045 px em 4 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_13_13	DIVERGE	ok	ok	FALHA 216981 px em 12 camadas	FALHA (protótipos 16 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_13_14	DIVERGE	ok	ok	FALHA 116278 px em 10 camadas	FALHA (protótipos 8 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_13_15	DIVERGE	ok	ok	FALHA 116347 px em 10 camadas	FALHA (protótipos 8 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_14_00	DIVERGE	ok	ok	FALHA 38345 px em 4 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_14_01	DIVERGE	ok	ok	FALHA 233830 px em 12 camadas	FALHA (protótipos 4 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_14_02	DIVERGE	ok	ok	FALHA 219136 px em 12 camadas	FALHA (protótipos 28 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_14_03	DIVERGE	ok	ok	FALHA 38345 px em 4 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_14_07	DIVERGE	ok	ok	FALHA 40059 px em 6 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_14_12	DIVERGE	ok	ok	FALHA 117995 px em 10 camadas	FALHA (protótipos 8 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_14_13	DIVERGE	ok	ok	FALHA 216981 px em 12 camadas	FALHA (protótipos 16 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_14_14	DIVERGE	ok	ok	FALHA 116490 px em 10 camadas	FALHA (protótipos 8 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_14_15	DIVERGE	ok	ok	FALHA 216944 px em 12 camadas	FALHA (protótipos 16 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_15_00	DIVERGE	ok	ok	ok	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_15_01	DIVERGE	ok	ok	ok	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_15_02	DIVERGE	ok	ok	FALHA 44226 px em 3 camadas	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_15_03	DIVERGE	ok	ok	ok	ok (totais; grade diferente)	FALHA SplatMapDistance,HeightmapPixelError
+Map_15_09	DIVERGE	ok	ok	FALHA 292287 px em 11 camadas	FALHA (protótipos 8 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_15_10	DIVERGE	ok	ok	FALHA 167107 px em 10 camadas	FALHA (protótipos 8 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_15_11	DIVERGE	ok	ok	FALHA 185450 px em 11 camadas	FALHA (protótipos 12 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_15_12	DIVERGE	ok	ok	FALHA 216784 px em 12 camadas	FALHA (protótipos 16 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_15_13	DIVERGE	ok	ok	FALHA 216981 px em 12 camadas	FALHA (protótipos 16 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_15_14	DIVERGE	ok	ok	FALHA 216981 px em 12 camadas	FALHA (protótipos 16 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+Map_15_15	DIVERGE	ok	ok	FALHA 216981 px em 12 camadas	FALHA (protótipos 16 -> 0)	FALHA SplatMapDistance,HeightmapPixelError
+terreno: perfil completo; bundles /Users/rm/Projects/fusionfall/derived/lixo-bundles-completo-164431
+tiles no perfil 170; conferidos 170; passam 0; divergem 170; erros de leitura 0
+tiles que divergem por campo: alturas 0, camadas 0, alfa 150, grama 89, ajustes 170
+tabela: /Users/rm/Projects/fusionfall/tests/bench/2026-11-19-portoes/negativo-lixo/terreno.tsv; detalhe por tile: /Users/rm/Projects/fusionfall/tests/bench/2026-11-19-portoes/negativo-lixo/terreno/
+.venv/bin/python -I tools/terreno/confere.py completo  $B/negativo-lixo >  2>  27.99s user 0.77s system 98% cpu 29.198 total
+código de saída: 1

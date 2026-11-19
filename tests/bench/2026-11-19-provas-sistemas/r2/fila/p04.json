@@ -1,0 +1,1 @@
+[{"espera":45},{"captura":"marcador"},{"move":{"de":[510,320],"para":[900,320],"passos":40}},{"espera":1},{"captura":"move-sem-botao"},{"move":{"de":[510,320],"para":[900,320],"passos":40,"botao":"right"}},{"espera":1},{"captura":"move-direito"},{"move":{"de":[510,320],"para":[900,320],"passos":40,"botao":"left"}},{"espera":1},{"captura":"move-esquerdo"}]

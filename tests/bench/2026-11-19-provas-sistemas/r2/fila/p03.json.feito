@@ -1,0 +1,29 @@
+[
+ {
+  "clique": [
+   510,
+   320
+  ],
+  "aos_s": 47.3
+ },
+ {
+  "aperta": " ",
+  "aos_s": 47.3
+ },
+ {
+  "espera": 3,
+  "aos_s": 47.3
+ },
+ {
+  "aperta": " ",
+  "aos_s": 50.3
+ },
+ {
+  "espera": 15,
+  "aos_s": 50.3
+ },
+ {
+  "captura": "pulou",
+  "aos_s": 65.3
+ }
+]

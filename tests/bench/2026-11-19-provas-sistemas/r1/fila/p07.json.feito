@@ -1,0 +1,35 @@
+[
+ {
+  "clique": [
+   510,
+   300
+  ],
+  "aos_s": 173.9
+ },
+ {
+  "tecla": "e",
+  "ms": 1200,
+  "aos_s": 173.9
+ },
+ {
+  "espera": 2,
+  "aos_s": 175.1
+ },
+ {
+  "captura": "tut-girou-e",
+  "aos_s": 177.1
+ },
+ {
+  "tecla": "e",
+  "ms": 1200,
+  "aos_s": 177.3
+ },
+ {
+  "espera": 3,
+  "aos_s": 178.5
+ },
+ {
+  "captura": "tut-girou-e2",
+  "aos_s": 181.5
+ }
+]

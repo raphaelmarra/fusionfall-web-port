@@ -1,0 +1,76 @@
+Map_00_00 ['ffWater'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (0.0, 0.0, 0.0, 1.0, 1.0, 1.0)] caixa local malha  sem vértices legíveis (n=?)
+Map_00_00 ['ffPoison'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (0.0, 0.0, 0.0, 1.0, 1.0, 1.0)] caixa local malha  sem vértices legíveis (n=?)
+Map_01_00 ['ffWater'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (512.0, 0.0, 0.0, 1.0, 1.0, 1.0)] caixa local malha  sem vértices legíveis (n=?)
+Map_01_00 ['ffPoison'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (512.0, 0.0, 0.0, 1.0, 1.0, 1.0)] caixa local [(0.0, 512.0), (-120.0, -119.9), (0.0, 512.0)]
+Map_02_00 ['ffPoison'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (1024.0, 0.0, 0.0, 1.0, 1.0, 1.0)] caixa local [(0.0, 512.0), (-120.0, -119.9), (0.0, 512.0)]
+Map_02_00 ['ffWater'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (1024.0, 0.0, 0.0, 1.0, 1.0, 1.0)] caixa local malha  sem vértices legíveis (n=?)
+Map_00_01 ['ffPoison'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (0.0, 0.0, 512.0, 1.0, 1.0, 1.0)] caixa local [(0.0, 512.0), (-120.0, -119.9), (0.0, 512.0)]
+Map_00_01 ['ffWater'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (0.0, 0.0, 512.0, 1.0, 1.0, 1.0)] caixa local malha  sem vértices legíveis (n=?)
+Map_01_01 ['ffPoison'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (512.0, 0.0, 512.0, 1.0, 1.0, 1.0)] caixa local [(0.0, 512.0), (-120.0, -92.9), (0.0, 512.0)]
+Map_01_01 ['ffWater'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (512.0, 0.0, 512.0, 1.0, 1.0, 1.0)] caixa local malha  sem vértices legíveis (n=?)
+Map_02_01 ['ffPoison'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (1024.0, 0.0, 512.0, 1.0, 1.0, 1.0)] caixa local [(0.0, 512.0), (-120.0, -119.9), (0.0, 512.0)]
+Map_02_01 ['ffWater'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (1024.0, 0.0, 512.0, 1.0, 1.0, 1.0)] caixa local malha  sem vértices legíveis (n=?)
+Map_00_02 ['ffPoison'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (0.0, 0.0, 1024.0, 1.0, 1.0, 1.0)] caixa local [(0.0, 512.0), (-120.0, -119.9), (0.0, 512.0)]
+Map_00_02 ['ffWater'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (0.0, 0.0, 1024.0, 1.0, 1.0, 1.0)] caixa local malha  sem vértices legíveis (n=?)
+Map_01_02 ['ffPoison'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (512.0, 0.0, 1024.0, 1.0, 1.0, 1.0)] caixa local [(0.0, 512.0), (-120.0, -119.9), (0.0, 512.0)]
+Map_01_02 ['ffWater'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (512.0, 0.0, 1024.0, 1.0, 1.0, 1.0)] caixa local malha  sem vértices legíveis (n=?)
+Map_02_02 ['ffWater'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (1024.0, 0.0, 1024.0, 1.0, 1.0, 1.0)] caixa local malha  sem vértices legíveis (n=?)
+Map_02_02 ['ffPoison'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (1024.0, 0.0, 1024.0, 1.0, 1.0, 1.0)] caixa local [(0.0, 512.0), (-120.0, -119.9), (0.0, 512.0)]
+Map_10_00 ['ffWater'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (5120.0, 0.0, 0.0, 1.0, 1.0, 1.0)] caixa local malha  sem vértices legíveis (n=?)
+Map_10_00 ['ffPoison'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (5120.0, 0.0, 0.0, 1.0, 1.0, 1.0)] caixa local [(0.0, 512.0), (-100.0, -99.8), (0.0, 512.0)]
+Map_10_01 ['ffPoison'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (5120.0, 0.0, 512.0, 1.0, 1.0, 1.0)] caixa local [(0.0, 512.0), (-100.0, -99.8), (0.0, 512.0)]
+Map_10_01 ['ffWater'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (5120.0, 0.0, 512.0, 1.0, 1.0, 1.0)] caixa local malha  sem vértices legíveis (n=?)
+Map_10_02 ['ffWater'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (5120.0, 0.0, 1024.0, 1.0, 1.0, 1.0)] caixa local malha  sem vértices legíveis (n=?)
+Map_10_02 ['ffPoison'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (5120.0, 0.0, 1024.0, 1.0, 1.0, 1.0)] caixa local [(0.0, 512.0), (-100.0, -99.8), (0.0, 512.0)]
+Map_11_00 ['ffPoison'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (5632.0, 0.0, 0.0, 1.0, 1.0, 1.0)] caixa local [(0.0, 512.0), (-100.0, -99.8), (0.0, 512.0)]
+Map_11_00 ['ffWater'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (5632.0, 0.0, 0.0, 1.0, 1.0, 1.0)] caixa local malha  sem vértices legíveis (n=?)
+Map_11_01 ['ffPoison'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (5632.0, 0.0, 512.0, 1.0, 1.0, 1.0)] caixa local [(0.0, 512.0), (-100.5, -55.0), (0.0, 512.0)]
+Map_11_01 ['ffWater'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (5632.0, 0.0, 512.0, 1.0, 1.0, 1.0)] caixa local malha  sem vértices legíveis (n=?)
+Map_11_02 ['ffWater'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (5632.0, 0.0, 1024.0, 1.0, 1.0, 1.0)] caixa local malha  sem vértices legíveis (n=?)
+Map_11_02 ['ffPoison'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (5632.0, 0.0, 1024.0, 1.0, 1.0, 1.0)] caixa local [(0.0, 512.0), (-100.0, -99.8), (0.0, 512.0)]
+Map_11_03 ['ffPoison'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (5632.0, 0.0, 1536.0, 1.0, 1.0, 1.0)] caixa local [(0.0, 512.0), (-100.0, -99.8), (0.0, 512.0)]
+Map_11_03 ['ffWater'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (5632.0, 0.0, 1536.0, 1.0, 1.0, 1.0)] caixa local malha  sem vértices legíveis (n=?)
+Map_11_04 ['ffWater'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (5632.0, 0.0, 2048.0, 1.0, 1.0, 1.0)] caixa local malha  sem vértices legíveis (n=?)
+Map_11_04 ['ffPoison'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (5632.0, 0.0, 2048.0, 1.0, 1.0, 1.0)] caixa local [(0.0, 512.0), (-100.0, -99.8), (0.0, 512.0)]
+Map_12_00 ['ffPoison'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (6144.0, 0.0, 0.0, 1.0, 1.0, 1.0)] caixa local [(0.0, 512.0), (-100.0, -99.8), (0.0, 512.0)]
+Map_12_00 ['ffWater'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (6144.0, 0.0, 0.0, 1.0, 1.0, 1.0)] caixa local malha  sem vértices legíveis (n=?)
+Map_12_01 ['ffPoison'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (6144.0, 0.0, 512.0, 1.0, 1.0, 1.0)] caixa local [(0.0, 512.0), (-100.0, -57.1), (0.0, 512.0)]
+Map_12_01 ['ffWater'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (6144.0, 0.0, 512.0, 1.0, 1.0, 1.0)] caixa local malha  sem vértices legíveis (n=?)
+Map_12_02 ['ffPoison'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (6144.0, 0.0, 1024.0, 1.0, 1.0, 1.0)] caixa local [(0.0, 512.0), (-100.0, -57.0), (0.0, 512.0)]
+Map_12_02 ['ffWater'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (6144.0, 0.0, 1024.0, 1.0, 1.0, 1.0)] caixa local malha  sem vértices legíveis (n=?)
+Map_12_03 ['ffWater'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (6144.0, 0.0, 1536.0, 1.0, 1.0, 1.0)] caixa local malha  sem vértices legíveis (n=?)
+Map_12_03 ['ffPoison'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (6144.0, 0.0, 1536.0, 1.0, 1.0, 1.0)] caixa local [(0.0, 512.0), (-100.0, -55.8), (0.0, 512.0)]
+Map_12_04 ['ffPoison'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (6144.0, 0.0, 2048.0, 1.0, 1.0, 1.0)] caixa local [(0.0, 512.0), (-100.0, -99.8), (0.0, 512.0)]
+Map_12_04 ['ffWater'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (6144.0, 0.0, 2048.0, 1.0, 1.0, 1.0)] caixa local malha  sem vértices legíveis (n=?)
+Map_13_00 ['ffPoison'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (6656.0, 0.0, 0.0, 1.0, 1.0, 1.0)] caixa local [(0.0, 512.0), (-100.0, -99.8), (0.0, 512.0)]
+Map_13_00 ['ffWater'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (6656.0, 0.0, 0.0, 1.0, 1.0, 1.0)] caixa local malha  sem vértices legíveis (n=?)
+Map_13_01 ['ffWater'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (6656.0, 0.0, 512.0, 1.0, 1.0, 1.0)] caixa local malha  sem vértices legíveis (n=?)
+Map_13_01 ['ffPoison'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (6656.0, 0.0, 512.0, 1.0, 1.0, 1.0)] caixa local [(0.0, 512.0), (-100.0, -54.4), (0.0, 512.0)]
+Map_13_02 ['ffWater'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (6656.0, 0.0, 1024.0, 1.0, 1.0, 1.0)] caixa local [(312.0, 340.0), (-53.5, -53.5), (216.0, 248.0)]
+Map_13_02 ['ffPoison'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (6656.0, 0.0, 1024.0, 1.0, 1.0, 1.0)] caixa local [(0.0, 512.0), (-100.8, -53.7), (0.0, 512.0)]
+Map_13_03 ['ffWater'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (6656.0, 0.0, 1536.0, 1.0, 1.0, 1.0)] caixa local malha  sem vértices legíveis (n=?)
+Map_13_03 ['ffPoison'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (6656.0, 0.0, 1536.0, 1.0, 1.0, 1.0)] caixa local [(0.0, 512.0), (-100.0, -99.8), (0.0, 512.0)]
+Map_13_04 ['ffPoison'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (6656.0, 0.0, 2048.0, 1.0, 1.0, 1.0)] caixa local [(0.0, 512.0), (-100.0, -99.8), (0.0, 512.0)]
+Map_13_04 ['ffWater'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (6656.0, 0.0, 2048.0, 1.0, 1.0, 1.0)] caixa local malha  sem vértices legíveis (n=?)
+Map_14_00 ['ffWater'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (7168.0, 0.0, 0.0, 1.0, 1.0, 1.0)] caixa local malha  sem vértices legíveis (n=?)
+Map_14_00 ['ffPoison'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (7168.0, 0.0, 0.0, 1.0, 1.0, 1.0)] caixa local [(0.0, 512.0), (-100.0, -99.8), (0.0, 512.0)]
+Map_14_01 ['ffPoison'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (7168.0, 0.0, 512.0, 1.0, 1.0, 1.0)] caixa local [(0.0, 512.0), (-100.0, -51.9), (0.0, 512.0)]
+Map_14_01 ['ffWater'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (7168.0, 0.0, 512.0, 1.0, 1.0, 1.0)] caixa local malha  sem vértices legíveis (n=?)
+Map_14_02 ['ffPoison'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (7168.0, 0.0, 1024.0, 1.0, 1.0, 1.0)] caixa local [(0.0, 512.0), (-100.0, -43.0), (0.0, 512.0)]
+Map_14_02 ['ffWater'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (7168.0, 0.0, 1024.0, 1.0, 1.0, 1.0)] caixa local malha  sem vértices legíveis (n=?)
+Map_14_03 ['ffPoison'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (7168.0, 0.0, 1536.0, 1.0, 1.0, 1.0)] caixa local [(0.0, 512.0), (-100.0, -99.8), (0.0, 512.0)]
+Map_14_03 ['ffWater'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (7168.0, 0.0, 1536.0, 1.0, 1.0, 1.0)] caixa local malha  sem vértices legíveis (n=?)
+Map_15_00 ['ffPoison'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (7680.0, 0.0, 0.0, 1.0, 1.0, 1.0)] caixa local [(0.0, 512.0), (-100.0, -99.8), (0.0, 512.0)]
+Map_15_00 ['ffWater'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (7680.0, 0.0, 0.0, 1.0, 1.0, 1.0)] caixa local malha  sem vértices legíveis (n=?)
+Map_15_01 ['ffPoison'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (7680.0, 0.0, 512.0, 1.0, 1.0, 1.0)] caixa local [(0.0, 512.0), (-100.0, -99.8), (0.0, 512.0)]
+Map_15_01 ['ffWater'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (7680.0, 0.0, 512.0, 1.0, 1.0, 1.0)] caixa local malha  sem vértices legíveis (n=?)
+Map_15_02 ['ffWater'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (7680.0, 0.0, 1024.0, 1.0, 1.0, 1.0)] caixa local malha  sem vértices legíveis (n=?)
+Map_15_02 ['ffPoison'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (7680.0, 0.0, 1024.0, 1.0, 1.0, 1.0)] caixa local [(0.0, 512.0), (-100.0, -99.8), (0.0, 512.0)]
+Map_15_03 ['ffPoison'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (7680.0, 0.0, 1536.0, 1.0, 1.0, 1.0)] caixa local [(0.0, 512.0), (-100.0, -99.8), (0.0, 512.0)]
+Map_15_03 ['ffWater'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (7680.0, 0.0, 1536.0, 1.0, 1.0, 1.0)] caixa local malha  sem vértices legíveis (n=?)
+Map_14_14 ['ffPoison'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (7168.0, 0.0, 7168.0, 1.0, 1.0, 1.0)] caixa local malha  sem vértices legíveis (n=?)
+Map_14_14 ['ffWater'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (7168.0, 0.0, 7168.0, 1.0, 1.0, 1.0)] caixa local malha  sem vértices legíveis (n=?)
+Map_14_12 ['ffWater'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (7168.0, 0.0, 6144.0, 1.0, 1.0, 1.0)] caixa local malha  sem vértices legíveis (n=?)
+Map_14_12 ['ffPoison'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (7168.0, 0.0, 6144.0, 1.0, 1.0, 1.0)] caixa local malha  sem vértices legíveis (n=?)
+Map_15_12 ['ffWater'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (7680.0, 0.0, 6144.0, 1.0, 1.0, 1.0)] caixa local [(400.0, 428.0), (-75.5, -68.5), (272.0, 296.0)]
+Map_15_12 ['ffPoison'] ativo 1 cadeia [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (7680.0, 0.0, 6144.0, 1.0, 1.0, 1.0)] caixa local malha  sem vértices legíveis (n=?)

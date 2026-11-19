@@ -1,0 +1,59 @@
+[
+ {
+  "aperta": " ",
+  "aos_s": 24.2
+ },
+ {
+  "espera": 12,
+  "aos_s": 24.2
+ },
+ {
+  "captura": "pulou",
+  "aos_s": 36.2
+ },
+ {
+  "move": {
+   "de": [
+    510,
+    320
+   ],
+   "para": [
+    900,
+    320
+   ],
+   "passos": 40
+  },
+  "aos_s": 36.4
+ },
+ {
+  "espera": 1,
+  "aos_s": 37.7
+ },
+ {
+  "captura": "move-sem-botao",
+  "aos_s": 38.7
+ },
+ {
+  "move": {
+   "de": [
+    510,
+    320
+   ],
+   "para": [
+    900,
+    320
+   ],
+   "passos": 40,
+   "botao": "right"
+  },
+  "aos_s": 38.9
+ },
+ {
+  "espera": 1,
+  "aos_s": 40.2
+ },
+ {
+  "captura": "move-direito",
+  "aos_s": 41.2
+ }
+]

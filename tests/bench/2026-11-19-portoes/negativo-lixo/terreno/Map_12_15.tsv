@@ -1,0 +1,25 @@
+campo	detalhe
+nomes	TerrainData_12_15 -> Map_12_15_terreno
+alturas	hash original 62b5e13517e8	hash convertido 62b5e13517e8	diferença máxima 0
+alturas	escala original (4.0, 600.0, 4.0)	convertida (4.0, 600.0, 4.0)
+camada 0	ok	modo 0	textura map01 -> map01	tileSize (4.0, 4.0) -> (4.0, 4.0)
+camada 1	ok	modo 0	textura DT_floor_tile_01 -> DT_floor_tile_01	tileSize (4.0, 4.0) -> (4.0, 4.0)
+camada 2	ok	modo 0	textura Indum_Surface_f_05 -> Indum_Surface_f_05	tileSize (4.0, 4.0) -> (4.0, 4.0)
+camada 3	ok	modo 0	textura Indun_5 -> Indun_5	tileSize (16.0, 16.0) -> (16.0, 16.0)
+camada 4	ok	modo 0	textura Indun_2 -> Indun_2	tileSize (16.0, 16.0) -> (16.0, 16.0)
+camada 5	ok	modo 0	textura WD_land_C01 -> WD_land_C01	tileSize (4.0, 4.0) -> (4.0, 4.0)
+alfa camada 0	modo 0	média esperada 249.45	média convertida 255.00	pixels acima de 1/255 1789	diferença máxima 255.0
+alfa camada 1	modo 0	média esperada 1.14	média convertida 0.00	pixels acima de 1/255 363	diferença máxima 255.0
+alfa camada 2	modo 0	média esperada 1.08	média convertida 0.00	pixels acima de 1/255 397	diferença máxima 255.0
+alfa camada 3	modo 0	média esperada 2.22	média convertida 0.00	pixels acima de 1/255 776	diferença máxima 255.0
+alfa camada 4	modo 0	média esperada 0.62	média convertida 0.00	pixels acima de 1/255 209	diferença máxima 255.0
+alfa camada 5	modo 0	média esperada 0.48	média convertida 0.00	pixels acima de 1/255 166	diferença máxima 255.0
+grama	protótipos 0 -> 0	tufos 0 -> 0	grade 64x8 -> 0x32
+ajuste m_SplatMapDistance	150.0 -> 1000.0
+ajuste m_HeightmapPixelError	20.0 -> 5.0
+ajuste m_DetailObjectDistance	80.0 -> 80.0
+ajuste m_TreeDistance	5000.0 -> 5000.0
+ajuste m_TreeBillboardDistance	50.0 -> 50.0
+ajuste m_TreeCrossFadeLength	5.0 -> 5.0
+ajuste m_TreeMaximumFullLODCount	50 -> 50
+ajuste m_HeightmapMaximumLOD	0 -> 0

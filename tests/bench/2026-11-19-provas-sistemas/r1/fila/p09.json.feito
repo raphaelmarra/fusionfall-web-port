@@ -1,0 +1,41 @@
+[
+ {
+  "tecla": "e",
+  "ms": 3000,
+  "aos_s": 277.5
+ },
+ {
+  "espera": 1,
+  "aos_s": 280.5
+ },
+ {
+  "captura": "e3s",
+  "aos_s": 281.5
+ },
+ {
+  "tecla": "e",
+  "ms": 3000,
+  "aos_s": 281.7
+ },
+ {
+  "espera": 1,
+  "aos_s": 284.7
+ },
+ {
+  "captura": "e6s",
+  "aos_s": 285.7
+ },
+ {
+  "tecla": "e",
+  "ms": 3000,
+  "aos_s": 285.8
+ },
+ {
+  "espera": 2,
+  "aos_s": 288.9
+ },
+ {
+  "captura": "e9s",
+  "aos_s": 290.9
+ }
+]
