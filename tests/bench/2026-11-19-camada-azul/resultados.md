@@ -31,3 +31,13 @@ São dois defeitos com causas diferentes. O patch está em `derived/pendente/cam
 
 - O efeito do patch no jogo: falta aplicar, reconverter a cena e fazer o build.
 - Panel_BankScript e Panel_Trade também desenham o `panelback` com depth 9 (`Panel_BankScript.cs:333`, `Panel_Trade.cs:822`). Pode ser o mesmo defeito, sem teste.
+
+## Decisão do coordenador (2026-11-19)
+
+- **Não aplicar** a troca `GUI.depth = 9` → `10` no `Panel_UserClothes.cs`: ela muda uma linha do código original.
+- Ordem dos componentes do `UserEquip`:
+  - original (`main.unity3d`): `CnEquip`, `Panel_UserClothes`, `Panel_PCStuffScript`, `Panel_Equip`;
+  - convertido (`Inicio.unity`): a mesma ordem.
+  A diferença vem do desempate do motor para o mesmo `GUI.depth`. No 2.5, o `Panel_UserClothes` desenhava primeiro e ficava atrás.
+- **Adaptação planejada:** ordem de execução dos scripts (`executionOrder` no `.meta`) para o `Panel_UserClothes` desenhar antes dos outros dois painéis. O sentido do desempate do Unity 6 ainda não foi medido. As duas direções serão testadas no jogo com o Unity livre, com captura do inventário.
+- A parte do `bool[]` do `aplica.py` entra como está.
