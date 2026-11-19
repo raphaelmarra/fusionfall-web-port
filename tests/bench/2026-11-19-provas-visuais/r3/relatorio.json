@@ -691,7 +691,7 @@
     "fonte": "console"
    },
    {
-    "mensagem": "SetTEGid fftesteb02563",
+    "mensagem": "SetTEGid [login]",
     "pilha": "",
     "chaveNorm": "SetTEGid fftesteb# | ",
     "n": 1,
@@ -799,7 +799,7 @@
     "fonte": "console"
    },
    {
-    "mensagem": "loginid : fftesteb02563",
+    "mensagem": "loginid : [login]",
     "pilha": "",
     "chaveNorm": "loginid : fftesteb# | ",
     "n": 1,

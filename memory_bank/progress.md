@@ -5,6 +5,8 @@
 
 ## 2026-11-19
 
+- **[sucesso]** Provas visuais com conta 3 (tests/bench/2026-11-19-provas-visuais): câmera (órbita e zoom), mapa grande e céu por zona passam; cor da névoa e luz mudam por zona (uniformes lidos).
+- **[fracasso]** Névoa não é desenhada: nenhum dos 54 programas tem unity_FogColor; hipótese principal m_FogStripping automático (a névoa só liga por código, o build tira as variantes). Água sem ondas na 23311 (bundles anteriores à correção do ffWater). Brilho sem A/B (SETTINGS coberto). Defeito no robo/cria-conta.mjs: senha com «-» recusada pelo OpenFusion.
 - **[sucesso]** Provas de sistemas com conta 2 (tests/bench/2026-11-19-provas-sistemas): criação de personagem, vendedor (compra), transporte (Numbuh 599 e warp por NPC), ovo e buff passam; emote e e-mail só no protocolo (e-mail precisa de amigo).
 - **[fracasso]** Tutorial: segundo login com tela preta e 27 NullReferenceException (causa não medida); o robô não passa do passo da câmera (trava do ponteiro recusada sem tela). Veículo: equipar não gera ITEM_MOVE. Corrida: largada não achada.
 - **[sucesso]** Riscos técnicos (tests/bench/2026-11-19-riscos): patch com Compat25.Dorme (espera que prende a thread, como o 2.5; provado 2000 ms no WebGL) para OnToCharacter, boot do Web Player e login web; link.xml mínimo (stripping Minimal, 133 nomes por string presentes). SetAvatar(null) não muda: o Unity 6 recusa e há indício forte de que o 2.5 também recusava.

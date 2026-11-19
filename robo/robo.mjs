@@ -31,7 +31,7 @@ Opções da rodada:
   --forcar                 roda mesmo com jogador no servidor (derruba a sessão da mesma conta)
   --acoes <arq.json>       depois que a página fica estável no mundo, executa uma lista de ações e mede:
                            [{"espera":2},{"tecla":"w","ms":1500},{"aperta":"Enter"},{"texto":"/help"},
-                            {"clique":[510,319]},{"move":{"de":[x,y],"para":[x,y],"botao":"right"}},{"captura":"nome"},{"avalia":"<expressão JS>"}]; o fim da rodada é o fim das ações + --depois
+                            {"clique":[510,319]},{"move":{"de":[x,y],"para":[x,y],"botao":"right"}},{"roda":[x,y],"dy":120,"vezes":5},{"captura":"nome"},{"avalia":"<expressão JS>"}]; o fim da rodada é o fim das ações + --depois
                            "avalia" grava o valor da expressão no log e em relatorio.json → meta.acoes;
                            window.__roboAudio guarda cada AudioContext criado pela página (ex.: {"avalia":"window.__roboAudio.map(c=>c.state)"})
   --credencial <arq.env>   entra com outra conta (FF_LOGIN e FF_SENHA do arquivo): o robô responde ao pedido
