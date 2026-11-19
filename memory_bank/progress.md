@@ -5,6 +5,7 @@
 
 ## 2026-11-19
 
+- **[decisão]** O RM viu chão e calçada sem textura na 23312: a página usa bundles de 06:31, anteriores às correções (terreno, névoa, água). Rodada da zona livre 202329 parada; perfil completo 205300 lançado (FF_DEV=0, derived/webgl-completo3) para publicar na 23312.
 - **[marco]** Aguardando a rodada 202329 (zona livre) para provar o item 3.
 - **[marco]** Rodada da zona livre 202329 iniciada (MontaInicio com o Panel_UserClothes por último).
 - **[sucesso]** Itens 6 e 35 provados: com um Play só, 0 NRE na entrada do tutorial e captura não preta.
