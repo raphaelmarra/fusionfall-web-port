@@ -1,0 +1,18 @@
+[     0 s] navegando para http://127.0.0.1:23310/?auto=1 (Chrome Chrome/157.0.8103.79, ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)); espera console:conexão ao shard aberta até 600 s
+[robô] autologin.json respondido com a credencial de fusionfall-teste3.env
+[   9.3 s] evento alcançado: console:conexão ao shard aberta; esperando a página ficar estável
+[  10.3 s] console: 121 mensagens (109 textos distintos), 0 erros; servidor: 12 linhas novas
+[  10.9 s] página estável 1.7 s depois do evento; medindo 3 s
+[    11 s] captura evento (pedida aos 10.9 s): captura-01-evento.png (não preta=true, cores 100000)
+[  11.1 s] ação {"clique":[510,319]}
+[  14.1 s] ação {"espera":3}
+[  14.2 s] ação {"aperta":"Escape"}
+[  15.2 s] ação {"espera":1}
+[  15.5 s] ação {"clique":[600,250]}
+[  16.5 s] ação {"espera":1}
+[  16.8 s] ação {"aperta":"Enter"}
+[  26.7 s] console: 199 mensagens (174 textos distintos), 0 erros; servidor: 16 linhas novas
+[  26.7 s] ação {"espera":2}
+[  27.8 s] captura menu (pedida aos 26.7 s): captura-02-menu.png (não preta=true, cores 100000)
+[  27.9 s] ação {"captura":"menu"}
+[  28.2 s] ação {"clique":[860,257]}
