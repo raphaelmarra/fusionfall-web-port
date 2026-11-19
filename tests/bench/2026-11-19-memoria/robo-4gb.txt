@@ -3,3 +3,10 @@
 [  20.1 s] console: 197 mensagens (153 textos distintos), 1 erros; servidor: 0 linhas novas
 [  30.1 s] console: 222 mensagens (153 textos distintos), 1 erros; servidor: 0 linhas novas
 [  40.1 s] console: 247 mensagens (153 textos distintos), 1 erros; servidor: 0 linhas novas
+[  50.1 s] console: 272 mensagens (153 textos distintos), 1 erros; servidor: 0 linhas novas
+[  60.1 s] console: 297 mensagens (153 textos distintos), 1 erros; servidor: 0 linhas novas
+[  70.2 s] console: 322 mensagens (153 textos distintos), 1 erros; servidor: 0 linhas novas
+[  80.2 s] console: 347 mensagens (153 textos distintos), 1 erros; servidor: 0 linhas novas
+[  90.2 s] console: 372 mensagens (153 textos distintos), 1 erros; servidor: 0 linhas novas
+[ 100.2 s] console: 397 mensagens (153 textos distintos), 1 erros; servidor: 0 linhas novas
+[ 110.2 s] console: 422 mensagens (153 textos distintos), 1 erros; servidor: 0 linhas novas
