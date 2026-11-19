@@ -5,6 +5,8 @@
 
 ## 2026-11-19
 
+- **[sucesso]** Servidor internacional: o RM entrou no OpenFusion Public (Original) pela página da 23312 e jogou; travou depois de matar um monstro (causa não medida). O RM pediu para NÃO usar a senha dele pelo agente: ele loga e eu leio o registro. Registrador de pacotes robo/tap-internacional.mjs (só tipo, tamanho e hora; nunca o conteúdo) entre as pontes 23300/23301 e o servidor público; decodificação das chaves ainda não validada.
+- **[fracasso]** A rodada completa 073816 foi interrompida pela reinicialização da sessão (só os tiles terminaram); reiniciada a partir dos bundles, com o patch do plugin de portas aplicado (34feb00).
 - **[decisão]** RM: conectar no servidor internacional (OpenFusion Public - Original, play.dexlabs.systems:23000, beta-20100104 confirmada pela API pública). Pontes locais 23300/23301 só em 127.0.0.1; patch do jslib com mapa de portas pela página; login feito pelo RM com a conta dele (tests/bench/2026-11-19-internacional/estado.md).
 - **[sucesso]** Largada da corrida localizada: NPC com m_iNpcType 13 (SACT Agent tipo 1030 na KND Training Area, instância 15); roteiro com /goto registrado. Safari exige ligar «automação remota» (decisão do RM); Firefox não está instalado.
 - **[sucesso]** NavMeshSettings removida sem efeito (38 cenas de tile sem mensagem no Development Build); cria-conta.mjs com senha hexadecimal (o OpenFusion recusa «-»). Tela preta do tutorial: DrawGUITexture null desde 6,4 s e 27 NRE a partir de 58,5 s; repetir no build de trabalho.
