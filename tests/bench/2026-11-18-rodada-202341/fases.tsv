@@ -1,0 +1,8 @@
+fase	segundos	resultado
+tiles	334	ok
+bundles	11451	FALHOU: 8629 caminhos sem asset
+auditoria	46	ok
+hash	3185	FALHOU (P1b): 83 assets com conteúdo diferente do original (hash-resumo.txt)
+cena	1244	ok
+amostra	413	FALHOU: 12 amostras divergentes (amostra.txt)
+build	0	pulada: portão P1 falhou

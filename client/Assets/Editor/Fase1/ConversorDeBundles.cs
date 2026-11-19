@@ -298,8 +298,15 @@ public static class ConversorDeBundles
             if (!ok) e.Falha = "prefab não gravou";
             UnityEngine.Object.DestroyImmediate(go);
         }
-        foreach (var (e, primeira) in copias)
+        // A troca do prefab principal para o bundle dono transforma a entrada antiga em cópia; cópias registradas antes
+        // apontam para ela. Segue a cadeia até a entrada que gravou o prefab (rodada completa 202341: 8.629 caminhos
+        // ficavam «cópia sem original» quando a cópia vinha antes da entrada antiga na lista).
+        var copiaDe = new Dictionary<Entrada, Entrada>();
+        foreach (var (e, primeira) in copias) copiaDe[e] = primeira;
+        Entrada Principal(Entrada p) { for (int passo = 0; passo < 64 && copiaDe.TryGetValue(p, out Entrada q); passo++) p = q; return p; }
+        foreach (var (e, primeiraRegistrada) in copias)
         {
+            Entrada primeira = Principal(primeiraRegistrada);
             if (primeira.Arquivo == null || primeira.Falha != null) { e.Falha = "cópia sem original: " + primeira.Caminho; continue; }
             e.Arquivo = ArquivoDe(e, ".prefab");
             Directory.CreateDirectory(Path.GetDirectoryName(Disco(e.Arquivo)));

@@ -5,6 +5,7 @@
 
 ## 2026-11-18
 
+- **[fracasso]** Rodada completa 202341: OOM resolvido (seleção 190 MB, 0 dependências fora do original) e chão em 150 tiles, mas 8.629 caminhos «cópia sem original» e 12 amostras com prefab ausente: a troca do prefab principal para o bundle dono deixava cópias apontando para uma entrada sem arquivo. Corrigido seguindo a cadeia até a entrada principal.
 - **[sucesso]** Água: o subshader principal do `ffWater` estava comentado pelo atualizador do Unity (`_ObjectSpaceCameraPos`); o tradutor agora calcula o valor e o shader compila para gles3. Os 35 `_fade` sem TexGen não mudam a imagem (`_FogTex` padrão branca no original).
 - **[fracasso]** Quadrado preto seguindo o personagem (relatado pelo RM): o tradutor de shaders tirou o `TexGen` de 37 shaders. A sombra foi reescrita à mão (uv = `_TexGen` × vértice); o quadrado sumiu. Pendentes: 35 `_fade` (EyeLinear) e `ffWater` (CubeReflect).
 - **[sucesso]** Grama de detalhe convertida (98.182 tufos, igual ao original) e shader de grama adaptado (extrusão em `tangent` no Unity 6); grama provada no editor.
