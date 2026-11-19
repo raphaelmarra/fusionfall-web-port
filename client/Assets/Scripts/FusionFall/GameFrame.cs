@@ -1031,7 +1031,7 @@ public class GameFrame : MonoBehaviour
 		while (!bSetLocalState)
 		{
 			num++;
-			Thread.Sleep(1000);
+			Compat25.Dorme(1000);
 			if (num > 0)
 			{
 				break;

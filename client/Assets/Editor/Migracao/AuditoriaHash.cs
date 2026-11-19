@@ -194,6 +194,12 @@ public static class AuditoriaHash
                     o.F(nome + ".st", new[] { (float)es["x"], (float)es["y"], (float)of["x"], (float)of["y"] });
                     var cs = tem ? mat.GetTextureScale(nome) : Vector2.zero; var co = tem ? mat.GetTextureOffset(nome) : Vector2.zero;
                     c.F(nome + ".st", new[] { cs.x, cs.y, co.x, co.y });
+                    // rotação do 2.5: sem rotação o pivô não tem efeito e fica fora da conta; com rotação, ângulo e pivô
+                    float ro = te.TryGetValue("m_Rotation", out object rr) ? Convert.ToSingle(rr) : 0f; var pv = (Dict)te["m_Pivot"];
+                    o.F(nome + ".rot", ro == 0f ? new[] { 0f, 0f, 0f } : new[] { ro, Convert.ToSingle(pv["x"]), Convert.ToSingle(pv["y"]) });
+                    float rc = mat.HasProperty(nome + "_Rot") ? mat.GetFloat(nome + "_Rot") : 0f;
+                    var vc = mat.HasProperty(nome + "_Pivot") ? mat.GetVector(nome + "_Pivot") : Vector4.zero;
+                    c.F(nome + ".rot", rc == 0f ? new[] { 0f, 0f, 0f } : new[] { rc, vc.x, vc.y });
                 }
                 foreach (object it in ((object[])sp["m_Floats"]).Where(Usa).OrderBy(x => Nome(((Dict)x)["first"]), StringComparer.Ordinal))
                 {
@@ -239,7 +245,13 @@ public static class AuditoriaHash
                 // curvas de material: cada curva do original pelo nome traduzido; sem equivalente entra com o nome original e diverge
                 var mo = new SortedDictionary<string, Curva>(StringComparer.Ordinal);
                 foreach (var f in c25.Floats.Where(f => f.T != null && f.T.Length > 0))
-                    mo[(f.Path ?? "") + "|" + (S5.Mundo.PropriedadeDeMaterial(f.Attribute) ?? "sem equivalente " + f.Attribute)] = new Curva { T = f.T, V = f.V, In = f.In ?? new float[f.T.Length], Out = f.Out ?? new float[f.T.Length] };
+                {
+                    string chave = (f.Path ?? "") + "|" + (S5.Mundo.PropriedadeDeMaterial(f.Attribute) ?? "sem equivalente " + f.Attribute);
+                    var nova = new Curva { T = f.T, V = f.V, In = f.In ?? new float[f.T.Length], Out = f.Out ?? new float[f.T.Length] };
+                    // "[n]._X" de vários índices cai numa ligação só: colapsa se as curvas são iguais; se não, diverge de propósito
+                    if (mo.TryGetValue(chave, out Curva ja)) { if (!Igual(ja, nova)) mo[chave + "|índice divergente " + f.Attribute] = nova; continue; }
+                    mo[chave] = nova;
+                }
                 var mc = new SortedDictionary<string, Curva>(StringComparer.Ordinal);
                 foreach (EditorCurveBinding b in AnimationUtility.GetCurveBindings(clip).Where(b => b.type != typeof(Transform)))
                 {
@@ -259,6 +271,8 @@ public static class AuditoriaHash
     }
 
     sealed class Curva { public float[] T, V, In, Out; }
+
+    static bool Igual(Curva a, Curva b) => a.T.SequenceEqual(b.T) && a.V.SequenceEqual(b.V) && a.In.SequenceEqual(b.In) && a.Out.SequenceEqual(b.Out);
 
     static string NormalizaPropriedade(string p) => p.Replace("m_", "").ToLowerInvariant();
 

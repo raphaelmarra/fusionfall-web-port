@@ -2362,7 +2362,7 @@ public class cnGUINanocom : MonoBehaviour
 			cnEvent.SendEvent(sendevent);
 			sendevent = new cnEvent(5, 20);
 			cnEvent.SendEvent(sendevent);
-			Thread.Sleep(2000);
+			Compat25.Dorme(2000);
 			DongLoader.GabageCollect();
 			Logger.Log("Character Select Gabage Collect");
 			sendevent = new cnEvent(9, 6);

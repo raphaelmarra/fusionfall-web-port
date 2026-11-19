@@ -1,5 +1,3 @@
-// Upgrade NOTE: replaced '_PPLAmbient' with 'UNITY_LIGHTMODEL_AMBIENT'
-
 // Traduzido de Hidden_TerrainEngine_Splatmap_Realtime-AddPass.shader por tools/shaders/traduz.py
 // Avisos: 17 variantes de vértice e 17 de fragmento: usada a primeira; LightMode "Pixel" → "Vertex" (modo removido no Unity 3); LightMode "PixelOrNone" → "Vertex" (modo removido no Unity 3); atenuação de luz aproximada (unity_LightAtten); program.local[0] sem Local no cabeçalho; program.local[1] sem Local no cabeçalho; program.local[2] sem Local no cabeçalho; program.local[3] sem Local no cabeçalho; program.local[4] sem Local no cabeçalho
 Shader "Hidden/TerrainEngine/Splatmap/Realtime-AddPass" {
@@ -34,7 +32,6 @@ SubShader {
 		#include "UnityCG.cginc"
 			sampler2D _Control;
 			sampler2D _LightMap;
-			float4 UNITY_LIGHTMODEL_AMBIENT;
 			float4 _RealtimeFade;
 			sampler2D _Splat0;
 			float4 _Splat0_ST;

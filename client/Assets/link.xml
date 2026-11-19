@@ -1,0 +1,25 @@
+<!-- Riscos do porte (tests/bench/2026-11-19-riscos): o que o linker do IL2CPP não pode remover.
+     1. Código do jogo inteiro: o original chama métodos por nome (SendMessage, Invoke, StartCoroutine(string),
+        callbacks de SendSystemMessageBox, GetComponent(string)). No nível Minimal o linker já guarda
+        estes assemblies; esta linha mantém a garantia se o nível subir.
+     2. Membros internos do motor lidos por reflexão em Compat/FontesBitmap.cs. Hoje sobrevivem porque o
+        motor os usa; nada no código os referencia de forma estática. -->
+<linker>
+  <assembly fullname="Assembly-CSharp" preserve="all"/>
+  <assembly fullname="Assembly-CSharp-firstpass" preserve="all"/>
+  <assembly fullname="UnityEngine.IMGUIModule">
+    <type fullname="UnityEngine.RuntimeTextSettings" preserve="all"/>
+  </assembly>
+  <assembly fullname="UnityEngine.TextCoreTextEngineModule">
+    <type fullname="UnityEngine.TextCore.Text.TextSettings">
+      <field name="m_FontLookup"/>
+      <method name="InitializeFontReferenceLookup"/>
+    </type>
+    <type fullname="UnityEngine.TextCore.Text.FontAsset">
+      <field name="m_AtlasWidth"/>
+      <field name="m_AtlasHeight"/>
+      <field name="m_AtlasRenderMode"/>
+      <field name="m_AtlasPadding"/>
+    </type>
+  </assembly>
+</linker>

@@ -16,6 +16,61 @@ import sys
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ORIG = os.path.join(RAIZ, "derived/shaders/originais")
 
+# Uniformes internos do Unity 2.5 com outro nome no Unity 6. O nome novo já é interno: não se declara (redeclarar
+# dá erro de compilação). É a mesma troca que o atualizador do Unity faz («Upgrade NOTE: replaced '_PPLAmbient'»).
+INTERNOS_25 = {"_PPLAmbient": "UNITY_LIGHTMODEL_AMBIENT"}
+
+
+def interno_do_unity(nome):
+    return nome.startswith(("UNITY_", "unity_", "glstate_"))
+
+
+# Rotação de textura do 2.5 (UnityTexEnv.m_Rotation em graus, m_Pivot). O Unity 5 tirou a matriz de textura da função
+# fixa. GIRA: shaders de função fixa com material que gira (rotação estática ou curva _MainTex.rotation), medidos por
+# tools/varredura/original/rotacao.py. A base é o código que o Unity 6 gera para a função fixa (o mesmo que ele desenha
+# hoje; derived/shaders/funcao-fixa-gerada, por tools/shaders/FuncaoFixaGerada.cs), com o UV de _MainTex girado.
+# DECLARA: shader programável; o programa do 2.5 só lia _MainTex_ST, então a rotação fica gravada sem efeito.
+# RenderFX_Skybox: shader embutido do 2.x (PathID 104), sem fonte no projeto; a fonte reconstruída fica em
+# derived/shaders/internos25. O gerador do Unity 6 escreve o combine "+-" (soma com sinal) como soma simples; a soma
+# com sinal (A + B - 0,5, manual do ShaderLab) volta aqui.
+GERADA = os.path.join(RAIZ, "derived/shaders/funcao-fixa-gerada")
+GIRA = {n: ("_MainTex",) for n in (
+    "normal_blendOneOne_zwriteOff", "normal_blendOneOne_zwriteOff_cullOff",
+    "normal_blendOneOne_zwriteOff_cullOff_vertexColorAD", "normal_blendSrcalphaInvsrcalpha",
+    "normal_blendSrcalphaInvsrcalphaTest_cullOff", "normal_blendSrcalphaInvsrcalphaTest_zwriteOff",
+    "normal_blendSrcalphaInvsrcalpha_zwriteOff", "normal_blendSrcalphaOne",
+    "normal_blendSrcalphaOne_zwriteOff_cullOff", "normal_glow_blendSrcalphaInvsrcalpha")}
+GIRA["RenderFX_Skybox"] = ("_FrontTex", "_BackTex", "_LeftTex", "_RightTex", "_UpTex", "_DownTex")
+SOMA_COM_SINAL = {"RenderFX_Skybox": 6}   # passes com "texture +- primary" na fonte
+DECLARA = {"Skin_FusionEffect_blendSrcalphaInvsrcalpha"}
+
+
+def declara_rotacao(t, tex="_MainTex"):
+    m = re.search(r"^[ \t]*" + tex + r"\s*\([^\n]*\n", t, re.M)
+    assert m, "sem " + tex + " nas propriedades"
+    props = (f'\t{tex}_Rot ("Rotacao de {tex} (graus, 2.5)", Float) = 0\n'
+             f'\t{tex}_Pivot ("Pivo de {tex} (2.5)", Vector) = (0.5,0.5,0,0)\n')
+    return t[:m.end()] + props + t[m.end():]
+
+
+def gira_uv(t, nome, avisos):
+    t, n1 = re.subn(r'(#include "UnityCG.cginc"\n)', r'\1#include "RotacaoUV25.cginc"\n', t)
+    n3 = 0
+    for tex in GIRA[nome]:
+        t = declara_rotacao(t, tex)
+        t, a = re.subn(r"^float4 " + tex + r"_ST;\n", f"float4 {tex}_ST;\nfloat {tex}_Rot;\nfloat4 {tex}_Pivot;\n", t, flags=re.M)
+        t, b = re.subn(r"= (IN\.uv\d\.xy) \* " + tex + r"_ST\.xy \+ " + tex + r"_ST\.zw;",
+                       r"= GiraUV25(\1, " + tex + "_ST, " + tex + "_Rot, " + tex + "_Pivot.xy);", t)
+        assert a == b > 0, (tex, a, b)
+        n3 += b
+    assert n1 > 0 and n3 >= n1, (n1, n3)
+    if nome in SOMA_COM_SINAL:
+        t, k = re.subn(r"col\.rgb = tex \+ IN\.color;", "col.rgb = tex + IN.color - 0.5;   // combine +- (soma com sinal do 2.5)", t)
+        assert k == SOMA_COM_SINAL[nome], k
+        avisos.append(f"combine +- como soma com sinal em {k} passe(s)")
+    avisos.append(f"função fixa gerada pelo Unity 6, com rotação de {', '.join(GIRA[nome])} em {n3} passe(s)")
+    return t
+
 
 # ---------------------------------------------------------------- texto e blocos
 def bloco(texto, ini):
@@ -108,6 +163,8 @@ class Tradutor:
             self.avisos.append(f"program.local[{k}] sem Local no cabeçalho")
             return "float4(0,0,0,0)"
         if d.startswith("["):
+            if d[1:-1] in INTERNOS_25:
+                return INTERNOS_25[d[1:-1]]
             self.uniformes[d[1:-1]] = "float4"
             return d[1:-1]
         itens = [x.strip() for x in d[1:-1].split(",")]
@@ -384,7 +441,8 @@ def traduz_passe(corpo_passe, avisos):
     # variáveis que o Unity 6 já define (mesmo significado no 2.5); redeclarar dá erro de compilação
     embutidas = {"_Time", "_SinTime", "_CosTime", "unity_DeltaTime", "_ProjectionParams", "_ScreenParams",
                  "_WorldSpaceCameraPos", "_ZBufferParams", "_LightColor0", "_WorldSpaceLightPos0"}
-    decl = "\n".join(f"\t\t\t{tipo} {nome};" for nome, tipo in sorted(uniformes.items()) if nome not in embutidas)
+    decl = "\n".join(f"\t\t\t{tipo} {nome};" for nome, tipo in sorted(uniformes.items())
+                    if nome not in embutidas and not interno_do_unity(nome))
     struct_v2f = "\n".join([f"\t\t\t\tfloat4 t{k} : TEXCOORD{k};" for k in range(n_t)] + ["\t\t\t\tfloat4 col : COLOR0;"])
     if nevoa:
         struct_v2f += f"\n\t\t\t\tUNITY_FOG_COORDS({n_t})"
@@ -444,7 +502,14 @@ def traduz_passe(corpo_passe, avisos):
 
 def traduz(nome_arquivo, sufixo=""):
     avisos = []
-    t = limpa_funcao_fixa(fonte(nome_arquivo), avisos)
+    nome = nome_arquivo[:-len(".shader")]
+    if nome in GIRA:
+        t = gira_uv(open(os.path.join(GERADA, nome_arquivo), encoding="utf-8").read(), nome, avisos)
+    else:
+        t = limpa_funcao_fixa(fonte(nome_arquivo), avisos)
+    if nome in DECLARA:
+        t = declara_rotacao(t)
+        avisos.append("rotação de _MainTex declarada sem efeito (o programa do 2.5 só lia _MainTex_ST)")
     if "!!ARB" in t:
         saida, pos = "", 0
         for m in re.finditer(r"\bPass\s*\{", t):

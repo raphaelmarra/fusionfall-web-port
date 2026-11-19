@@ -913,7 +913,7 @@ public class CnLoginMode : MonoBehaviour
 		}, iSize: Marshal.SizeOf(typeof(sP_CL2LS_REQ_PC_EXIT_DUPLICATE)), iPackID: 301989899);
 		if (bWebLogin)
 		{
-			Thread.Sleep(1500);
+			Compat25.Dorme(1500);
 			SendLogin(TEGid, authid);
 		}
 	}

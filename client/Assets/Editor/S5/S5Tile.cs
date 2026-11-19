@@ -389,18 +389,34 @@ public static partial class S5
             if (clipes.TryGetValue((csf, co.PathId), out AnimationClip c)) return c;
             Clip25 c25 = Clip25.From(loja.Le(csf, co));
             c = new AnimationClip { legacy = true, name = c25.Name };
-            foreach (ScalarCurve sc in ClipCurves.Build(c25, true))
+            // a mesma ligação (path|propriedade) pode vir mais de uma vez no 2.5, com tempos diferentes. Dois SetCurve na mesma
+            // ligação juntam os tempos (o Unity 6 guarda o vetor com tempos comuns): fica só a última, a regra da AuditoriaHash
+            // (spike tests/bench/2026-11-19-clipes)
+            var curvasT = ClipCurves.Build(c25, true);
+            var ultimaT = new Dictionary<string, ScalarCurve>();
+            foreach (ScalarCurve sc in curvasT) ultimaT[sc.Path + "|" + sc.Property] = sc;
+            foreach (ScalarCurve sc in curvasT)
             {
+                if (ultimaT[sc.Path + "|" + sc.Property] != sc) { Soma("curva de transform repetida na mesma ligação (fica a última)"); continue; }
                 var keys = new Keyframe[sc.T.Length];
                 for (int k = 0; k < keys.Length; k++) keys[k] = new Keyframe(sc.T[k], sc.V[k], sc.In != null ? sc.In[k] : 0f, sc.Out != null ? sc.Out[k] : 0f);
                 c.SetCurve(sc.Path, typeof(Transform), sc.Property, new AnimationCurve(keys));
             }
             // curvas de material (m_FloatCurves, classe 21): por renderer, no bloco de propriedades (spike 2026-11-18-spike-curva-material)
+            var vistas = new Dictionary<string, Clip25.FloatCurve25>();
             foreach (var f in c25.Floats)
             {
                 if (f.T == null || f.T.Length == 0) continue;
                 string prop = PropriedadeDeMaterial(f.Attribute);
                 if (prop == null) { Soma("curva de material sem equivalente: " + f.Attribute); continue; }
+                // "[n]._X" (material n do renderer) vira a ligação do renderer inteiro: fiel só se os índices têm a mesma curva
+                string chave = (f.Path ?? "") + "|" + prop;
+                if (vistas.TryGetValue(chave, out var primeira))
+                {
+                    Soma(MesmaCurva(primeira, f) ? "curva por índice de material colapsada: " + prop : "curva por índice de material diferente (perda): " + f.Attribute);
+                    continue;
+                }
+                vistas[chave] = f;
                 var keys = new Keyframe[f.T.Length];
                 for (int k = 0; k < keys.Length; k++) keys[k] = new Keyframe(f.T[k], f.V[k], f.In != null ? f.In[k] : 0f, f.Out != null ? f.Out[k] : 0f);
                 c.SetCurve(f.Path ?? "", typeof(Renderer), prop, new AnimationCurve(keys));
@@ -424,14 +440,26 @@ public static partial class S5
             return c;
         }
 
-        // atributo do 2.5 → propriedade de material do Unity 6. null: sem equivalente direto (_MainTex.rotation, "[n]." por índice de material)
+        static bool MesmaCurva(Clip25.FloatCurve25 a, Clip25.FloatCurve25 b) =>
+            a.T.SequenceEqual(b.T) && a.V.SequenceEqual(b.V) && (a.In ?? new float[0]).SequenceEqual(b.In ?? new float[0]) && (a.Out ?? new float[0]).SequenceEqual(b.Out ?? new float[0]);
+
+        // atributo do 2.5 → propriedade de material do Unity 6. null: sem equivalente direto.
+        // "[n]._X": material n do renderer; o Unity 6 liga ao renderer inteiro (todos os materiais), e o ClipeDe confere os índices.
+        // "_X.rotation": rotação do 2.5 em graus, na propriedade _X_Rot dos shaders traduzidos com rotação (traduz.py).
         public static string PropriedadeDeMaterial(string a)
         {
+            if (!string.IsNullOrEmpty(a) && a[0] == '[')
+            {
+                int f = a.IndexOf("].");
+                return f > 1 && int.TryParse(a.Substring(1, f - 1), out _) ? PropriedadeDeMaterial(a.Substring(f + 2)) : null;
+            }
             if (string.IsNullOrEmpty(a) || a[0] != '_') return null;
-            int i = a.IndexOf('.'); if (i <= 0) return null;
+            int i = a.IndexOf('.'); if (i == 0) return null;
+            if (i < 0) return "material." + a;   // float (ex.: _FatFactor)
             string nome = a.Substring(0, i), resto = a.Substring(i + 1);
             switch (resto)
             {
+                case "rotation": return "material." + nome + "_Rot";
                 case "r": case "g": case "b": case "a": return "material." + nome + "." + resto;
                 case "scale.x": return "material." + nome + "_ST.x";
                 case "scale.y": return "material." + nome + "_ST.y";
@@ -462,6 +490,7 @@ public static partial class S5
             if (ps != null) return ps;
             ps = obj.AddComponent<ParticleSystem>();
             var m = ps.main; m.startSpeed = 0f; m.playOnAwake = true; m.loop = true;
+            m.scalingMode = ParticleSystemScalingMode.Shape; // escala do objeto só na forma, como no legado (tests/bench/2026-11-19-particulas)
             var em = ps.emission; em.enabled = true;
             var sh = ps.shape; sh.enabled = false;
             return ps;
@@ -578,8 +607,9 @@ public static partial class S5
             r.lengthScale = Fl("m_LengthScale"); r.velocityScale = Fl("m_VelocityScale"); r.cameraVelocityScale = Fl("m_CameraVelocityScale");
             r.maxParticleSize = Fl("m_MaxParticleSize");
             int modo = d.TryGetValue("m_StretchParticles", out object st) ? Convert.ToInt32(st) : 0;
-            psr.renderMode = modo == 1 ? ParticleSystemRenderMode.Stretch : modo == 3 ? ParticleSystemRenderMode.HorizontalBillboard
-                           : modo == 4 ? ParticleSystemRenderMode.VerticalBillboard : ParticleSystemRenderMode.Billboard;
+            psr.renderMode = modo == 3 ? ParticleSystemRenderMode.Stretch : modo == 4 ? ParticleSystemRenderMode.HorizontalBillboard
+                           : modo == 5 ? ParticleSystemRenderMode.VerticalBillboard : ParticleSystemRenderMode.Billboard;
+            if (modo != 0 && modo != 2 && modo != 3 && modo != 4 && modo != 5) Soma("partícula: modo de render desconhecido " + modo);
             if (modo == 2) psr.sortMode = ParticleSystemSortMode.Distance;
             psr.lengthScale = r.lengthScale; psr.velocityScale = r.velocityScale; psr.cameraVelocityScale = r.cameraVelocityScale;
             if (r.maxParticleSize > 0f) psr.maxParticleSize = r.maxParticleSize;
@@ -594,8 +624,19 @@ public static partial class S5
                     ts.numTilesX = r.uvAnimationXTile; ts.numTilesY = r.uvAnimationYTile; ts.cycleCount = Mathf.Max(1, Mathf.RoundToInt(r.uvAnimationCycles));
                 }
             }
+            // API própria do Unity do FusionFall (tests/bench/2026-11-19-particulas): o compat repassa cada curva ao ParticleSystem.
+            r.widthCurve = CurvaDe(d, "m_WidthCurve"); r.heightCurve = CurvaDe(d, "m_HeightCurve"); r.rotationCurve = CurvaDe(d, "m_RotationCurve");
+            if (r.widthCurve.length > 0) Soma("partícula: curva de largura");
+            if (r.heightCurve.length > 0) Soma("partícula: curva de altura");
+            if (r.rotationCurve.length > 0) Soma("partícula: curva de rotação");
             Soma("partículas: renderizador");
             return r;
+        }
+
+        static AnimationCurve CurvaDe(Dict d, string campo)
+        {
+            if (!d.TryGetValue(campo, out object v) || !(v is Dict c) || !c.TryGetValue("m_Curve", out object ks) || !(ks is object[] lista)) return new AnimationCurve();
+            return new AnimationCurve(lista.Select(x => { var q = O(x); return new Keyframe(F(q["time"]), F(q["value"]), F(q["inSlope"]), F(q["outSlope"])); }).ToArray());
         }
 
         // Componentes nativos do motor usados pela cena inicial e pelos prefabs do jogo.
@@ -616,6 +657,12 @@ public static partial class S5
                     c.nearClipPlane = Mathf.Max(0.01f, Fl("near clip plane", 0.3f)); c.farClipPlane = Fl("far clip plane", 1000f);
                     c.fieldOfView = Fl("field of view", 60f); c.orthographic = Convert.ToBoolean(d["orthographic"]); c.orthographicSize = Fl("orthographic size", 5f);
                     c.depth = Fl("m_Depth"); c.cullingMask = unchecked((int)Convert.ToUInt32(O(d["m_CullingMask"])["m_Bits"]));
+                    // m_TargetTexture: câmera que desenha numa RenderTexture (holograma do Dexter, sharedassets0#1363).
+                    if (d.TryGetValue("m_TargetTexture", out object alvoTx) && alvoTx is Dict alvoD && Convert.ToInt64(alvoD["m_PathID"]) != 0)
+                    {
+                        c.targetTexture = QualquerTexturaDe(sf, alvoTx) as RenderTexture;
+                        Soma(c.targetTexture != null ? "nativo Camera com RenderTexture" : "nativo Camera: alvo não é RenderTexture");
+                    }
                     c.enabled = Ativo(); Soma("nativo Camera"); return c;
                 }
                 case 108:
@@ -927,7 +974,26 @@ public static partial class S5
         }
 
         // Shaders internos do Unity 2.5 ("library/unity default resources"), pelo identificador. Só os certos.
-        static readonly Dictionary<long, string> ShadersInternos = new Dictionary<long, string> { [10101] = "GUI/Text Shader", [104] = "RenderFX/Skybox" };
+        // 200 = Particles/Additive (medido no Unity 6, que mantém os IDs: unity_builtin_extra 200 = Legacy Shaders/Particles/Additive).
+        static readonly Dictionary<long, string> ShadersInternos = new Dictionary<long, string> { [10101] = "GUI/Text Shader", [104] = "RenderFX/Skybox", [200] = "Particles/Additive" };
+        // ADR-0002: malha e textura dos recursos padrão do 2.5 ("library/unity default resources") vêm do recurso interno
+        // do Unity 6 com o mesmo ID (Plane 10209; texturas de GUI 11001-11026). Medido: mesmos IDs e papéis no Unity 6.
+        static Dictionary<long, UnityEngine.Object> recursosPadrao6;
+        public static UnityEngine.Object RecursoPadrao(SerializedFile sf, object pptr)
+        {
+            if (!(pptr is Dict d)) return null;
+            int fid = Convert.ToInt32(d["m_FileID"]);
+            if (fid <= 0 || fid - 1 >= sf.Externals.Count || !sf.Externals[fid - 1].ToString().ToLowerInvariant().Contains("default resources")) return null;
+            if (recursosPadrao6 == null)
+            {
+                recursosPadrao6 = new Dictionary<long, UnityEngine.Object>();
+                foreach (string arq in new[] { "Library/unity default resources", "Resources/unity_builtin_extra" })
+                    foreach (UnityEngine.Object o in AssetDatabase.LoadAllAssetsAtPath(arq))
+                        if (o != null && AssetDatabase.TryGetGUIDAndLocalFileIdentifier(o, out string _, out long lid) && !recursosPadrao6.ContainsKey(lid))
+                            recursosPadrao6[lid] = o;
+            }
+            return recursosPadrao6.TryGetValue(Convert.ToInt64(d["m_PathID"]), out UnityEngine.Object r) ? r : null;
+        }
         public static string NomeInterno(SerializedFile sf, object pptr)
         {
             if (!(pptr is Dict d)) return null;
@@ -1172,7 +1238,9 @@ public static partial class S5
                 {
                     var (osf, oo) = loja.Resolve(sf, dd);
                     if (oo == null) return null;
-                    if (alvo == typeof(Texture2D) || alvo == typeof(Texture)) return TexturaDe(sf, dd);
+                    if (alvo == typeof(Texture2D)) return TexturaDe(sf, dd);
+                    // Campo Texture pode apontar para RenderTexture (classe 84; ex.: cnDexterShipEventScene.DexterRT).
+                    if (alvo == typeof(Texture)) return QualquerTexturaDe(sf, dd);
                     if (alvo == typeof(Material)) return MaterialDe(sf, dd);
                     if (alvo == typeof(Mesh)) return MalhaDe(sf, dd);
                     if (alvo == typeof(Font)) return FonteDe(sf, dd);
@@ -1195,6 +1263,8 @@ public static partial class S5
                 return r;
             }
             if (alvo.IsArray && v is byte[] bytes && alvo.GetElementType() == typeof(byte)) return bytes;
+            // bool[] do 2.5 vem como vector<UInt8> (byte[]); antes virava null e a cena gravava lista vazia.
+            if (alvo == typeof(bool[]) && v is byte[] bools) return Array.ConvertAll(bools, x => x != 0);
             return null;
         }
 
@@ -1249,7 +1319,7 @@ public static partial class S5
         Mesh MalhaDe(SerializedFile sf, object pptr)
         {
             var (msf, mo) = loja.Resolve(sf, pptr);
-            if (mo == null) { Soma("malha não resolvida"); return null; }
+            if (mo == null) { if (RecursoPadrao(sf, pptr) is Mesh mp) { Soma("malha dos recursos padrão (Unity 6, mesmo ID)"); return mp; } Soma("malha não resolvida"); return null; }
             if (!malhas.TryGetValue((msf, mo.PathId), out Mesh m))
             {
                 try { m = ParaUnity(Mesh25.From(loja.Le(msf, mo))); }
@@ -1297,6 +1367,16 @@ public static partial class S5
                     if (nome == null || !mat.HasProperty(nome)) continue;
                     mat.SetTexture(nome, QualquerTexturaDe(msf, env["m_Texture"]));
                     mat.SetTextureScale(nome, V2(env["m_Scale"])); mat.SetTextureOffset(nome, V2(env["m_Offset"]));
+                    // rotação do 2.5 (m_Rotation em graus, m_Pivot): só onde o shader traduzido a declara (traduz.py, GIRA e DECLARA)
+                    float rot = env.TryGetValue("m_Rotation", out object ro) ? F(ro) : 0f;
+                    if (mat.HasProperty(nome + "_Rot"))
+                    {
+                        mat.SetFloat(nome + "_Rot", rot);
+                        Vector2 pv = env.TryGetValue("m_Pivot", out object po) ? V2(po) : new Vector2(0.5f, 0.5f);
+                        mat.SetVector(nome + "_Pivot", new Vector4(pv.x, pv.y, 0f, 0f));
+                        if (rot != 0f) Soma("rotação de textura gravada");
+                    }
+                    else if (rot != 0f) Soma("rotação de textura sem propriedade no shader: " + shader + " " + nome);
                 }
                 foreach (object par in A(props["m_Colors"]))
                 {
@@ -1367,7 +1447,7 @@ public static partial class S5
         Texture2D TexturaDe(SerializedFile sf, object pptr)
         {
             var (tsf, to) = loja.Resolve(sf, pptr);
-            if (to == null) { Soma("textura não resolvida"); return null; }
+            if (to == null) { if (RecursoPadrao(sf, pptr) is Texture2D tp) { Soma("textura dos recursos padrão (Unity 6, mesmo ID)"); return tp; } Soma("textura não resolvida"); return null; }
             if (texturas.TryGetValue((tsf, to.PathId), out Texture2D t)) return t;
             try
             {

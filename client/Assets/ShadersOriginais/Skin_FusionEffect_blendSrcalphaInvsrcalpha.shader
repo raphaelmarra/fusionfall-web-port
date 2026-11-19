@@ -1,5 +1,5 @@
 // Traduzido de Skin_FusionEffect_blendSrcalphaInvsrcalpha.shader por tools/shaders/traduz.py
-// Avisos: passe lê luzes: LightMode Vertex
+// Avisos: passe lê luzes: LightMode Vertex; rotação de _MainTex declarada sem efeito (o programa do 2.5 só lia _MainTex_ST)
 Shader "Skin_FusionEffect_blendSrcalphaInvsrcalpha" {
 	Properties {
 		_Color ("Main Color", Color) = (1,1,1,1)
@@ -8,6 +8,8 @@ Shader "Skin_FusionEffect_blendSrcalphaInvsrcalpha" {
 		_Emission ("Emmisive Color", Color) = (0,0,0,0)
 		_Shininess ("Shininess", Range (0.01, 1)) = 0.7
 		_MainTex ("Tex0", 2D) = "black" {}
+	_MainTex_Rot ("Rotacao de _MainTex (graus, 2.5)", Float) = 0
+	_MainTex_Pivot ("Pivo de _MainTex (2.5)", Vector) = (0.5,0.5,0,0)
 		_BumpMap ("Tex1", 2D) = "black" {}
 		_ShaderMap ("Tex2", 2D) = "black" {}	
 		_SpecMap ("SpecRamp (RGB)", 2D) = "black" {}		
