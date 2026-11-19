@@ -5,6 +5,7 @@
 
 ## 2026-11-19
 
+- **[marco]** Aguardando a rodada 202329 (zona livre) para provar o item 3.
 - **[marco]** Rodada da zona livre 202329 iniciada (MontaInicio com o Panel_UserClothes por último).
 - **[sucesso]** Itens 6 e 35 provados: com um Play só, 0 NRE na entrada do tutorial e captura não preta.
 - **[marco]** Item 6, 2ª tentativa em teste (r4).
