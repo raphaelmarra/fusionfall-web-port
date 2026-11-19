@@ -5,6 +5,7 @@
 
 ## 2026-11-19
 
+- **[marco]** Auditorias C1, D1, E1 e F1 rodadas (subagentes, só leitura): névoa ausente em 65 shaders dos bundles; água sem o subshader WATER_SIMPLE; runInBackground divergente; PlayerPrefs sem Save; 34 APIs diferentes no WebGL; o patch de núcleos sozinho não chega à melhor qualidade (memória informada decide). Lista em docs/AUDITORIA.md.
 - **[marco]** Plano de auditoria (docs/AUDITORIA.md): a auditoria de dados passa com 0 divergências, mas os defeitos de 19/11 nasceram em configuração, API no WebGL, plataforma e valores em execução; o plano acrescenta auditorias para essas camadas. Grupo 3 (subagente): veículo e tela preta do tutorial são defeitos do roteiro de teste; MY STUFF pede executionOrder 1.
 - **[marco]** Distância de visão curta: o jogo local usa câmera a 200 m (qualidade GoodPerformance); o original num PC de 2009 escolhia BestQuality (600 m). Hipótese: no WebGL o Unity informa 1 núcleo. Correção proposta na camada de compatibilidade, depois da rodada (tests/bench/2026-11-19-distancia).
 - **[marco]** Levantamento do que falta para o RM antes da rodada completa: bundles antigos (06:31) sem névoa e sem a água corrigida; rosa, mini mapa (MiniMap.mat) e brilho com causa a medir; MY STUFF coberto (depth), veículo, e-mail, corrida e tela preta do tutorial abertos.

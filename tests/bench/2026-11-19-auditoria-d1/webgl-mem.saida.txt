@@ -1,0 +1,88 @@
+{
+ "objetos_shader": 6771,
+ "objetos_bundle": 6157,
+ "objetos_player": 614,
+ "nomes_unicos": 314,
+ "objetos_com_FALTA": 3850,
+ "nomes_com_FALTA": 65,
+ "objetos_com_SUSPEITA": 3940,
+ "nomes_com_SUSPEITA": 106,
+ "nomes_com_conteudo_diferente_bundle_vs_player": [],
+ "por_origem": {
+  "bundle": {
+   "objetos": 6157,
+   "nomes": 84,
+   "nomes_que_declaram_FOG_EXP2": 65,
+   "nomes_com_variante_FOG_EXP2": 0,
+   "objetos_com_FALTA": 3848,
+   "nomes_com_FALTA": 65,
+   "objetos_com_SUSPEITA": 3848,
+   "nomes_com_SUSPEITA": 65,
+   "nomes_por_grupo": {
+    "F1 FOG_EXP2 declarada sem variante (modo usado em execução)": 65,
+    "F2 FOG_LINEAR/FOG_EXP declarada sem variante": 65,
+    "K2 palavra do fonte ausente no bundle": 1,
+    "K3 palavra de variante do 2.5 sem equivalente no bundle": 2
+   }
+  },
+  "player": {
+   "objetos": 614,
+   "nomes": 303,
+   "nomes_que_declaram_FOG_EXP2": 229,
+   "nomes_com_variante_FOG_EXP2": 229,
+   "objetos_com_FALTA": 2,
+   "nomes_com_FALTA": 1,
+   "objetos_com_SUSPEITA": 92,
+   "nomes_com_SUSPEITA": 44,
+   "nomes_por_grupo": {
+    "F5 fonte com programa sem multi_compile_fog (no 2.5 a névoa era automática)": 1,
+    "K2 palavra do fonte ausente no bundle": 1,
+    "K3 palavra de variante do 2.5 sem equivalente no bundle": 6,
+    "L lightmap declarada sem variante": 39
+   }
+  }
+ },
+ "grupos": {
+  "F1 FOG_EXP2 declarada sem variante (modo usado em execução)": {
+   "classe": "FALTA",
+   "nomes": 65,
+   "objetos": 3848
+  },
+  "F2 FOG_LINEAR/FOG_EXP declarada sem variante": {
+   "classe": "SUSPEITA",
+   "nomes": 65,
+   "objetos": 3848
+  },
+  "F5 fonte com programa sem multi_compile_fog (no 2.5 a névoa era automática)": {
+   "classe": "SUSPEITA",
+   "nomes": 1,
+   "objetos": 2
+  },
+  "K2 palavra do fonte ausente no bundle": {
+   "classe": "FALTA",
+   "nomes": 1,
+   "objetos": 171
+  },
+  "K3 palavra de variante do 2.5 sem equivalente no bundle": {
+   "classe": "SUSPEITA",
+   "nomes": 6,
+   "objetos": 352
+  },
+  "L lightmap declarada sem variante": {
+   "classe": "SUSPEITA",
+   "nomes": 39,
+   "objetos": 78
+  },
+  "W palavra ligada pelo código (EnableKeyword) sem shader lido que a declare": {
+   "classe": "FALTA",
+   "nomes": 3,
+   "objetos": 3
+  }
+ },
+ "duplicados": {
+  "nomes": 74,
+  "copias_extras": 6073,
+  "nomes_com_versoes_diferentes": []
+ }
+}
+cobertura: {'pasta': 'derived/webgl-mem/bundles', 'arquivos': 964, 'lidos': 964, 'com_shader': 756, 'erros': 0, 'dados_player': [{'arquivo': 'derived/webgl-ptr/Build/webgl-mem.data', 'lido': True, 'shaders': 307}, {'arquivo': 'derived/webgl-ptr/Build/webgl-ptr.data', 'lido': True, 'shaders': 307}]}

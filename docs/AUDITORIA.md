@@ -63,8 +63,8 @@ Fonte: `tests/bench/2026-11-18-descoberta/lista-unica.md`, provas de 19/11 e `do
 | Conteúdo | rastro da espada (shader interno 200) | trocado por aproximação |
 | Conteúdo | holograma do Dexter (`RenderTexture` de destino) | patch aplicado, sem prova |
 | Render | névoa | causa provada; corrige com a rodada |
-| Render | distância de visão | patch pronto (`derived/pendente/qualidade`) |
-| Render | ondas da água | corrige com a rodada (a provar) |
+| Render | distância de visão | patch de núcleos pronto (`derived/pendente/qualidade`). A E1 mostrou que ele sozinho não chega à melhor qualidade: os 200 m medidos implicam memória de vídeo < 512 MB ou memória < 2000 MB informadas pelo Unity. A linha `[sistema]` decide; decisão do RM se a memória precisar de valor estimado |
+| Render | ondas da água | o subshader `WATER_SIMPLE` do `ffWater` foi comentado pelo Unity na importação (montagem manual, `ffWater.shader:115-232`); nenhum shader do build declara `WATER_*` (D1). Falta traduzir esse subshader |
 | Render | brilho | sem prova |
 | Render | sombra dos personagens | aproximação |
 | Render | retângulo rosa e mini mapa | causa a medir |
@@ -77,7 +77,29 @@ Fonte: `tests/bench/2026-11-18-descoberta/lista-unica.md`, provas de 19/11 e `do
 | Sistemas | e-mail e corrida | falham ou sem causa |
 | Sistemas | 799 itens da lista de portabilidade sem prova | falta a jornada |
 | Som | música por zona, som 3D e volume | sem prova; som 3D aproximado |
+| Render | névoa em 65 shaders dos bundles (3.848 objetos) | causa provada (D1); o player já tem a névoa; corrige com a rodada |
+| Render | 7 shaders com programa próprio sem névoa (inclui `shadow`) | tradutor; a medir (C1, D1) |
+| Configuração | `runInBackground` 0 no convertido, 1 no original | divergência sem razão (C1, `ProjectSettings.asset:89`) |
+| Configuração | nível de qualidade «WebPlayer» do original (sombra 150, antisserrilhado 2) | qual nível o web player usava: a medir (C1) |
+| Configuração | 27 divergências da C1 sem decisão; 26 diferenças de build do Unity 6 | `tests/bench/2026-11-19-auditoria-c1/resultados.md` |
+| API | `PlayerPrefs` sem `Save` (44 usos): opções podem se perder ao fechar a aba | teste de recarga (E1, F1) |
+| API | `GameObject.active` e `SetActiveRecursively` (36 usos): pai inativo desliga os filhos | a medir (E1) |
+| API | `Screen.lockCursor` (87 usos): o navegador só trava o cursor depois de clique | a medir no giro de câmera (E1) |
+| API | `ExternalCall` (15 usos): sair, voltar ao site e retorno de login só registram no console | decidir o comportamento da página (E1) |
+| API | 3 `Thread.Sleep` sem `Compat25.Dorme`; as 3 `Dorme` são edição manual sem regra | regra no `trocas.py` (E1) |
+| API | 34 membros no grupo «diferente no WebGL» (22 supostos) | `tests/bench/2026-11-19-auditoria-e1/resultados.md` |
+| Plataforma | `_JS_GetRandomBytes` do Unity sem `>>> 0` | contador numa sessão acima de 2 GB (F1) |
+| Plataforma | 4 `StringToCoTaskMemAnsi` sem liberar no login | vazamento pequeno (F1) |
 | Fora do teto | 32 tiles de instâncias ausentes da versão; curvas repetidas em 8 clipes | decisão do RM |
+
+## 5.1 Estado das auditorias novas (19/11)
+
+| Auditoria | Script | Resultado |
+|---|---|---|
+| C1 | `tools/auditoria/c1_configuracao.py` | 357 itens; 297 iguais; 27 divergências sem decisão |
+| D1 | `tools/auditoria/d1_variantes.py` | 84 shaders nos bundles; 65 sem a variante de névoa; player completo |
+| E1 | `tools/auditoria/e1_api.py` | 800 membros; 34 diferentes no WebGL sem tratamento |
+| F1 | `tools/auditoria/f1_plugins.py` | plugin do jogo protegido; 1 suspeita no runtime do Unity |
 
 ## 6. Ordem de execução
 
