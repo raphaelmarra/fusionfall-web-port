@@ -5,6 +5,7 @@
 
 ## 2026-11-19
 
+- **[decisão]** Rodada completa 150412 parada pelo pedido do RM às 16:31 (só a fase tiles terminou): otimizar o pipeline com bundle de shaders compartilhado e conversão incremental antes de nova rodada.
 - **[decisão]** Fila com critérios de velocidade: 2 tentativas por item, prova só determinística, lotes de build.
 
 - **[decisão]** Fila de migração em arquivo (docs/FILA.md), para o pipeline contínuo sobreviver a reinício de sessão.
