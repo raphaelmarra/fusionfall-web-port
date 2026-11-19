@@ -23,6 +23,10 @@ var FFWebSocket = {
 
   FFWS_Envia: function (id, ptr, n) {
     var c = FFWS.conexoes[id]; if (!c) return 0;
+    // O endereço chega como int32 com sinal. Com o heap acima de 2 GB ele fica negativo, e slice() com início negativo
+    // conta do fim do heap: copiava bytes de outro lugar, o servidor lia um tamanho errado e fechava a conexão
+    // («Network Close», tests/bench/2026-11-19-ponteiro). >>> 0 devolve o endereço sem sinal.
+    ptr >>>= 0;
     var dados = HEAPU8.slice(ptr, ptr + n);   // um pacote inteiro por mensagem
     if (c.estado === 0) c.pendentes.push(dados); else if (c.estado === 1) c.ws.send(dados); else return 0;
     return n;
@@ -32,6 +36,7 @@ var FFWebSocket = {
 
   FFWS_Le: function (id, ptr, max) {
     var c = FFWS.conexoes[id]; if (!c) return 0;
+    ptr >>>= 0;   // mesmo motivo do FFWS_Envia
     var lidos = 0;
     while (c.fila.length > 0 && lidos < max) {
       var b = c.fila[0], n = Math.min(b.length, max - lidos);
