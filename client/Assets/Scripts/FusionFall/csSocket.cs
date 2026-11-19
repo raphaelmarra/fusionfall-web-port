@@ -25,6 +25,8 @@ public class csSocket
 
     private ITransporte transporte;
 
+    private static uint ultimoTipoEnviado;
+
     public bool Active => transporte != null && transporte.Aberto;
 
     public void Connect(IPEndPoint destino)
@@ -50,6 +52,17 @@ public class csSocket
             return;
         }
         int num = (int)(p.m_iPacketSize + typeSkip);
+        // Trava (2026-11-19, diagnóstico do «Network Close»): o servidor recebia um pacote com tipo ilegível e fechava a
+        // conexão. Pacote do cliente válido tem tipo 0x12xxxxxx (login) ou 0x13xxxxxx (shard). Se o tipo vier fora disso
+        // (pacote estragado ou já cifrado), não envia e registra no console. A cifra é por pacote: pular um não afeta os outros.
+        uint tipoClaro = p.m_iPacketSize >= 4 ? BitConverter.ToUInt32(p.m_PacketData, 0) : 0u;
+        uint grupo = tipoClaro >> 24;
+        if ((grupo != 0x12 && grupo != 0x13) || (tipoClaro & 0xFFFFFF) > 0x400)
+        {
+            Debug.LogWarning($"[csSocket] pacote estragado não enviado: tipo 0x{tipoClaro:x8}, tamanho {p.m_iPacketSize}, anterior 0x{ultimoTipoEnviado:x8}");
+            return;
+        }
+        ultimoTipoEnviado = tipoClaro;
         csSocketManager.Encrypt_Data(p.m_PacketData, (int)p.m_iPacketSize);
         byte[] array = new byte[num];
         Buffer.BlockCopy(BitConverter.GetBytes(p.m_iPacketSize), 0, array, 0, typeSkip);

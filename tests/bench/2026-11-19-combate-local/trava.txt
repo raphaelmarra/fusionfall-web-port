@@ -1,0 +1,151 @@
+[     0 s] navegando para http://127.0.0.1:23314/?auto=1 (Chrome Chrome/157.0.8103.79, ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)); espera servidor:P_CL2FE_REQ_PC_LOADING_COMPLETE até 150 s
+[  10.0 s] console: 178 mensagens (160 textos distintos), 0 erros; servidor: 12 linhas novas
+[  11.0 s] evento alcançado: servidor:P_CL2FE_REQ_PC_LOADING_COMPLETE; esperando a página ficar estável
+[  12.1 s] página estável 1.0 s depois do evento; medindo 20 s
+[  12.3 s] captura evento (pedida aos 12.1 s): captura-01-evento.png (não preta=true, cores 100000)
+[  12.3 s] ação {"clique":[510,319]}
+[  15.3 s] ação {"espera":3}
+[  15.3 s] ação {"aperta":"Enter"}
+[  16.3 s] ação {"espera":1}
+[  16.8 s] ação {"texto":"/invulnerable"}
+[  16.8 s] ação {"clique":[307,625]}
+[  17.8 s] ação {"espera":1}
+[  17.8 s] ação {"clique":[912,137]}
+[  18.8 s] ação {"espera":1}
+[  18.8 s] ação {"aperta":"Enter"}
+[  19.8 s] ação {"espera":1}
+[  20.1 s] console: 204 mensagens (170 textos distintos), 0 erros; servidor: 17 linhas novas
+[  20.2 s] ação {"texto":"/warp 11 1"}
+[  20.2 s] ação {"clique":[307,625]}
+[  30.1 s] console: 212 mensagens (174 textos distintos), 0 erros; servidor: 54 linhas novas
+[  34.2 s] ação {"espera":14}
+[  34.2 s] ação {"clique":[912,137]}
+[  35.2 s] ação {"espera":1}
+[  35.2 s] ação {"aperta":"Enter"}
+[  36.2 s] ação {"espera":1}
+[  36.6 s] ação {"texto":"/summon 59 1"}
+[  36.7 s] ação {"clique":[307,625]}
+[  40.1 s] console: 217 mensagens (174 textos distintos), 0 erros; servidor: 78 linhas novas
+[  40.7 s] ação {"espera":4}
+[  40.7 s] ação {"clique":[912,137]}
+[  41.7 s] ação {"espera":1}
+[  41.8 s] ação {"tecla":"z","ms":100}
+[  42.8 s] ação {"espera":1}
+[  42.9 s] ação {"tecla":"z","ms":100}
+[  43.9 s] ação {"espera":1}
+[  44.0 s] ação {"tecla":"z","ms":100}
+[  45.0 s] ação {"espera":1}
+[  45.1 s] ação {"tecla":"z","ms":100}
+[  46.1 s] ação {"espera":1}
+[  46.1 s] ação {"aperta":"Enter"}
+[  47.1 s] ação {"espera":1}
+[  47.5 s] ação {"texto":"/summon 59 1"}
+[  47.5 s] ação {"clique":[307,625]}
+[  50.1 s] console: 220 mensagens (174 textos distintos), 0 erros; servidor: 79 linhas novas
+[  50.5 s] ação {"espera":3}
+[  50.6 s] ação {"clique":[912,137]}
+[  51.6 s] ação {"espera":1}
+[  51.7 s] ação {"tecla":"z","ms":100}
+[  52.7 s] ação {"espera":1}
+[  52.8 s] ação {"tecla":"z","ms":100}
+[  53.8 s] ação {"espera":1}
+[  53.9 s] ação {"tecla":"z","ms":100}
+[  54.9 s] ação {"espera":1}
+[  55.0 s] ação {"tecla":"z","ms":100}
+[  56.0 s] ação {"espera":1}
+[  56.0 s] ação {"aperta":"Enter"}
+[  57.0 s] ação {"espera":1}
+[  57.4 s] ação {"texto":"/summon 59 1"}
+[  57.4 s] ação {"clique":[307,625]}
+[  60.1 s] console: 221 mensagens (174 textos distintos), 0 erros; servidor: 80 linhas novas
+[  60.4 s] ação {"espera":3}
+[  60.4 s] ação {"clique":[912,137]}
+[  61.4 s] ação {"espera":1}
+[  61.5 s] ação {"tecla":"z","ms":100}
+[  62.5 s] ação {"espera":1}
+[  62.6 s] ação {"tecla":"z","ms":100}
+[  63.6 s] ação {"espera":1}
+[  63.7 s] ação {"tecla":"z","ms":100}
+[  64.7 s] ação {"espera":1}
+[  64.8 s] ação {"tecla":"z","ms":100}
+[  65.8 s] ação {"espera":1}
+[  65.8 s] ação {"aperta":"Enter"}
+[  66.8 s] ação {"espera":1}
+[  67.2 s] ação {"texto":"/summon 59 1"}
+[  67.3 s] ação {"clique":[307,625]}
+[  70.2 s] console: 222 mensagens (174 textos distintos), 0 erros; servidor: 81 linhas novas
+[  70.3 s] ação {"espera":3}
+[  70.3 s] ação {"clique":[912,137]}
+[  71.3 s] ação {"espera":1}
+[  71.4 s] ação {"tecla":"z","ms":100}
+[  72.4 s] ação {"espera":1}
+[  72.5 s] ação {"tecla":"z","ms":100}
+[  73.5 s] ação {"espera":1}
+[  73.6 s] ação {"tecla":"z","ms":100}
+[  74.6 s] ação {"espera":1}
+[  74.7 s] ação {"tecla":"z","ms":100}
+[  75.7 s] ação {"espera":1}
+[  75.7 s] ação {"aperta":"Enter"}
+[  76.7 s] ação {"espera":1}
+[  77.1 s] ação {"texto":"/summon 59 1"}
+[  77.1 s] ação {"clique":[307,625]}
+[  80.1 s] ação {"espera":3}
+[  80.2 s] ação {"clique":[912,137]}
+[  80.2 s] console: 223 mensagens (174 textos distintos), 0 erros; servidor: 83 linhas novas
+[  81.2 s] ação {"espera":1}
+[  85.2 s] ação {"espera":4}
+[  85.3 s] captura fim-a (pedida aos 85.2 s): captura-02-fim-a.png (não preta=true, cores 100000)
+[  85.4 s] ação {"captura":"fim-a"}
+[  90.2 s] console: 223 mensagens (174 textos distintos), 0 erros; servidor: 83 linhas novas
+[ 100.2 s] console: 223 mensagens (174 textos distintos), 0 erros; servidor: 85 linhas novas
+[ 105.9 s] captura fim (pedida aos 105.7 s): captura-03-fim.png (não preta=true, cores 100000)
+Robô L01 — http://127.0.0.1:23314/?auto=1
+Início 2026-11-19T16:47:15.777Z  duração 105.7 s  GPU padrao (ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version))  janela 1020x638x1
+Espera: servidor:P_CL2FE_REQ_PC_LOADING_COMPLETE  →  alcançado aos 11 s  fim: ações + 20 s
+P3: evento=true captura_nao_preta=true erros_novos=sem base passou=sem base
+
+A página levou 1 s para ficar estável depois do evento.
+FPS na janela 12.1–105.7 s (depois que a página ficou estável após o evento (30 quadros seguidos abaixo de 100 ms)): 2810 quadros em 93.7 s, FPS mediano 30, médio 30, p95 33.4 ms, máx 33.5 ms, travadas (>100 ms) 0 somando 0 s
+FPS na rodada inteira: 3125 quadros em 105.7 s, FPS mediano 30, médio 29.6, p95 33.4 ms, máx 1133.3 ms, travadas (>100 ms) 3 somando 1.5 s
+Maiores travadas: 1133.3 ms aos 1 s; 200 ms aos 5.6 s; 166.7 ms aos 4.2 s
+
+Servidor (linhas novas: 85): P_CL2LS 2, P_CL2FE 62, entradas 1, pedidos de login 1 (página enviou 1), recusas de login 0
+       1  P_CL2LS_REQ_LOGIN
+       1  P_CL2LS_REQ_CHAR_SELECT
+      48  P_CL2FE_REQ_PC_JUMP
+       5  P_CL2FE_REQ_NPC_SUMMON
+       3  P_CL2FE_REQ_PC_STOP
+       2  P_CL2FE_REQ_PC_LOADING_COMPLETE
+       1  P_CL2FE_REQ_PC_ENTER
+       1  P_CL2FE_GM_REQ_PC_SPECIAL_STATE_SWITCH
+       1  P_CL2FE_REQ_PC_GOTO
+       1  P_CL2FE_REQ_PC_EMAIL_UPDATE_CHECK
+  eventos:
+       2  [INFO] Saving 1 players to DB...
+       2  [INFO] Done.
+       1  New login connection! 127.0.0.1
+       1  Login Server: Login success. Welcome ffteste44809d [4]
+       1  Login Server: Loaded 1 character
+       1  Login Server: Selected character [1]
+       1  Connecting to shard server
+       1  Login Server: Account [4] disconnected from login server
+       1  New shard connection! 127.0.0.1
+       1  (GM) Testeqok Webzrbn [1] has joined!
+       1  1 players
+
+Capturas:
+  evento pedida aos 12.1 s, pronta aos 12.3 s: captura-01-evento.png  canvas visível 850x638, claros 0.962, cores 100000, não preta=true
+  fim-a pedida aos 85.2 s, pronta aos 85.3 s: captura-02-fim-a.png  canvas visível 850x638, claros 0.941, cores 100000, não preta=true
+  fim pedida aos 105.7 s, pronta aos 105.9 s: captura-03-fim.png  canvas visível 850x638, claros 0.898, cores 100000, não preta=true
+
+Console: 0 erros em 0 grupos, 43 avisos em 4 grupos, 180 logs em 154 grupos
+window.ffLog (contagem da página): log 180 em 154 chaves, warn 10 em 2 chaves
+ERROS (0 grupos):
+AVISOS (4 grupos):
+      27  [2.1 s] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://127.0.0.1:23314/Build/webgl-mem.framework.js)
+       7  [12.3 s] [pagina] trava do ponteiro recusada: WrongDocumentError
+          ↳ (anônima)@?auto=1:9
+       6  [1 s] WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://127.0.0.1:23314/Build/webgl-mem.framework.js)
+       3  [9.8 s] Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name:
+
+Chrome fechado: processos restantes do perfil 0, perfil apagado true

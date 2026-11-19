@@ -1,0 +1,71 @@
+[     0 s] navegando para http://127.0.0.1:23314/?auto=1 (Chrome Chrome/157.0.8103.79, ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)); espera servidor:P_CL2FE_REQ_PC_LOADING_COMPLETE até 90 s
+[  10.0 s] evento alcançado: servidor:P_CL2FE_REQ_PC_LOADING_COMPLETE; esperando a página ficar estável
+[  10.0 s] console: 188 mensagens (166 textos distintos), 0 erros; servidor: 17 linhas novas
+[  11.0 s] página estável 1.0 s depois do evento; medindo 20 s
+[  11.2 s] captura evento (pedida aos 11 s): captura-01-evento.png (não preta=true, cores 100000)
+[  11.3 s] ação {"clique":[510,319]}
+[  14.3 s] ação {"espera":3}
+[  14.3 s] ação {"aperta":"Enter"}
+[  15.3 s] ação {"espera":1}
+[  15.6 s] ação {"texto":"/warp 11 1"}
+[  15.7 s] ação {"clique":[307,625]}
+[  20.0 s] console: 206 mensagens (174 textos distintos), 0 erros; servidor: 38 linhas novas
+[  29.7 s] ação {"espera":14}
+[  29.7 s] ação {"clique":[912,137]}
+[  30.1 s] console: 209 mensagens (174 textos distintos), 0 erros; servidor: 68 linhas novas
+[  30.7 s] ação {"espera":1}
+[  40.1 s] console: 210 mensagens (174 textos distintos), 0 erros; servidor: 78 linhas novas
+[  42.7 s] ação {"espera":12}
+[  42.9 s] captura fim (pedida aos 42.7 s): captura-02-fim.png (não preta=true, cores 100000)
+[  42.9 s] ação {"captura":"fim"}
+[  50.1 s] console: 210 mensagens (174 textos distintos), 0 erros; servidor: 78 linhas novas
+[  60.1 s] console: 210 mensagens (174 textos distintos), 0 erros; servidor: 78 linhas novas
+[  63.3 s] captura fim (pedida aos 63.1 s): captura-03-fim.png (não preta=true, cores 100000)
+Robô L01 — http://127.0.0.1:23314/?auto=1
+Início 2026-11-19T16:33:22.025Z  duração 63.1 s  GPU padrao (ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version))  janela 1020x638x1
+Espera: servidor:P_CL2FE_REQ_PC_LOADING_COMPLETE  →  alcançado aos 10 s  fim: ações + 20 s
+P3: evento=true captura_nao_preta=true erros_novos=sem base passou=sem base
+
+A página levou 1 s para ficar estável depois do evento.
+FPS na janela 11–63.1 s (depois que a página ficou estável após o evento (30 quadros seguidos abaixo de 100 ms)): 1562 quadros em 52.1 s, FPS mediano 30, médio 30, p95 33.4 ms, máx 66.7 ms, travadas (>100 ms) 0 somando 0 s
+FPS na rodada inteira: 1845 quadros em 63.1 s, FPS mediano 30, médio 29.2, p95 33.4 ms, máx 1133.4 ms, travadas (>100 ms) 3 somando 1.5 s
+Maiores travadas: 1133.4 ms aos 0.2 s; 200 ms aos 4.9 s; 166.7 ms aos 3.4 s
+
+Servidor (linhas novas: 78): P_CL2LS 3, P_CL2FE 56, entradas 1, pedidos de login 1 (página enviou 1), recusas de login 0
+       1  P_CL2LS_REQ_LOGIN
+       1  P_CL2LS_REP_LIVE_CHECK
+       1  P_CL2LS_REQ_CHAR_SELECT
+      49  P_CL2FE_REQ_PC_JUMP
+       3  P_CL2FE_REQ_PC_STOP
+       2  P_CL2FE_REQ_PC_LOADING_COMPLETE
+       1  P_CL2FE_REQ_PC_ENTER
+       1  P_CL2FE_REQ_PC_GOTO
+  eventos:
+       1  New login connection! 127.0.0.1
+       1  Login Server: Login success. Welcome ffteste44809d [4]
+       1  Login Server: Loaded 1 character
+       1  Login Server: Selected character [1]
+       1  Connecting to shard server
+       1  Login Server: Account [4] disconnected from login server
+       1  New shard connection! 127.0.0.1
+       1  (GM) Testeqok Webzrbn [1] has joined!
+       1  1 players
+       1  [INFO] Saving 1 players to DB...
+       1  [INFO] Done.
+
+Capturas:
+  evento pedida aos 11 s, pronta aos 11.2 s: captura-01-evento.png  canvas visível 850x638, claros 0.962, cores 100000, não preta=true
+  fim pedida aos 42.7 s, pronta aos 42.9 s: captura-02-fim.png  canvas visível 850x638, claros 0.983, cores 100000, não preta=true
+  fim pedida aos 63.1 s, pronta aos 63.3 s: captura-03-fim.png  canvas visível 850x638, claros 0.984, cores 100000, não preta=true
+
+Console: 0 erros em 0 grupos, 36 avisos em 4 grupos, 174 logs em 154 grupos
+window.ffLog (contagem da página): log 174 em 154 chaves, warn 4 em 2 chaves
+ERROS (0 grupos):
+AVISOS (4 grupos):
+      26  [1.4 s] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://127.0.0.1:23314/Build/webgl-mem.framework.js)
+       6  [0.2 s] WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://127.0.0.1:23314/Build/webgl-mem.framework.js)
+       3  [9.1 s] Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name:
+       1  [11.3 s] [pagina] trava do ponteiro recusada: WrongDocumentError
+          ↳ (anônima)@?auto=1:9
+
+Chrome fechado: processos restantes do perfil 0, perfil apagado true

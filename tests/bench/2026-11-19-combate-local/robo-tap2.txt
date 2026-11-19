@@ -1,0 +1,78 @@
+[     0 s] navegando para http://127.0.0.1:23313/?auto=1 (Chrome Chrome/157.0.8103.79, ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)); espera servidor:P_CL2FE_REQ_PC_LOADING_COMPLETE até 170 s
+[  10.0 s] evento alcançado: servidor:P_CL2FE_REQ_PC_LOADING_COMPLETE; esperando a página ficar estável
+[  10.0 s] console: 187 mensagens (164 textos distintos), 0 erros; servidor: 17 linhas novas
+[  11.0 s] página estável 1.0 s depois do evento; medindo 20 s
+[  11.2 s] captura evento (pedida aos 11 s): captura-01-evento.png (não preta=true, cores 100000)
+[  11.3 s] ação {"clique":[510,319]}
+[  14.3 s] ação {"espera":3}
+[  14.3 s] ação {"aperta":"Enter"}
+[  15.3 s] ação {"espera":1}
+[  15.7 s] ação {"texto":"/invulnerable"}
+[  15.7 s] ação {"clique":[307,625]}
+[  16.8 s] ação {"espera":1}
+[  16.8 s] ação {"clique":[912,137]}
+[  17.8 s] ação {"espera":1}
+[  17.8 s] ação {"aperta":"Enter"}
+[  18.8 s] ação {"espera":1}
+[  19.1 s] ação {"texto":"/warp 11 1"}
+[  19.1 s] ação {"clique":[307,625]}
+[  20.0 s] console: 227 mensagens (169 textos distintos), 0 erros; servidor: 27 linhas novas
+[  30.1 s] console: 230 mensagens (169 textos distintos), 0 erros; servidor: 33 linhas novas
+[  33.1 s] ação {"espera":14}
+[  33.2 s] ação {"clique":[912,137]}
+[  34.2 s] ação {"espera":1}
+[  34.2 s] ação {"aperta":"Enter"}
+[  35.2 s] ação {"espera":1}
+[  35.6 s] ação {"texto":"/summon 59 1"}
+[  35.6 s] ação {"clique":[307,625]}
+[  39.6 s] ação {"espera":4}
+[  39.6 s] ação {"clique":[912,137]}
+[  40.1 s] console: 250 mensagens (169 textos distintos), 0 erros; servidor: 39 linhas novas
+[  40.7 s] ação {"espera":1}
+[  40.8 s] ação {"tecla":"z","ms":100}
+[  41.8 s] ação {"espera":1}
+[  41.9 s] ação {"tecla":"z","ms":100}
+[  42.9 s] ação {"espera":1}
+[  43.0 s] ação {"tecla":"z","ms":100}
+[  44.0 s] ação {"espera":1}
+[  44.1 s] ação {"tecla":"z","ms":100}
+[  45.1 s] ação {"espera":1}
+[  45.1 s] ação {"aperta":"Enter"}
+[  46.1 s] ação {"espera":1}
+[  46.5 s] ação {"texto":"/summon 59 1"}
+[  46.5 s] ação {"clique":[307,625]}
+[  49.5 s] ação {"espera":3}
+[  49.5 s] ação {"clique":[912,137]}
+[  50.1 s] console: 278 mensagens (169 textos distintos), 0 erros; servidor: 47 linhas novas
+[  50.5 s] ação {"espera":1}
+[  50.6 s] ação {"tecla":"z","ms":100}
+[  51.6 s] ação {"espera":1}
+[  51.7 s] ação {"tecla":"z","ms":100}
+[  52.7 s] ação {"espera":1}
+[  52.8 s] ação {"tecla":"z","ms":100}
+[  53.8 s] ação {"espera":1}
+[  53.9 s] ação {"tecla":"z","ms":100}
+[  54.9 s] ação {"espera":1}
+[  54.9 s] ação {"aperta":"Enter"}
+[  55.9 s] ação {"espera":1}
+[  56.3 s] ação {"texto":"/summon 59 1"}
+[  56.3 s] ação {"clique":[307,625]}
+[  59.3 s] ação {"espera":3}
+[  59.4 s] ação {"clique":[912,137]}
+[  60.1 s] console: 305 mensagens (169 textos distintos), 0 erros; servidor: 53 linhas novas
+[  60.4 s] ação {"espera":1}
+[  60.5 s] ação {"tecla":"z","ms":100}
+[  61.5 s] ação {"espera":1}
+[  61.6 s] ação {"tecla":"z","ms":100}
+[  62.6 s] ação {"espera":1}
+[  62.7 s] ação {"tecla":"z","ms":100}
+[  63.7 s] ação {"espera":1}
+[  63.8 s] ação {"tecla":"z","ms":100}
+[  64.8 s] ação {"espera":1}
+[  64.8 s] ação {"aperta":"Enter"}
+[  65.8 s] ação {"espera":1}
+[  66.2 s] ação {"texto":"/summon 59 1"}
+[  66.2 s] ação {"clique":[307,625]}
+[  69.2 s] ação {"espera":3}
+[  69.2 s] ação {"clique":[912,137]}
+[  70.3 s] ação {"espera":1}
