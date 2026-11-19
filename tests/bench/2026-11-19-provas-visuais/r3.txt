@@ -1,0 +1,2 @@
+[     0 s] navegando para http://127.0.0.1:23311/?auto=1 (Chrome Chrome/157.0.8103.79, ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)); espera console:conexão ao shard aberta até 900 s
+[robô] autologin.json respondido com a credencial de fusionfall-teste3.env

@@ -414,3 +414,11 @@
 [ 769.6 s] ação {"captura":"g2"}
 [ 770.3 s] ação {"tecla":"e","ms":700}
 [ 770.5 s] console: 10492 mensagens (220 textos distintos), 2 erros; servidor: 451 linhas novas
+[ 770.8 s] ação {"espera":0.5}
+[   771 s] captura g3 (pedida aos 770.8 s): captura-56-g3.png (não preta=true, cores 53544)
+[ 771.0 s] ação {"captura":"g3"}
+[ 771.7 s] ação {"tecla":"e","ms":700}
+[ 772.2 s] ação {"espera":0.5}
+[ 772.3 s] captura g4 (pedida aos 772.2 s): captura-57-g4.png (não preta=true, cores 100000)
+[ 772.3 s] ação {"captura":"g4"}
+[ 780.0 s] console: 10492 mensagens (220 textos distintos), 2 erros; servidor: 452 linhas novas
