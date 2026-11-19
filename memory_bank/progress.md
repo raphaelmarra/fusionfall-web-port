@@ -5,6 +5,7 @@
 
 ## 2026-11-19
 
+- **[fracasso]** As pontes 23300/23301 e a página 23312 do internacional morreram com a reinicialização da sessão (sobreviveu só o registrador, lançado desacoplado). Religadas com perl setsid; lição: tudo que precisa durar entre sessões sobe desacoplado.
 - **[marco]** Internacional: o RM entrou e jogou; o servidor público fechou a conexão do shard 8 s depois da entrada, 2,4 s depois do primeiro abate de monstro (REWARD_ITEM + NPC_EXIT) e sem nenhum pacote do cliente nesse intervalo. Hipóteses e testes em tests/bench/2026-11-19-internacional/hipoteses.md. Registrador agora decifra os dois sentidos (chave do cliente recuperada por texto conhecido) e sonda o servidor 30 s após o reset. Descartados: login duplicado (sem EXIT_DUPLICATE), tempo limite de 60 s e memória.
 - **[decisão]** O /goal foi limpo pelo RM; o trabalho segue pelos pedidos dele. Tarefas em segundo plano morrem quando a sessão reinicia (duas vezes hoje); lançar rodadas longas desacopladas (perl setsid).
 - **[sucesso]** Com o teto de 4096 MB o jogo não estoura mais a memória no internacional (RM testou). Novo defeito: «close network» 24 s depois da entrada no shard; o servidor público fechou a conexão (ECONNRESET upstream) com tráfego até 400 ms antes. Causas possíveis no OpenFusion: login duplicado (exitDuplicate), pacote inválido, tempo limite de 60 s (descartado: havia tráfego). Forks da conversa não entraram na conta. Registrador de pacotes reiniciado com teste de chaves candidatas para ler os tipos.
