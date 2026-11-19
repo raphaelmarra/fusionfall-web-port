@@ -1,0 +1,15 @@
+[
+ {
+  "avalia": "(window.dispatchEvent(new Event(\"blur\")), document.querySelector(\"#unity-canvas\").dispatchEvent(new Event(\"blur\")), Object.defineProperty(document,\"hasFocus\",{value:function(){return false;}}), \"blur enviado \" + new Date().toISOString())",
+  "valor": "blur enviado 2026-11-19T23:09:09.810Z",
+  "aos_s": 22.3
+ },
+ {
+  "espera": 95,
+  "aos_s": 22.4
+ },
+ {
+  "captura": "apos-blur",
+  "aos_s": 117.4
+ }
+]

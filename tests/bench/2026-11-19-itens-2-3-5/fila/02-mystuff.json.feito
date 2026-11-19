@@ -1,0 +1,40 @@
+[
+ {
+  "clique": [
+   600,
+   250
+  ],
+  "aos_s": 117.8
+ },
+ {
+  "espera": 1,
+  "aos_s": 117.9
+ },
+ {
+  "aperta": "Enter",
+  "aos_s": 118.9
+ },
+ {
+  "espera": 2,
+  "aos_s": 118.9
+ },
+ {
+  "captura": "menu",
+  "aos_s": 120.9
+ },
+ {
+  "clique": [
+   860,
+   161
+  ],
+  "aos_s": 121
+ },
+ {
+  "espera": 4,
+  "aos_s": 121
+ },
+ {
+  "captura": "mystuff",
+  "aos_s": 125
+ }
+]

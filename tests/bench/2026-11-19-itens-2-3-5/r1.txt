@@ -10,3 +10,24 @@
 [  30.1 s] console: 337 mensagens (207 textos distintos), 0 erros; servidor: 16 linhas novas
 [  40.1 s] console: 428 mensagens (224 textos distintos), 0 erros; servidor: 16 linhas novas
 [  50.1 s] console: 527 mensagens (243 textos distintos), 0 erros; servidor: 17 linhas novas
+[  60.1 s] console: 587 mensagens (247 textos distintos), 0 erros; servidor: 19 linhas novas
+[  70.1 s] console: 638 mensagens (257 textos distintos), 0 erros; servidor: 20 linhas novas
+[  80.2 s] console: 710 mensagens (273 textos distintos), 0 erros; servidor: 20 linhas novas
+[  90.2 s] console: 800 mensagens (292 textos distintos), 0 erros; servidor: 20 linhas novas
+[ 100.2 s] console: 897 mensagens (315 textos distintos), 0 erros; servidor: 20 linhas novas
+[ 110.2 s] console: 992 mensagens (335 textos distintos), 0 erros; servidor: 21 linhas novas
+[ 117.4 s] ação {"espera":95}
+[ 117.5 s] captura apos-blur (pedida aos 117.4 s): captura-02-apos-blur.png (não preta=true, cores 100000)
+[ 117.5 s] ação {"captura":"apos-blur"}
+[ 117.9 s] ação {"clique":[600,250]}
+[ 118.9 s] ação {"espera":1}
+[ 118.9 s] ação {"aperta":"Enter"}
+[ 120.2 s] console: 1069 mensagens (353 textos distintos), 0 erros; servidor: 23 linhas novas
+[ 120.9 s] ação {"espera":2}
+[   121 s] captura menu (pedida aos 120.9 s): captura-03-menu.png (não preta=true, cores 100000)
+[ 121.0 s] ação {"captura":"menu"}
+[ 121.0 s] ação {"clique":[860,161]}
+[ 125.0 s] ação {"espera":4}
+[ 125.2 s] captura mystuff (pedida aos 125 s): captura-04-mystuff.png (não preta=true, cores 61132)
+[ 125.2 s] ação {"captura":"mystuff"}
+[ 130.3 s] console: 1082 mensagens (363 textos distintos), 1 erros; servidor: 24 linhas novas
