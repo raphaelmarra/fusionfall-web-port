@@ -1,0 +1,15 @@
+[
+ {
+  "tecla": "z",
+  "ms": 100,
+  "aos_s": 647.5
+ },
+ {
+  "espera": 2.5,
+  "aos_s": 647.6
+ },
+ {
+  "captura": "iz-dialogo",
+  "aos_s": 650.1
+ }
+]

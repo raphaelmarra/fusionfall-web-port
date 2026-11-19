@@ -334,3 +334,83 @@
 [ 597.3 s] ação {"espera":2}
 [ 597.4 s] captura iz-z (pedida aos 597.3 s): captura-42-iz-z.png (não preta=true, cores 100000)
 [ 597.4 s] ação {"captura":"iz-z"}
+[ 600.4 s] console: 10467 mensagens (212 textos distintos), 2 erros; servidor: 423 linhas novas
+[ 606.8 s] ação {"tecla":"q","ms":900}
+[ 607.4 s] ação {"espera":0.6}
+[ 607.5 s] captura q (pedida aos 607.4 s): captura-43-q.png (não preta=true, cores 69948)
+[ 607.6 s] ação {"captura":"q"}
+[ 607.7 s] ação {"tecla":"z","ms":100}
+[ 609.7 s] ação {"espera":2}
+[ 609.8 s] captura iz-z2 (pedida aos 609.7 s): captura-44-iz-z2.png (não preta=true, cores 71951)
+[ 609.8 s] ação {"captura":"iz-z2"}
+[ 610.4 s] console: 10467 mensagens (212 textos distintos), 2 erros; servidor: 426 linhas novas
+[ 620.5 s] console: 10467 mensagens (212 textos distintos), 2 erros; servidor: 426 linhas novas
+[ 621.7 s] ação {"tecla":"e","ms":1300}
+[ 622.3 s] ação {"espera":0.6}
+[ 622.4 s] captura e1300 (pedida aos 622.3 s): captura-45-e1300.png (não preta=true, cores 90492)
+[ 622.5 s] ação {"captura":"e1300"}
+[ 622.9 s] ação {"tecla":"e","ms":400}
+[ 623.5 s] ação {"espera":0.6}
+[ 623.6 s] captura e1700 (pedida aos 623.5 s): captura-46-e1700.png (não preta=true, cores 100000)
+[ 623.6 s] ação {"captura":"e1700"}
+[ 630.5 s] console: 10467 mensagens (212 textos distintos), 2 erros; servidor: 426 linhas novas
+[ 634.2 s] ação {"tecla":"e","ms":600}
+[ 634.7 s] ação {"espera":0.5}
+[ 634.8 s] captura e2300 (pedida aos 634.7 s): captura-47-e2300.png (não preta=true, cores 100000)
+[ 634.9 s] ação {"captura":"e2300"}
+[ 636.1 s] ação {"tecla":"w","ms":1200}
+[ 637.1 s] ação {"espera":1}
+[ 637.2 s] ação {"tecla":"z","ms":100}
+[ 639.2 s] ação {"espera":2}
+[ 639.3 s] captura pad-z (pedida aos 639.2 s): captura-48-pad-z.png (não preta=true, cores 100000)
+[ 639.3 s] ação {"captura":"pad-z"}
+[ 640.0 s] console: 10467 mensagens (212 textos distintos), 2 erros; servidor: 431 linhas novas
+[ 647.6 s] ação {"tecla":"z","ms":100}
+[ 650.1 s] console: 10467 mensagens (212 textos distintos), 2 erros; servidor: 431 linhas novas
+[ 650.1 s] ação {"espera":2.5}
+[ 650.2 s] captura iz-dialogo (pedida aos 650.1 s): captura-49-iz-dialogo.png (não preta=true, cores 100000)
+[ 650.2 s] ação {"captura":"iz-dialogo"}
+[ 658.0 s] ação {"tecla":"q","ms":250}
+[ 658.4 s] ação {"espera":0.4}
+[ 658.5 s] ação {"tecla":"z","ms":100}
+[ 660.1 s] console: 10469 mensagens (213 textos distintos), 2 erros; servidor: 431 linhas novas
+[ 661.0 s] ação {"espera":2.5}
+[ 661.2 s] captura iz-dialogo2 (pedida aos 661 s): captura-50-iz-dialogo2.png (não preta=true, cores 100000)
+[ 661.2 s] ação {"captura":"iz-dialogo2"}
+[ 668.4 s] ação {"clique":[720,311]}
+[ 670.1 s] console: 10477 mensagens (217 textos distintos), 2 erros; servidor: 438 linhas novas
+[ 671.4 s] ação {"espera":3}
+[ 671.6 s] captura warp-npc-a (pedida aos 671.4 s): captura-51-warp-npc-a.png (não preta=true, cores 100000)
+[ 671.6 s] ação {"captura":"warp-npc-a"}
+[ 680.2 s] console: 10480 mensagens (217 textos distintos), 2 erros; servidor: 439 linhas novas
+[ 683.6 s] ação {"espera":12}
+[ 683.8 s] captura warp-npc-b (pedida aos 683.6 s): captura-52-warp-npc-b.png (não preta=true, cores 100000)
+[ 683.8 s] ação {"captura":"warp-npc-b"}
+[ 690.2 s] console: 10480 mensagens (217 textos distintos), 2 erros; servidor: 439 linhas novas
+[ 700.2 s] console: 10480 mensagens (217 textos distintos), 2 erros; servidor: 439 linhas novas
+[ 710.3 s] console: 10480 mensagens (217 textos distintos), 2 erros; servidor: 440 linhas novas
+[ 720.3 s] console: 10480 mensagens (217 textos distintos), 2 erros; servidor: 440 linhas novas
+[ 730.3 s] console: 10480 mensagens (217 textos distintos), 2 erros; servidor: 442 linhas novas
+[ 740.4 s] console: 10480 mensagens (217 textos distintos), 2 erros; servidor: 443 linhas novas
+[ 745.7 s] ação {"aperta":"Enter"}
+[ 746.7 s] ação {"espera":1}
+[ 747.3 s] ação {"texto":"/goto 6332 1645 -55"}
+[ 747.8 s] ação {"espera":0.5}
+[ 747.8 s] ação {"clique":[307,625]}
+[ 750.4 s] console: 10490 mensagens (220 textos distintos), 2 erros; servidor: 451 linhas novas
+[ 755.8 s] ação {"espera":8}
+[ 755.8 s] ação {"clique":[912,137]}
+[ 757.3 s] ação {"espera":1.5}
+[ 757.5 s] captura perto-sact (pedida aos 757.3 s): captura-53-perto-sact.png (não preta=true, cores 100000)
+[ 757.5 s] ação {"captura":"perto-sact"}
+[ 760.4 s] console: 10491 mensagens (220 textos distintos), 2 erros; servidor: 451 linhas novas
+[ 767.6 s] ação {"tecla":"e","ms":700}
+[ 768.1 s] ação {"espera":0.5}
+[ 768.2 s] captura g1 (pedida aos 768.1 s): captura-54-g1.png (não preta=true, cores 81254)
+[ 768.2 s] ação {"captura":"g1"}
+[ 768.9 s] ação {"tecla":"e","ms":700}
+[ 769.4 s] ação {"espera":0.5}
+[ 769.6 s] captura g2 (pedida aos 769.4 s): captura-55-g2.png (não preta=true, cores 77328)
+[ 769.6 s] ação {"captura":"g2"}
+[ 770.3 s] ação {"tecla":"e","ms":700}
+[ 770.5 s] console: 10492 mensagens (220 textos distintos), 2 erros; servidor: 451 linhas novas

@@ -1,0 +1,44 @@
+[
+ {
+  "aperta": "Enter",
+  "aos_s": 745.7
+ },
+ {
+  "espera": 1,
+  "aos_s": 745.7
+ },
+ {
+  "texto": "/goto 6332 1645 -55",
+  "aos_s": 746.7
+ },
+ {
+  "espera": 0.5,
+  "aos_s": 747.3
+ },
+ {
+  "clique": [
+   307,
+   625
+  ],
+  "aos_s": 747.8
+ },
+ {
+  "espera": 8,
+  "aos_s": 747.8
+ },
+ {
+  "clique": [
+   912,
+   137
+  ],
+  "aos_s": 755.8
+ },
+ {
+  "espera": 1.5,
+  "aos_s": 755.8
+ },
+ {
+  "captura": "perto-sact",
+  "aos_s": 757.3
+ }
+]

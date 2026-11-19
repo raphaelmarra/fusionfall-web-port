@@ -1,0 +1,24 @@
+[
+ {
+  "tecla": "q",
+  "ms": 250,
+  "aos_s": 657.8
+ },
+ {
+  "espera": 0.4,
+  "aos_s": 658
+ },
+ {
+  "tecla": "z",
+  "ms": 100,
+  "aos_s": 658.4
+ },
+ {
+  "espera": 2.5,
+  "aos_s": 658.5
+ },
+ {
+  "captura": "iz-dialogo2",
+  "aos_s": 661
+ }
+]

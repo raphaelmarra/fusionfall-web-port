@@ -5,6 +5,8 @@
 
 ## 2026-11-19
 
+- **[sucesso]** Riscos técnicos (tests/bench/2026-11-19-riscos): patch com Compat25.Dorme (espera que prende a thread, como o 2.5; provado 2000 ms no WebGL) para OnToCharacter, boot do Web Player e login web; link.xml mínimo (stripping Minimal, 133 nomes por string presentes). SetAvatar(null) não muda: o Unity 6 recusa e há indício forte de que o 2.5 também recusava.
+- **[fracasso]** NavMeshSettings (ID 196) removida do build e presente nas 38 cenas map_*.unity3d; ainda sem erro visto, falta provar.
 - **[sucesso]** Clipes «t» (8): causa = mesma ligação (osso+propriedade) duas vezes no clipe original; o Unity 6 une os tempos no SetCurve. Patch derived/pendente/clipes: fica a última curva; com os 3 patches os 3.302 clipes do spike batem por hash.
 - **[decisão]** Manter «fica a última curva» por ora: no sistema legado, curvas da mesma ligação são avaliadas em sequência e a última escrita prevalece em todo quadro (hipótese; 128 ligações em dodge/dodgeupper/riflestand2 dependem disso). Reversível; conferir no gabarito visual.
 - **[sucesso]** Portão de terreno: tools/terreno/confere.py compara alturas, camadas, alfa, grama e ajustes com o original. Positivo (zona livre publicada) 38/38 passam; controle negativo (completo antigo) 170/170 divergem. Patch da fase «terreno» no migrar.sh em derived/pendente/portoes (aplicar com o migrar.sh parado).

@@ -1,0 +1,25 @@
+[
+ {
+  "clique": [
+   720,
+   311
+  ],
+  "aos_s": 668.4
+ },
+ {
+  "espera": 3,
+  "aos_s": 668.4
+ },
+ {
+  "captura": "warp-npc-a",
+  "aos_s": 671.4
+ },
+ {
+  "espera": 12,
+  "aos_s": 671.6
+ },
+ {
+  "captura": "warp-npc-b",
+  "aos_s": 683.6
+ }
+]
