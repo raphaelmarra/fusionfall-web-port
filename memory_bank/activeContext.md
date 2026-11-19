@@ -46,6 +46,8 @@ Plano aprovado pelo RM em 2026-11-16: `docs/PLANO.md`. Portar o cliente original
 
 ## Agora (2026-11-19)
 
+**Servidor internacional:** pontes 23300/23301 → play.dexlabs.systems:23000/23001 no ar (127.0.0.1); falta aplicar derived/pendente/internacional, gerar build e montar derived/webgl-int na 23312 sem autologin; login pelo RM.
+
 **Perfil completo publicado na 23311 e jogável** (tests/bench/2026-11-19-completo): sem OOM, 0 caminhos sem asset, monstro da zona paga visível no tile dele. Patches aplicados (692e856). Spike da zona livre passou em TODOS os portões (rodada 064909). Em andamento: rodada completa com todos os patches (iniciada ~7h50); depois publicar na 23311 e repetir as provas (inventário, SETTINGS, névoa, água, efeitos, brilho, veículo, tutorial). Os painéis não dão para provar na zona livre: a ressurreição leva à zona do passado. Antes: (holograma-e-padrao, particulas, rotacao-e-fatfactor, camada-azul só o bool[], portoes, clipes, riscos, nevoa), adaptar a ordem de desenho do inventário pela ordem de execução, nova rodada completa e repetir as provas que falharam (névoa, água, efeitos, inventário, brilho, veículo, tela preta no 2º login do tutorial). Listas: tests/bench/2026-11-18-descoberta/lista-unica.md e os resultados de 2026-11-19-*.
 
 ## Próximos passos
