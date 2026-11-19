@@ -5,6 +5,7 @@
 
 ## 2026-11-19
 
+- **[marco]** Levantamento do que falta para o RM antes da rodada completa: bundles antigos (06:31) sem névoa e sem a água corrigida; rosa, mini mapa (MiniMap.mat) e brilho com causa a medir; MY STUFF coberto (depth), veículo, e-mail, corrida e tela preta do tutorial abertos.
 - **[sucesso]** Causa da névoa provada: shaders dos bundles de 06:31 só têm a variante sem névoa (remoção automática antes do patch 692e856); A/B com densidade ×10 sem efeito. Correção = rodada completa de bundles. RM relatou também problema no mini mapa.
 - **[marco]** Névoa ligada em execução com valores próximos do original; hipótese de dados perdidos derrubada. Horizonte quase sem névoa: A/B com densidade ×10 em andamento para separar shader de distância carregada.
 - **[marco]** Build com o diagnóstico `[nevoa]` pronto e trocado na 23314; robô da névoa em andamento (tests/bench/2026-11-19-nevoa/rodada).
