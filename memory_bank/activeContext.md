@@ -46,7 +46,7 @@ Plano aprovado pelo RM em 2026-11-16: `docs/PLANO.md`. Portar o cliente original
 
 ## Agora (2026-11-19)
 
-**Névoa (em andamento, tests/bench/2026-11-19-nevoa/cenario.md):** registro temporário `[nevoa]` em cnPlayerCamera.cs (remover depois); build em derived/webgl-ptr; próximo: trocar o Build da 23314, rodar o robô e comparar com o original (Map_05_05: densidade 0,01, cor 0,5/0,771/0,5).
+**Névoa (em andamento, tests/bench/2026-11-19-nevoa/cenario.md):** a névoa É ligada (densidade 0,0079, cor quase branca, câmera 200 m), mas o horizonte quase não clareia. Teste A/B com densidade ×10 rodando na 23314 (rodada-x10). ATENÇÃO: cnPlayerCamera.cs tem o registro `[nevoa]` e a linha `fogDensity *= 10f` TEMPORÁRIOS; remover antes de qualquer build para o RM.
 
 **«Network Close» no internacional: RESOLVIDO (tests/bench/2026-11-19-ponteiro/cenario.md).** Causa: ponteiro com sinal no `_FFWS_Envia` acima de 2 GB; correção `ptr >>>= 0` (ec91dc6). Sessão do RM na 23312: 141 de 150 envios corrigidos, 0 errados, sem queda. Próximo pedido do RM: comparar com o original a distância de visão (original: câmera 300, objetos 75–175, névoa por posição via DongLoader.GetPositionColor), o brilho (GlowEffect.filterColor por posição) e o retângulo rosa (shader com erro).
 

@@ -10,3 +10,88 @@
 [  12.5 s] ação {"texto":"/warp 8 9"}
 [  13.5 s] ação {"espera":1}
 [  13.5 s] ação {"clique":[307,625]}
+[  20.0 s] console: 469 mensagens (443 textos distintos), 2 erros; servidor: 45 linhas novas
+[  30.1 s] console: 474 mensagens (443 textos distintos), 2 erros; servidor: 78 linhas novas
+[  33.5 s] ação {"espera":20}
+[  33.6 s] ação {"clique":[912,137]}
+[  34.6 s] ação {"espera":1}
+[  34.6 s] ação {"aperta":"Escape"}
+[  35.6 s] ação {"espera":1}
+[  35.6 s] ação {"clique":[600,250]}
+[  37.6 s] ação {"espera":2}
+[  37.7 s] captura warp (pedida aos 37.6 s): captura-02-warp.png (não preta=true, cores 70805)
+[  37.7 s] ação {"captura":"warp"}
+[  40.1 s] console: 481 mensagens (444 textos distintos), 2 erros; servidor: 89 linhas novas
+[  40.7 s] ação {"tecla":"w","ms":3000}
+[  43.7 s] ação {"espera":3}
+[  46.7 s] ação {"tecla":"w","ms":3000}
+[  49.7 s] ação {"espera":3}
+[  50.1 s] console: 483 mensagens (446 textos distintos), 2 erros; servidor: 105 linhas novas
+[  52.7 s] ação {"tecla":"w","ms":3000}
+[  55.7 s] ação {"espera":3}
+[  58.7 s] ação {"tecla":"w","ms":3000}
+[  60.1 s] console: 485 mensagens (448 textos distintos), 2 erros; servidor: 127 linhas novas
+[  61.7 s] ação {"espera":3}
+[  64.8 s] ação {"tecla":"w","ms":3000}
+[  67.8 s] ação {"espera":3}
+[  70.2 s] console: 487 mensagens (450 textos distintos), 2 erros; servidor: 146 linhas novas
+[  70.8 s] ação {"tecla":"w","ms":3000}
+[  73.8 s] ação {"espera":3}
+[  73.9 s] captura fim (pedida aos 73.8 s): captura-03-fim.png (não preta=true, cores 70056)
+[  73.9 s] ação {"captura":"fim"}
+[  79.3 s] captura fim (pedida aos 79.2 s): captura-04-fim.png (não preta=true, cores 71274)
+Robô L01 — http://127.0.0.1:23314/?auto=1
+Início 2026-11-19T17:48:58.807Z  duração 79.2 s  GPU padrao (ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version))  janela 1020x638x1
+Espera: servidor:P_CL2FE_REQ_PC_LOADING_COMPLETE  →  alcançado aos 10.5 s  fim: ações + 5 s
+P3: evento=true captura_nao_preta=true erros_novos=sem base passou=sem base
+
+A página levou 0.5 s para ficar estável depois do evento.
+FPS na janela 11–79.2 s (depois que a página ficou estável após o evento (30 quadros seguidos abaixo de 100 ms)): 4086 quadros em 68.1 s, FPS mediano 59.9, médio 60, p95 16.7 ms, máx 50.1 ms, travadas (>100 ms) 0 somando 0 s
+FPS na rodada inteira: 4646 quadros em 79.2 s, FPS mediano 59.9, médio 58.7, p95 16.7 ms, máx 1166.5 ms, travadas (>100 ms) 3 somando 1.5 s
+Maiores travadas: 1166.5 ms aos 0.9 s; 199.9 ms aos 5.3 s; 166.6 ms aos 4.1 s
+
+Servidor (linhas novas: 150): P_CL2LS 3, P_CL2FE 128, entradas 1, pedidos de login 1 (página enviou 1), recusas de login 0
+       1  P_CL2LS_REQ_LOGIN
+       1  P_CL2LS_REP_LIVE_CHECK
+       1  P_CL2LS_REQ_CHAR_SELECT
+      60  P_CL2FE_REQ_PC_MOVE
+      52  P_CL2FE_REQ_PC_JUMP
+       9  P_CL2FE_REQ_PC_STOP
+       2  P_CL2FE_REQ_PC_LOADING_COMPLETE
+       1  P_CL2FE_REQ_PC_ENTER
+       1  P_CL2FE_REQ_PC_GOTO
+       1  P_CL2FE_REQ_PC_COMBAT_BEGIN
+       1  P_CL2FE_REQ_PC_COMBAT_END
+       1  P_CL2FE_REQ_PC_EMAIL_UPDATE_CHECK
+  eventos:
+       1  New login connection! 127.0.0.1
+       1  Login Server: Login success. Welcome ffteste44809d [4]
+       1  Login Server: Loaded 1 character
+       1  Login Server: Selected character [1]
+       1  Connecting to shard server
+       1  Login Server: Account [4] disconnected from login server
+       1  New shard connection! 127.0.0.1
+       1  (GM) Testeqok Webzrbn [1] has joined!
+       1  1 players
+       1  [INFO] Saving 1 players to DB...
+       1  [INFO] Done.
+
+Capturas:
+  evento pedida aos 11 s, pronta aos 11.2 s: captura-01-evento.png  canvas visível 850x638, claros 0.972, cores 70397, não preta=true
+  warp pedida aos 37.6 s, pronta aos 37.7 s: captura-02-warp.png  canvas visível 850x638, claros 0.994, cores 70805, não preta=true
+  fim pedida aos 73.8 s, pronta aos 73.9 s: captura-03-fim.png  canvas visível 850x638, claros 0.994, cores 70056, não preta=true
+  fim pedida aos 79.2 s, pronta aos 79.3 s: captura-04-fim.png  canvas visível 850x638, claros 0.993, cores 71274, não preta=true
+
+Console: 2 erros em 2 grupos, 35 avisos em 4 grupos, 451 logs em 428 grupos
+window.ffLog (contagem da página): log 451 em 428 chaves, warn 5 em 2 chaves, error 2 em 2 chaves
+ERROS (2 grupos):
+       1  [13.9 s] Failed to load Mob/mob_queenSpider.kfm - URL Asset bundle has not been loaded WAS: invalid.resourceFile
+       1  [14 s] Failed to load asset Mob/mob_queenSpider.kfm
+AVISOS (4 grupos):
+      24  [2.1 s] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://127.0.0.1:23314/Build/webgl-ptr.framework.js)
+       6  [1 s] WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://127.0.0.1:23314/Build/webgl-ptr.framework.js)
+       4  [11.2 s] [pagina] trava do ponteiro recusada: WrongDocumentError
+          ↳ (anônima)@?auto=1:9
+       1  [13.8 s] Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name: collision
+
+Chrome fechado: processos restantes do perfil 0, perfil apagado true

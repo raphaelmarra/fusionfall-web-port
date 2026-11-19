@@ -15,3 +15,16 @@ Pedido do RM: a distância do mundo carregado está pior que no original.
 Registro `[nevoa]` no console, uma linha a cada 5 s.
 - `fog=False` ou `prof=0` → a névoa não é ligada: a causa está nos dados de cor por região.
 - `fog=True` e densidade ≈ 0,01 com a cena sem névoa na captura → a névoa é ligada, mas os shaders não a desenham.
+
+## Resultado da rodada 1 (23314, conta local, posição ≈ 4291, 4948)
+
+- `fog=True`, modo exponencial ao quadrado, densidade 0,0079 (profundidade 0,79), cor (0,904; 1,000; 0,937), câmera a 200 m, brilho ligado (`rodada-nevoa.txt`).
+- A névoa é ligada com valores da ordem do original. A primeira hipótese (dados de cor por região) está derrubada.
+- Cor média do chão na captura: perto (87, 95, 57), meio (115, 130, 60), horizonte (134, 150, 97). A névoa esperada a 200 m deixaria o horizonte perto de (220, 245, 225).
+- Inconclusivo: ou os shaders desenham pouca névoa, ou o chão visível acaba bem antes de 200 m.
+
+## Teste A/B (rodada-x10)
+
+Mesmo build com a densidade ×10, só na 23314. Critério:
+- chão do horizonte fica quase branco → os shaders desenham a névoa; o problema é a distância do mundo carregado;
+- chão continua verde → os shaders não desenham a névoa.

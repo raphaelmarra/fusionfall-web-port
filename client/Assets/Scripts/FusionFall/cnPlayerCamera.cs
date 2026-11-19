@@ -331,6 +331,7 @@ public class cnPlayerCamera : MonoBehaviour
 			((Skybox)GetComponent(typeof(Skybox))).material.SetColor("_Tint", fogOut);
 			((GlowEffect)GetComponent(typeof(GlowEffect))).filterColor = lightOut;
 			// Diagnóstico temporário (2026-11-19, névoa ausente): uma linha a cada 5 s com a névoa aplicada.
+			RenderSettings.fogDensity *= 10f;   // TESTE A/B TEMPORÁRIO: densidade ×10 só para ver se os shaders desenham a névoa
 			if (Time.time - fDiagNevoa > 5f)
 			{
 				fDiagNevoa = Time.time;

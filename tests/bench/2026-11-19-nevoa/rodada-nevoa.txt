@@ -1,0 +1,12 @@
+[nevoa] pos=(4291,4948) fog=True modo=ExponentialSquared dens=0.0079 prof=0.790 cor=RGBA(0.904, 1.000, 0.937, 1.500) luz=RGBA(1.000, 1.000, 1.000, 1.600) far=200 glow=True
+[nevoa] pos=(4296,4942) fog=True modo=ExponentialSquared dens=0.0079 prof=0.790 cor=RGBA(0.904, 1.000, 0.937, 1.500) luz=RGBA(1.000, 1.000, 1.000, 1.600) far=200 glow=True
+[nevoa] pos=(4303,4932) fog=True modo=ExponentialSquared dens=0.0079 prof=0.790 cor=RGBA(0.904, 1.000, 0.937, 1.500) luz=RGBA(1.000, 1.000, 1.000, 1.600) far=200 glow=True
+[nevoa] pos=(4312,4919) fog=True modo=ExponentialSquared dens=0.0079 prof=0.790 cor=RGBA(0.904, 1.000, 0.937, 1.500) luz=RGBA(1.000, 1.000, 1.000, 1.600) far=200 glow=True
+[nevoa] pos=(4323,4904) fog=True modo=ExponentialSquared dens=0.0079 prof=0.790 cor=RGBA(0.904, 1.000, 0.937, 1.500) luz=RGBA(1.000, 1.000, 1.000, 1.600) far=200 glow=True
+[nevoa] pos=(4333,4890) fog=True modo=ExponentialSquared dens=0.0079 prof=0.790 cor=RGBA(0.904, 1.000, 0.937, 1.500) luz=RGBA(1.000, 1.000, 1.000, 1.600) far=200 glow=True
+[nevoa] pos=(4342,4878) fog=True modo=ExponentialSquared dens=0.0079 prof=0.790 cor=RGBA(0.904, 1.000, 0.937, 1.500) luz=RGBA(1.000, 1.000, 1.000, 1.600) far=200 glow=True
+[nevoa] pos=(4349,4869) fog=True modo=ExponentialSquared dens=0.0079 prof=0.790 cor=RGBA(0.904, 1.000, 0.937, 1.500) luz=RGBA(1.000, 1.000, 1.000, 1.600) far=200 glow=True
+[nevoa] pos=(4354,4860) fog=True modo=ExponentialSquared dens=0.0079 prof=0.790 cor=RGBA(0.904, 1.000, 0.937, 1.500) luz=RGBA(1.000, 1.000, 1.000, 1.600) far=200 glow=True
+[nevoa] pos=(6,-3) fog=False modo=ExponentialSquared dens=0.0000 prof=0.000 cor=RGBA(0.500, 0.500, 0.500, 1.000) luz=RGBA(1.000, 1.000, 1.000, 1.000) far=200 glow=True
+
+[exited with code 0]
