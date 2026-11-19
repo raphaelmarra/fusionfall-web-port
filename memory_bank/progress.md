@@ -5,6 +5,7 @@
 
 ## 2026-11-19
 
+- **[marco]** 10 frentes paralelas ativas (camada azul, partículas, rotação do céu, provas de sistemas e visuais com contas próprias, riscos, clipes, portões de terreno, gabarito visual, rodada completa); arquivos parciais delas entram nos commits conforme chegam.
 - **[sucesso]** Provas no navegador (tests/bench/2026-11-19-provas-navegador): som (AudioContext running), fala com NPC e missão aceita (TASK_START, missão 449), /warp (causa: a janela de erros do Development Build na 23310 toma o clique do SEND; roteiro: SEND + fechar o menu).
 - **[fracasso]** No navegador: efeitos de golpe e de nano não aparecem (protocolo ok); inventário e SETTINGS ficam sob uma camada azul quase opaca; grama ausente na 23311 porque os bundles publicados (19h56) têm o shader de grama antigo.
 - **[decisão]** RM: recursos padrão do Unity 2.5 (Plane 10209, texturas de GUI 11001-11026) vêm do Unity 6 pelo mesmo ID (ADR-0002).

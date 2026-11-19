@@ -1,0 +1,26 @@
+(0, 'gen', 'INVPOINT') 9
+(0, 'gen', 'INV_YPLANEDONUT(chão XZ)') 6
+(0, 'gen', 'INV_YPLANEDONUT2(chão XZ)') 20
+(0, 'gen', 'INV_ZPLANEDONUT2') 3
+(0, 'gen', 'PLANE') 40
+(0, 'gen', 'POINT') 449
+(0, 'gen', 'YPLANEDONUT(chão XZ)') 23
+(0, 'nome-chão') 59
+(0, 'nome-em-pé') 6
+(0, 'total') 550
+(4, 'gen', 'PLANE') 3
+(4, 'gen', 'POINT') 56
+(4, 'gen', 'YPLANEDONUT(chão XZ)') 4
+(4, 'nome-chão') 29
+(4, 'nome-em-pé') 1
+(4, 'total') 63
+(5, 'gen', 'INVPOINT') 2
+(5, 'gen', 'INV_YPLANEDONUT(chão XZ)') 1
+(5, 'gen', 'PLANE') 4
+(5, 'gen', 'POINT') 45
+(5, 'gen', 'YPLANEDONUT(chão XZ)') 17
+(5, 'nome-chão') 6
+(5, 'nome-em-pé') 29
+(5, 'total') 69
+4 ['EX_EXMN_ROS_dome_eff', 'Knockdown_cone_01', 'Mandy_recall_e01', 'Phoniex_group_01', 'RetroRocket_target_e02', 'T_dexter1', 'blackhole', 'blackhole2', 'bloodSucking_target_e04', 'fluid_02', 'fourarms_bloods_e01', 'fourarms_bloods_e02', 'fourarms_bloods_e03', 'fusi_crock_e01', 'geyser2', 'heal_05', 'hologram', 'jump_01', 'k_freedom_group_03', 'k_health_area_01', 'k_health_area_04', 'k_health_area_10', 'k_testing_a', 'k_testing_b', 'k_testing_dline', 'me_01', 'me_02', 'mega', 'mega_a_area_e01', 'mega_a_area_e02', 'mega_a_area_e03', 'mega_a_area_e04', 'mega_a_area_e05', 'megaattack_02', 'megaattack_04', 'megaattack_sign_02', 'megaattack_sign_03', 'monkey_mHotspring_2e2', 'mop_poison1', 'nano_lv_e03', 'nano_lv_e06', 'nfk_02', 'rain2_1', 'rain_1', 'shineni_bp', 'shockwave_02', 'shockwave_03', 'sleep_area_02', 'sleep_area_03', 'sleep_target_e01', 'snare_01', 'snare_02', 'snare_04', 'stamina_target_e01', 'stamina_target_e03', 'swampfire_sleep_e02', 'swampfire_sleep_e03', 'swampfire_sleep_e04', 'warp_portal20', 'warp_portal20_1', 'waypoint', 'x_com_atarget', 'x_com_bpm']
+5 ['A_Type_lighting', 'A_type_spell_e03', 'C_type_spell_e01', 'C_type_spell_e02', 'Jump_group_01', 'Jump_group_02', 'Level_UP', 'Mandy_Rungroup_e01', 'NO1_hologram', 'NO2_hologram', 'RetroRocket_target_e01', 'SJ_hologram', 'batteryDrain_target_e01', 'ben_hologram', 'buttercup_freed_e01', 'buttercup_hologram', 'campfire', 'demongo_damagetl_e02', 'demongo_phoniex_e01', 'dexter_hologram', 'ep_icon_02', 'ep_icon_03', 'fuses_lair_e01', 'game_icon_1', 'game_icon_10', 'game_icon_11', 'game_icon_13', 'game_icon_14', 'game_icon_15', 'game_icon_16', 'game_icon_17 d', 'game_icon_2', 'game_icon_3', 'game_icon_4', 'game_icon_5', 'game_icon_6', 'game_icon_7', 'game_icon_8', 'game_icon_9', 'game_icon_combine', 'game_icon_egger', 'game_icon_vehicle', 'grim_healt_e01', 'grim_phoniexg_e02', 'guide_light', 'k_freedom_group_01', 'k_heal_t_01', 'k_health_area_03', 'k_testing_bline', 'k_testing_cline', 'k_trans_x06', 'nano_lv_e01', 'numbuh_three_phnix_e01', 'phoniex_target_e01', 'rain', 'rain2', 'resurrection_ap', 'resurrection_dp', 'shineni_ap', 'stamina_target_e02', 'swampfire_sleep_e01', 't_dexter', 'vehicle_taking', 'vehicle_taking1', 'vilgax_recallg_e02', 'warp_gate', 'warp_gate2', 'x_com_cp', 'x_com_r04']
