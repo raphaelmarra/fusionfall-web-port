@@ -5,6 +5,7 @@
 
 ## 2026-11-19
 
+- **[marco]** Névoa: o original esconde o corte de 300 m com névoa por posição (densidade 0,01); na captura do RM não há névoa. Descartados: falta do DongColorSetup nos bundles e remoção de variantes de névoa. Diagnóstico `[nevoa]` posto no cliente e build em andamento.
 - **[sucesso]** «Network Close» resolvido: na sessão do RM na 23312, 141 de 150 pacotes estavam acima de 2 GB e foram corrigidos pelo `ptr >>>= 0`; 0 errados; o servidor não fechou. O RM pediu agora a comparação visual com o original (distância, brilho, retângulo rosa).
 - **[sucesso]** Build corrigido (webgl-ptr) sem regressão na 23314 acima de 2 GB: login, warp e caminhada, 266 envios corretos, sem queda. Falta a sessão do RM no internacional.
 - **[decisão]** Correção `ptr >>>= 0` no FFWebSocket.jslib aprovada pelo RM, gravada e no build (webgl-ptr), publicada na 23312 com contadores de diagnóstico. **[fracasso parcial]** a rodada-base local com heap de 3,2 GB e 301 envios não mostrou mensagem errada: a hipótese não se confirmou nessa condição; a decisão fica para a sessão do RM.
