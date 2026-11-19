@@ -5,6 +5,7 @@
 
 ## 2026-11-19
 
+- **[marco]** Build com o diagnóstico `[nevoa]` pronto e trocado na 23314; robô da névoa em andamento (tests/bench/2026-11-19-nevoa/rodada).
 - **[marco]** Névoa: o original esconde o corte de 300 m com névoa por posição (densidade 0,01); na captura do RM não há névoa. Descartados: falta do DongColorSetup nos bundles e remoção de variantes de névoa. Diagnóstico `[nevoa]` posto no cliente e build em andamento.
 - **[sucesso]** «Network Close» resolvido: na sessão do RM na 23312, 141 de 150 pacotes estavam acima de 2 GB e foram corrigidos pelo `ptr >>>= 0`; 0 errados; o servidor não fechou. O RM pediu agora a comparação visual com o original (distância, brilho, retângulo rosa).
 - **[sucesso]** Build corrigido (webgl-ptr) sem regressão na 23314 acima de 2 GB: login, warp e caminhada, 266 envios corretos, sem queda. Falta a sessão do RM no internacional.
