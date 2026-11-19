@@ -1,0 +1,42 @@
+Map_00_00	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_01_00	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_02_00	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_00_01	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_01_01	passa	ok	ok	ok	ok	ok
+Map_02_01	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_00_02	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_01_02	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_02_02	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_10_00	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_10_01	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_10_02	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_11_00	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_11_01	passa	ok	ok	ok	ok	ok
+Map_11_02	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_11_03	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_11_04	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_12_00	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_12_01	passa	ok	ok	ok	ok	ok
+Map_12_02	passa	ok	ok	ok	ok	ok
+Map_12_03	passa	ok	ok	ok	ok	ok
+Map_12_04	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_13_00	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_13_01	passa	ok	ok	ok	ok	ok
+Map_13_02	passa	ok	ok	ok	ok	ok
+Map_13_03	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_13_04	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_14_00	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_14_01	passa	ok	ok	ok	ok	ok
+Map_14_02	passa	ok	ok	ok	ok	ok
+Map_14_03	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_15_00	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_15_01	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_15_02	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_15_03	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_14_14	passa	ok	ok	ok	ok	ok
+Map_14_12	passa	ok	ok	ok	ok	ok
+Map_15_12	passa	ok	ok	ok	ok	ok
+terreno: perfil zona-livre; bundles /Users/rm/Projects/fusionfall/derived/webgl-trabalho/bundles
+tiles no perfil 38; conferidos 38; passam 38; divergem 0; erros de leitura 0
+tiles que divergem por campo: alturas 0, camadas 0, alfa 0, grama 0, ajustes 0
+tabela: /Users/rm/Projects/fusionfall/tests/bench/2026-11-19-rodada-163310/terreno.tsv; detalhe por tile: /Users/rm/Projects/fusionfall/tests/bench/2026-11-19-rodada-163310/terreno/

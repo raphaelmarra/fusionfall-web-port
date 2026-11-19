@@ -1,0 +1,63 @@
+{
+ "objetos_shader": 951,
+ "objetos_bundle": 644,
+ "objetos_player": 307,
+ "nomes_unicos": 314,
+ "objetos_com_FALTA": 0,
+ "nomes_com_FALTA": 0,
+ "objetos_com_SUSPEITA": 51,
+ "nomes_com_SUSPEITA": 43,
+ "nomes_com_conteudo_diferente_bundle_vs_player": [],
+ "por_origem": {
+  "bundle": {
+   "objetos": 644,
+   "nomes": 200,
+   "nomes_que_declaram_FOG_EXP2": 178,
+   "nomes_com_variante_FOG_EXP2": 178,
+   "objetos_com_FALTA": 0,
+   "nomes_com_FALTA": 0,
+   "objetos_com_SUSPEITA": 6,
+   "nomes_com_SUSPEITA": 6,
+   "nomes_por_grupo": {
+    "K3 palavra de variante do 2.5 sem equivalente no bundle": 6
+   }
+  },
+  "player": {
+   "objetos": 307,
+   "nomes": 303,
+   "nomes_que_declaram_FOG_EXP2": 230,
+   "nomes_com_variante_FOG_EXP2": 230,
+   "objetos_com_FALTA": 0,
+   "nomes_com_FALTA": 0,
+   "objetos_com_SUSPEITA": 45,
+   "nomes_com_SUSPEITA": 43,
+   "nomes_por_grupo": {
+    "K3 palavra de variante do 2.5 sem equivalente no bundle": 6,
+    "L lightmap declarada sem variante": 39
+   }
+  }
+ },
+ "grupos": {
+  "K3 palavra de variante do 2.5 sem equivalente no bundle": {
+   "classe": "SUSPEITA",
+   "nomes": 6,
+   "objetos": 12
+  },
+  "L lightmap declarada sem variante": {
+   "classe": "SUSPEITA",
+   "nomes": 39,
+   "objetos": 39
+  },
+  "W palavra ligada pelo código (EnableKeyword) sem shader lido que a declare": {
+   "classe": "FALTA",
+   "nomes": 2,
+   "objetos": 2
+  }
+ },
+ "duplicados": {
+  "nomes": 12,
+  "copias_extras": 444,
+  "nomes_com_versoes_diferentes": []
+ }
+}
+cobertura: {'pasta': 'derived/webgl-trabalho/bundles', 'arquivos': 208, 'lidos': 208, 'com_shader': 77, 'erros': 0, 'dados_player': [{'arquivo': 'derived/webgl-trabalho/Build/webgl-trabalho.data', 'lido': True, 'shaders': 307}]}
