@@ -43,3 +43,7 @@ O registrador agora mostra os bytes pendentes, o tamanho declarado do pedaço pe
 | sem queda e `__ffPtrNeg` = 0 | inconclusivo: a falha não apareceu |
 | queda e `__ffPtrNeg` = 0 | hipótese derrubada; ler `pendente_cs` e FIN/RST no registrador |
 | queda e `__ffPtrNeg` > 0 | a correção não basta; ler o registrador |
+
+### Rodada corrigida (build webgl-ptr, 23314)
+
+- Warp, heap em 3.213 MB, 266 envios até a leitura, 0 com tamanho errado, sem queda. Login, warp e caminhada funcionam com o build corrigido (sem regressão). Os 2 erros do console já existiam na base.
