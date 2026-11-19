@@ -5,6 +5,7 @@
 
 ## 2026-11-19
 
+- **[marco]** Zona livre com todos os patches (rodada 2026-11-19-064909): TODOS os portões passam pela 1ª vez — hash 74.592 assets com 0 divergências (clipes 2.374/2.374), terreno 38/38, 0 sem asset, 0 dependências fora do original, cena e amostra 0, build ok.
 - **[sucesso]** Patches aplicados (commit 692e856): holograma, Realtime, partículas, rotação e céu, clipes, bool[], riscos, névoa, portão do terreno no migrar.sh, recursos padrão do 2.5 pelo mesmo ID (ADR-0002) e executionOrder -1 no Panel_UserClothes (sentido do desempate a confirmar na captura).
 - **[fracasso]** O aplica.py da camada azul ignorou --verifica e aplicou a troca de GUI.depth recusada; desfeita com git checkout antes do commit. Lição: rodar aplica.py de terceiros numa cópia antes do repositório.
 - **[marco]** Perfil completo jogável no navegador e publicado na 23311: entra no mundo sem OOM (seleção 191 MB), 0 caminhos sem asset, cena e amostra sem divergência; o Fusion Eduardo aparece e ataca no tile 14_14 (em Peach Creek o modelo não carrega, como no original).

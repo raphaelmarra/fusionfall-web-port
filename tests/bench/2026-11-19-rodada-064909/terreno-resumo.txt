@@ -1,0 +1,4 @@
+terreno: perfil zona-livre; bundles /Users/rm/Projects/fusionfall/derived/webgl-trabalho/bundles
+tiles no perfil 38; conferidos 38; passam 38; divergem 0; erros de leitura 0
+tiles que divergem por campo: alturas 0, camadas 0, alfa 0, grama 0, ajustes 0
+tabela: /Users/rm/Projects/fusionfall/tests/bench/2026-11-19-rodada-064909/terreno.tsv; detalhe por tile: /Users/rm/Projects/fusionfall/tests/bench/2026-11-19-rodada-064909/terreno/

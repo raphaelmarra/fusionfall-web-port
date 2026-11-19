@@ -1,0 +1,28 @@
+Auditoria de conservação dos tiles (170 tiles). Veredito: PASSOU; divergência total 0.
+métrica	original	convertido	divergência	tiles com divergência
+renderers	128304	128304	0	0
+slots	128304	128304	0	0
+slots_nulos	0	0	0	0
+renderers_sem_malha	0	0	0	0
+colisor_malha_nula	0	0	0	0
+pele_malha_nula	0	0	0	0
+clipes	17801	17801	0	0
+terreno	170	170	0	0
+refs_scripts	51992	51992	0	0
+MeshCollider	59530	59530	0	0
+SphereCollider	4367	4367	0	0
+BoxCollider	0	0	0	0
+CapsuleCollider	0	0	0	0
+Rigidbody	1533	1533	0	0
+Animation	17801	17801	0	0
+SkinnedMeshRenderer	5940	5940	0	0
+AudioSource	0	0	0	0
+Light	0	0	0	0
+TerrainCollider	170	170	0	0
+MeshFilter	211172	211172	0	0
+scripts (por classe)	35879	35879	0	-
+versao_conversor	abe4de0a44d4	abe4de0a44d4	0	-
+
+scripts por classe (original / convertido), só os divergentes:
+
+referências de objeto dos scripts por campo (original / convertido), só os divergentes:
