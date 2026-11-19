@@ -27,16 +27,16 @@ Fonte: `docs/AUDITORIA.md` (seção 5) em 2026-11-19. O agente executa um item p
 
 | # | Classe | Item | Estado | Prova exigida | Evidência |
 |---|---|---|---|---|---|
-| 1 | A | Distância de visão: núcleos reais da máquina (`derived/pendente/qualidade`) | em andamento | linha `[sistema]` no console; câmera com a distância do original para esta máquina | |
+| 1 | A | Distância de visão: núcleos reais da máquina (`derived/pendente/qualidade`) | em andamento | linha `[sistema]` no console; câmera com a distância do original para esta máquina | 1ª tentativa (núcleos): `[sistema] nucleos unity=1 entregue=18 memoriaVideo=512 memoria=251`; SETTINGS mostra GoodQuality (450 m), não BestQuality: a memória que o Unity informa é o heap. 2ª tentativa (memória por `navigator.deviceMemory`) escrita no commit 5f5522f, falta build |
 | 2 | A | `runInBackground` igual ao original (`derived/pendente/grupo1`) | em andamento | `ProjectSettings` = 1; jogo segue com a aba sem foco | |
 | 3 | A | MY STUFF coberto: `executionOrder` 1 (`derived/pendente/grupo1`) | em andamento | captura do inventário com os três painéis visíveis | |
-| 4 | A | 3 `Thread.Sleep` → `Compat25.Dorme` (`derived/pendente/grupo1`) | em andamento | `trocas.py` OK; 0 `Thread.Sleep` no código | |
+| 4 | A | 3 `Thread.Sleep` → `Compat25.Dorme` (`derived/pendente/grupo1`) | provado | `trocas.py` OK; 0 `Thread.Sleep` no código | 0 `Thread.Sleep(` no código (grep); `trocas.py` OK com a regra; commit fbacfa6 |
 | 5 | A | Opções gravadas a cada mudança (`derived/pendente/grupo1`) | em andamento | mudar opção, recarregar a página, opção mantida | |
 | 6 | A | Roteiro do robô: laço de `Play` no tutorial (`derived/pendente/grupo1`) | em andamento | robô no tutorial sem tela preta e sem NRE repetido | |
-| 7 | B | Água: subshader `WATER_SIMPLE` traduzido (`derived/pendente/shaders`) | em andamento | D1 sem falta de `WATER_*`; captura com ondas mudando em 2 s | Patch pronto (`derived/pendente/shaders/LEIAME.md`). Por leitura, o Unity usa o 1º subshader e o traduzido não desenha: a captura decide |
-| 8 | B | Névoa nos 7 shaders com código próprio, incluindo `shadow` | em andamento | D1 sem falta; A/B de densidade muda a cor | Só o `shadow` precisava: os outros 6 têm `Fog {Mode Off}` no original. Tradutor também passou a ler o `Fog` do escopo Category/SubShader (5 aditivos do terreno com névoa preta) |
-| 9 | C | Névoa em 65 shaders dos bundles | pendente | D1 nos bundles novos: 0 falta de `FOG_EXP2`; captura com horizonte esbranquiçado | |
-| 10 | C | Painel SETTINGS vazio e travado | pendente | captura do SETTINGS com as opções; 0 `IndexOutOfRangeException` | |
+| 7 | B | Água: subshader `WATER_SIMPLE` traduzido (`derived/pendente/shaders`) | provado | D1 sem falta de `WATER_*`; captura com ondas mudando em 2 s | r5 (`tests/bench/2026-11-19-lote-zl/r5`, zona livre, 23310): no lago, 58% e 64% dos pixels mudam em 2 s com a câmera parada, contra 5,7% no controle (> 10×). D1: `WATER_SIMPLE` compilado. Commit fbacfa6 |
+| 8 | B | Névoa nos 7 shaders com código próprio, incluindo `shadow` | em andamento | D1 sem falta; A/B de densidade muda a cor | D1 (`tests/bench/2026-11-19-pipeline/d1-zl.json`): `shadow` no bundle `shaders` com FOG_EXP, FOG_EXP2 e FOG_LINEAR compilados. Falta o A/B de densidade |
+| 9 | C | Névoa em 65 shaders dos bundles | em andamento | D1 nos bundles novos: 0 falta de `FOG_EXP2`; captura com horizonte esbranquiçado | D1 na zona livre: 178 de 178 shaders com `FOG_EXP2` nos bundles; 0 falta. Falta o perfil completo e a captura |
+| 10 | C | Painel SETTINGS vazio e travado | provado | captura do SETTINGS com as opções; 0 `IndexOutOfRangeException` | r5: captura `captura-03-settings.png` com as abas e opções; 0 `IndexOutOfRangeException` no console. Zona livre (build 172159) |
 | 11 | C | Zona paga, nanos e músicas (perfil completo) | pendente | auditoria `hash` 0 divergências; robô na zona paga | |
 | 12 | C | Holograma, partículas, rotação e céu (patches aplicados) | pendente | captura de cada um | |
 | 13 | D | 57 animações: rotação de textura e `_FatFactor` | pendente | fase `hash` sem as 57 divergências | |
@@ -59,3 +59,5 @@ Fonte: `docs/AUDITORIA.md` (seção 5) em 2026-11-19. O agente executa um item p
 | 30 | F | R1: fonte da referência visual do original | decisão do RM | | |
 | 31 | F | R2: testes no Safari e no Firefox | decisão do RM | | |
 | 32 | F | R3 e R4: curvas repetidas e 32 tiles ausentes | decisão do RM | | |
+| 33 | E | Login intermitente lento no lote (shard aos 107, 110, 10 e 151 s; antes 7 a 19 s) e queda por tempo limite numa das rodadas | pendente | causa provada; 5 rodadas seguidas com shard em < 20 s | r2, r3-1nucleo, r4-perfil e r5 em `tests/bench/2026-11-19-lote-zl` |
+| 34 | E | Mancha vermelha e branca sobre o painel de som do SETTINGS | pendente | causa provada; captura sem a mancha | `tests/bench/2026-11-19-lote-zl/r5/captura-03-settings.png` |

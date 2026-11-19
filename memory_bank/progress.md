@@ -5,6 +5,7 @@
 
 ## 2026-11-19
 
+- **[sucesso]** Fila: itens 4, 7 e 10 provados na zona livre (r5). Novos: 33 (login intermitente lento) e 34 (mancha no painel de som).
 - **[marco]** A/B com 1 núcleo: login também em 110 s; núcleos e build de desenvolvimento descartados. Suspeita: bundle "shaders" compartilhado. Robô com perfil de CPU (r4-perfil) em andamento.
 - **[fracasso]** Lote na zona livre: com 18 núcleos o login levou 107 s (antes 7 s) e o cliente parou de responder ao servidor (Network Close local por tempo limite). A/B com 1 núcleo em andamento. `[sistema]` mostrou memória 251 MB (heap do wasm); 2ª tentativa do item 1 (navigator.deviceMemory) escrita, não compilada.
 - **[marco]** Robô do lote na zona livre (23310) em andamento; resultado pendente.

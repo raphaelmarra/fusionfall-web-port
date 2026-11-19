@@ -1,0 +1,118 @@
+[     0 s] navegando para http://127.0.0.1:23310/?auto=1 (Chrome Chrome/157.0.8103.79, ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)); espera console:conexão ao shard aberta até 600 s
+[robô] autologin.json respondido com a credencial de fusionfall-teste3.env
+[ 148.3 s] console: 71 mensagens (65 textos distintos), 0 erros; servidor: 0 linhas novas
+[ 148.8 s] console: 71 mensagens (65 textos distintos), 0 erros; servidor: 0 linhas novas
+[ 149.3 s] console: 80 mensagens (72 textos distintos), 0 erros; servidor: 0 linhas novas
+[ 149.8 s] console: 81 mensagens (72 textos distintos), 0 erros; servidor: 0 linhas novas
+[ 150.3 s] console: 91 mensagens (83 textos distintos), 0 erros; servidor: 4 linhas novas
+[ 150.8 s] console: 91 mensagens (83 textos distintos), 0 erros; servidor: 4 linhas novas
+[ 151.3 s] console: 98 mensagens (89 textos distintos), 0 erros; servidor: 4 linhas novas
+[ 151.8 s] evento alcançado: console:conexão ao shard aberta; esperando a página ficar estável
+[ 151.8 s] console: 107 mensagens (99 textos distintos), 0 erros; servidor: 12 linhas novas
+[ 152.3 s] console: 115 mensagens (107 textos distintos), 0 erros; servidor: 12 linhas novas
+[ 152.8 s] console: 120 mensagens (110 textos distintos), 0 erros; servidor: 12 linhas novas
+[ 153.3 s] página estável 1.6 s depois do evento; medindo 5 s
+[ 153.3 s] console: 131 mensagens (120 textos distintos), 0 erros; servidor: 12 linhas novas
+[ 153.5 s] captura evento (pedida aos 153.3 s): captura-01-evento.png (não preta=true, cores 100000)
+[ 153.7 s] ação {"clique":[510,319]}
+[ 153.8 s] console: 141 mensagens (131 textos distintos), 0 erros; servidor: 16 linhas novas
+[ 153.9 s] captura inicio (pedida aos 153.7 s): captura-02-inicio.png (não preta=true, cores 85538)
+[ 153.9 s] ação {"captura":"inicio"}
+[ 153.9 s] ação {"clique":[510,319]}
+[ 153.9 s] ação {"aperta":"Enter"}
+[ 154.3 s] console: 153 mensagens (139 textos distintos), 0 erros; servidor: 16 linhas novas
+[ 154.8 s] console: 159 mensagens (145 textos distintos), 0 erros; servidor: 16 linhas novas
+[ 160.8 s] console: 166 mensagens (152 textos distintos), 0 erros; servidor: 16 linhas novas
+[ 160.8 s] ação {"espera":1.5}
+[ 160.8 s] ação {"clique":[860,257]}
+[ 161.3 s] console: 171 mensagens (156 textos distintos), 0 erros; servidor: 17 linhas novas
+[ 163.8 s] ação {"espera":3}
+[   164 s] captura settings (pedida aos 163.8 s): captura-03-settings.png (não preta=true, cores 41487)
+[ 164.0 s] ação {"captura":"settings"}
+[ 164.0 s] ação {"clique":[916,69]}
+[ 165.5 s] ação {"espera":1.5}
+[ 165.5 s] ação {"aperta":"Escape"}
+[ 166.5 s] ação {"espera":1}
+[ 166.5 s] ação {"clique":[510,319]}
+[ 166.5 s] ação {"aperta":"Enter"}
+[ 167.5 s] ação {"espera":1}
+[ 168.0 s] ação {"texto":"/invulnerable"}
+[ 168.0 s] ação {"clique":[307,625]}
+[ 170.0 s] ação {"espera":2}
+[ 170.0 s] ação {"aperta":"Enter"}
+[ 170.3 s] console: 203 mensagens (179 textos distintos), 0 erros; servidor: 19 linhas novas
+[ 175.2 s] ação {"espera":1}
+[ 175.7 s] ação {"texto":"/goto 6982 1256"}
+[ 175.7 s] ação {"clique":[307,625]}
+[ 180.2 s] console: 225 mensagens (194 textos distintos), 0 erros; servidor: 33 linhas novas
+[ 190.5 s] console: 274 mensagens (214 textos distintos), 0 erros; servidor: 55 linhas novas
+[ 196.7 s] ação {"espera":20}
+[ 196.8 s] ação {"clique":[912,137]}
+[ 197.8 s] ação {"espera":1}
+[ 197.8 s] ação {"aperta":"Escape"}
+[ 200.2 s] console: 329 mensagens (235 textos distintos), 0 erros; servidor: 73 linhas novas
+[ 200.8 s] ação {"espera":3}
+[   201 s] captura agua-a (pedida aos 200.8 s): captura-04-agua-a.png (não preta=true, cores 100000)
+[ 201.0 s] ação {"captura":"agua-a"}
+[ 203.0 s] ação {"espera":2}
+[ 203.2 s] captura agua-b (pedida aos 203 s): captura-05-agua-b.png (não preta=true, cores 100000)
+[ 203.2 s] ação {"captura":"agua-b"}
+[ 207.5 s] ação {"espera":2}
+[ 207.7 s] captura agua-c (pedida aos 207.5 s): captura-06-agua-c.png (não preta=true, cores 100000)
+[ 207.8 s] ação {"captura":"agua-c"}
+[ 210.5 s] console: 390 mensagens (259 textos distintos), 0 erros; servidor: 78 linhas novas
+[ 213.2 s] captura fim (pedida aos 213 s): captura-07-fim.png (não preta=true, cores 100000)
+Robô L01 — http://127.0.0.1:23310/?auto=1
+Início 2026-11-19T22:07:09.576Z  duração 213 s  GPU padrao (ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version))  janela 1020x638x1
+Espera: console:conexão ao shard aberta  →  alcançado aos 151.6 s  fim: ações + 5 s
+P3: evento=true captura_nao_preta=true erros_novos=sem base passou=sem base
+
+A página levou 1.6 s para ficar estável depois do evento.
+FPS na janela 153.3–213 s (depois que a página ficou estável após o evento (30 quadros seguidos abaixo de 100 ms)): sem quadros
+FPS na rodada inteira: 1302 quadros em 49.3 s, FPS mediano 30, médio 26.4, p95 33.4 ms, máx 1616.7 ms, travadas (>100 ms) 10 somando 6 s
+Maiores travadas: 1616.7 ms aos 3.5 s; 1233.3 ms aos 0.2 s; 899.9 ms aos 6.4 s; 566.7 ms aos 7.9 s; 316.7 ms aos 28.7 s; 316.7 ms aos 36 s; 300 ms aos 21.4 s; 283.3 ms aos 11.4 s; 283.3 ms aos 43.3 s; 166.6 ms aos 9.7 s
+
+Servidor (linhas novas: 78): P_CL2LS 2, P_CL2FE 57, entradas 1, pedidos de login 1 (página enviou 1), recusas de login 0
+       1  P_CL2LS_REQ_LOGIN
+       1  P_CL2LS_REQ_CHAR_SELECT
+      47  P_CL2FE_REQ_PC_JUMP
+       3  P_CL2FE_REQ_PC_STOP
+       2  P_CL2FE_REQ_PC_LOADING_COMPLETE
+       2  P_CL2FE_REQ_PC_SPECIAL_STATE_SWITCH
+       1  P_CL2FE_REQ_PC_ENTER
+       1  P_CL2FE_GM_REQ_PC_SPECIAL_STATE_SWITCH
+       1  P_CL2FE_REQ_PC_GOTO
+  eventos:
+       1  New login connection! 127.0.0.1
+       1  Login Server: Login success. Welcome fftesteb02563 [7]
+       1  Login Server: Loaded 1 character
+       1  Login Server: Selected character [4]
+       1  Connecting to shard server
+       1  Login Server: Account [7] disconnected from login server
+       1  New shard connection! 127.0.0.1
+       1  (GM) Prova Visualfbba [4] has joined!
+       1  1 players
+       1  [INFO] Saving 1 players to DB...
+       1  [INFO] Done.
+
+Capturas:
+  evento pedida aos 153.3 s, pronta aos 153.5 s: captura-01-evento.png  canvas visível 850x638, claros 0.693, cores 100000, não preta=true
+  inicio pedida aos 153.7 s, pronta aos 153.9 s: captura-02-inicio.png  canvas visível 850x638, claros 0.913, cores 85538, não preta=true
+  settings pedida aos 163.8 s, pronta aos 164 s: captura-03-settings.png  canvas visível 850x638, claros 0.984, cores 41487, não preta=true
+  agua-a pedida aos 200.8 s, pronta aos 201 s: captura-04-agua-a.png  canvas visível 850x638, claros 0.994, cores 100000, não preta=true
+  agua-b pedida aos 203 s, pronta aos 203.2 s: captura-05-agua-b.png  canvas visível 850x638, claros 0.994, cores 100000, não preta=true
+  agua-c pedida aos 207.5 s, pronta aos 207.7 s: captura-06-agua-c.png  canvas visível 850x638, claros 0.995, cores 100000, não preta=true
+  fim pedida aos 213 s, pronta aos 213.2 s: captura-07-fim.png  canvas visível 850x638, claros 0.994, cores 100000, não preta=true
+
+Console: 0 erros em 0 grupos, 32 avisos em 5 grupos, 375 logs em 237 grupos
+window.ffLog (contagem da página): log 375 em 237 chaves, warn 9 em 2 chaves
+ERROS (0 grupos):
+AVISOS (5 grupos):
+      17  [1.5 s] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://127.0.0.1:23310/Build/webgl-trabalho.framework.js)
+       6  [0.3 s] WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://127.0.0.1:23310/Build/webgl-trabalho.framework.js)
+       5  [153.7 s] [pagina] trava do ponteiro recusada: WrongDocumentError
+          ↳ (anônima)@?auto=1:10
+       3  [176.1 s] Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name:
+       1  [153 s] Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name: collision
+
+Chrome fechado: processos restantes do perfil 0, perfil apagado true
