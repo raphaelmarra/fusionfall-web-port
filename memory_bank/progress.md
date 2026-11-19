@@ -5,6 +5,8 @@
 
 ## 2026-11-19
 
+- **[marco]** Estado às 20:08 (sessão bifurcada, só leitura): rodada da zona livre 163310 completa; correção de shader em 32 s; fila com 5 provados (1, 4, 7, 10, 24), 6 em andamento, 20 pendentes, 3 decisões do RM; itens novos 33 (login lento) e 34 (mancha no SETTINGS). A 23312 ainda não recebeu o lote.
+
 - **[sucesso]** Itens 1 e 24 provados: SETTINGS em BestQuality com a máquina real (18 núcleos, 32.768 MB).
 - **[marco]** Item 1, 2ª tentativa: `[sistema] ... memoria unity=251 entregue=32768`; build do player só levou 449 s. Falta ler a qualidade no SETTINGS (r7-settings).
 - **[sucesso]** Fila: itens 4, 7 e 10 provados na zona livre (r5). Novos: 33 (login intermitente lento) e 34 (mancha no painel de som).
