@@ -38,10 +38,10 @@ Contagens em `medicao/audita.txt`, `extra.txt`, `modos.txt` e `lin.txt`, sobre o
 
 | Campo | Linha | Situação | Alcance |
 |---|---|---|---|
-| Stretch (modo de render) | 580-583 | HIPÓTESE FORTE de erro: os dados têm só 0, 4 e 5; o conversor trata 4 como vertical e 5 como billboard. Nomes do modo 4: shockwave, snare, portal, blackhole; do 5: game_icon, hologram (rain aparece nos dois). Enum legado lembrado, sem fonte no disco: 4 horizontal, 5 vertical | afeta 130 (62 + 68) |
+| Stretch (modo de render) | 580-583 | CORRIGIDO no patch (rodadas 5 e 6). Antes, hipótese forte de erro: os dados têm só 0, 4 e 5; o conversor trata 4 como vertical e 5 como billboard. Nomes do modo 4: shockwave, snare, portal, blackhole; do 5: game_icon, hologram (rain aparece nos dois). Enum legado lembrado, sem fonte no disco: 4 horizontal, 5 vertical | afeta 130 (62 + 68) |
 | Rotação (`m_RotationCurve`) | 571-598 | IGNORADO (corrigido no patch) | afeta 218 |
 | Largura e altura | 571-598 | IGNORADO (corrigido no patch) | afeta 604 e 84 |
-| Escala do objeto (`scalingMode`) | 464 | APROXIMADO: Local dobra o tamanho com a escala do objeto (C6); o jogo já escala em `ConformToScale`. Proposta: `Shape` | afeta todo efeito com escala ≠ 1 |
+| Escala do objeto (`scalingMode`) | 464 | CORRIGIDO no patch (`Shape`, rodadas 4 e 6). Antes: Local escalava de novo o tamanho que o `ConformToScale` já escala | afeta todo efeito com escala ≠ 1 |
 | Teto de partículas | 491 | APROXIMADO: calculado pelo emissor (50 × 3 + 10 = 160), não pela emissão real do controlador | afeta 11 |
 | Emissão e energia | 488, 494-502 | SEM EFEITO: os 682 emissores têm `m_Emit` falso e valores padrão; quem emite é o controlador, com `lifeTime` e `initialSize` | 0 |
 | Herança de velocidade | 520-521 | HIPÓTESE: 0,05 em `Initial` nos 682; não se sabe se o 2.5 somava isso ao `Emit` explícito | afeta 682 em movimento |
@@ -61,3 +61,32 @@ Contagens em `medicao/audita.txt`, `extra.txt`, `modos.txt` e `lin.txt`, sobre o
 - O número "598 de 598 com `initialSize` 1" está em `medicao/cruza.txt` (o cenário cita `cruza2.txt` por engano).
 - `medicao/__pycache__` ficou na pasta: a remoção foi negada pela permissão.
 - O `conversao-bundles.txt` da rodada 130544 não cita o rastro: o `SwordTrailMaterial` está no `sharedassets0`, convertido pela cena (`client/Assets/Convertido/Recursos/sharedassets0.assets.asset`, `m_Name: 'SwordTrailMaterial [?]'`, shader fileID 7 = `Legacy Shaders/Diffuse`). Nos bundles, 9.061 de 9.061 materiais já têm shader original.
+
+## Continuação: stretch e escala (rodadas 4 a 6, pedido do coordenador)
+
+Dois spikes novos, cada um com variável própria. Evidência em `spike/rodada45.txt`, `rodada5b.txt` e `rodada6.txt`; tabela dos nomes em `medicao/modos2.txt`.
+
+### Escala do objeto (rodada 4)
+
+O `EffectEmitterController` dá ao filho a escala do pai e, com `conformToScale`, chama `ConformToScale(escala.x)`. Caso: pai e filho com escala 2, largura 1, deslocamento de 1,5 no `Emit`.
+
+| conformToScale | Local | Hierarchy | Shape | Conta do 2.5 |
+|---|---|---|---|---|
+| sim | 4 | 5 (preso no `maxParticleSize`; sem ele seria 8) | 2 | 2 |
+| não | 2 | 4 | 1 | 1 |
+
+A posição ficou em 1,5 nos três modos. Só `Shape` bate com a conta, nos dois casos. A rodada 6 confirma que o conversor com o patch grava `Shape`.
+
+### Modos 4 e 5 (rodadas 5 e 6)
+
+- Nomes (`modos2.txt`): no modo 4, 29 de 63 nomes são de chão (shockwave, snare, area, portal, blackhole) e 1 é de objeto em pé. No modo 5, 29 de 69 são de objeto em pé (game_icon, hologram, light) e 6 são de chão. A chuva confirma: `rain_1` e `rain2_1` (respingo) no 4; `rain` e `rain2` (gotas) no 5.
+- Render no Unity 6 (rodada 5): o modo 4 mapeado para `HorizontalBillboard` aparece de cima e some de frente; o 5 mapeado para `VerticalBillboard` faz o contrário. A primeira execução falhou só no limiar de pixels, que eu tinha chutado antes (> 1000); a figura mede 784 px. A 5b usa "aceso" contra "apagado".
+- Conversor com o patch (rodada 6): shockwave_02 e warp_portal20 → horizontal; game_icon_1 e buttercup_hologram → vertical; o modo 0 continua billboard.
+- Fonte externa: a documentação do Unity 3.5 a 5.x tem os nomes do enum `ParticleRenderMode`, mas não os valores numéricos. O código decompilado do jogo não usa o enum.
+
+### Provado × hipótese
+
+- **Provado (Unity 6):** `Shape` reproduz a conta do 2.5 com e sem `conformToScale`, e Local e Hierarchy não reproduzem. Os modos 4 e 5 saem do conversor como horizontal e vertical, e a orientação renderizada é a esperada.
+- **Hipótese forte (2.5):** os valores 4 = horizontal e 5 = vertical do enum. A base são os nomes por modo e o valor lembrado do enum, que não tem fonte em disco nem na documentação encontrada.
+- **Hipótese (2.5):** o renderizador legado não aplicava a escala do objeto ao tamanho. A base é o próprio `ConformToScale`, que só faz sentido assim, e a nota de uma ferramenta de conversão da comunidade.
+- **Divergência aberta, não corrigida:** no Unity 6, o quadro horizontal e o vertical saem com lado 1,4 para tamanho 2 (fator 1/√2, de 2 contra 1,4 na linha do meio). Não se sabe o tamanho do quadro no 2.5. Se o 2.5 usava o lado cheio, os 130 sistemas ficam 30 % menores.

@@ -5,6 +5,7 @@
 
 ## 2026-11-19
 
+- **[sucesso]** Patch de partículas completo (6 passos): escala com scalingMode Shape (única que bate a conta do 2.5) e stretch 4 = horizontal, 5 = vertical (hipótese forte pelos nomes; tamanho 1/√2 do quadro em aberto).
 - **[fracasso]** Gabarito visual: nenhuma fonte web lida mostra Peach Creek, Tutorial, grama ou estradas do cliente original (tests/bench/2026-11-19-gabarito-visual/fontes.md); o gabarito fiel continua sendo o cliente beta-20100104.
 - **[marco]** 10 frentes paralelas ativas (camada azul, partículas, rotação do céu, provas de sistemas e visuais com contas próprias, riscos, clipes, portões de terreno, gabarito visual, rodada completa); arquivos parciais delas entram nos commits conforme chegam.
 - **[sucesso]** Provas no navegador (tests/bench/2026-11-19-provas-navegador): som (AudioContext running), fala com NPC e missão aceita (TASK_START, missão 449), /warp (causa: a janela de erros do Development Build na 23310 toma o clique do SEND; roteiro: SEND + fechar o menu).
