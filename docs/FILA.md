@@ -1,0 +1,53 @@
+# Fila de migração
+
+Fonte: `docs/AUDITORIA.md` (seção 5) em 2026-11-19. O agente executa um item por volta e atualiza esta tabela no mesmo commit da correção.
+
+## Regras
+
+- **Estados:** `pendente`, `em andamento`, `provado`, `bloqueado`, `decisão do RM`.
+- **Uma volta:**
+  1. Pegue o primeiro item `pendente` que não depende do RM e marque `em andamento`.
+  2. Escreva o critério de pronto em `tests/bench/<data>-<item>/cenario.md` antes de executar.
+  3. Corrija e prove pelo caminho real: build, página e robô ou captura.
+  4. Marque `provado` com o commit e a evidência, ou `bloqueado` com a causa.
+- **Unity rodando:** não edite `client/`. Prepare a correção em `derived/pendente/` e siga para outro item.
+- **Itens com rodada de bundles (cerca de 3,5 h):** junte todos num só build.
+- **Item que depende do RM:** vai para `docs/PENDENCIAS.md`, e a fila segue.
+- **Fim:** a fila acaba quando todo item está `provado` ou `decisão do RM`.
+
+## Fila
+
+| # | Classe | Item | Estado | Prova exigida | Evidência |
+|---|---|---|---|---|---|
+| 1 | A | Distância de visão: núcleos reais da máquina (`derived/pendente/qualidade`) | pendente | linha `[sistema]` no console; câmera com a distância do original para esta máquina | |
+| 2 | A | `runInBackground` igual ao original (`derived/pendente/grupo1`) | pendente | `ProjectSettings` = 1; jogo segue com a aba sem foco | |
+| 3 | A | MY STUFF coberto: `executionOrder` 1 (`derived/pendente/grupo1`) | pendente | captura do inventário com os três painéis visíveis | |
+| 4 | A | 3 `Thread.Sleep` → `Compat25.Dorme` (`derived/pendente/grupo1`) | pendente | `trocas.py` OK; 0 `Thread.Sleep` no código | |
+| 5 | A | Opções gravadas a cada mudança (`derived/pendente/grupo1`) | pendente | mudar opção, recarregar a página, opção mantida | |
+| 6 | A | Roteiro do robô: laço de `Play` no tutorial (`derived/pendente/grupo1`) | pendente | robô no tutorial sem tela preta e sem NRE repetido | |
+| 7 | B | Água: subshader `WATER_SIMPLE` traduzido (`derived/pendente/shaders`) | pendente | D1 sem falta de `WATER_*`; captura com ondas mudando em 2 s | |
+| 8 | B | Névoa nos 7 shaders com código próprio, incluindo `shadow` | pendente | D1 sem falta; A/B de densidade muda a cor | |
+| 9 | C | Névoa em 65 shaders dos bundles | pendente | D1 nos bundles novos: 0 falta de `FOG_EXP2`; captura com horizonte esbranquiçado | |
+| 10 | C | Painel SETTINGS vazio e travado | pendente | captura do SETTINGS com as opções; 0 `IndexOutOfRangeException` | |
+| 11 | C | Zona paga, nanos e músicas (perfil completo) | pendente | auditoria `hash` 0 divergências; robô na zona paga | |
+| 12 | C | Holograma, partículas, rotação e céu (patches aplicados) | pendente | captura de cada um | |
+| 13 | D | 57 animações: rotação de textura e `_FatFactor` | pendente | fase `hash` sem as 57 divergências | |
+| 14 | D | Rastro da espada (shader interno 200) | pendente | shader portado; captura do golpe | |
+| 15 | D | Sombra dos personagens (aproximação) | pendente | igual ao original pelo gabarito (item 30) | |
+| 16 | D | Fontes (aproximação) | pendente | igual ao original pelo gabarito (item 30) | |
+| 17 | D | Som 3D e volume (aproximação) | pendente | fórmula do 2.5 aplicada e medida | |
+| 18 | D | Botões de sair e de voltar ao site | pendente | comportamento definido e provado | |
+| 19 | D | E-mail recusado pelo servidor local | pendente | e-mail entregue entre duas contas | |
+| 20 | D | Corrida: NPC da largada | pendente | `EP_RACE_START` no log do servidor | |
+| 21 | E | Retângulo rosa | pendente | causa provada; 0 pixels magenta na varredura | |
+| 22 | E | Mini mapa | pendente | causa provada; captura com o mapa desenhado | |
+| 23 | E | Brilho (Glow) | pendente | A/B ligado e desligado acima do ruído | |
+| 24 | E | Memória que o Unity informa no navegador | pendente | linha `[sistema]`; decisão se precisar de estimativa | |
+| 25 | E | Objetos ligados e desligados (regra do Unity 6, 36 usos) | pendente | cada uso classificado; defeito reproduzido ou descartado | |
+| 26 | E | Trava do cursor só depois de clique (87 usos) | pendente | giro de câmera igual ao original | |
+| 27 | E | Veículo: refazer o teste soltando no avatar | pendente | `VEHICLE_ON` no log; HOP ON VEHICLE aceso | |
+| 28 | E | 22 APIs supostas (E1) e 27 configurações sem razão (C1) | pendente | cada uma medida ou com razão escrita | |
+| 29 | E | Jornada: 799 itens da lista de portabilidade | pendente | robô por item; evento no log do servidor | |
+| 30 | F | R1: fonte da referência visual do original | decisão do RM | | |
+| 31 | F | R2: testes no Safari e no Firefox | decisão do RM | | |
+| 32 | F | R3 e R4: curvas repetidas e 32 tiles ausentes | decisão do RM | | |

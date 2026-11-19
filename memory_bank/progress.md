@@ -5,6 +5,7 @@
 
 ## 2026-11-19
 
+- **[decisão]** Fila de migração em arquivo (docs/FILA.md), para o pipeline contínuo sobreviver a reinício de sessão.
 - **[sucesso]** Patch do grupo 1 pronto e testado numa cópia (25 trocas; 2ª rodada sem mudança): runInBackground, ordem do MY STUFF, Thread.Sleep, PlayerPrefs.Save e autologin.
 - **[marco]** Auditorias C1, D1, E1 e F1 rodadas (subagentes, só leitura): névoa ausente em 65 shaders dos bundles; água sem o subshader WATER_SIMPLE; runInBackground divergente; PlayerPrefs sem Save; 34 APIs diferentes no WebGL; o patch de núcleos sozinho não chega à melhor qualidade (memória informada decide). Lista em docs/AUDITORIA.md.
 - **[marco]** Plano de auditoria (docs/AUDITORIA.md): a auditoria de dados passa com 0 divergências, mas os defeitos de 19/11 nasceram em configuração, API no WebGL, plataforma e valores em execução; o plano acrescenta auditorias para essas camadas. Grupo 3 (subagente): veículo e tela preta do tutorial são defeitos do roteiro de teste; MY STUFF pede executionOrder 1.

@@ -46,6 +46,8 @@ Plano aprovado pelo RM em 2026-11-16: `docs/PLANO.md`. Portar o cliente original
 
 ## Agora (2026-11-19)
 
+**Fila de migração:** docs/FILA.md (32 itens numerados, estado e prova por item). O laço (/goal + /loop) executa um item por volta e atualiza a tabela.
+
 **Plano de auditoria:** docs/AUDITORIA.md (camadas A–K, auditorias novas C1, D1, E1, F1, G1, H1; decisões R1–R4 do RM).
 
 **Grupo 1 pronto (derived/pendente/grupo1/aplica.py, testado em cópia):** runInBackground, executionOrder 1 do MY STUFF, Thread.Sleep→Dorme, PlayerPrefs com Save, autologin sem laço. Aplicar depois da rodada, junto com derived/pendente/qualidade. Grupo 2 (shaders da água e névoa) com subagente em derived/pendente/shaders.
