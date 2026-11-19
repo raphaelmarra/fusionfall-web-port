@@ -1,0 +1,5286 @@
+{
+ "meta": {
+  "url": "http://127.0.0.1:23311/?auto=1",
+  "ate": "console:login aceito",
+  "tempo_s": 1750,
+  "depois_s": 20,
+  "gpu": "padrao",
+  "saida": "r3",
+  "servidor_log": "run/infra/openfusion.log",
+  "robo_pid": 42308,
+  "chrome": "Chrome/157.0.8103.79",
+  "chrome_args": [
+   "--headless=new",
+   "--remote-debugging-port=0",
+   "--window-size=1020,638",
+   "--no-first-run",
+   "--no-default-browser-check",
+   "--mute-audio",
+   "--disable-background-timer-throttling",
+   "--disable-renderer-backgrounding",
+   "--disable-backgrounding-occluded-windows",
+   "--disable-extensions",
+   "--disable-sync",
+   "--disable-component-update",
+   "about:blank"
+  ],
+  "webgl_renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
+  "credencial": "fusionfall-teste2.env",
+  "servidor_offset": 146409,
+  "t_navegacao": 1795073997558,
+  "t_evento": 1795074001314,
+  "t_responde": 1795074002134,
+  "fila": [
+   {
+    "arquivo": "p01.json",
+    "acoes": [
+     {
+      "espera": 25,
+      "aos_s": 5.1
+     },
+     {
+      "captura": "inicio",
+      "aos_s": 30.1
+     }
+    ]
+   },
+   {
+    "arquivo": "p02.json",
+    "acoes": [
+     {
+      "clique": [
+       510,
+       320
+      ],
+      "aos_s": 42.3
+     },
+     {
+      "aperta": "Enter",
+      "aos_s": 42.4
+     },
+     {
+      "espera": 1,
+      "aos_s": 42.4
+     },
+     {
+      "texto": "/taros 100000",
+      "aos_s": 43.4
+     },
+     {
+      "espera": 0.5,
+      "aos_s": 43.8
+     },
+     {
+      "clique": [
+       307,
+       625
+      ],
+      "aos_s": 44.3
+     },
+     {
+      "espera": 2,
+      "aos_s": 44.3
+     },
+     {
+      "aperta": "Enter",
+      "aos_s": 46.3
+     },
+     {
+      "espera": 1,
+      "aos_s": 46.3
+     },
+     {
+      "texto": "/goto 6427 1795 -56",
+      "aos_s": 47.3
+     },
+     {
+      "espera": 0.5,
+      "aos_s": 47.9
+     },
+     {
+      "clique": [
+       307,
+       625
+      ],
+      "aos_s": 48.4
+     },
+     {
+      "espera": 8,
+      "aos_s": 48.5
+     },
+     {
+      "clique": [
+       912,
+       137
+      ],
+      "aos_s": 56.5
+     },
+     {
+      "espera": 1.5,
+      "aos_s": 56.5
+     },
+     {
+      "captura": "no-vendedor",
+      "aos_s": 58
+     }
+    ]
+   },
+   {
+    "arquivo": "p03.json",
+    "acoes": [
+     {
+      "tecla": "e",
+      "ms": 500,
+      "aos_s": 67.8
+     },
+     {
+      "espera": 0.5,
+      "aos_s": 68.3
+     },
+     {
+      "captura": "girou",
+      "aos_s": 68.8
+     },
+     {
+      "tecla": "z",
+      "ms": 100,
+      "aos_s": 69
+     },
+     {
+      "espera": 2,
+      "aos_s": 69.1
+     },
+     {
+      "captura": "z",
+      "aos_s": 71.1
+     }
+    ]
+   },
+   {
+    "arquivo": "p04.json",
+    "acoes": [
+     {
+      "clique": [
+       720,
+       311
+      ],
+      "aos_s": 75.8
+     },
+     {
+      "espera": 3,
+      "aos_s": 75.8
+     },
+     {
+      "captura": "loja",
+      "aos_s": 78.8
+     }
+    ]
+   },
+   {
+    "arquivo": "p05.json",
+    "acoes": [
+     {
+      "move": {
+       "de": [
+        136,
+        230
+       ],
+       "para": [
+        605,
+        112
+       ],
+       "passos": 30,
+       "botao": "left"
+      },
+      "aos_s": 85.2
+     },
+     {
+      "espera": 2,
+      "aos_s": 86.2
+     },
+     {
+      "captura": "arrastou",
+      "aos_s": 88.2
+     }
+    ]
+   },
+   {
+    "arquivo": "p06.json",
+    "acoes": [
+     {
+      "clique": [
+       300,
+       230
+      ],
+      "aos_s": 112.8
+     },
+     {
+      "espera": 2,
+      "aos_s": 112.8
+     },
+     {
+      "captura": "clicou-item",
+      "aos_s": 114.8
+     }
+    ]
+   },
+   {
+    "arquivo": "p07.json",
+    "acoes": [
+     {
+      "clique": [
+       344,
+       295
+      ],
+      "aos_s": 120.1
+     },
+     {
+      "espera": 0.5,
+      "aos_s": 120.1
+     },
+     {
+      "clique": [
+       379,
+       389
+      ],
+      "aos_s": 120.6
+     },
+     {
+      "espera": 2.5,
+      "aos_s": 120.6
+     },
+     {
+      "captura": "comprou",
+      "aos_s": 123.1
+     }
+    ]
+   },
+   {
+    "arquivo": "p08.json",
+    "acoes": [
+     {
+      "clique": [
+       916,
+       70
+      ],
+      "aos_s": 132.3
+     },
+     {
+      "espera": 2,
+      "aos_s": 132.3
+     },
+     {
+      "aperta": "Enter",
+      "aos_s": 134.3
+     },
+     {
+      "espera": 1,
+      "aos_s": 134.3
+     },
+     {
+      "texto": "/level 10",
+      "aos_s": 135.3
+     },
+     {
+      "espera": 0.5,
+      "aos_s": 135.6
+     },
+     {
+      "clique": [
+       307,
+       625
+      ],
+      "aos_s": 136.1
+     },
+     {
+      "espera": 2,
+      "aos_s": 136.1
+     },
+     {
+      "aperta": "Enter",
+      "aos_s": 138.1
+     },
+     {
+      "espera": 1,
+      "aos_s": 138.1
+     },
+     {
+      "texto": "/itemN 10 4 1",
+      "aos_s": 139.1
+     },
+     {
+      "espera": 0.5,
+      "aos_s": 139.6
+     },
+     {
+      "clique": [
+       307,
+       625
+      ],
+      "aos_s": 140.1
+     },
+     {
+      "espera": 2,
+      "aos_s": 140.1
+     },
+     {
+      "clique": [
+       912,
+       137
+      ],
+      "aos_s": 142.1
+     },
+     {
+      "espera": 1.5,
+      "aos_s": 142.1
+     },
+     {
+      "captura": "level-item",
+      "aos_s": 143.6
+     }
+    ]
+   },
+   {
+    "arquivo": "p09.json",
+    "acoes": [
+     {
+      "clique": [
+       720,
+       311
+      ],
+      "aos_s": 151.3
+     },
+     {
+      "espera": 3,
+      "aos_s": 151.3
+     },
+     {
+      "captura": "loja2",
+      "aos_s": 154.3
+     }
+    ]
+   },
+   {
+    "arquivo": "p10.json",
+    "acoes": [
+     {
+      "move": {
+       "de": [
+        662,
+        112
+       ],
+       "para": [
+        530,
+        500
+       ],
+       "passos": 30,
+       "ms": 25,
+       "botao": "left"
+      },
+      "aos_s": 161.4
+     },
+     {
+      "espera": 2,
+      "aos_s": 162.4
+     },
+     {
+      "captura": "equipou",
+      "aos_s": 164.4
+     }
+    ]
+   },
+   {
+    "arquivo": "p11.json",
+    "acoes": [
+     {
+      "clique": [
+       662,
+       112
+      ],
+      "aos_s": 171.7
+     },
+     {
+      "espera": 1.5,
+      "aos_s": 171.8
+     },
+     {
+      "captura": "clique-veiculo",
+      "aos_s": 173.3
+     }
+    ]
+   },
+   {
+    "arquivo": "p12.json",
+    "acoes": [
+     {
+      "clique": [
+       834,
+       129
+      ],
+      "aos_s": 183.3
+     },
+     {
+      "espera": 1,
+      "aos_s": 183.3
+     },
+     {
+      "clique": [
+       916,
+       70
+      ],
+      "aos_s": 184.3
+     },
+     {
+      "espera": 2,
+      "aos_s": 184.4
+     },
+     {
+      "clique": [
+       700,
+       358
+      ],
+      "aos_s": 186.4
+     },
+     {
+      "espera": 2,
+      "aos_s": 186.4
+     },
+     {
+      "aperta": "Enter",
+      "aos_s": 188.4
+     },
+     {
+      "espera": 1,
+      "aos_s": 188.4
+     },
+     {
+      "texto": "/egg 60",
+      "aos_s": 189.4
+     },
+     {
+      "espera": 0.5,
+      "aos_s": 189.6
+     },
+     {
+      "clique": [
+       307,
+       625
+      ],
+      "aos_s": 190.1
+     },
+     {
+      "espera": 2,
+      "aos_s": 190.1
+     },
+     {
+      "clique": [
+       912,
+       137
+      ],
+      "aos_s": 192.1
+     },
+     {
+      "espera": 1.5,
+      "aos_s": 192.1
+     },
+     {
+      "captura": "ovo",
+      "aos_s": 193.6
+     }
+    ]
+   },
+   {
+    "arquivo": "p13.json",
+    "acoes": [
+     {
+      "tecla": "z",
+      "ms": 100,
+      "aos_s": 201.1
+     },
+     {
+      "espera": 1.5,
+      "aos_s": 201.2
+     },
+     {
+      "captura": "ovo-z",
+      "aos_s": 202.7
+     },
+     {
+      "tecla": "s",
+      "ms": 600,
+      "aos_s": 202.8
+     },
+     {
+      "espera": 0.5,
+      "aos_s": 203.4
+     },
+     {
+      "tecla": "w",
+      "ms": 900,
+      "aos_s": 203.9
+     },
+     {
+      "espera": 1.5,
+      "aos_s": 204.8
+     },
+     {
+      "captura": "ovo-andou",
+      "aos_s": 206.3
+     }
+    ]
+   },
+   {
+    "arquivo": "p14.json",
+    "acoes": [
+     {
+      "aperta": "Enter",
+      "aos_s": 245.5
+     },
+     {
+      "espera": 1,
+      "aos_s": 245.5
+     },
+     {
+      "texto": "/egg 61",
+      "aos_s": 246.5
+     },
+     {
+      "espera": 0.5,
+      "aos_s": 246.7
+     },
+     {
+      "clique": [
+       307,
+       625
+      ],
+      "aos_s": 247.2
+     },
+     {
+      "espera": 2,
+      "aos_s": 247.3
+     },
+     {
+      "clique": [
+       912,
+       137
+      ],
+      "aos_s": 249.3
+     },
+     {
+      "espera": 1.5,
+      "aos_s": 249.3
+     },
+     {
+      "captura": "ovo2",
+      "aos_s": 250.8
+     },
+     {
+      "tecla": "s",
+      "ms": 500,
+      "aos_s": 251
+     },
+     {
+      "espera": 1,
+      "aos_s": 251.5
+     },
+     {
+      "captura": "ovo2-recuou",
+      "aos_s": 252.5
+     }
+    ]
+   },
+   {
+    "arquivo": "p15.json",
+    "acoes": [
+     {
+      "aperta": "Enter",
+      "aos_s": 279.8
+     },
+     {
+      "espera": 1,
+      "aos_s": 279.8
+     },
+     {
+      "texto": "/buff 156 60",
+      "aos_s": 280.8
+     },
+     {
+      "espera": 0.5,
+      "aos_s": 281.2
+     },
+     {
+      "clique": [
+       307,
+       625
+      ],
+      "aos_s": 281.7
+     },
+     {
+      "espera": 2,
+      "aos_s": 281.7
+     },
+     {
+      "clique": [
+       912,
+       137
+      ],
+      "aos_s": 283.7
+     },
+     {
+      "espera": 1.5,
+      "aos_s": 283.7
+     },
+     {
+      "captura": "buff",
+      "aos_s": 285.2
+     }
+    ]
+   },
+   {
+    "arquivo": "p16.json",
+    "acoes": [
+     {
+      "aperta": "Enter",
+      "aos_s": 302.9
+     },
+     {
+      "espera": 1.5,
+      "aos_s": 302.9
+     },
+     {
+      "captura": "menu",
+      "aos_s": 304.4
+     }
+    ]
+   },
+   {
+    "arquivo": "p17.json",
+    "acoes": [
+     {
+      "clique": [
+       158,
+       474
+      ],
+      "aos_s": 310.9
+     },
+     {
+      "espera": 1.5,
+      "aos_s": 310.9
+     },
+     {
+      "captura": "emote-lista",
+      "aos_s": 312.4
+     }
+    ]
+   },
+   {
+    "arquivo": "p18.json",
+    "acoes": [
+     {
+      "clique": [
+       257,
+       341
+      ],
+      "aos_s": 318.3
+     },
+     {
+      "espera": 0.8,
+      "aos_s": 318.4
+     },
+     {
+      "captura": "emote-dance",
+      "aos_s": 319.2
+     },
+     {
+      "espera": 1.5,
+      "aos_s": 319.3
+     },
+     {
+      "captura": "emote-dance-2",
+      "aos_s": 320.8
+     }
+    ]
+   },
+   {
+    "arquivo": "p19.json",
+    "acoes": [
+     {
+      "clique": [
+       356,
+       360
+      ],
+      "aos_s": 333.7
+     },
+     {
+      "espera": 0.8,
+      "aos_s": 333.7
+     },
+     {
+      "captura": "dance1-a",
+      "aos_s": 334.5
+     },
+     {
+      "espera": 1.2,
+      "aos_s": 334.7
+     },
+     {
+      "captura": "dance1-b",
+      "aos_s": 335.9
+     }
+    ]
+   },
+   {
+    "arquivo": "p20.json",
+    "acoes": [
+     {
+      "tecla": "w",
+      "ms": 1500,
+      "aos_s": 351.5
+     },
+     {
+      "espera": 1,
+      "aos_s": 353
+     },
+     {
+      "aperta": "Enter",
+      "aos_s": 354
+     },
+     {
+      "espera": 1,
+      "aos_s": 354
+     },
+     {
+      "clique": [
+       158,
+       474
+      ],
+      "aos_s": 355
+     },
+     {
+      "espera": 1,
+      "aos_s": 355
+     },
+     {
+      "clique": [
+       257,
+       341
+      ],
+      "aos_s": 356
+     },
+     {
+      "espera": 1,
+      "aos_s": 356
+     },
+     {
+      "clique": [
+       356,
+       360
+      ],
+      "aos_s": 357
+     },
+     {
+      "espera": 0.5,
+      "aos_s": 357
+     },
+     {
+      "clique": [
+       912,
+       137
+      ],
+      "aos_s": 357.5
+     },
+     {
+      "espera": 0.3,
+      "aos_s": 357.5
+     },
+     {
+      "captura": "dance-a",
+      "aos_s": 357.8
+     },
+     {
+      "espera": 0.7,
+      "aos_s": 358
+     },
+     {
+      "captura": "dance-b",
+      "aos_s": 358.7
+     },
+     {
+      "espera": 0.7,
+      "aos_s": 358.9
+     },
+     {
+      "captura": "dance-c",
+      "aos_s": 359.6
+     }
+    ]
+   },
+   {
+    "arquivo": "p21.json",
+    "acoes": [
+     {
+      "aperta": "Enter",
+      "aos_s": 367.6
+     },
+     {
+      "espera": 1,
+      "aos_s": 367.6
+     },
+     {
+      "clique": [
+       860,
+       209
+      ],
+      "aos_s": 368.6
+     },
+     {
+      "espera": 2,
+      "aos_s": 368.6
+     },
+     {
+      "captura": "email",
+      "aos_s": 370.6
+     }
+    ]
+   },
+   {
+    "arquivo": "p22.json",
+    "acoes": [
+     {
+      "clique": [
+       476,
+       64
+      ],
+      "aos_s": 377
+     },
+     {
+      "espera": 2,
+      "aos_s": 377
+     },
+     {
+      "captura": "email-novo",
+      "aos_s": 379
+     }
+    ]
+   },
+   {
+    "arquivo": "p23.json",
+    "acoes": [
+     {
+      "clique": [
+       300,
+       96
+      ],
+      "aos_s": 392.4
+     },
+     {
+      "texto": "Funny Benoitangel",
+      "aos_s": 392.4
+     },
+     {
+      "clique": [
+       364,
+       129
+      ],
+      "aos_s": 393
+     },
+     {
+      "texto": "prova",
+      "aos_s": 393
+     },
+     {
+      "clique": [
+       328,
+       240
+      ],
+      "aos_s": 393.2
+     },
+     {
+      "texto": "teste de email",
+      "aos_s": 393.2
+     },
+     {
+      "espera": 0.5,
+      "aos_s": 393.6
+     },
+     {
+      "captura": "email-preenchido",
+      "aos_s": 394.1
+     },
+     {
+      "clique": [
+       489,
+       523
+      ],
+      "aos_s": 394.2
+     },
+     {
+      "espera": 2.5,
+      "aos_s": 394.3
+     },
+     {
+      "captura": "email-enviado",
+      "aos_s": 396.8
+     }
+    ]
+   },
+   {
+    "arquivo": "p24.json",
+    "acoes": [
+     {
+      "clique": [
+       855,
+       186
+      ],
+      "aos_s": 424.5
+     },
+     {
+      "espera": 1,
+      "aos_s": 424.6
+     },
+     {
+      "clique": [
+       165,
+       523
+      ],
+      "aos_s": 425.6
+     },
+     {
+      "espera": 1,
+      "aos_s": 425.6
+     },
+     {
+      "clique": [
+       916,
+       70
+      ],
+      "aos_s": 426.6
+     },
+     {
+      "espera": 2,
+      "aos_s": 426.6
+     },
+     {
+      "aperta": "Enter",
+      "aos_s": 428.6
+     },
+     {
+      "espera": 1,
+      "aos_s": 428.6
+     },
+     {
+      "clique": [
+       860,
+       161
+      ],
+      "aos_s": 429.6
+     },
+     {
+      "espera": 2.5,
+      "aos_s": 429.6
+     },
+     {
+      "captura": "mystuff",
+      "aos_s": 432.1
+     }
+    ]
+   },
+   {
+    "arquivo": "p25.json",
+    "acoes": [
+     {
+      "clique": [
+       690,
+       372
+      ],
+      "aos_s": 439.1
+     },
+     {
+      "espera": 1,
+      "aos_s": 439.1
+     },
+     {
+      "clique": [
+       165,
+       523
+      ],
+      "aos_s": 440.1
+     },
+     {
+      "espera": 1.5,
+      "aos_s": 440.1
+     },
+     {
+      "clique": [
+       916,
+       70
+      ],
+      "aos_s": 441.6
+     },
+     {
+      "espera": 2,
+      "aos_s": 441.7
+     },
+     {
+      "captura": "fechou",
+      "aos_s": 443.7
+     }
+    ]
+   },
+   {
+    "arquivo": "p26.json",
+    "acoes": [
+     {
+      "aperta": "Enter",
+      "aos_s": 449.9
+     },
+     {
+      "espera": 1,
+      "aos_s": 449.9
+     },
+     {
+      "clique": [
+       860,
+       161
+      ],
+      "aos_s": 450.9
+     },
+     {
+      "espera": 2.5,
+      "aos_s": 450.9
+     },
+     {
+      "captura": "mystuff",
+      "aos_s": 453.4
+     }
+    ]
+   },
+   {
+    "arquivo": "p27.json",
+    "acoes": [
+     {
+      "move": {
+       "de": [
+        660,
+        112
+       ],
+       "para": [
+        155,
+        390
+       ],
+       "passos": 30,
+       "ms": 25,
+       "botao": "left"
+      },
+      "aos_s": 461.4
+     },
+     {
+      "espera": 2,
+      "aos_s": 462.4
+     },
+     {
+      "captura": "arrastou-veiculo",
+      "aos_s": 464.4
+     }
+    ]
+   },
+   {
+    "arquivo": "p28.json",
+    "acoes": [
+     {
+      "clique": [
+       916,
+       70
+      ],
+      "aos_s": 482
+     },
+     {
+      "espera": 2,
+      "aos_s": 482
+     },
+     {
+      "aperta": "Enter",
+      "aos_s": 484
+     },
+     {
+      "espera": 1,
+      "aos_s": 484
+     },
+     {
+      "texto": "/equipitem 1",
+      "aos_s": 485
+     },
+     {
+      "espera": 0.5,
+      "aos_s": 485.4
+     },
+     {
+      "clique": [
+       307,
+       625
+      ],
+      "aos_s": 485.9
+     },
+     {
+      "espera": 2,
+      "aos_s": 485.9
+     },
+     {
+      "captura": "equipitem",
+      "aos_s": 487.9
+     }
+    ]
+   },
+   {
+    "arquivo": "p29.json",
+    "acoes": [
+     {
+      "texto": "/registerall",
+      "aos_s": 497.7
+     },
+     {
+      "espera": 0.5,
+      "aos_s": 498.1
+     },
+     {
+      "clique": [
+       307,
+       625
+      ],
+      "aos_s": 498.6
+     },
+     {
+      "espera": 2,
+      "aos_s": 498.7
+     },
+     {
+      "aperta": "Enter",
+      "aos_s": 500.7
+     },
+     {
+      "espera": 1,
+      "aos_s": 500.7
+     },
+     {
+      "texto": "/goto 6320 1918 -56",
+      "aos_s": 501.7
+     },
+     {
+      "espera": 0.5,
+      "aos_s": 502.3
+     },
+     {
+      "clique": [
+       307,
+       625
+      ],
+      "aos_s": 502.8
+     },
+     {
+      "espera": 8,
+      "aos_s": 502.8
+     },
+     {
+      "clique": [
+       912,
+       137
+      ],
+      "aos_s": 510.8
+     },
+     {
+      "espera": 1.5,
+      "aos_s": 510.8
+     },
+     {
+      "captura": "perto-599",
+      "aos_s": 512.3
+     }
+    ]
+   },
+   {
+    "arquivo": "p30.json",
+    "acoes": [
+     {
+      "clique": [
+       720,
+       311
+      ],
+      "aos_s": 519.4
+     },
+     {
+      "espera": 2.5,
+      "aos_s": 519.4
+     },
+     {
+      "captura": "warp-lista",
+      "aos_s": 521.9
+     }
+    ]
+   },
+   {
+    "arquivo": "p31.json",
+    "acoes": [
+     {
+      "clique": [
+       228,
+       205
+      ],
+      "aos_s": 528.7
+     },
+     {
+      "espera": 1,
+      "aos_s": 528.7
+     },
+     {
+      "clique": [
+       310,
+       559
+      ],
+      "aos_s": 529.7
+     },
+     {
+      "espera": 10,
+      "aos_s": 529.7
+     },
+     {
+      "captura": "apos-transporte",
+      "aos_s": 539.7
+     }
+    ]
+   },
+   {
+    "arquivo": "p32.json",
+    "acoes": [
+     {
+      "aperta": "Enter",
+      "aos_s": 573.7
+     },
+     {
+      "espera": 1,
+      "aos_s": 573.7
+     },
+     {
+      "texto": "/goto 6345 1650 -55",
+      "aos_s": 574.7
+     },
+     {
+      "espera": 0.5,
+      "aos_s": 575.3
+     },
+     {
+      "clique": [
+       307,
+       625
+      ],
+      "aos_s": 575.8
+     },
+     {
+      "espera": 9,
+      "aos_s": 575.9
+     },
+     {
+      "clique": [
+       912,
+       137
+      ],
+      "aos_s": 584.9
+     },
+     {
+      "espera": 1.5,
+      "aos_s": 584.9
+     },
+     {
+      "captura": "perto-iz",
+      "aos_s": 586.4
+     }
+    ]
+   },
+   {
+    "arquivo": "p33.json",
+    "acoes": [
+     {
+      "tecla": "e",
+      "ms": 350,
+      "aos_s": 594.4
+     },
+     {
+      "espera": 0.4,
+      "aos_s": 594.7
+     },
+     {
+      "tecla": "z",
+      "ms": 100,
+      "aos_s": 595.1
+     },
+     {
+      "espera": 2,
+      "aos_s": 595.3
+     },
+     {
+      "captura": "iz-z",
+      "aos_s": 597.3
+     }
+    ]
+   },
+   {
+    "arquivo": "p34.json",
+    "acoes": [
+     {
+      "tecla": "q",
+      "ms": 900,
+      "aos_s": 605.9
+     },
+     {
+      "espera": 0.6,
+      "aos_s": 606.8
+     },
+     {
+      "captura": "q",
+      "aos_s": 607.4
+     },
+     {
+      "tecla": "z",
+      "ms": 100,
+      "aos_s": 607.6
+     },
+     {
+      "espera": 2,
+      "aos_s": 607.7
+     },
+     {
+      "captura": "iz-z2",
+      "aos_s": 609.7
+     }
+    ]
+   },
+   {
+    "arquivo": "p35.json",
+    "acoes": [
+     {
+      "tecla": "e",
+      "ms": 1300,
+      "aos_s": 620.4
+     },
+     {
+      "espera": 0.6,
+      "aos_s": 621.7
+     },
+     {
+      "captura": "e1300",
+      "aos_s": 622.3
+     },
+     {
+      "tecla": "e",
+      "ms": 400,
+      "aos_s": 622.5
+     },
+     {
+      "espera": 0.6,
+      "aos_s": 622.9
+     },
+     {
+      "captura": "e1700",
+      "aos_s": 623.5
+     }
+    ]
+   },
+   {
+    "arquivo": "p36.json",
+    "acoes": [
+     {
+      "tecla": "e",
+      "ms": 600,
+      "aos_s": 633.6
+     },
+     {
+      "espera": 0.5,
+      "aos_s": 634.2
+     },
+     {
+      "captura": "e2300",
+      "aos_s": 634.7
+     },
+     {
+      "tecla": "w",
+      "ms": 1200,
+      "aos_s": 634.9
+     },
+     {
+      "espera": 1,
+      "aos_s": 636.1
+     },
+     {
+      "tecla": "z",
+      "ms": 100,
+      "aos_s": 637.1
+     },
+     {
+      "espera": 2,
+      "aos_s": 637.2
+     },
+     {
+      "captura": "pad-z",
+      "aos_s": 639.2
+     }
+    ]
+   },
+   {
+    "arquivo": "p37.json",
+    "acoes": [
+     {
+      "tecla": "z",
+      "ms": 100,
+      "aos_s": 647.5
+     },
+     {
+      "espera": 2.5,
+      "aos_s": 647.6
+     },
+     {
+      "captura": "iz-dialogo",
+      "aos_s": 650.1
+     }
+    ]
+   },
+   {
+    "arquivo": "p38.json",
+    "acoes": [
+     {
+      "tecla": "q",
+      "ms": 250,
+      "aos_s": 657.8
+     },
+     {
+      "espera": 0.4,
+      "aos_s": 658
+     },
+     {
+      "tecla": "z",
+      "ms": 100,
+      "aos_s": 658.4
+     },
+     {
+      "espera": 2.5,
+      "aos_s": 658.5
+     },
+     {
+      "captura": "iz-dialogo2",
+      "aos_s": 661
+     }
+    ]
+   },
+   {
+    "arquivo": "p39.json",
+    "acoes": [
+     {
+      "clique": [
+       720,
+       311
+      ],
+      "aos_s": 668.4
+     },
+     {
+      "espera": 3,
+      "aos_s": 668.4
+     },
+     {
+      "captura": "warp-npc-a",
+      "aos_s": 671.4
+     },
+     {
+      "espera": 12,
+      "aos_s": 671.6
+     },
+     {
+      "captura": "warp-npc-b",
+      "aos_s": 683.6
+     }
+    ]
+   },
+   {
+    "arquivo": "p40.json",
+    "acoes": [
+     {
+      "aperta": "Enter",
+      "aos_s": 745.7
+     },
+     {
+      "espera": 1,
+      "aos_s": 745.7
+     },
+     {
+      "texto": "/goto 6332 1645 -55",
+      "aos_s": 746.7
+     },
+     {
+      "espera": 0.5,
+      "aos_s": 747.3
+     },
+     {
+      "clique": [
+       307,
+       625
+      ],
+      "aos_s": 747.8
+     },
+     {
+      "espera": 8,
+      "aos_s": 747.8
+     },
+     {
+      "clique": [
+       912,
+       137
+      ],
+      "aos_s": 755.8
+     },
+     {
+      "espera": 1.5,
+      "aos_s": 755.8
+     },
+     {
+      "captura": "perto-sact",
+      "aos_s": 757.3
+     }
+    ]
+   },
+   {
+    "arquivo": "p41.json",
+    "acoes": [
+     {
+      "tecla": "e",
+      "ms": 700,
+      "aos_s": 766.8
+     },
+     {
+      "espera": 0.5,
+      "aos_s": 767.6
+     },
+     {
+      "captura": "g1",
+      "aos_s": 768.1
+     },
+     {
+      "tecla": "e",
+      "ms": 700,
+      "aos_s": 768.2
+     },
+     {
+      "espera": 0.5,
+      "aos_s": 768.9
+     },
+     {
+      "captura": "g2",
+      "aos_s": 769.4
+     },
+     {
+      "tecla": "e",
+      "ms": 700,
+      "aos_s": 769.6
+     },
+     {
+      "espera": 0.5,
+      "aos_s": 770.3
+     },
+     {
+      "captura": "g3",
+      "aos_s": 770.8
+     },
+     {
+      "tecla": "e",
+      "ms": 700,
+      "aos_s": 771
+     },
+     {
+      "espera": 0.5,
+      "aos_s": 771.7
+     },
+     {
+      "captura": "g4",
+      "aos_s": 772.2
+     }
+    ]
+   }
+  ],
+  "t_acoes_fim": 1795074782277,
+  "motivo_fim": "ações + 20 s",
+  "t_fim": 1795074802659,
+  "time_origin": 1795073997560.1,
+  "janela": [
+   1020,
+   638,
+   1
+  ],
+  "servidor_linhas_novas": 470,
+  "servidor_truncado": false,
+  "textos_distintos": 220,
+  "textos_caracteres": 15927,
+  "fechamento": {
+   "processosRestantes": [],
+   "perfilApagado": true
+  },
+  "duracao_s": 805.1,
+  "evento_aos_s": 3.8
+ },
+ "p3": {
+  "evento_alcancado": true,
+  "captura_nao_preta": true,
+  "erros_novos": null,
+  "passou": null,
+  "aviso_conta": [
+   "4 entradas no shard",
+   "4 REQ_LOGIN no servidor e 1 logins enviados pela página"
+  ]
+ },
+ "console": {
+  "totais": {
+   "erros": 2,
+   "avisos": 10217,
+   "logs": 273,
+   "detalhes": 0
+  },
+  "erros": [
+   {
+    "mensagem": "NullReferenceException: Object reference not set to an instance of an object.",
+    "pilha": "",
+    "chaveNorm": "NullReferenceException: Object reference not set to an instance of an object. | ",
+    "n": 1,
+    "primeiro_s": 440.2,
+    "ultimo_s": 440.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Failed to load texture/npc_hnpc61.dds - OBJECT WAS: texture/npc_hnpc61.dds in NpcTexture.resourceFile type UnityEngine.Texture",
+    "pilha": "",
+    "chaveNorm": "Failed to load texture/npc_hnpc#.dds - OBJECT WAS: texture/npc_hnpc#.dds in NpcTexture.resourceFile type UnityEngine.Texture | ",
+    "n": 1,
+    "primeiro_s": 533.5,
+    "ultimo_s": 533.5,
+    "fonte": "console"
+   }
+  ],
+  "avisos": [
+   {
+    "mensagem": "Unable to find style 'emailsubdataback' in skin 'FusionFallInvenSkin' Layout",
+    "pilha": "",
+    "chaveNorm": "Unable to find style 'emailsubdataback' in skin 'FusionFallInvenSkin' Layout | ",
+    "n": 5041,
+    "primeiro_s": 368.6,
+    "ultimo_s": 441.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'emailsubdataback' in skin 'FusionFallInvenSkin' repaint",
+    "pilha": "",
+    "chaveNorm": "Unable to find style 'emailsubdataback' in skin 'FusionFallInvenSkin' repaint | ",
+    "n": 4891,
+    "primeiro_s": 368.6,
+    "ultimo_s": 441.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://127.0.0.1:23311/Build/webgl-rm.framework.js)",
+    "pilha": "",
+    "chaveNorm": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://#.#.#.#:#/Build/webgl-rm.framework.js) | ",
+    "n": 105,
+    "primeiro_s": 0.7,
+    "ultimo_s": 42.3,
+    "fonte": "log:other"
+   },
+   {
+    "mensagem": "Unable to find style 'emailsubdataback' in skin 'FusionFallInvenSkin' KeyDown",
+    "pilha": "",
+    "chaveNorm": "Unable to find style 'emailsubdataback' in skin 'FusionFallInvenSkin' KeyDown | ",
+    "n": 72,
+    "primeiro_s": 392.4,
+    "ultimo_s": 393.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'emailsubdataback' in skin 'FusionFallInvenSkin' keyUp",
+    "pilha": "",
+    "chaveNorm": "Unable to find style 'emailsubdataback' in skin 'FusionFallInvenSkin' keyUp | ",
+    "n": 36,
+    "primeiro_s": 392.4,
+    "ultimo_s": 393.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'emailsubdataback' in skin 'FusionFallInvenSkin' Ignore",
+    "pilha": "",
+    "chaveNorm": "Unable to find style 'emailsubdataback' in skin 'FusionFallInvenSkin' Ignore | ",
+    "n": 18,
+    "primeiro_s": 424.6,
+    "ultimo_s": 441.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] trava do ponteiro recusada: WrongDocumentError",
+    "pilha": "(anônima)@?auto=1:9",
+    "chaveNorm": "[pagina] trava do ponteiro recusada: WrongDocumentError | (anônima)@?auto=#:#",
+    "n": 15,
+    "primeiro_s": 42.3,
+    "ultimo_s": 766.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name:",
+    "pilha": "",
+    "chaveNorm": "Detected one or more triangles where the distance between any # vertices is greater than # units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name: | ",
+    "n": 12,
+    "primeiro_s": 6.7,
+    "ultimo_s": 576.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'emailsubdataback' in skin 'FusionFallInvenSkin' mouseDrag",
+    "pilha": "",
+    "chaveNorm": "Unable to find style 'emailsubdataback' in skin 'FusionFallInvenSkin' mouseDrag | ",
+    "n": 8,
+    "primeiro_s": 377,
+    "ultimo_s": 441.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'emailsubdataback' in skin 'FusionFallInvenSkin' Used",
+    "pilha": "",
+    "chaveNorm": "Unable to find style 'emailsubdataback' in skin 'FusionFallInvenSkin' Used | ",
+    "n": 7,
+    "primeiro_s": 377.1,
+    "ultimo_s": 440.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://127.0.0.1:23311/Build/webgl-rm.framework.js)",
+    "pilha": "",
+    "chaveNorm": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://#.#.#.#:#/Build/webgl-rm.framework.js) | ",
+    "n": 6,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "log:rendering"
+   },
+   {
+    "mensagem": "Unable to find style 'emailsubdataback' in skin 'FusionFallInvenSkin' mouseDown",
+    "pilha": "",
+    "chaveNorm": "Unable to find style 'emailsubdataback' in skin 'FusionFallInvenSkin' mouseDown | ",
+    "n": 3,
+    "primeiro_s": 392.4,
+    "ultimo_s": 393.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unable to find style 'emailsubdataback' in skin 'FusionFallInvenSkin' mouseUp",
+    "pilha": "",
+    "chaveNorm": "Unable to find style 'emailsubdataback' in skin 'FusionFallInvenSkin' mouseUp | ",
+    "n": 3,
+    "primeiro_s": 392.4,
+    "ultimo_s": 393.2,
+    "fonte": "console"
+   }
+  ],
+  "logs": [
+   {
+    "mensagem": "Trying to get length of sound which is not loaded yet.",
+    "pilha": "",
+    "chaveNorm": "Trying to get length of sound which is not loaded yet. | ",
+    "n": 70,
+    "primeiro_s": 4.4,
+    "ultimo_s": 756.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 3 Unused Serialized files (Serialized files now loaded: 244)",
+    "pilha": "",
+    "chaveNorm": "Unloading # Unused Serialized files (Serialized files now loaded: #) | ",
+    "n": 5,
+    "primeiro_s": 7.6,
+    "ultimo_s": 576.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Setting resolution 1024 768 to Windowed",
+    "pilha": "",
+    "chaveNorm": "Setting resolution # # to Windowed | ",
+    "n": 3,
+    "primeiro_s": 0.4,
+    "ultimo_s": 2.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "After Setting resolution 1024 768 to Windowed False",
+    "pilha": "",
+    "chaveNorm": "After Setting resolution # # to Windowed False | ",
+    "n": 3,
+    "primeiro_s": 0.4,
+    "ultimo_s": 2.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 2 Unused Serialized files (Serialized files now loaded: 244)",
+    "pilha": "",
+    "chaveNorm": "Unloading # Unused Serialized files (Serialized files now loaded: #) | ",
+    "n": 3,
+    "primeiro_s": 132.3,
+    "ultimo_s": 747.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 1 Unused Serialized files (Serialized files now loaded: 244)",
+    "pilha": "",
+    "chaveNorm": "Unloading # Unused Serialized files (Serialized files now loaded: #) | ",
+    "n": 3,
+    "primeiro_s": 184.4,
+    "ultimo_s": 670,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadPosition :(6427.00, -56.00, 1795.00)",
+    "pilha": "",
+    "chaveNorm": "LoadPosition :(#.#, -#.#, #.#) | ",
+    "n": 2,
+    "primeiro_s": 48.5,
+    "ultimo_s": 48.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "PlayVO VO/M_Dexbot2_Tuning_greeting02.wav",
+    "pilha": "",
+    "chaveNorm": "PlayVO VO/M_Dexbot#_Tuning_greeting#.wav | ",
+    "n": 2,
+    "primeiro_s": 69,
+    "ultimo_s": 142.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadPosition :(6320.00, -56.00, 1918.00)",
+    "pilha": "",
+    "chaveNorm": "LoadPosition :(#.#, -#.#, #.#) | ",
+    "n": 2,
+    "primeiro_s": 502.8,
+    "ultimo_s": 502.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadPosition :(6345.00, -55.00, 1650.00)",
+    "pilha": "",
+    "chaveNorm": "LoadPosition :(#.#, -#.#, #.#) | ",
+    "n": 2,
+    "primeiro_s": 575.9,
+    "ultimo_s": 575.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadPosition :(6332.00, -55.00, 1645.00)",
+    "pilha": "",
+    "chaveNorm": "LoadPosition :(#.#, -#.#, #.#) | ",
+    "n": 2,
+    "primeiro_s": 747.8,
+    "ultimo_s": 747.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[UnityCache] 'http://127.0.0.1:23311/Build/webgl-rm.data' successfully downloaded and stored in the browser cache",
+    "pilha": "",
+    "chaveNorm": "[UnityCache] 'http://#.#.#.#:#/Build/webgl-rm.data' successfully downloaded and stored in the browser cache | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[UnityMemory] Configuration Parameters - Can be set up in boot.config",
+    "pilha": "",
+    "chaveNorm": "[UnityMemory] Configuration Parameters - Can be set up in boot.config | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-allocator-temp-initial-block-size-main=262144\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-allocator-temp-initial-block-size-main=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-allocator-temp-initial-block-size-worker=262144\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-allocator-temp-initial-block-size-worker=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-temp-allocator-size-audio-worker=65536\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-temp-allocator-size-audio-worker=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-remapper-allocator-initial-capacity=32768\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-remapper-allocator-initial-capacity=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-temp-allocator-size-background-worker=32768\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-temp-allocator-size-background-worker=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-bucket-allocator-granularity=16\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-bucket-allocator-granularity=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-bucket-allocator-bucket-count=8\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-bucket-allocator-bucket-count=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-bucket-allocator-block-size=4194304\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-bucket-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-bucket-allocator-block-count=1\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-bucket-allocator-block-count=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-main-allocator-block-size=16777216\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-main-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-thread-allocator-block-size=16777216\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-thread-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-gfx-main-allocator-block-size=16777216\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-gfx-main-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-gfx-thread-allocator-block-size=16777216\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-gfx-thread-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-cache-allocator-block-size=4194304\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-cache-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-typetree-allocator-block-size=2097152\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-typetree-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-bucket-allocator-granularity=16\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-bucket-allocator-granularity=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-bucket-allocator-bucket-count=8\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-bucket-allocator-bucket-count=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-bucket-allocator-block-size=4194304\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-bucket-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-bucket-allocator-block-count=1\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-bucket-allocator-block-count=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-allocator-block-size=16777216\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-editor-allocator-block-size=1048576\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-editor-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-temp-allocator-size-main=4194304\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-temp-allocator-size-main=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-job-temp-allocator-block-size=2097152\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-job-temp-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-job-temp-allocator-block-size-background=1048576\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-job-temp-allocator-block-size-background=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-job-temp-allocator-reduction-small-platforms=262144\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-job-temp-allocator-reduction-small-platforms=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Initialized fallback backend.",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Initialized fallback backend. | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Id: 0xdecafbad",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Id: #x# | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Loading player data from data.unity3d",
+    "pilha": "",
+    "chaveNorm": "Loading player data from data.unity#d | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Initialize engine version: 6000.3.28f1 (8f082d2fe476)",
+    "pilha": "",
+    "chaveNorm": "Initialize engine version: #.#.#f# (#f#d#fe#) | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Creating WebGL 2.0 context.",
+    "pilha": "",
+    "chaveNorm": "Creating WebGL #.# context. | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Renderer: WebKit WebGL",
+    "pilha": "",
+    "chaveNorm": "Renderer: WebKit WebGL | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Vendor:   WebKit",
+    "pilha": "",
+    "chaveNorm": "Vendor:   WebKit | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Version:  OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))",
+    "pilha": "",
+    "chaveNorm": "Version:  OpenGL ES #.# (WebGL #.# (OpenGL ES #.# Chromium)) | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "GLES:     3",
+    "pilha": "",
+    "chaveNorm": "GLES:     # | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "EXT_clip_control EXT_color_buffer_float EXT_color_buffer_half_float EXT_conservative_depth EXT_depth_clamp EXT_disjoint_timer_query_webgl2 EXT_float_blend EXT_polygon_offset_clamp EXT_render_snorm EXT_texture_compression_bptc EXT_texture_compression_rgtc EXT_texture_filter_anisotropic EXT_texture_mi",
+    "pilha": "",
+    "chaveNorm": "EXT_clip_control EXT_color_buffer_float EXT_color_buffer_half_float EXT_conservative_depth EXT_depth_clamp EXT_disjoint_timer_query_webgl# EXT_float_blend EXT_polygon_offset_clamp EXT_render_snorm EXT_texture_compression_bptc EXT_texture_compression_rgtc EXT_texture_filter_anisotropic EXT_texture_mi | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "depth GL_EXT_depth_clamp GL_EXT_disjoint_timer_query_webgl2 GL_EXT_float_blend GL_EXT_polygon_offset_clamp GL_EXT_render_snorm GL_EXT_texture_compression_bptc GL_EXT_texture_compression_rgtc GL_EXT_texture_filter_anisotropic GL_EXT_texture_mirror_clamp_to_edge GL_EXT_texture_norm16 GL_KHR_parallel_s",
+    "pilha": "",
+    "chaveNorm": "depth GL_EXT_depth_clamp GL_EXT_disjoint_timer_query_webgl# GL_EXT_float_blend GL_EXT_polygon_offset_clamp GL_EXT_render_snorm GL_EXT_texture_compression_bptc GL_EXT_texture_compression_rgtc GL_EXT_texture_filter_anisotropic GL_EXT_texture_mirror_clamp_to_edge GL_EXT_texture_norm# GL_KHR_parallel_s | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "OPENGL LOG: Creating OpenGL ES 3.0 graphics device ; Context level  <OpenGL ES 3.0> ; Context handle 1",
+    "pilha": "",
+    "chaveNorm": "OPENGL LOG: Creating OpenGL ES #.# graphics device ; Context level  <OpenGL ES #.#> ; Context handle # | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Selected backend.",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Selected backend. | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Name: PhysX",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Name: PhysX | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Id: 0xf2b8ea05",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Id: #x# | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] SDK Version: 4.1.2",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] SDK Version: #.#.# | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Integration Version: 1.0.0",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Integration Version: #.#.# | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Threading Mode: Single-Threaded",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Threading Mode: Single-Threaded | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Input Manager initialize...",
+    "pilha": "",
+    "chaveNorm": "Input Manager initialize... | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "UnloadTime: 0.299999 ms",
+    "pilha": "",
+    "chaveNorm": "UnloadTime: #.# ms | ",
+    "n": 1,
+    "primeiro_s": 0.4,
+    "ultimo_s": 0.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] MarkProgress 1",
+    "pilha": "window.<computed>@?auto=1:12",
+    "chaveNorm": "[pagina] MarkProgress # | window.<computed>@?auto=#:#",
+    "n": 1,
+    "primeiro_s": 0.4,
+    "ultimo_s": 0.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SetTEGid ffteste4c1c4b",
+    "pilha": "",
+    "chaveNorm": "SetTEGid ffteste#c#c#b | ",
+    "n": 1,
+    "primeiro_s": 0.5,
+    "ultimo_s": 0.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SetAuthid [senha]",
+    "pilha": "",
+    "chaveNorm": "SetAuthid [senha] | ",
+    "n": 1,
+    "primeiro_s": 0.5,
+    "ultimo_s": 0.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] login automático enviado",
+    "pilha": "",
+    "chaveNorm": "[pagina] login automático enviado | ",
+    "n": 1,
+    "primeiro_s": 0.5,
+    "ultimo_s": 0.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "local data Local:0",
+    "pilha": "",
+    "chaveNorm": "local data Local:# | ",
+    "n": 1,
+    "primeiro_s": 2.5,
+    "ultimo_s": 2.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SetLocalState",
+    "pilha": "",
+    "chaveNorm": "SetLocalState | ",
+    "n": 1,
+    "primeiro_s": 2.5,
+    "ultimo_s": 2.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SetLocalState: Local:0",
+    "pilha": "",
+    "chaveNorm": "SetLocalState: Local:# | ",
+    "n": 1,
+    "primeiro_s": 2.5,
+    "ultimo_s": 2.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LocalState",
+    "pilha": "",
+    "chaveNorm": "LocalState | ",
+    "n": 1,
+    "primeiro_s": 2.5,
+    "ultimo_s": 2.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Local US",
+    "pilha": "",
+    "chaveNorm": "Local US | ",
+    "n": 1,
+    "primeiro_s": 2.5,
+    "ultimo_s": 2.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Load GameTips Text : US",
+    "pilha": "",
+    "chaveNorm": "Load GameTips Text : US | ",
+    "n": 1,
+    "primeiro_s": 2.6,
+    "ultimo_s": 2.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] authDoCallback LoginMode(Clone) (UnityEngine.GameObject)",
+    "pilha": "window.<computed>@?auto=1:12",
+    "chaveNorm": "[pagina] authDoCallback LoginMode(Clone) (UnityEngine.GameObject) | window.<computed>@?auto=#:#",
+    "n": 1,
+    "primeiro_s": 2.7,
+    "ultimo_s": 2.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "English Skin",
+    "pilha": "",
+    "chaveNorm": "English Skin | ",
+    "n": 1,
+    "primeiro_s": 3.5,
+    "ultimo_s": 3.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[FFWS] abrindo ws://127.0.0.1:23200/",
+    "pilha": "",
+    "chaveNorm": "[FFWS] abrindo ws://#.#.#.#:#/ | ",
+    "n": 1,
+    "primeiro_s": 3.5,
+    "ultimo_s": 3.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "loginid : ffteste4c1c4b",
+    "pilha": "",
+    "chaveNorm": "loginid : ffteste#c#c#b | ",
+    "n": 1,
+    "primeiro_s": 3.5,
+    "ultimo_s": 3.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 5 Unused Serialized files (Serialized files now loaded: 13)",
+    "pilha": "",
+    "chaveNorm": "Unloading # Unused Serialized files (Serialized files now loaded: #) | ",
+    "n": 1,
+    "primeiro_s": 3.5,
+    "ultimo_s": 3.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 379 unused Assets to reduce memory usage. Loaded Objects now: 2512.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 3.6,
+    "ultimo_s": 3.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 16.500000 ms (FindLiveObjects: 0.100000 ms CreateObjectMapping: 0.000000 ms MarkObjects: 15.599999 ms  DeleteObjects: 0.800001 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 3.6,
+    "ultimo_s": 3.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_00_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 3.6,
+    "ultimo_s": 3.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_01_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 3.6,
+    "ultimo_s": 3.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_02_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 3.7,
+    "ultimo_s": 3.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_00_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 3.7,
+    "ultimo_s": 3.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_01_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 3.7,
+    "ultimo_s": 3.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] login aceito",
+    "pilha": "",
+    "chaveNorm": "[pagina] login aceito | ",
+    "n": 1,
+    "primeiro_s": 3.8,
+    "ultimo_s": 3.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Us_sP_LS2CL_REP_LOGIN_SUCC:",
+    "pilha": "",
+    "chaveNorm": "Us_sP_LS#CL_REP_LOGIN_SUCC: | ",
+    "n": 1,
+    "primeiro_s": 3.8,
+    "ultimo_s": 3.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_02_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 4,
+    "ultimo_s": 4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_00_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 4,
+    "ultimo_s": 4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_01_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 4.1,
+    "ultimo_s": 4.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_02_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 4.1,
+    "ultimo_s": 4.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 1 Unused Serialized files (Serialized files now loaded: 51)",
+    "pilha": "",
+    "chaveNorm": "Unloading # Unused Serialized files (Serialized files now loaded: #) | ",
+    "n": 1,
+    "primeiro_s": 4.2,
+    "ultimo_s": 4.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 1120 unused Assets to reduce memory usage. Loaded Objects now: 5388.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 4.3,
+    "ultimo_s": 4.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 48.000000 ms (FindLiveObjects: 0.199999 ms CreateObjectMapping: 0.000000 ms MarkObjects: 46.200001 ms  DeleteObjects: 1.600000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 4.3,
+    "ultimo_s": 4.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_13_00.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 4.7,
+    "ultimo_s": 4.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_13_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 4.8,
+    "ultimo_s": 4.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_12_00.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 4.9,
+    "ultimo_s": 4.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_12_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 4.9,
+    "ultimo_s": 4.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_00.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 4.9,
+    "ultimo_s": 4.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 4.9,
+    "ultimo_s": 4.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_13_01.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5,
+    "ultimo_s": 5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_13_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5,
+    "ultimo_s": 5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_12_01.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5,
+    "ultimo_s": 5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_12_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.1,
+    "ultimo_s": 5.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_01.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.1,
+    "ultimo_s": 5.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.2,
+    "ultimo_s": 5.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_11_00.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.2,
+    "ultimo_s": 5.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_11_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.2,
+    "ultimo_s": 5.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_15_00.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.3,
+    "ultimo_s": 5.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_15_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.3,
+    "ultimo_s": 5.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_11_01.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.3,
+    "ultimo_s": 5.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_11_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.4,
+    "ultimo_s": 5.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_15_01.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.4,
+    "ultimo_s": 5.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_15_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.4,
+    "ultimo_s": 5.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_13_02.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.5,
+    "ultimo_s": 5.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_13_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.5,
+    "ultimo_s": 5.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_12_02.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.6,
+    "ultimo_s": 5.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_12_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.6,
+    "ultimo_s": 5.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_02.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.7,
+    "ultimo_s": 5.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.7,
+    "ultimo_s": 5.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_10_00.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.8,
+    "ultimo_s": 5.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_10_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.8,
+    "ultimo_s": 5.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_11_02.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.8,
+    "ultimo_s": 5.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_11_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.8,
+    "ultimo_s": 5.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_15_02.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.9,
+    "ultimo_s": 5.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_15_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.9,
+    "ultimo_s": 5.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_10_01.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.9,
+    "ultimo_s": 5.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_10_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.9,
+    "ultimo_s": 5.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_13_03.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 6,
+    "ultimo_s": 6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_13_03.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6,
+    "ultimo_s": 6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_12_03.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 6,
+    "ultimo_s": 6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_12_03.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6.1,
+    "ultimo_s": 6.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_03.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 6.1,
+    "ultimo_s": 6.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_03.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6.1,
+    "ultimo_s": 6.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_10_02.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 6.2,
+    "ultimo_s": 6.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_10_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6.2,
+    "ultimo_s": 6.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_11_03.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 6.2,
+    "ultimo_s": 6.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_11_03.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6.2,
+    "ultimo_s": 6.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_15_03.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 6.3,
+    "ultimo_s": 6.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_15_03.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6.3,
+    "ultimo_s": 6.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_13_04.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 6.3,
+    "ultimo_s": 6.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_13_04.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6.3,
+    "ultimo_s": 6.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_12_04.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 6.4,
+    "ultimo_s": 6.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_12_04.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6.4,
+    "ultimo_s": 6.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_11_04.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 6.4,
+    "ultimo_s": 6.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_11_04.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6.4,
+    "ultimo_s": 6.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_12.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 6.5,
+    "ultimo_s": 6.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_12.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6.5,
+    "ultimo_s": 6.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_15_12.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 6.5,
+    "ultimo_s": 6.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] Play",
+    "pilha": "",
+    "chaveNorm": "[pagina] Play | ",
+    "n": 1,
+    "primeiro_s": 6.5,
+    "ultimo_s": 6.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] conexão ao shard aberta",
+    "pilha": "",
+    "chaveNorm": "[pagina] conexão ao shard aberta | ",
+    "n": 1,
+    "primeiro_s": 6.5,
+    "ultimo_s": 6.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[FFWS] abrindo ws://127.0.0.1:23201/",
+    "pilha": "",
+    "chaveNorm": "[FFWS] abrindo ws://#.#.#.#:#/ | ",
+    "n": 1,
+    "primeiro_s": 6.5,
+    "ultimo_s": 6.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_15_12.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6.6,
+    "ultimo_s": 6.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_14.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 6.6,
+    "ultimo_s": 6.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadPosition :(6320.32, -55.00, 1871.77)",
+    "pilha": "",
+    "chaveNorm": "LoadPosition :(#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 6.6,
+    "ultimo_s": 6.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 3 Unused Serialized files (Serialized files now loaded: 238)",
+    "pilha": "",
+    "chaveNorm": "Unloading # Unused Serialized files (Serialized files now loaded: #) | ",
+    "n": 1,
+    "primeiro_s": 6.8,
+    "ultimo_s": 6.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 1314 unused Assets to reduce memory usage. Loaded Objects now: 22261.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 6.8,
+    "ultimo_s": 6.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 52.000000 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.100000 ms MarkObjects: 49.200000 ms  DeleteObjects: 2.200000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 6.8,
+    "ultimo_s": 6.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_14.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6.9,
+    "ultimo_s": 6.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 273 unused Assets to reduce memory usage. Loaded Objects now: 24467.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 7.7,
+    "ultimo_s": 7.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 51.199999 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.199999 ms MarkObjects: 49.900001 ms  DeleteObjects: 0.599999 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 7.7,
+    "ultimo_s": 7.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Vehicle StopCoroutine",
+    "pilha": "",
+    "chaveNorm": "Vehicle StopCoroutine | ",
+    "n": 1,
+    "primeiro_s": 12.1,
+    "ultimo_s": 12.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "owstatus is null",
+    "pilha": "",
+    "chaveNorm": "owstatus is null | ",
+    "n": 1,
+    "primeiro_s": 12.1,
+    "ultimo_s": 12.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Audio context resumed after 42.098 seconds.",
+    "pilha": "",
+    "chaveNorm": "Audio context resumed after #.# seconds. | ",
+    "n": 1,
+    "primeiro_s": 42.4,
+    "ultimo_s": 42.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 873 unused Assets to reduce memory usage. Loaded Objects now: 54654.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 48.8,
+    "ultimo_s": 48.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 58.600001 ms (FindLiveObjects: 1.500000 ms CreateObjectMapping: 0.600001 ms MarkObjects: 54.500000 ms  DeleteObjects: 2.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 48.8,
+    "ultimo_s": 48.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "PlayVO VO/M_Dexbot2_farewell02.wav",
+    "pilha": "",
+    "chaveNorm": "PlayVO VO/M_Dexbot#_farewell#.wav | ",
+    "n": 1,
+    "primeiro_s": 132.3,
+    "ultimo_s": 132.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 6907 unused Assets to reduce memory usage. Loaded Objects now: 52192.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 132.4,
+    "ultimo_s": 132.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 70.400000 ms (FindLiveObjects: 1.400000 ms CreateObjectMapping: 0.500000 ms MarkObjects: 59.800000 ms  DeleteObjects: 8.700000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 132.4,
+    "ultimo_s": 132.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "PlayVO VO/M_Dexbot2_farewell03.wav",
+    "pilha": "",
+    "chaveNorm": "PlayVO VO/M_Dexbot#_farewell#.wav | ",
+    "n": 1,
+    "primeiro_s": 184.4,
+    "ultimo_s": 184.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 102 unused Assets to reduce memory usage. Loaded Objects now: 52138.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 184.4,
+    "ultimo_s": 184.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 52.600000 ms (FindLiveObjects: 1.400000 ms CreateObjectMapping: 0.600000 ms MarkObjects: 50.300000 ms  DeleteObjects: 0.300000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 184.4,
+    "ultimo_s": 184.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 357 unused Assets to reduce memory usage. Loaded Objects now: 52040.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 441.8,
+    "ultimo_s": 441.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 56.600000 ms (FindLiveObjects: 1.600000 ms CreateObjectMapping: 0.400000 ms MarkObjects: 52.900000 ms  DeleteObjects: 1.700000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 441.8,
+    "ultimo_s": 441.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 5807 unused Assets to reduce memory usage. Loaded Objects now: 52095.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 482.1,
+    "ultimo_s": 482.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 60.200000 ms (FindLiveObjects: 1.400000 ms CreateObjectMapping: 0.500000 ms MarkObjects: 50.500000 ms  DeleteObjects: 7.800000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 482.1,
+    "ultimo_s": 482.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 5011 unused Assets to reduce memory usage. Loaded Objects now: 27339.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 503,
+    "ultimo_s": 503,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 54.500000 ms (FindLiveObjects: 0.800001 ms CreateObjectMapping: 0.300000 ms MarkObjects: 49.100000 ms  DeleteObjects: 4.299999 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 503,
+    "ultimo_s": 503,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "PlayVO VO/M_KNDTransport2_greeting01.wav",
+    "pilha": "",
+    "chaveNorm": "PlayVO VO/M_KNDTransport#_greeting#.wav | ",
+    "n": 1,
+    "primeiro_s": 510.8,
+    "ultimo_s": 510.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "PlayVO VO/M_KNDTransport2_clickmove03.wav",
+    "pilha": "",
+    "chaveNorm": "PlayVO VO/M_KNDTransport#_clickmove#.wav | ",
+    "n": 1,
+    "primeiro_s": 529.7,
+    "ultimo_s": 529.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadPosition :(6812.71, -52.00, 1252.69)",
+    "pilha": "",
+    "chaveNorm": "LoadPosition :(#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 531.3,
+    "ultimo_s": 531.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 847 unused Assets to reduce memory usage. Loaded Objects now: 87689.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 532.9,
+    "ultimo_s": 532.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 60.800000 ms (FindLiveObjects: 2.200000 ms CreateObjectMapping: 0.900000 ms MarkObjects: 55.500000 ms  DeleteObjects: 2.200000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 532.9,
+    "ultimo_s": 532.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 15695 unused Assets to reduce memory usage. Loaded Objects now: 59185.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 576.2,
+    "ultimo_s": 576.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 72.200001 ms (FindLiveObjects: 1.900001 ms CreateObjectMapping: 1.099999 ms MarkObjects: 53.700001 ms  DeleteObjects: 15.500000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 576.2,
+    "ultimo_s": 576.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "PlayVO VO/BotWarp3_greeting02.wav",
+    "pilha": "",
+    "chaveNorm": "PlayVO VO/BotWarp#_greeting#.wav | ",
+    "n": 1,
+    "primeiro_s": 658.5,
+    "ultimo_s": 658.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "PlayVO VO/BotWarp3_clickwarp02.wav",
+    "pilha": "",
+    "chaveNorm": "PlayVO VO/BotWarp#_clickwarp#.wav | ",
+    "n": 1,
+    "primeiro_s": 668.5,
+    "ultimo_s": 668.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadPosition :(6331.29, -55.00, 1641.37)",
+    "pilha": "",
+    "chaveNorm": "LoadPosition :(#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 670,
+    "ultimo_s": 670,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 3313 unused Assets to reduce memory usage. Loaded Objects now: 45579.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 670,
+    "ultimo_s": 670,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 59.000000 ms (FindLiveObjects: 1.200000 ms CreateObjectMapping: 0.399999 ms MarkObjects: 52.100001 ms  DeleteObjects: 5.300000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 670,
+    "ultimo_s": 670,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 56 unused Assets to reduce memory usage. Loaded Objects now: 48067.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 747.9,
+    "ultimo_s": 747.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 54.900001 ms (FindLiveObjects: 1.100001 ms CreateObjectMapping: 0.399999 ms MarkObjects: 53.300001 ms  DeleteObjects: 0.100000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 747.9,
+    "ultimo_s": 747.9,
+    "fonte": "console"
+   }
+  ],
+  "detalhes": []
+ },
+ "ffLog": {
+  "log": {
+   "chaves": 187,
+   "n": 273
+  },
+  "warn": {
+   "chaves": 11,
+   "n": 10106
+  },
+  "error": {
+   "chaves": 2,
+   "n": 2
+  }
+ },
+ "servidor": {
+  "pacotes": {
+   "P_CL2LS": {
+    "P_CL2LS_REQ_LOGIN": 4,
+    "P_CL2LS_REQ_CHAR_SELECT": 4
+   },
+   "P_CL2FE": {
+    "P_CL2FE_REQ_PC_ENTER": 4,
+    "P_CL2FE_REQ_PC_LOADING_COMPLETE": 15,
+    "P_CL2FE_REQ_PC_STOP": 23,
+    "P_CL2FE_REQ_PC_JUMP": 201,
+    "P_CL2FE_REP_LIVE_CHECK": 22,
+    "P_CL2FE_GM_REQ_PC_SET_VALUE": 1,
+    "P_CL2FE_REQ_PC_GOTO": 8,
+    "P_CL2FE_REQ_PC_EMAIL_UPDATE_CHECK": 3,
+    "P_CL2FE_REQ_PC_SPECIAL_STATE_SWITCH": 11,
+    "P_CL2FE_REQ_PC_VENDOR_START": 2,
+    "P_CL2FE_REQ_PC_VENDOR_TABLE_UPDATE": 2,
+    "P_CL2FE_REQ_PC_VENDOR_ITEM_BUY": 1,
+    "P_CL2FE_REQ_SEND_FREECHAT_MESSAGE": 5,
+    "P_CL2FE_REQ_PC_GIVE_ITEM": 1,
+    "P_CL2FE_REQ_PC_MOVE": 16,
+    "P_CL2FE_REQ_SHINY_PICKUP": 2,
+    "P_CL2FE_REQ_PC_COMBAT_BEGIN": 1,
+    "P_CL2FE_REQ_PC_COMBAT_END": 1,
+    "P_CL2FE_REQ_PC_REGEN": 1,
+    "P_CL2FE_REQ_PC_AVATAR_EMOTES_CHAT": 2,
+    "P_CL2FE_GM_REQ_PC_SPECIAL_STATE_SWITCH": 1,
+    "P_CL2FE_REQ_PC_SEND_EMAIL": 1,
+    "P_CL2FE_REQ_PC_WARP_USE_TRANSPORTATION": 1,
+    "P_CL2FE_REQ_PC_WARP_USE_NPC": 1
+   },
+   "outros": {}
+  },
+  "totais": {
+   "P_CL2LS": 8,
+   "P_CL2FE": 326,
+   "outros": 0
+  },
+  "eventos": {
+   "New login connection! 127.0.0.1": 4,
+   "Login Server: Login success. Welcome ffteste4c1c4b [6]": 1,
+   "Login Server: Loaded 1 character": 4,
+   "Login Server: Selected character [3]": 1,
+   "Connecting to shard server": 4,
+   "Login Server: Account [6] disconnected from login server": 1,
+   "New shard connection! 127.0.0.1": 4,
+   "(GM) Funny Benoitangel [3] has joined!": 1,
+   "1 players": 3,
+   "[INFO] Saving 1 players to DB...": 5,
+   "[INFO] Done.": 14,
+   "Login Server: Login success. Welcome fftesteb02563 [7]": 3,
+   "Login Server: Selected character [4]": 3,
+   "Login Server: Account [7] disconnected from login server": 3,
+   "(GM) Prova Visualfbba [4] has joined!": 3,
+   "2 players": 3,
+   "[INFO] Saving 2 players to DB...": 9,
+   "(GM) Prova Visualfbba [4] has left!": 2,
+   "[WARN] Database: Failed to load character [0]: not an error": 1,
+   "[WARN] Database: Failed to send email: FOREIGN KEY constraint failed": 1
+  },
+  "entradas": 4,
+  "playersFinal": 2,
+  "loginFalhas": 0,
+  "pedidosDeLogin": 4,
+  "contaminacao": {
+   "suspeita": true,
+   "motivos": [
+    "4 entradas no shard",
+    "4 REQ_LOGIN no servidor e 1 logins enviados pela página"
+   ],
+   "loginsDaPagina": 1
+  }
+ },
+ "fps": {
+  "janela": {
+   "de_s": 4.6,
+   "ate_s": 805.1,
+   "referencia": "depois que a página ficou estável após o evento (30 quadros seguidos abaixo de 100 ms)"
+  },
+  "travada_apos_evento_s": 0.8,
+  "na_janela": {
+   "quadros": 47990,
+   "duracao_s": 800.5,
+   "fps_medio": 59.9,
+   "fps_mediano": 59.9,
+   "quadro_p95_ms": 16.8,
+   "quadro_max_ms": 199.9,
+   "travadas": 1,
+   "tempo_travado_s": 0.2
+  },
+  "rodada_inteira": {
+   "quadros": 48224,
+   "duracao_s": 805.1,
+   "fps_medio": 59.9,
+   "fps_mediano": 59.9,
+   "quadro_p95_ms": 16.8,
+   "quadro_max_ms": 216.5,
+   "travadas": 4,
+   "tempo_travado_s": 0.7
+  },
+  "maiores_travadas": [
+   {
+    "aos_s": 3.8,
+    "duracao_ms": 216.5
+   },
+   {
+    "aos_s": 6.6,
+    "duracao_ms": 199.9
+   },
+   {
+    "aos_s": 0.2,
+    "duracao_ms": 166.7
+   },
+   {
+    "aos_s": 2.4,
+    "duracao_ms": 166.6
+   }
+  ]
+ },
+ "capturas": [
+  {
+   "momento": "evento",
+   "aos_s": 4.6,
+   "pronta_s": 4.7,
+   "arquivo": "captura-01-evento.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.763,
+    "luminancia_media": 57,
+    "cores_distintas": 100000,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "inicio",
+   "aos_s": 30.1,
+   "pronta_s": 30.2,
+   "arquivo": "captura-02-inicio.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.988,
+    "luminancia_media": 76,
+    "cores_distintas": 87883,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "no-vendedor",
+   "aos_s": 58,
+   "pronta_s": 58.1,
+   "arquivo": "captura-03-no-vendedor.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.991,
+    "luminancia_media": 59,
+    "cores_distintas": 69306,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "girou",
+   "aos_s": 68.8,
+   "pronta_s": 69,
+   "arquivo": "captura-04-girou.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.99,
+    "luminancia_media": 63,
+    "cores_distintas": 83460,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "z",
+   "aos_s": 71.1,
+   "pronta_s": 71.2,
+   "arquivo": "captura-05-z.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.684,
+    "luminancia_media": 44,
+    "cores_distintas": 60801,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "loja",
+   "aos_s": 78.8,
+   "pronta_s": 78.9,
+   "arquivo": "captura-06-loja.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.674,
+    "luminancia_media": 47,
+    "cores_distintas": 38943,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "arrastou",
+   "aos_s": 88.2,
+   "pronta_s": 88.3,
+   "arquivo": "captura-07-arrastou.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.674,
+    "luminancia_media": 47,
+    "cores_distintas": 38908,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "clicou-item",
+   "aos_s": 114.8,
+   "pronta_s": 114.9,
+   "arquivo": "captura-08-clicou-item.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.9,
+    "luminancia_media": 53,
+    "cores_distintas": 45265,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "comprou",
+   "aos_s": 123.1,
+   "pronta_s": 123.2,
+   "arquivo": "captura-09-comprou.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.677,
+    "luminancia_media": 47,
+    "cores_distintas": 39998,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "level-item",
+   "aos_s": 143.6,
+   "pronta_s": 143.7,
+   "arquivo": "captura-10-level-item.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.684,
+    "luminancia_media": 45,
+    "cores_distintas": 64067,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "loja2",
+   "aos_s": 154.3,
+   "pronta_s": 154.4,
+   "arquivo": "captura-11-loja2.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.682,
+    "luminancia_media": 47,
+    "cores_distintas": 40880,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "equipou",
+   "aos_s": 164.4,
+   "pronta_s": 164.5,
+   "arquivo": "captura-12-equipou.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.682,
+    "luminancia_media": 47,
+    "cores_distintas": 40896,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "clique-veiculo",
+   "aos_s": 173.3,
+   "pronta_s": 173.4,
+   "arquivo": "captura-13-clique-veiculo.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.838,
+    "luminancia_media": 51,
+    "cores_distintas": 49001,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "ovo",
+   "aos_s": 193.6,
+   "pronta_s": 193.8,
+   "arquivo": "captura-14-ovo.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.991,
+    "luminancia_media": 61,
+    "cores_distintas": 77193,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "ovo-z",
+   "aos_s": 202.7,
+   "pronta_s": 202.8,
+   "arquivo": "captura-15-ovo-z.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.991,
+    "luminancia_media": 61,
+    "cores_distintas": 76962,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "ovo-andou",
+   "aos_s": 206.3,
+   "pronta_s": 206.5,
+   "arquivo": "captura-16-ovo-andou.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.989,
+    "luminancia_media": 61,
+    "cores_distintas": 86039,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "ovo2",
+   "aos_s": 250.8,
+   "pronta_s": 250.9,
+   "arquivo": "captura-17-ovo2.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.989,
+    "luminancia_media": 61,
+    "cores_distintas": 88363,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "ovo2-recuou",
+   "aos_s": 252.5,
+   "pronta_s": 252.6,
+   "arquivo": "captura-18-ovo2-recuou.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.991,
+    "luminancia_media": 63,
+    "cores_distintas": 91953,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "buff",
+   "aos_s": 285.2,
+   "pronta_s": 285.4,
+   "arquivo": "captura-19-buff.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.991,
+    "luminancia_media": 62,
+    "cores_distintas": 80732,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "menu",
+   "aos_s": 304.4,
+   "pronta_s": 304.6,
+   "arquivo": "captura-20-menu.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.959,
+    "luminancia_media": 63,
+    "cores_distintas": 86780,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "emote-lista",
+   "aos_s": 312.5,
+   "pronta_s": 312.6,
+   "arquivo": "captura-21-emote-lista.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.959,
+    "luminancia_media": 63,
+    "cores_distintas": 88045,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "emote-dance",
+   "aos_s": 319.2,
+   "pronta_s": 319.3,
+   "arquivo": "captura-22-emote-dance.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.958,
+    "luminancia_media": 64,
+    "cores_distintas": 89661,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "emote-dance-2",
+   "aos_s": 320.8,
+   "pronta_s": 321,
+   "arquivo": "captura-23-emote-dance-2.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.959,
+    "luminancia_media": 65,
+    "cores_distintas": 100000,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "dance1-a",
+   "aos_s": 334.5,
+   "pronta_s": 334.7,
+   "arquivo": "captura-24-dance1-a.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.991,
+    "luminancia_media": 63,
+    "cores_distintas": 81490,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "dance1-b",
+   "aos_s": 335.9,
+   "pronta_s": 336,
+   "arquivo": "captura-25-dance1-b.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.991,
+    "luminancia_media": 64,
+    "cores_distintas": 93266,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "dance-a",
+   "aos_s": 357.8,
+   "pronta_s": 358,
+   "arquivo": "captura-26-dance-a.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.988,
+    "luminancia_media": 56,
+    "cores_distintas": 77944,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "dance-b",
+   "aos_s": 358.7,
+   "pronta_s": 358.9,
+   "arquivo": "captura-27-dance-b.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.988,
+    "luminancia_media": 56,
+    "cores_distintas": 77899,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "dance-c",
+   "aos_s": 359.6,
+   "pronta_s": 359.7,
+   "arquivo": "captura-28-dance-c.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.988,
+    "luminancia_media": 56,
+    "cores_distintas": 77853,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "email",
+   "aos_s": 370.6,
+   "pronta_s": 370.7,
+   "arquivo": "captura-29-email.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.711,
+    "luminancia_media": 77,
+    "cores_distintas": 30294,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "email-novo",
+   "aos_s": 379,
+   "pronta_s": 379.1,
+   "arquivo": "captura-30-email-novo.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.756,
+    "luminancia_media": 79,
+    "cores_distintas": 28770,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "email-preenchido",
+   "aos_s": 394.1,
+   "pronta_s": 394.2,
+   "arquivo": "captura-31-email-preenchido.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.756,
+    "luminancia_media": 79,
+    "cores_distintas": 29045,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "email-enviado",
+   "aos_s": 396.8,
+   "pronta_s": 396.8,
+   "arquivo": "captura-32-email-enviado.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.45,
+    "luminancia_media": 19,
+    "cores_distintas": 9537,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "mystuff",
+   "aos_s": 432.1,
+   "pronta_s": 432.2,
+   "arquivo": "captura-33-mystuff.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.45,
+    "luminancia_media": 19,
+    "cores_distintas": 9537,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "fechou",
+   "aos_s": 443.7,
+   "pronta_s": 443.8,
+   "arquivo": "captura-34-fechou.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.988,
+    "luminancia_media": 56,
+    "cores_distintas": 77475,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "mystuff",
+   "aos_s": 453.4,
+   "pronta_s": 453.5,
+   "arquivo": "captura-35-mystuff.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.727,
+    "luminancia_media": 45,
+    "cores_distintas": 53176,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "arrastou-veiculo",
+   "aos_s": 464.4,
+   "pronta_s": 464.5,
+   "arquivo": "captura-36-arrastou-veiculo.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.727,
+    "luminancia_media": 45,
+    "cores_distintas": 53231,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "equipitem",
+   "aos_s": 487.9,
+   "pronta_s": 488.1,
+   "arquivo": "captura-37-equipitem.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.956,
+    "luminancia_media": 59,
+    "cores_distintas": 80812,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "perto-599",
+   "aos_s": 512.3,
+   "pronta_s": 512.4,
+   "arquivo": "captura-38-perto-599.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.674,
+    "luminancia_media": 34,
+    "cores_distintas": 45166,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "warp-lista",
+   "aos_s": 521.9,
+   "pronta_s": 522,
+   "arquivo": "captura-39-warp-lista.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.786,
+    "luminancia_media": 89,
+    "cores_distintas": 98045,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "apos-transporte",
+   "aos_s": 539.7,
+   "pronta_s": 539.9,
+   "arquivo": "captura-40-apos-transporte.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.987,
+    "luminancia_media": 51,
+    "cores_distintas": 70735,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "perto-iz",
+   "aos_s": 586.4,
+   "pronta_s": 586.5,
+   "arquivo": "captura-41-perto-iz.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.975,
+    "luminancia_media": 60,
+    "cores_distintas": 100000,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "iz-z",
+   "aos_s": 597.3,
+   "pronta_s": 597.4,
+   "arquivo": "captura-42-iz-z.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.979,
+    "luminancia_media": 58,
+    "cores_distintas": 100000,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "q",
+   "aos_s": 607.4,
+   "pronta_s": 607.5,
+   "arquivo": "captura-43-q.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.983,
+    "luminancia_media": 56,
+    "cores_distintas": 69948,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "iz-z2",
+   "aos_s": 609.7,
+   "pronta_s": 609.8,
+   "arquivo": "captura-44-iz-z2.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.99,
+    "luminancia_media": 58,
+    "cores_distintas": 71951,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "e1300",
+   "aos_s": 622.3,
+   "pronta_s": 622.4,
+   "arquivo": "captura-45-e1300.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.98,
+    "luminancia_media": 53,
+    "cores_distintas": 90492,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "e1700",
+   "aos_s": 623.5,
+   "pronta_s": 623.6,
+   "arquivo": "captura-46-e1700.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.975,
+    "luminancia_media": 56,
+    "cores_distintas": 100000,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "e2300",
+   "aos_s": 634.7,
+   "pronta_s": 634.8,
+   "arquivo": "captura-47-e2300.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.94,
+    "luminancia_media": 54,
+    "cores_distintas": 100000,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "pad-z",
+   "aos_s": 639.2,
+   "pronta_s": 639.3,
+   "arquivo": "captura-48-pad-z.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.927,
+    "luminancia_media": 54,
+    "cores_distintas": 100000,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "iz-dialogo",
+   "aos_s": 650.1,
+   "pronta_s": 650.2,
+   "arquivo": "captura-49-iz-dialogo.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.927,
+    "luminancia_media": 55,
+    "cores_distintas": 100000,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "iz-dialogo2",
+   "aos_s": 661,
+   "pronta_s": 661.2,
+   "arquivo": "captura-50-iz-dialogo2.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.682,
+    "luminancia_media": 44,
+    "cores_distintas": 100000,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "warp-npc-a",
+   "aos_s": 671.4,
+   "pronta_s": 671.6,
+   "arquivo": "captura-51-warp-npc-a.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.991,
+    "luminancia_media": 78,
+    "cores_distintas": 100000,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "warp-npc-b",
+   "aos_s": 683.6,
+   "pronta_s": 683.8,
+   "arquivo": "captura-52-warp-npc-b.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.99,
+    "luminancia_media": 78,
+    "cores_distintas": 100000,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "perto-sact",
+   "aos_s": 757.3,
+   "pronta_s": 757.5,
+   "arquivo": "captura-53-perto-sact.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.955,
+    "luminancia_media": 64,
+    "cores_distintas": 100000,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "g1",
+   "aos_s": 768.1,
+   "pronta_s": 768.2,
+   "arquivo": "captura-54-g1.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.941,
+    "luminancia_media": 53,
+    "cores_distintas": 81254,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "g2",
+   "aos_s": 769.4,
+   "pronta_s": 769.6,
+   "arquivo": "captura-55-g2.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.921,
+    "luminancia_media": 50,
+    "cores_distintas": 77328,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "g3",
+   "aos_s": 770.8,
+   "pronta_s": 771,
+   "arquivo": "captura-56-g3.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.974,
+    "luminancia_media": 53,
+    "cores_distintas": 53544,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "g4",
+   "aos_s": 772.2,
+   "pronta_s": 772.3,
+   "arquivo": "captura-57-g4.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.971,
+    "luminancia_media": 56,
+    "cores_distintas": 100000,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "fim",
+   "aos_s": 805.1,
+   "pronta_s": 805.2,
+   "arquivo": "captura-58-fim.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.971,
+    "luminancia_media": 53,
+    "cores_distintas": 97954,
+    "nao_preta": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,140 @@
+Robô L01 — http://127.0.0.1:23311/?auto=1
+Início 2026-11-19T07:39:57.558Z  duração 805.1 s  GPU padrao (ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version))  janela 1020x638x1
+Espera: console:login aceito  →  alcançado aos 3.8 s  fim: ações + 20 s
+P3: evento=true captura_nao_preta=true erros_novos=sem base passou=sem base
+AVISO: suspeita de outro cliente ou nova tentativa de login do jogo: 4 entradas no shard; 4 REQ_LOGIN no servidor e 1 logins enviados pela página
+
+A página levou 0.8 s para ficar estável depois do evento.
+FPS na janela 4.6–805.1 s (depois que a página ficou estável após o evento (30 quadros seguidos abaixo de 100 ms)): 47990 quadros em 800.5 s, FPS mediano 59.9, médio 59.9, p95 16.8 ms, máx 199.9 ms, travadas (>100 ms) 1 somando 0.2 s
+FPS na rodada inteira: 48224 quadros em 805.1 s, FPS mediano 59.9, médio 59.9, p95 16.8 ms, máx 216.5 ms, travadas (>100 ms) 4 somando 0.7 s
+Maiores travadas: 216.5 ms aos 3.8 s; 199.9 ms aos 6.6 s; 166.7 ms aos 0.2 s; 166.6 ms aos 2.4 s
+
+Servidor (linhas novas: 470): P_CL2LS 8, P_CL2FE 326, entradas 4, pedidos de login 4 (página enviou 1), recusas de login 0
+       4  P_CL2LS_REQ_LOGIN
+       4  P_CL2LS_REQ_CHAR_SELECT
+     201  P_CL2FE_REQ_PC_JUMP
+      23  P_CL2FE_REQ_PC_STOP
+      22  P_CL2FE_REP_LIVE_CHECK
+      16  P_CL2FE_REQ_PC_MOVE
+      15  P_CL2FE_REQ_PC_LOADING_COMPLETE
+      11  P_CL2FE_REQ_PC_SPECIAL_STATE_SWITCH
+       8  P_CL2FE_REQ_PC_GOTO
+       5  P_CL2FE_REQ_SEND_FREECHAT_MESSAGE
+       4  P_CL2FE_REQ_PC_ENTER
+       3  P_CL2FE_REQ_PC_EMAIL_UPDATE_CHECK
+       2  P_CL2FE_REQ_PC_VENDOR_START
+       2  P_CL2FE_REQ_PC_VENDOR_TABLE_UPDATE
+       2  P_CL2FE_REQ_SHINY_PICKUP
+       2  P_CL2FE_REQ_PC_AVATAR_EMOTES_CHAT
+       1  P_CL2FE_GM_REQ_PC_SET_VALUE
+       1  P_CL2FE_REQ_PC_VENDOR_ITEM_BUY
+       1  P_CL2FE_REQ_PC_GIVE_ITEM
+       1  P_CL2FE_REQ_PC_COMBAT_BEGIN
+       1  P_CL2FE_REQ_PC_COMBAT_END
+       1  P_CL2FE_REQ_PC_REGEN
+       1  P_CL2FE_GM_REQ_PC_SPECIAL_STATE_SWITCH
+       1  P_CL2FE_REQ_PC_SEND_EMAIL
+       1  P_CL2FE_REQ_PC_WARP_USE_TRANSPORTATION
+       1  P_CL2FE_REQ_PC_WARP_USE_NPC
+  eventos:
+      14  [INFO] Done.
+       9  [INFO] Saving 2 players to DB...
+       5  [INFO] Saving 1 players to DB...
+       4  New login connection! 127.0.0.1
+       4  Login Server: Loaded 1 character
+       4  Connecting to shard server
+       4  New shard connection! 127.0.0.1
+       3  1 players
+       3  Login Server: Login success. Welcome fftesteb02563 [7]
+       3  Login Server: Selected character [4]
+       3  Login Server: Account [7] disconnected from login server
+       3  (GM) Prova Visualfbba [4] has joined!
+       3  2 players
+       2  (GM) Prova Visualfbba [4] has left!
+       1  Login Server: Login success. Welcome ffteste4c1c4b [6]
+       1  Login Server: Selected character [3]
+       1  Login Server: Account [6] disconnected from login server
+       1  (GM) Funny Benoitangel [3] has joined!
+       1  [WARN] Database: Failed to load character [0]: not an error
+       1  [WARN] Database: Failed to send email: FOREIGN KEY constraint failed
+
+Capturas:
+  evento pedida aos 4.6 s, pronta aos 4.7 s: captura-01-evento.png  canvas visível 850x638, claros 0.763, cores 100000, não preta=true
+  inicio pedida aos 30.1 s, pronta aos 30.2 s: captura-02-inicio.png  canvas visível 850x638, claros 0.988, cores 87883, não preta=true
+  no-vendedor pedida aos 58 s, pronta aos 58.1 s: captura-03-no-vendedor.png  canvas visível 850x638, claros 0.991, cores 69306, não preta=true
+  girou pedida aos 68.8 s, pronta aos 69 s: captura-04-girou.png  canvas visível 850x638, claros 0.99, cores 83460, não preta=true
+  z pedida aos 71.1 s, pronta aos 71.2 s: captura-05-z.png  canvas visível 850x638, claros 0.684, cores 60801, não preta=true
+  loja pedida aos 78.8 s, pronta aos 78.9 s: captura-06-loja.png  canvas visível 850x638, claros 0.674, cores 38943, não preta=true
+  arrastou pedida aos 88.2 s, pronta aos 88.3 s: captura-07-arrastou.png  canvas visível 850x638, claros 0.674, cores 38908, não preta=true
+  clicou-item pedida aos 114.8 s, pronta aos 114.9 s: captura-08-clicou-item.png  canvas visível 850x638, claros 0.9, cores 45265, não preta=true
+  comprou pedida aos 123.1 s, pronta aos 123.2 s: captura-09-comprou.png  canvas visível 850x638, claros 0.677, cores 39998, não preta=true
+  level-item pedida aos 143.6 s, pronta aos 143.7 s: captura-10-level-item.png  canvas visível 850x638, claros 0.684, cores 64067, não preta=true
+  loja2 pedida aos 154.3 s, pronta aos 154.4 s: captura-11-loja2.png  canvas visível 850x638, claros 0.682, cores 40880, não preta=true
+  equipou pedida aos 164.4 s, pronta aos 164.5 s: captura-12-equipou.png  canvas visível 850x638, claros 0.682, cores 40896, não preta=true
+  clique-veiculo pedida aos 173.3 s, pronta aos 173.4 s: captura-13-clique-veiculo.png  canvas visível 850x638, claros 0.838, cores 49001, não preta=true
+  ovo pedida aos 193.6 s, pronta aos 193.8 s: captura-14-ovo.png  canvas visível 850x638, claros 0.991, cores 77193, não preta=true
+  ovo-z pedida aos 202.7 s, pronta aos 202.8 s: captura-15-ovo-z.png  canvas visível 850x638, claros 0.991, cores 76962, não preta=true
+  ovo-andou pedida aos 206.3 s, pronta aos 206.5 s: captura-16-ovo-andou.png  canvas visível 850x638, claros 0.989, cores 86039, não preta=true
+  ovo2 pedida aos 250.8 s, pronta aos 250.9 s: captura-17-ovo2.png  canvas visível 850x638, claros 0.989, cores 88363, não preta=true
+  ovo2-recuou pedida aos 252.5 s, pronta aos 252.6 s: captura-18-ovo2-recuou.png  canvas visível 850x638, claros 0.991, cores 91953, não preta=true
+  buff pedida aos 285.2 s, pronta aos 285.4 s: captura-19-buff.png  canvas visível 850x638, claros 0.991, cores 80732, não preta=true
+  menu pedida aos 304.4 s, pronta aos 304.6 s: captura-20-menu.png  canvas visível 850x638, claros 0.959, cores 86780, não preta=true
+  emote-lista pedida aos 312.5 s, pronta aos 312.6 s: captura-21-emote-lista.png  canvas visível 850x638, claros 0.959, cores 88045, não preta=true
+  emote-dance pedida aos 319.2 s, pronta aos 319.3 s: captura-22-emote-dance.png  canvas visível 850x638, claros 0.958, cores 89661, não preta=true
+  emote-dance-2 pedida aos 320.8 s, pronta aos 321 s: captura-23-emote-dance-2.png  canvas visível 850x638, claros 0.959, cores 100000, não preta=true
+  dance1-a pedida aos 334.5 s, pronta aos 334.7 s: captura-24-dance1-a.png  canvas visível 850x638, claros 0.991, cores 81490, não preta=true
+  dance1-b pedida aos 335.9 s, pronta aos 336 s: captura-25-dance1-b.png  canvas visível 850x638, claros 0.991, cores 93266, não preta=true
+  dance-a pedida aos 357.8 s, pronta aos 358 s: captura-26-dance-a.png  canvas visível 850x638, claros 0.988, cores 77944, não preta=true
+  dance-b pedida aos 358.7 s, pronta aos 358.9 s: captura-27-dance-b.png  canvas visível 850x638, claros 0.988, cores 77899, não preta=true
+  dance-c pedida aos 359.6 s, pronta aos 359.7 s: captura-28-dance-c.png  canvas visível 850x638, claros 0.988, cores 77853, não preta=true
+  email pedida aos 370.6 s, pronta aos 370.7 s: captura-29-email.png  canvas visível 850x638, claros 0.711, cores 30294, não preta=true
+  email-novo pedida aos 379 s, pronta aos 379.1 s: captura-30-email-novo.png  canvas visível 850x638, claros 0.756, cores 28770, não preta=true
+  email-preenchido pedida aos 394.1 s, pronta aos 394.2 s: captura-31-email-preenchido.png  canvas visível 850x638, claros 0.756, cores 29045, não preta=true
+  email-enviado pedida aos 396.8 s, pronta aos 396.8 s: captura-32-email-enviado.png  canvas visível 850x638, claros 0.45, cores 9537, não preta=true
+  mystuff pedida aos 432.1 s, pronta aos 432.2 s: captura-33-mystuff.png  canvas visível 850x638, claros 0.45, cores 9537, não preta=true
+  fechou pedida aos 443.7 s, pronta aos 443.8 s: captura-34-fechou.png  canvas visível 850x638, claros 0.988, cores 77475, não preta=true
+  mystuff pedida aos 453.4 s, pronta aos 453.5 s: captura-35-mystuff.png  canvas visível 850x638, claros 0.727, cores 53176, não preta=true
+  arrastou-veiculo pedida aos 464.4 s, pronta aos 464.5 s: captura-36-arrastou-veiculo.png  canvas visível 850x638, claros 0.727, cores 53231, não preta=true
+  equipitem pedida aos 487.9 s, pronta aos 488.1 s: captura-37-equipitem.png  canvas visível 850x638, claros 0.956, cores 80812, não preta=true
+  perto-599 pedida aos 512.3 s, pronta aos 512.4 s: captura-38-perto-599.png  canvas visível 850x638, claros 0.674, cores 45166, não preta=true
+  warp-lista pedida aos 521.9 s, pronta aos 522 s: captura-39-warp-lista.png  canvas visível 850x638, claros 0.786, cores 98045, não preta=true
+  apos-transporte pedida aos 539.7 s, pronta aos 539.9 s: captura-40-apos-transporte.png  canvas visível 850x638, claros 0.987, cores 70735, não preta=true
+  perto-iz pedida aos 586.4 s, pronta aos 586.5 s: captura-41-perto-iz.png  canvas visível 850x638, claros 0.975, cores 100000, não preta=true
+  iz-z pedida aos 597.3 s, pronta aos 597.4 s: captura-42-iz-z.png  canvas visível 850x638, claros 0.979, cores 100000, não preta=true
+  q pedida aos 607.4 s, pronta aos 607.5 s: captura-43-q.png  canvas visível 850x638, claros 0.983, cores 69948, não preta=true
+  iz-z2 pedida aos 609.7 s, pronta aos 609.8 s: captura-44-iz-z2.png  canvas visível 850x638, claros 0.99, cores 71951, não preta=true
+  e1300 pedida aos 622.3 s, pronta aos 622.4 s: captura-45-e1300.png  canvas visível 850x638, claros 0.98, cores 90492, não preta=true
+  e1700 pedida aos 623.5 s, pronta aos 623.6 s: captura-46-e1700.png  canvas visível 850x638, claros 0.975, cores 100000, não preta=true
+  e2300 pedida aos 634.7 s, pronta aos 634.8 s: captura-47-e2300.png  canvas visível 850x638, claros 0.94, cores 100000, não preta=true
+  pad-z pedida aos 639.2 s, pronta aos 639.3 s: captura-48-pad-z.png  canvas visível 850x638, claros 0.927, cores 100000, não preta=true
+  iz-dialogo pedida aos 650.1 s, pronta aos 650.2 s: captura-49-iz-dialogo.png  canvas visível 850x638, claros 0.927, cores 100000, não preta=true
+  iz-dialogo2 pedida aos 661 s, pronta aos 661.2 s: captura-50-iz-dialogo2.png  canvas visível 850x638, claros 0.682, cores 100000, não preta=true
+  warp-npc-a pedida aos 671.4 s, pronta aos 671.6 s: captura-51-warp-npc-a.png  canvas visível 850x638, claros 0.991, cores 100000, não preta=true
+  warp-npc-b pedida aos 683.6 s, pronta aos 683.8 s: captura-52-warp-npc-b.png  canvas visível 850x638, claros 0.99, cores 100000, não preta=true
+  perto-sact pedida aos 757.3 s, pronta aos 757.5 s: captura-53-perto-sact.png  canvas visível 850x638, claros 0.955, cores 100000, não preta=true
+  g1 pedida aos 768.1 s, pronta aos 768.2 s: captura-54-g1.png  canvas visível 850x638, claros 0.941, cores 81254, não preta=true
+  g2 pedida aos 769.4 s, pronta aos 769.6 s: captura-55-g2.png  canvas visível 850x638, claros 0.921, cores 77328, não preta=true
+  g3 pedida aos 770.8 s, pronta aos 771 s: captura-56-g3.png  canvas visível 850x638, claros 0.974, cores 53544, não preta=true
+  g4 pedida aos 772.2 s, pronta aos 772.3 s: captura-57-g4.png  canvas visível 850x638, claros 0.971, cores 100000, não preta=true
+  fim pedida aos 805.1 s, pronta aos 805.2 s: captura-58-fim.png  canvas visível 850x638, claros 0.971, cores 97954, não preta=true
+
+Console: 2 erros em 2 grupos, 10217 avisos em 13 grupos, 273 logs em 187 grupos
+window.ffLog (contagem da página): log 273 em 187 chaves, warn 10106 em 11 chaves, error 2 em 2 chaves
+ERROS (2 grupos):
+       1  [440.2 s] NullReferenceException: Object reference not set to an instance of an object.
+       1  [533.5 s] Failed to load texture/npc_hnpc61.dds - OBJECT WAS: texture/npc_hnpc61.dds in NpcTexture.resourceFile type UnityEngine.Texture
+AVISOS (13 grupos):
+    5041  [368.6 s] Unable to find style 'emailsubdataback' in skin 'FusionFallInvenSkin' Layout
+    4891  [368.6 s] Unable to find style 'emailsubdataback' in skin 'FusionFallInvenSkin' repaint
+     105  [0.7 s] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://127.0.0.1:23311/Build/webgl-rm.framework.js)
+      72  [392.4 s] Unable to find style 'emailsubdataback' in skin 'FusionFallInvenSkin' KeyDown
+      36  [392.4 s] Unable to find style 'emailsubdataback' in skin 'FusionFallInvenSkin' keyUp
+      18  [424.6 s] Unable to find style 'emailsubdataback' in skin 'FusionFallInvenSkin' Ignore
+      15  [42.3 s] [pagina] trava do ponteiro recusada: WrongDocumentError
+          ↳ (anônima)@?auto=1:9
+      12  [6.7 s] Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name:
+       8  [377 s] Unable to find style 'emailsubdataback' in skin 'FusionFallInvenSkin' mouseDrag
+       7  [377.1 s] Unable to find style 'emailsubdataback' in skin 'FusionFallInvenSkin' Used
+       6  [0.3 s] WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://127.0.0.1:23311/Build/webgl-rm.framework.js)
+       3  [392.4 s] Unable to find style 'emailsubdataback' in skin 'FusionFallInvenSkin' mouseDown
+       3  [392.4 s] Unable to find style 'emailsubdataback' in skin 'FusionFallInvenSkin' mouseUp

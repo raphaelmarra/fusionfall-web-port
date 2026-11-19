@@ -1,0 +1,98 @@
+[
+ {
+  "espera": 20,
+  "aos_s": 8
+ },
+ {
+  "captura": "chegada-15-12",
+  "aos_s": 28
+ },
+ {
+  "avalia": "(async()=>{const gl=(document.querySelector(\"#unity-canvas\")||document.querySelector(\"canvas\")).getContext(\"webgl2\");const ps=new Set();const o=gl.useProgram;gl.useProgram=function(p){ps.add(p);return o.call(this,p)};await new Promise(r=>setTimeout(r,600));delete gl.useProgram;const out={};for(const p of ps){for(const n of [\"_Tint\",\"unity_FogColor\",\"glstate_lightmodel_ambient\",\"unity_LightColor[0]\",\"unity_LightPosition[0]\"]){const l=gl.getUniformLocation(p,n);if(l){const k=n+\"=\"+Array.from(gl.getUniform(p,l)).map(x=>x.toFixed(3)).join(\",\");out[k]=(out[k]||0)+1}}}return out})()",
+  "valor": {
+   "_Tint=0.500,0.500,0.500,1.560": 6,
+   "glstate_lightmodel_ambient=0.100,0.100,0.100,0.500": 9,
+   "unity_LightColor[0]=1.000,1.000,1.000,1.000": 9,
+   "unity_LightPosition[0]=-0.875,0.309,0.372,0.000": 9,
+   "unity_LightPosition[0]=0.729,0.309,0.611,0.000": 4
+  },
+  "aos_s": 28.2
+ },
+ {
+  "aperta": "Enter",
+  "aos_s": 28.8
+ },
+ {
+  "espera": 1,
+  "aos_s": 28.8
+ },
+ {
+  "texto": "/warp 14 12",
+  "aos_s": 29.8
+ },
+ {
+  "espera": 0.5,
+  "aos_s": 30.2
+ },
+ {
+  "clique": [
+   307,
+   625
+  ],
+  "aos_s": 30.7
+ },
+ {
+  "espera": 40,
+  "aos_s": 30.7
+ },
+ {
+  "clique": [
+   912,
+   137
+  ],
+  "aos_s": 70.7
+ },
+ {
+  "espera": 2,
+  "aos_s": 70.7
+ },
+ {
+  "captura": "ceu-14-12",
+  "aos_s": 72.7
+ },
+ {
+  "avalia": "(async()=>{const gl=(document.querySelector(\"#unity-canvas\")||document.querySelector(\"canvas\")).getContext(\"webgl2\");const ps=new Set();const o=gl.useProgram;gl.useProgram=function(p){ps.add(p);return o.call(this,p)};await new Promise(r=>setTimeout(r,600));delete gl.useProgram;const out={};for(const p of ps){for(const n of [\"_Tint\",\"unity_FogColor\",\"glstate_lightmodel_ambient\",\"unity_LightColor[0]\",\"unity_LightPosition[0]\"]){const l=gl.getUniformLocation(p,n);if(l){const k=n+\"=\"+Array.from(gl.getUniform(p,l)).map(x=>x.toFixed(3)).join(\",\");out[k]=(out[k]||0)+1}}}return out})()",
+  "valor": {
+   "_Tint=0.743,0.873,0.873,1.500": 6,
+   "unity_LightPosition[0]=0.729,0.309,0.611,0.000": 4,
+   "glstate_lightmodel_ambient=0.100,0.100,0.100,0.500": 10,
+   "unity_LightColor[0]=1.000,1.000,1.000,1.000": 10,
+   "unity_LightPosition[0]=-0.875,0.309,0.372,0.000": 10
+  },
+  "aos_s": 72.9
+ },
+ {
+  "move": {
+   "de": [
+    510,
+    350
+   ],
+   "para": [
+    510,
+    250
+   ],
+   "botao": "right",
+   "passos": 20,
+   "ms": 20
+  },
+  "aos_s": 73.5
+ },
+ {
+  "espera": 1,
+  "aos_s": 74.2
+ },
+ {
+  "captura": "ceu-14-12-alto",
+  "aos_s": 75.2
+ }
+]

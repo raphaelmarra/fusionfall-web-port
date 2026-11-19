@@ -5,6 +5,8 @@
 
 ## 2026-11-19
 
+- **[sucesso]** Provas de sistemas com conta 2 (tests/bench/2026-11-19-provas-sistemas): criação de personagem, vendedor (compra), transporte (Numbuh 599 e warp por NPC), ovo e buff passam; emote e e-mail só no protocolo (e-mail precisa de amigo).
+- **[fracasso]** Tutorial: segundo login com tela preta e 27 NullReferenceException (causa não medida); o robô não passa do passo da câmera (trava do ponteiro recusada sem tela). Veículo: equipar não gera ITEM_MOVE. Corrida: largada não achada.
 - **[sucesso]** Riscos técnicos (tests/bench/2026-11-19-riscos): patch com Compat25.Dorme (espera que prende a thread, como o 2.5; provado 2000 ms no WebGL) para OnToCharacter, boot do Web Player e login web; link.xml mínimo (stripping Minimal, 133 nomes por string presentes). SetAvatar(null) não muda: o Unity 6 recusa e há indício forte de que o 2.5 também recusava.
 - **[fracasso]** NavMeshSettings (ID 196) removida do build e presente nas 38 cenas map_*.unity3d; ainda sem erro visto, falta provar.
 - **[sucesso]** Clipes «t» (8): causa = mesma ligação (osso+propriedade) duas vezes no clipe original; o Unity 6 une os tempos no SetCurve. Patch derived/pendente/clipes: fica a última curva; com os 3 patches os 3.302 clipes do spike batem por hash.
