@@ -3,7 +3,7 @@
 // pelo WebSocket nativo do Node 24, sem npm. Abre o build, espera um evento, lê o log do
 // servidor OpenFusion, mede FPS e travadas, tira capturas e grava relatorio.json e resumo.txt.
 //   node robo/robo.mjs --saida <pasta> --log-servidor <arquivo> [--ajuda para o resto]
-import { readFileSync, writeFileSync, mkdirSync, existsSync, openSync, readSync, fstatSync, closeSync, unlinkSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, openSync, readSync, fstatSync, closeSync, unlinkSync } from "node:fs";
 import { gzipSync, gunzipSync } from "node:zlib";
 import { homedir, tmpdir } from "node:os";
 import { join, resolve, basename } from "node:path";
@@ -34,6 +34,11 @@ Opções da rodada:
                             {"clique":[510,319]},{"captura":"nome"},{"avalia":"<expressão JS>"}]; o fim da rodada é o fim das ações + --depois
                            "avalia" grava o valor da expressão no log e em relatorio.json → meta.acoes;
                            window.__roboAudio guarda cada AudioContext criado pela página (ex.: {"avalia":"window.__roboAudio.map(c=>c.state)"})
+  --credencial <arq.env>   entra com outra conta (FF_LOGIN e FF_SENHA do arquivo): o robô responde ao pedido
+                           de autologin.json pelo DevTools, sem mudar a pasta do build; a senha é apagada do que
+                           for gravado; usa trava própria e não recusa a rodada por jogador de outra conta
+  --fila <pasta>           sessão interativa: depois das --acoes (ou do evento), executa cada <pasta>/*.json novo
+                           (lista de ações, em ordem de nome), grava <nome>.feito com o resultado; {"fim":true} encerra
   --perfil                 grava o perfil de CPU da página (perfil.cpuprofile.gz e perfil-topo.txt):
                            tempo próprio por função, para achar a causa de uma travada
 Saída: código 0 quando a rodada termina; 3 quando o robô recusa (jogador no servidor ou outra rodada); 1 em falha do robô.
@@ -115,7 +120,15 @@ try {
   const env = readFileSync(join(homedir(), ".credentials/fusionfall-teste.env"), "utf8");
   const m = env.match(/^FF_SENHA=(.+)$/m); if (m && m[1].trim().length >= 4) senha = m[1].trim();
 } catch {}
-const limpa = (s) => (senha ? String(s).split(senha).join("[senha]") : String(s));
+let credencial = null;
+if (args.credencial) {
+  const env = readFileSync(resolve(args.credencial), "utf8");
+  const l = env.match(/^FF_LOGIN=(.+)$/m), sn = env.match(/^FF_SENHA=(.+)$/m);
+  if (!l || !sn) { console.log("--credencial: o arquivo precisa de FF_LOGIN e FF_SENHA"); process.exit(1); }
+  credencial = { login: l[1].trim(), senha: sn[1].trim() };
+}
+const segredos = [senha, credencial?.senha].filter((x) => x && x.length >= 4);
+const limpa = (s) => segredos.reduce((t, x) => t.split(x).join("[senha]"), String(s));
 
 // ---------- log do servidor: só linhas completas e novas ----------
 class LeitorDeLog {
@@ -146,13 +159,13 @@ function jogadoresNoServidor(arq) {
 
 // ---------- trava: uma rodada por vez (a conta de teste é uma só) ----------
 const rascunho = resolve(args.rascunho || (existsSync(RASCUNHO_PADRAO) ? RASCUNHO_PADRAO : tmpdir()));
-const trava = join(rascunho, "robo-l01.trava");
+const trava = join(rascunho, credencial ? "robo-l01-" + basename(args.credencial).replace(/\W/g, "_") + ".trava" : "robo-l01.trava");
 if (existsSync(trava)) {
   const pid = +readFileSync(trava, "utf8");
   let vivo = false; try { process.kill(pid, 0); vivo = true; } catch {}
   if (vivo) { console.log(`outra rodada do robô em andamento (pid ${pid}); rode uma por vez`); process.exit(3); }
 }
-if (args.logServidor && !args.forcar) {
+if (args.logServidor && !args.forcar && !credencial) {
   const n = jogadoresNoServidor(args.logServidor);
   if (n > 0) { console.log(`o log do servidor diz "${n} players": há uma sessão aberta e o login automático a derrubaria. Use --forcar para rodar assim mesmo.`); process.exit(3); }
 }
@@ -287,6 +300,29 @@ async function executaAcoes(lista) {
   return reg;
 }
 
+// Sessão interativa: cada <pasta>/*.json novo é uma lista de ações; o resultado vai para <nome>.feito.
+async function sessaoInterativa(pasta) {
+  mkdirSync(pasta, { recursive: true });
+  const feitos = new Set();
+  meta.fila = [];
+  console.log(`[robô] sessão interativa: esperando ações em ${pasta}`);
+  writeFileSync(join(pasta, "pronto.txt"), String(agora()));
+  while (!parar && (agora() - meta.t_navegacao) / 1000 < args.tempo) {
+    const novos = readdirSync(pasta).filter((n) => n.endsWith(".json") && !feitos.has(n)).sort();
+    for (const n of novos) {
+      feitos.add(n);
+      let lista;
+      try { lista = JSON.parse(readFileSync(join(pasta, n), "utf8")); } catch (e) { writeFileSync(join(pasta, n + ".feito"), "erro de JSON: " + e.message); continue; }
+      if (!Array.isArray(lista)) lista = [lista];
+      if (lista.some((a) => a.fim)) { writeFileSync(join(pasta, n + ".feito"), "fim"); return; }
+      const r = await executaAcoes(lista).catch((e) => [{ erro: e.message }]);
+      meta.fila.push({ arquivo: n, acoes: r });
+      writeFileSync(join(pasta, n + ".feito"), limpa(JSON.stringify(r, null, 1)));
+    }
+    await dorme(300);
+  }
+}
+
 let codigo = 0;
 try {
   chrome = await abreChrome({ rascunho, largura, altura, gpu: args.gpu });
@@ -309,6 +345,18 @@ try {
   // Guarda cada AudioContext criado, para a ação "avalia" ler o estado do som (running/suspended).
   await chrome.cdp.envia("Page.addScriptToEvaluateOnNewDocument", { source: `(() => { const l = window.__roboAudio = []; for (const n of ["AudioContext", "webkitAudioContext"]) { const O = window[n]; if (!O) continue; window[n] = new Proxy(O, { construct(t, args) { const c = Reflect.construct(t, args); l.push(c); return c; } }); } })();` }, sid);
 
+  if (credencial) {
+    // O build pede autologin.json; o DevTools responde com a outra conta, sem tocar no arquivo do build.
+    await chrome.cdp.envia("Fetch.enable", { patterns: [{ urlPattern: "*autologin.json*", requestStage: "Request" }] }, sid);
+    chrome.cdp.ouve((m) => {
+      if (m.method !== "Fetch.requestPaused" || m.sessionId !== sid) return;
+      const corpo = Buffer.from(JSON.stringify({ login: credencial.login, senha: credencial.senha })).toString("base64");
+      chrome.cdp.envia("Fetch.fulfillRequest", { requestId: m.params.requestId, responseCode: 200, responseHeaders: [{ name: "Content-Type", value: "application/json" }, { name: "Cache-Control", value: "no-store" }], body: corpo }, sid)
+        .then(() => console.log("[robô] autologin.json respondido com a credencial de " + basename(args.credencial)))
+        .catch((e) => console.error("Fetch.fulfillRequest: " + e.message));
+    });
+    meta.credencial = basename(args.credencial);
+  }
   if (args.logServidor) { leitor = new LeitorDeLog(args.logServidor); meta.servidor_offset = leitor.inicio; }
   meta.t_navegacao = agora();
   await chrome.cdp.envia("Page.navigate", { url: args.url }, sid, 30000);
@@ -339,11 +387,12 @@ try {
           fila = fila.then(() => executaAcoes([{ clique: [Math.round(largura / 2), Math.round(altura / 2)] }, ...lista]))
             .then((r) => { meta.acoes = r; meta.t_acoes_fim = agora(); });
         }
+        if (args.fila) fila = fila.then(() => sessaoInterativa(resolve(args.fila))).then(() => { meta.t_acoes_fim = agora(); });
       }).catch((e) => { meta.responde_erro = e.message; if (momentos.includes("evento")) capturas.push({ momento: "evento", erro: "a página não ficou estável: " + e.message }); });
     }
     while (segundosCaptura.length && dec >= segundosCaptura[0]) enfileira(String(segundosCaptura.shift()));
-    if (!args.acoes && meta.t_responde && agora() >= meta.t_responde + args.depois * 1000) { meta.motivo_fim = `página estável + ${args.depois} s`; break; }
-    if (args.acoes && meta.t_acoes_fim && agora() >= meta.t_acoes_fim + args.depois * 1000) { meta.motivo_fim = `ações + ${args.depois} s`; break; }
+    if (!args.acoes && !args.fila && meta.t_responde && agora() >= meta.t_responde + args.depois * 1000) { meta.motivo_fim = `página estável + ${args.depois} s`; break; }
+    if ((args.acoes || args.fila) && meta.t_acoes_fim && agora() >= meta.t_acoes_fim + args.depois * 1000) { meta.motivo_fim = `ações + ${args.depois} s`; break; }
     if (dec >= args.tempo) { meta.motivo_fim = "tempo-limite"; break; }
     if (dec >= proximoRelato) {
       proximoRelato += 10;

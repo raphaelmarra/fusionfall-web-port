@@ -1,12 +1,14 @@
 // Cria uma conta de teste no OpenFusion local por um login comum (iLoginType = 1) pela ponte
 // WebSocket 23200; o servidor cria a conta sozinho (autocreateaccounts=true) e guarda o hash.
 // A credencial gerada vai para ~/.credentials/fusionfall-teste.env (regra 9) e nunca é impressa.
-//   node robo/cria-conta.mjs
+//   node robo/cria-conta.mjs [--arquivo <caminho .env>]   (com --arquivo, o login também não é impresso)
 import { writeFileSync, chmodSync } from "node:fs";
 import { homedir } from "node:os";
 import { randomBytes } from "node:crypto";
 import { TIPO, CHAVE_PADRAO, empacota, Remontador, decifra, abre, pedidoLogin, nomeDoTipo, leLoginSucc } from "./protocolo.js";
 
+const iArq = process.argv.indexOf("--arquivo");
+const arqSaida = iArq > 0 ? process.argv[iArq + 1] : null;
 const login = "ffteste" + randomBytes(3).toString("hex");
 const senha = randomBytes(9).toString("base64url");
 const ws = new WebSocket("ws://127.0.0.1:23200/");
@@ -21,10 +23,10 @@ ws.onmessage = (ev) => {
     const nome = nomeDoTipo(tipo);
     if (tipo === 0x21000001) {   // P_LS2CL_REP_LOGIN_SUCC
       const r = leLoginSucc(struct);
-      const arq = homedir() + "/.credentials/fusionfall-teste.env";
+      const arq = arqSaida || homedir() + "/.credentials/fusionfall-teste.env";
       writeFileSync(arq, `FF_LOGIN=${login}\nFF_SENHA=${senha}\n`);
       chmodSync(arq, 0o600);
-      console.log(`conta criada: ${login} (personagens: ${r.iCharCount}); credencial em ${arq}`);
+      console.log(`conta criada: ${arqSaida ? "[login no arquivo]" : login} (personagens: ${r.iCharCount}); credencial em ${arq}`);
       clearTimeout(fim); ws.close(); return;
     }
     if (tipo === 0x21000002) {   // P_LS2CL_REP_LOGIN_FAIL
