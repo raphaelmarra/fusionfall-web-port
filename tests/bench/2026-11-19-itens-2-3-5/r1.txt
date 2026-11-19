@@ -1,0 +1,12 @@
+[     0 s] navegando para http://127.0.0.1:23310/?auto=1 (Chrome Chrome/157.0.8103.79, ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)); espera console:conexão ao shard aberta até 2400 s
+[robô] autologin.json respondido com a credencial de fusionfall-teste3.env
+[   8.0 s] evento alcançado: console:conexão ao shard aberta; esperando a página ficar estável
+[   8.7 s] página estável 1.1 s depois do evento; medindo 3 s
+[   8.8 s] captura evento (pedida aos 8.7 s): captura-01-evento.png (não preta=true, cores 100000)
+[robô] sessão interativa: esperando ações em /Users/rm/Projects/fusionfall/tests/bench/2026-11-19-itens-2-3-5/fila
+[  10.0 s] console: 183 mensagens (169 textos distintos), 0 erros; servidor: 15 linhas novas
+[  20.0 s] console: 237 mensagens (185 textos distintos), 0 erros; servidor: 16 linhas novas
+[  22.4 s] ação {"avalia":"(window.dispatchEvent(new Event(\"blur\")), document.querySelector(\"#unity-canvas\").dispatchEvent(new Event(\"blur\")), Object.defineProperty(document,\"hasFocus\",{value:function(){return false;}}), \"blur enviado \" + new Date().toISOString())","valor":"blur enviado 2026-11-19T23:09:09.810Z"}
+[  30.1 s] console: 337 mensagens (207 textos distintos), 0 erros; servidor: 16 linhas novas
+[  40.1 s] console: 428 mensagens (224 textos distintos), 0 erros; servidor: 16 linhas novas
+[  50.1 s] console: 527 mensagens (243 textos distintos), 0 erros; servidor: 17 linhas novas

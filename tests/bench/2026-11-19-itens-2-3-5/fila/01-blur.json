@@ -1,0 +1,1 @@
+[{"avalia":"(window.dispatchEvent(new Event(\"blur\")), document.querySelector(\"#unity-canvas\").dispatchEvent(new Event(\"blur\")), Object.defineProperty(document,\"hasFocus\",{value:function(){return false;}}), \"blur enviado \" + new Date().toISOString())"},{"espera":95},{"captura":"apos-blur"}]

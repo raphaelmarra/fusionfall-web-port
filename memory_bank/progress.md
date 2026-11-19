@@ -5,6 +5,7 @@
 
 ## 2026-11-19
 
+- **[marco]** Robô interativo dos itens 2, 3 e 5 em andamento (tests/bench/2026-11-19-itens-2-3-5).
 - **[marco]** Estado às 20:08 (sessão bifurcada, só leitura): rodada da zona livre 163310 completa; correção de shader em 32 s; fila com 5 provados (1, 4, 7, 10, 24), 6 em andamento, 20 pendentes, 3 decisões do RM; itens novos 33 (login lento) e 34 (mancha no SETTINGS). A 23312 ainda não recebeu o lote.
 
 - **[sucesso]** Itens 1 e 24 provados: SETTINGS em BestQuality com a máquina real (18 núcleos, 32.768 MB).
