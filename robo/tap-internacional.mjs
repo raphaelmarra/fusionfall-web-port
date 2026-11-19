@@ -88,6 +88,9 @@ function trata(c, dir, corpo) {
     const dv = new DataView(struct.buffer, struct.byteOffset); const n = dv.getInt32(0, true);
     evento.alvos = []; for (let i = 0; i < Math.min(n, 8) && 4 + 4 * i + 4 <= struct.length; i++) evento.alvos.push(dv.getInt32(4 + 4 * i, true));
   }
+  // Dados de jogo (nada da conta): recompensa de abate (taros, Fusion Matter, nº de itens, NPC e tarefa) e movimento (hora do cliente, posição, velocidade).
+  if (dir === "S>C" && nome === "P_FE2CL_REP_REWARD_ITEM" && struct.length >= 36) { const d = new DataView(struct.buffer, struct.byteOffset); evento.recompensa = { taros: d.getInt32(0, true), fm: d.getInt32(4, true), itens: d.getInt8(16), npc: d.getInt32(28, true), tarefa: d.getInt32(32, true) }; }
+  if (dir === "C>S" && nome === "P_CL2FE_REQ_PC_MOVE" && c.chaveRecuperada && struct.length >= 44) { const d = new DataView(struct.buffer, struct.byteOffset); evento.mov = { cli: Number(d.getBigUint64(0, true)), x: d.getInt32(8, true), y: d.getInt32(12, true), z: d.getInt32(16, true), tecla: d.getUint8(36), vel: d.getInt32(40, true) }; }
   if (c.chaveRecuperada && dir === "C>S" && !c.confirmada && nomes.has(tipo >>> 0)) { c.confirmada = true; evento.chaves = "chave do cliente confirmada (tipo reconhecido)"; }
   grava(evento);
 }

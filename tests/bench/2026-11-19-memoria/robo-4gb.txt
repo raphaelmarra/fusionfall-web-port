@@ -26,3 +26,43 @@
 [ 250.0 s] console: 772 mensagens (153 textos distintos), 1 erros; servidor: 0 linhas novas
 [ 260.0 s] console: 797 mensagens (153 textos distintos), 1 erros; servidor: 0 linhas novas
 [ 270.1 s] console: 822 mensagens (153 textos distintos), 1 erros; servidor: 0 linhas novas
+[ 280.1 s] console: 847 mensagens (153 textos distintos), 1 erros; servidor: 0 linhas novas
+[ 290.1 s] console: 872 mensagens (153 textos distintos), 1 erros; servidor: 0 linhas novas
+[ 300.1 s] console: 897 mensagens (153 textos distintos), 1 erros; servidor: 0 linhas novas
+[ 310.1 s] console: 922 mensagens (153 textos distintos), 1 erros; servidor: 0 linhas novas
+[ 320.2 s] console: 947 mensagens (153 textos distintos), 1 erros; servidor: 0 linhas novas
+[ 330.2 s] console: 972 mensagens (153 textos distintos), 1 erros; servidor: 0 linhas novas
+[ 340.2 s] console: 997 mensagens (153 textos distintos), 1 erros; servidor: 0 linhas novas
+[ 350.2 s] console: 1022 mensagens (153 textos distintos), 1 erros; servidor: 0 linhas novas
+[ 360.2 s] console: 1047 mensagens (153 textos distintos), 1 erros; servidor: 0 linhas novas
+[ 370.3 s] console: 1072 mensagens (153 textos distintos), 1 erros; servidor: 0 linhas novas
+[ 380.3 s] console: 1097 mensagens (153 textos distintos), 1 erros; servidor: 0 linhas novas
+[ 390.3 s] console: 1122 mensagens (153 textos distintos), 1 erros; servidor: 0 linhas novas
+[ 400.3 s] console: 1147 mensagens (153 textos distintos), 1 erros; servidor: 0 linhas novas
+[ 410.3 s] console: 1173 mensagens (153 textos distintos), 1 erros; servidor: 0 linhas novas
+[ 420.6 s] captura fim (pedida aos 420.4 s): captura-01-fim.png (não preta=true, cores 100000)
+Robô L01 — http://127.0.0.1:23314/?auto=1
+Início 2026-11-19T16:11:48.707Z  duração 420.4 s  GPU padrao (ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version))  janela 1020x638x1
+Espera: servidor:P_CL2FE_REQ_PC_LOADING_COMPLETE  →  NÃO alcançado (tempo-limite 420 s)  fim: tempo-limite
+P3: evento=false captura_nao_preta=true erros_novos=sem base passou=sem base
+
+FPS na janela 400.4–420.4 s (últimos segundos (evento não alcançado)): 600 quadros em 20 s, FPS mediano 30, médio 30, p95 33.4 ms, máx 33.5 ms, travadas (>100 ms) 0 somando 0 s
+FPS na rodada inteira: 12571 quadros em 420.4 s, FPS mediano 30, médio 29.9, p95 33.4 ms, máx 1200 ms, travadas (>100 ms) 2 somando 1.4 s
+Maiores travadas: 1200 ms aos 0.3 s; 166.6 ms aos 3.5 s
+
+Servidor (linhas novas: 0): P_CL2LS 0, P_CL2FE 0, entradas 0, pedidos de login 0 (página enviou 1), recusas de login 0
+  eventos:
+
+Capturas:
+  fim pedida aos 420.4 s, pronta aos 420.6 s: captura-01-fim.png  canvas visível 850x638, claros 0.673, cores 100000, não preta=true
+
+Console: 1 erros em 1 grupos, 1056 avisos em 3 grupos, 141 logs em 137 grupos
+window.ffLog (contagem da página): log 141 em 137 chaves, warn 1 em 1 chaves
+ERROS (1 grupos):
+       1  [4.7 s] WebSocket connection to 'ws://127.0.0.1:23200/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED (http://127.0.0.1:23314/autologin.js)
+AVISOS (3 grupos):
+    1049  [1.5 s] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://127.0.0.1:23314/Build/webgl-mem.framework.js)
+       6  [0.3 s] WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://127.0.0.1:23314/Build/webgl-mem.framework.js)
+       1  [4.7 s] [csSocket] queda de conexão sem a interface do jogo: Object reference not set to an instance of an object.
+
+Chrome fechado: processos restantes do perfil 0, perfil apagado true

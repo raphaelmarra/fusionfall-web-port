@@ -5,6 +5,7 @@
 
 ## 2026-11-19
 
+- **[marco]** Sessão 4 no internacional (21 s): o servidor público NÃO caiu (2 jogadores online, portas abertas em ~1 s) e fechou só a conexão, ~1 s depois do 2º abate; descartados queda/reinício, login duplicado, timeout, memória e o anti-cheat do clone local. Controles propostos: outra rede, conta nova, launcher oficial (tests/bench/2026-11-19-internacional/hipoteses.md). A infraestrutura local (OpenFusion, pontes, páginas) também tinha morrido com a reinicialização da sessão; religada desacoplada.
 - **[fracasso]** As pontes 23300/23301 e a página 23312 do internacional morreram com a reinicialização da sessão (sobreviveu só o registrador, lançado desacoplado). Religadas com perl setsid; lição: tudo que precisa durar entre sessões sobe desacoplado.
 - **[marco]** Internacional: o RM entrou e jogou; o servidor público fechou a conexão do shard 8 s depois da entrada, 2,4 s depois do primeiro abate de monstro (REWARD_ITEM + NPC_EXIT) e sem nenhum pacote do cliente nesse intervalo. Hipóteses e testes em tests/bench/2026-11-19-internacional/hipoteses.md. Registrador agora decifra os dois sentidos (chave do cliente recuperada por texto conhecido) e sonda o servidor 30 s após o reset. Descartados: login duplicado (sem EXIT_DUPLICATE), tempo limite de 60 s e memória.
 - **[decisão]** O /goal foi limpo pelo RM; o trabalho segue pelos pedidos dele. Tarefas em segundo plano morrem quando a sessão reinicia (duas vezes hoje); lançar rodadas longas desacopladas (perl setsid).
