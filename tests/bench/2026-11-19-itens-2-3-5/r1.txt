@@ -59,3 +59,5 @@
 [ 190.4 s] console: 1261 mensagens (379 textos distintos), 1 erros; servidor: 45 linhas novas
 [ 200.4 s] console: 1273 mensagens (382 textos distintos), 1 erros; servidor: 49 linhas novas
 [ 210.4 s] console: 1274 mensagens (382 textos distintos), 1 erros; servidor: 49 linhas novas
+[ 220.4 s] console: 1274 mensagens (382 textos distintos), 1 erros; servidor: 49 linhas novas
+[ 230.4 s] console: 1274 mensagens (382 textos distintos), 1 erros; servidor: 50 linhas novas
