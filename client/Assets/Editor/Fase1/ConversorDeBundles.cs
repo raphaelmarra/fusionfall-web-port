@@ -96,13 +96,21 @@ public static class ConversorDeBundles
         string env = Environment.GetEnvironmentVariable("FF_BUNDLES");
         string[] bundles = string.IsNullOrEmpty(env) ? Padrao : env.Split(',').Select(b => b.Trim()).ToArray();
         string tsv = Path.Combine(Raiz, "derived/beta-20100104/indice-bundles.tsv");
-        var internos = File.ReadAllLines(tsv).Select(l => l.Split('\t')).Where(p => p.Length == 2)
-            .GroupBy(p => p[1]).ToDictionary(g => g.Key, g => g.Select(p => p[0]).ToList());
-
         AssetDatabase.DeleteAsset(Pasta);
         S5.Mundo.LimpaCaches();
-        var loja = new S5.Loja(tsv);
+        var loja = CalculaPermitidas(bundles);
         var mundo = new S5.Mundo(loja) { LigarScripts = true };
+        return ConverteCom(bundles, tsv, loja, mundo);
+    }
+
+    // Portão do original: para cada bundle, os bundles de que o arquivo original dependia (fecho). Lê só o índice e os
+    // arquivos originais; não converte nada. Usado pela conversão e pela fase incremental.
+    internal static S5.Loja CalculaPermitidas(string[] bundles)
+    {
+        string tsv = Path.Combine(Raiz, "derived/beta-20100104/indice-bundles.tsv");
+        var internos = File.ReadAllLines(tsv).Select(l => l.Split('\t')).Where(p => p.Length == 2)
+            .GroupBy(p => p[1]).ToDictionary(g => g.Key, g => g.Select(p => p[0]).ToList());
+        var loja = new S5.Loja(tsv);
         lojaAtual = loja;
         donoDe = File.ReadAllLines(tsv).Select(l => l.Split('\t')).Where(p => p.Length == 2)
             .GroupBy(p => p[0].ToLowerInvariant()).ToDictionary(g => g.Key, g => g.First()[1]);
@@ -125,6 +133,13 @@ public static class ConversorDeBundles
             while (pilha.Count > 0) { string x = pilha.Pop(); if (fecho.Add(x)) foreach (string y in Externos(x)) pilha.Push(y); }
             Permitidas[b.ToLowerInvariant()] = new HashSet<string>(fecho.Select(x => x.ToLowerInvariant()));
         }
+        return loja;
+    }
+
+    static List<Entrada> ConverteCom(string[] bundles, string tsv, S5.Loja loja, S5.Mundo mundo)
+    {
+        var internos = File.ReadAllLines(tsv).Select(l => l.Split('\t')).Where(p => p.Length == 2)
+            .GroupBy(p => p[1]).ToDictionary(g => g.Key, g => g.Select(p => p[0]).ToList());
 
         // 1. Índice: caminho original → objeto original
         var entradas = new List<Entrada>();
@@ -349,6 +364,7 @@ public static class ConversorDeBundles
     // e corrigir um shader pedia refazer todos os bundles. Agora os outros bundles dependem do "shaders".
     internal const string BundleDeShaders = "shaders";
     internal const string ListaDeBundles = "bundles-lista.tsv";   // nome, asset, endereço: base da fase incremental "shaders"
+    internal const string ListaDePermitidas = "bundles-permitidas.tsv";   // bundle, dependência permitida (portão do original)
 
     static AssetBundleBuild ShadersDoProjeto() => new AssetBundleBuild
     {
@@ -372,6 +388,15 @@ public static class ConversorDeBundles
                 addressableNames = g.All(p => p[2] == "") ? null : g.Select(p => p[2] == "" ? p[1] : p[2]).ToArray()
             }).ToList();
         builds.Add(ShadersDoProjeto());
+        string perm = Path.Combine(pasta, ListaDePermitidas);
+        if (!File.Exists(perm))
+        {
+            string env = Environment.GetEnvironmentVariable("FF_BUNDLES");
+            CalculaPermitidas(string.IsNullOrEmpty(env) ? Padrao : env.Split(',').Select(b => b.Trim()).ToArray());
+            R($"permitidas calculadas do original ({Permitidas.Count} bundles): {perm} não existia");
+        }
+        else Permitidas = File.ReadAllLines(perm).Select(l => l.Split('\t')).Where(p => p.Length == 2)
+            .GroupBy(p => p[0]).ToDictionary(g => g.Key, g => new HashSet<string>(g.Select(p => p[1]).Where(d => d != "")));
         var t0 = DateTime.Now;
         var m = BuildPipeline.BuildAssetBundles(pasta, builds.ToArray(), BuildAssetBundleOptions.ChunkBasedCompression, BuildTarget.WebGL);
         if (m == null) throw new Exception("BuildAssetBundles falhou");
@@ -418,6 +443,8 @@ public static class ConversorDeBundles
         builds.Add(ShadersDoProjeto());
         File.WriteAllLines(Path.Combine(pasta, ListaDeBundles), builds.SelectMany(b => b.assetNames.Select((a, i) =>
             $"{b.assetBundleName}\t{a}\t{(b.addressableNames != null ? b.addressableNames[i] : "")}")));
+        File.WriteAllLines(Path.Combine(pasta, ListaDePermitidas), Permitidas.OrderBy(k => k.Key, StringComparer.Ordinal)
+            .SelectMany(k => k.Value.Count == 0 ? new[] { $"{k.Key}\t" } : k.Value.OrderBy(d => d, StringComparer.Ordinal).Select(d => $"{k.Key}\t{d}")));
         var m = BuildPipeline.BuildAssetBundles(pasta, builds.ToArray(), BuildAssetBundleOptions.ChunkBasedCompression, BuildTarget.WebGL);
         if (m == null) throw new Exception("BuildAssetBundles falhou");
         RelataBundles(pasta, m);
