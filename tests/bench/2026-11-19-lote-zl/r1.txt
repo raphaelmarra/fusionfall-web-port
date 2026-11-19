@@ -1,1 +1,3 @@
 [     0 s] navegando para http://127.0.0.1:23310/?auto=1 (Chrome Chrome/157.0.8103.79, ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)); espera servidor:P_CL2FE_REQ_PC_LOADING_COMPLETE até 600 s
+[  10.0 s] console: 90 mensagens (74 textos distintos), 0 erros; servidor: 0 linhas novas
+[  20.1 s] console: 175 mensagens (139 textos distintos), 0 erros; servidor: 12 linhas novas
