@@ -3,7 +3,7 @@
 > ONDE ESTAMOS AGORA. O agente lê este arquivo no início de TODA sessão e o atualiza no fim.
 > Manter curto (máx. ~30 linhas) — detalhes vão para progress.md, ADRs e postmortems.
 
-**Última atualização:** 2026-11-18
+**Última atualização:** 2026-11-19
 **Versão atual:** nenhuma (Fase 0 concluída; Fase 1 em estudo antes do passo 4)
 
 ## Foco atual
@@ -45,6 +45,8 @@ Plano aprovado pelo RM em 2026-11-16: `docs/PLANO.md`. Portar o cliente original
 - Mundo em bundles: 170 tiles convertidos, 4.114 texturas únicas (eram 10.957), 443 bundles / 287 MB; `CarregadorDeTiles` carrega e descarrega por distância. Medição de travadas inconclusiva (painel escondido); refazer com o painel visível.
 
 ## Agora (2026-11-19)
+
+**«Network Close» no internacional — causa provável achada (tests/bench/2026-11-19-ponteiro/cenario.md):** `_FFWS_Envia` do `FFWebSocket.jslib` recebe o endereço como int32 com sinal; acima de 2 GB de heap ele fica negativo e `HEAPU8.slice` copia bytes de outro lugar; o servidor lê tamanho errado e fecha sem log (RST). Provado na página que caiu (heap 2.711 MB; endereço 2.176 MB lido a partir de 791 MB). Correção pronta e NÃO gravada: `ptr >>>= 0` em FFWS_Envia e FFWS_Le; o hook da regra 11 pediu o enquadramento, que espera a aprovação do RM. Rodadas locais na 23314 com escuta do `WebSocket.send`: `base` (1.189 MB, sem falha por estar abaixo de 2 GB) e `base-warp` encadeada. Próximo: com a aprovação, gravar, build só do player, trocar Build/ em derived/webgl-int e webgl-mem, rodada corrigida acima de 2 GB, avisar o RM.
 
 **Servidor internacional (sessão 4: o servidor público não caiu, só fechou a conexão ~1 s após o 2º abate; controles pendentes: conta nova, outra rede, launcher oficial; a infraestrutura local e o registrador foram religados desacoplados; antes: o servidor público reseta o shard após combate; ver tests/bench/2026-11-19-internacional/hipoteses.md; antes travou por OOM de 2 GB; build novo com 4096 MB na 23312, RM testando; rodada completa reiniciada às ~11h em segundo plano (bundles→build, já com 4096 MB; parar se o teste do RM mostrar que a memória ainda falta); registrador de pacotes em run/infra/tap-internacional.jsonl):** pontes 23300/23301 → play.dexlabs.systems:23000/23001 no ar (127.0.0.1); página derived/webgl-int no ar em http://127.0.0.1:23312/ (cópia do build da 23311 com o mapa de portas no framework.js) e chega à tela de login original; falta o login do RM; o patch do jslib entra no client/ depois da rodada.
 

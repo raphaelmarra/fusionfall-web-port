@@ -15,3 +15,128 @@
 [  22.8 s] ação {"espera":1}
 [  23.1 s] ação {"texto":"/warp 8 9"}
 [  23.1 s] ação {"clique":[307,625]}
+[  28.1 s] ação {"espera":5}
+[  28.1 s] ação {"clique":[912,137]}
+[  30.1 s] console: 479 mensagens (438 textos distintos), 0 erros; servidor: 41 linhas novas
+[  40.1 s] console: 479 mensagens (438 textos distintos), 0 erros; servidor: 41 linhas novas
+[  43.1 s] ação {"espera":15}
+[  43.1 s] ação {"avalia":"(window.ffUnity&&ffUnity.Module&&ffUnity.Module.HEAPU8)?Math.round(ffUnity.Module.HEAPU8.length/1048576):'sem Module'","valor":3105}
+[  50.1 s] console: 480 mensagens (438 textos distintos), 0 erros; servidor: 41 linhas novas
+[  58.1 s] ação {"espera":15}
+[  58.1 s] ação {"avalia":"(window.ffUnity&&ffUnity.Module&&ffUnity.Module.HEAPU8)?Math.round(ffUnity.Module.HEAPU8.length/1048576):'sem Module'","valor":3105}
+[  60.1 s] console: 480 mensagens (438 textos distintos), 0 erros; servidor: 41 linhas novas
+[  70.1 s] console: 480 mensagens (438 textos distintos), 0 erros; servidor: 41 linhas novas
+[  73.1 s] ação {"espera":15}
+[  73.1 s] ação {"avalia":"(window.ffUnity&&ffUnity.Module&&ffUnity.Module.HEAPU8)?Math.round(ffUnity.Module.HEAPU8.length/1048576):'sem Module'","valor":3105}
+[  80.2 s] console: 480 mensagens (438 textos distintos), 0 erros; servidor: 41 linhas novas
+[  88.1 s] ação {"espera":15}
+[  88.1 s] ação {"avalia":"(window.ffUnity&&ffUnity.Module&&ffUnity.Module.HEAPU8)?Math.round(ffUnity.Module.HEAPU8.length/1048576):'sem Module'","valor":3105}
+[  90.2 s] console: 480 mensagens (438 textos distintos), 0 erros; servidor: 41 linhas novas
+[ 100.2 s] console: 480 mensagens (438 textos distintos), 0 erros; servidor: 41 linhas novas
+[ 103.1 s] ação {"espera":15}
+[ 103.1 s] ação {"avalia":"(window.ffUnity&&ffUnity.Module&&ffUnity.Module.HEAPU8)?Math.round(ffUnity.Module.HEAPU8.length/1048576):'sem Module'","valor":3105}
+[ 110.2 s] console: 480 mensagens (438 textos distintos), 0 erros; servidor: 41 linhas novas
+[ 118.1 s] ação {"espera":15}
+[ 118.1 s] ação {"avalia":"(window.ffUnity&&ffUnity.Module&&ffUnity.Module.HEAPU8)?Math.round(ffUnity.Module.HEAPU8.length/1048576):'sem Module'","valor":3105}
+[ 120.3 s] console: 480 mensagens (438 textos distintos), 0 erros; servidor: 41 linhas novas
+[ 130.3 s] console: 480 mensagens (438 textos distintos), 0 erros; servidor: 41 linhas novas
+[ 133.1 s] ação {"espera":15}
+[ 133.1 s] ação {"avalia":"(window.ffUnity&&ffUnity.Module&&ffUnity.Module.HEAPU8)?Math.round(ffUnity.Module.HEAPU8.length/1048576):'sem Module'","valor":3105}
+[ 140.3 s] console: 480 mensagens (438 textos distintos), 0 erros; servidor: 41 linhas novas
+[ 148.1 s] ação {"espera":15}
+[ 148.1 s] ação {"avalia":"(window.ffUnity&&ffUnity.Module&&ffUnity.Module.HEAPU8)?Math.round(ffUnity.Module.HEAPU8.length/1048576):'sem Module'","valor":3105}
+[ 150.3 s] console: 480 mensagens (438 textos distintos), 0 erros; servidor: 41 linhas novas
+[ 160.3 s] console: 480 mensagens (438 textos distintos), 0 erros; servidor: 41 linhas novas
+[ 163.2 s] ação {"espera":15}
+[ 163.2 s] ação {"avalia":"(window.ffUnity&&ffUnity.Module&&ffUnity.Module.HEAPU8)?Math.round(ffUnity.Module.HEAPU8.length/1048576):'sem Module'","valor":3105}
+[ 170.4 s] console: 480 mensagens (438 textos distintos), 0 erros; servidor: 41 linhas novas
+[ 178.2 s] ação {"espera":15}
+[ 178.2 s] ação {"avalia":"(window.ffUnity&&ffUnity.Module&&ffUnity.Module.HEAPU8)?Math.round(ffUnity.Module.HEAPU8.length/1048576):'sem Module'","valor":3212}
+[ 180.4 s] console: 480 mensagens (438 textos distintos), 0 erros; servidor: 41 linhas novas
+[ 190.4 s] console: 480 mensagens (438 textos distintos), 0 erros; servidor: 41 linhas novas
+[ 193.2 s] ação {"espera":15}
+[ 193.2 s] ação {"avalia":"(window.ffUnity&&ffUnity.Module&&ffUnity.Module.HEAPU8)?Math.round(ffUnity.Module.HEAPU8.length/1048576):'sem Module'","valor":3212}
+[ 200.4 s] console: 480 mensagens (438 textos distintos), 0 erros; servidor: 41 linhas novas
+[ 208.2 s] ação {"espera":15}
+[ 208.2 s] ação {"avalia":"(window.ffUnity&&ffUnity.Module&&ffUnity.Module.HEAPU8)?Math.round(ffUnity.Module.HEAPU8.length/1048576):'sem Module'","valor":3212}
+[ 210.4 s] console: 480 mensagens (438 textos distintos), 0 erros; servidor: 41 linhas novas
+[ 220.5 s] console: 480 mensagens (438 textos distintos), 0 erros; servidor: 41 linhas novas
+[ 223.2 s] ação {"espera":15}
+[ 223.2 s] ação {"avalia":"(window.ffUnity&&ffUnity.Module&&ffUnity.Module.HEAPU8)?Math.round(ffUnity.Module.HEAPU8.length/1048576):'sem Module'","valor":3212}
+[ 230.5 s] console: 480 mensagens (438 textos distintos), 0 erros; servidor: 41 linhas novas
+[ 238.2 s] ação {"espera":15}
+[ 238.2 s] ação {"avalia":"(window.ffUnity&&ffUnity.Module&&ffUnity.Module.HEAPU8)?Math.round(ffUnity.Module.HEAPU8.length/1048576):'sem Module'","valor":3212}
+[ 240.5 s] console: 480 mensagens (438 textos distintos), 0 erros; servidor: 41 linhas novas
+[ 250.0 s] console: 480 mensagens (438 textos distintos), 0 erros; servidor: 41 linhas novas
+[ 253.2 s] ação {"espera":15}
+[ 253.2 s] ação {"avalia":"(window.ffUnity&&ffUnity.Module&&ffUnity.Module.HEAPU8)?Math.round(ffUnity.Module.HEAPU8.length/1048576):'sem Module'","valor":3212}
+[ 260.0 s] console: 480 mensagens (438 textos distintos), 0 erros; servidor: 41 linhas novas
+[ 268.2 s] ação {"espera":15}
+[ 268.2 s] ação {"avalia":"(window.ffUnity&&ffUnity.Module&&ffUnity.Module.HEAPU8)?Math.round(ffUnity.Module.HEAPU8.length/1048576):'sem Module'","valor":3212}
+[ 270.1 s] console: 480 mensagens (438 textos distintos), 0 erros; servidor: 41 linhas novas
+[ 280.1 s] console: 480 mensagens (438 textos distintos), 0 erros; servidor: 41 linhas novas
+[ 283.2 s] ação {"espera":15}
+[ 283.2 s] ação {"avalia":"(window.ffUnity&&ffUnity.Module&&ffUnity.Module.HEAPU8)?Math.round(ffUnity.Module.HEAPU8.length/1048576):'sem Module'","valor":3212}
+[ 290.1 s] console: 480 mensagens (438 textos distintos), 0 erros; servidor: 41 linhas novas
+[ 298.2 s] ação {"espera":15}
+[ 298.2 s] ação {"avalia":"(window.ffUnity&&ffUnity.Module&&ffUnity.Module.HEAPU8)?Math.round(ffUnity.Module.HEAPU8.length/1048576):'sem Module'","valor":3212}
+[ 300.1 s] console: 480 mensagens (438 textos distintos), 0 erros; servidor: 41 linhas novas
+[ 310.1 s] console: 480 mensagens (438 textos distintos), 0 erros; servidor: 41 linhas novas
+[ 313.2 s] ação {"espera":15}
+[ 313.2 s] ação {"avalia":"(window.ffUnity&&ffUnity.Module&&ffUnity.Module.HEAPU8)?Math.round(ffUnity.Module.HEAPU8.length/1048576):'sem Module'","valor":3212}
+[ 320.2 s] console: 480 mensagens (438 textos distintos), 0 erros; servidor: 41 linhas novas
+[ 328.2 s] ação {"espera":15}
+[ 328.2 s] ação {"avalia":"(window.ffUnity&&ffUnity.Module&&ffUnity.Module.HEAPU8)?Math.round(ffUnity.Module.HEAPU8.length/1048576):'sem Module'","valor":3212}
+[ 328.3 s] captura fim (pedida aos 328.2 s): captura-02-fim.png (não preta=true, cores 18357)
+[ 328.3 s] ação {"captura":"fim"}
+[ 330.2 s] console: 480 mensagens (438 textos distintos), 0 erros; servidor: 41 linhas novas
+[ 340.2 s] console: 480 mensagens (438 textos distintos), 0 erros; servidor: 41 linhas novas
+[ 348.9 s] captura fim (pedida aos 348.7 s): captura-03-fim.png (não preta=true, cores 18314)
+Robô L01 — http://127.0.0.1:23314/?auto=1
+Início 2026-11-19T16:21:26.882Z  duração 348.7 s  GPU padrao (ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version))  janela 1020x638x1
+Espera: servidor:P_CL2FE_REQ_PC_LOADING_COMPLETE  →  alcançado aos 14 s  fim: ações + 20 s
+P3: evento=true captura_nao_preta=true erros_novos=sem base passou=sem base
+
+A página levou 1 s para ficar estável depois do evento.
+FPS na janela 15.1–348.7 s (depois que a página ficou estável após o evento (30 quadros seguidos abaixo de 100 ms)): 10009 quadros em 333.6 s, FPS mediano 30, médio 30, p95 33.4 ms, máx 33.5 ms, travadas (>100 ms) 0 somando 0 s
+FPS na rodada inteira: 10417 quadros em 348.7 s, FPS mediano 30, médio 29.9, p95 33.4 ms, máx 1133.2 ms, travadas (>100 ms) 3 somando 1.5 s
+Maiores travadas: 1133.2 ms aos 0.2 s; 200 ms aos 4.8 s; 166.7 ms aos 3.4 s
+
+Servidor (linhas novas: 41): P_CL2LS 2, P_CL2FE 20, entradas 1, pedidos de login 1 (página enviou 1), recusas de login 0
+       1  P_CL2LS_REQ_LOGIN
+       1  P_CL2LS_REQ_CHAR_SELECT
+      12  P_CL2FE_REQ_PC_JUMP
+       3  P_CL2FE_REQ_PC_STOP
+       2  P_CL2FE_REQ_PC_LOADING_COMPLETE
+       1  P_CL2FE_REQ_PC_ENTER
+       1  P_CL2FE_GM_REQ_PC_SPECIAL_STATE_SWITCH
+       1  P_CL2FE_REQ_PC_GOTO
+  eventos:
+       1  New login connection! 127.0.0.1
+       1  Login Server: Login success. Welcome ffteste44809d [4]
+       1  Login Server: Loaded 1 character
+       1  Login Server: Selected character [1]
+       1  Connecting to shard server
+       1  Login Server: Account [4] disconnected from login server
+       1  New shard connection! 127.0.0.1
+       1  (GM) Testeqok Webzrbn [1] has joined!
+       1  1 players
+       1  (GM) Testeqok Webzrbn [1] has left!
+       1  0 players
+
+Capturas:
+  evento pedida aos 15.1 s, pronta aos 15.2 s: captura-01-evento.png  canvas visível 850x638, claros 0.973, cores 67171, não preta=true
+  fim pedida aos 328.2 s, pronta aos 328.3 s: captura-02-fim.png  canvas visível 850x638, claros 0.923, cores 18357, não preta=true
+  fim pedida aos 348.7 s, pronta aos 348.9 s: captura-03-fim.png  canvas visível 850x638, claros 0.923, cores 18314, não preta=true
+
+Console: 0 erros em 0 grupos, 44 avisos em 4 grupos, 436 logs em 418 grupos
+window.ffLog (contagem da página): log 436 em 418 chaves, warn 2 em 2 chaves
+ERROS (0 grupos):
+AVISOS (4 grupos):
+      36  [1.4 s] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://127.0.0.1:23314/Build/webgl-mem.framework.js)
+       6  [0.2 s] WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://127.0.0.1:23314/Build/webgl-mem.framework.js)
+       1  [12.9 s] Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name: collision
+       1  [15.3 s] [pagina] trava do ponteiro recusada: WrongDocumentError
+          ↳ (anônima)@?auto=1:9
+
+Chrome fechado: processos restantes do perfil 0, perfil apagado true

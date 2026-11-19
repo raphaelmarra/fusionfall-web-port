@@ -118,9 +118,21 @@ function ponte(escuta, portaAlvo) {
     const c = { id: ++seq, porta: portaAlvo, chaveCS: CHAVE_PADRAO, chaveSC: CHAVE_PADRAO, outras: [], feAchada: false, desconhecidos: 0, cs: new Remontador(), sc: new Remontador() };
     const up = net.connect(portaAlvo, ALVO);
     grava({ c: c.id, porta: portaAlvo, evento: "conexão aberta" });
-    const fecha = (quem) => { if (c.fechada) return; c.fechada = true; grava({ c: c.id, porta: portaAlvo, evento: "conexão fechada", por: quem }); cli.destroy(); up.destroy(); if (quem === "servidor" && portaAlvo === PORTA_SHARD && c.idPC != null) sonda(c); };
-    cli.on("data", (d) => { up.write(d); try { for (const p of c.cs.adiciona(d)) trata(c, "C>S", p); } catch (e) { grava({ c: c.id, erro: String(e) }); } });
-    up.on("data", (d) => { cli.write(d); try { for (const p of c.sc.adiciona(d)) trata(c, "S>C", p); } catch (e) { grava({ c: c.id, erro: String(e) }); } });
+    // Pedaços brutos (2026-11-19, diagnóstico do reset): os últimos 40 de cada sentido, com hora, tamanho e os 8 primeiros
+    // bytes (cifrados). No fechamento, mostra o que ficou sem formar pacote: um tamanho declarado acima de 8192 faz o
+    // OpenFusion matar a conexão sem log (CNProtocol.cpp, step) e, com o corpo não lido, o fechamento vira RST.
+    const brutos = { "C>S": [], "S>C": [] };
+    const anota = (dir, d) => { const l = brutos[dir]; l.push({ t: Date.now(), n: d.length, ini: Buffer.from(d.subarray(0, 8)).toString("hex") }); if (l.length > 40) l.shift(); };
+    const pendente = (r) => { const b = r.buf; return { bytes: b.length, tamanho_declarado: b.length >= 4 ? new DataView(b.buffer, b.byteOffset).getUint32(0, true) : null }; };
+    const fecha = (quem) => {
+      if (c.fechada) return; c.fechada = true;
+      grava({ c: c.id, porta: portaAlvo, evento: "conexão fechada", por: quem, fin_do_servidor: !!c.fin, pendente_cs: pendente(c.cs), pendente_sc: pendente(c.sc) });
+      if (portaAlvo === PORTA_SHARD && c.idPC != null) { const agora = Date.now(); for (const dir of ["C>S", "S>C"]) grava({ c: c.id, brutos: dir, ultimos: brutos[dir].map((x) => ({ ms_antes: agora - x.t, n: x.n, ini: x.ini })) }); }
+      cli.destroy(); up.destroy(); if (quem === "servidor" && portaAlvo === PORTA_SHARD && c.idPC != null) sonda(c);
+    };
+    cli.on("data", (d) => { up.write(d); anota("C>S", d); try { for (const p of c.cs.adiciona(d)) trata(c, "C>S", p); } catch (e) { grava({ c: c.id, erro: String(e) }); } });
+    up.on("data", (d) => { cli.write(d); anota("S>C", d); try { for (const p of c.sc.adiciona(d)) trata(c, "S>C", p); } catch (e) { grava({ c: c.id, erro: String(e) }); } });
+    up.on("end", () => { c.fin = true; grava({ c: c.id, porta: portaAlvo, evento: "servidor mandou FIN" }); });
     cli.on("close", () => fecha("cliente")); up.on("close", () => fecha("servidor"));
     cli.on("error", () => {}); up.on("error", (e) => grava({ c: c.id, erro: "upstream " + e.code }));
   }).listen(escuta, "127.0.0.1", () => console.log(`tap: 127.0.0.1:${escuta} -> ${ALVO}:${portaAlvo}`));
