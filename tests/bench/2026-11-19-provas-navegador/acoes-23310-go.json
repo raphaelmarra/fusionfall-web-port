@@ -1,0 +1,3 @@
+[{"espera":2},{"captura":"inicio"},
+ {"clique":[649,364]},{"espera":12},{"captura":"depois-go"},
+ {"aperta":"Enter"},{"espera":1},{"texto":"/warp 11 1"},{"espera":0.5},{"captura":"antes-send"},{"clique":[307,625]},{"espera":3},{"captura":"depois-send"}]

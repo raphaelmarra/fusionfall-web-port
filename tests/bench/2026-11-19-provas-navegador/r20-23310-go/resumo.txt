@@ -1,0 +1,52 @@
+Robô L01 — http://127.0.0.1:23310/?auto=1
+Início 2026-11-19T07:18:55.749Z  duração 32.6 s  GPU padrao (ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version))  janela 1020x638x1
+Espera: servidor:P_CL2FE_REQ_PC_LOADING_COMPLETE  →  alcançado aos 10 s  fim: ações + 2 s
+P3: evento=true captura_nao_preta=true erros_novos=sem base passou=sem base
+
+A página levou 0.6 s para ficar estável depois do evento.
+FPS na janela 10.6–32.6 s (depois que a página ficou estável após o evento (30 quadros seguidos abaixo de 100 ms)): 1299 quadros em 22 s, FPS mediano 59.9, médio 59, p95 16.8 ms, máx 116.6 ms, travadas (>100 ms) 1 somando 0.1 s
+FPS na rodada inteira: 1742 quadros em 32.6 s, FPS mediano 59.9, médio 53.5, p95 16.8 ms, máx 1166.5 ms, travadas (>100 ms) 5 somando 2.9 s
+Maiores travadas: 1166.5 ms aos 2.6 s; 849.9 ms aos 5 s; 500 ms aos 6.7 s; 299.9 ms aos 0.2 s; 116.6 ms aos 12.9 s
+
+Servidor (linhas novas: 25): P_CL2LS 2, P_CL2FE 8, entradas 1, pedidos de login 1 (página enviou 1), recusas de login 0
+       1  P_CL2LS_REQ_LOGIN
+       1  P_CL2LS_REQ_CHAR_SELECT
+       3  P_CL2FE_REQ_PC_JUMP
+       2  P_CL2FE_REQ_PC_LOADING_COMPLETE
+       1  P_CL2FE_REQ_PC_ENTER
+       1  P_CL2FE_REQ_PC_REGEN
+       1  P_CL2FE_REQ_PC_STOP
+  eventos:
+       1  New login connection! 127.0.0.1
+       1  Login Server: Login success. Welcome ffteste44809d [4]
+       1  Login Server: Loaded 1 character
+       1  Login Server: Selected character [1]
+       1  Connecting to shard server
+       1  Login Server: Account [4] disconnected from login server
+       1  New shard connection! 127.0.0.1
+       1  (GM) Testeqok Webzrbn [1] has joined!
+       1  1 players
+       1  [INFO] Saving 1 players to DB...
+       1  [INFO] Done.
+
+Capturas:
+  evento pedida aos 10.6 s, pronta aos 10.7 s: captura-01-evento.png  canvas visível 850x638, claros 0.95, cores 6688, não preta=true
+  inicio pedida aos 12.8 s, pronta aos 12.9 s: captura-02-inicio.png  canvas visível 850x638, claros 0.95, cores 6660, não preta=true
+  depois-go pedida aos 24.9 s, pronta aos 25.1 s: captura-03-depois-go.png  canvas visível 850x638, claros 0.982, cores 99319, não preta=true
+  antes-send pedida aos 27.1 s, pronta aos 27.3 s: captura-04-antes-send.png  canvas visível 850x638, claros 0.952, cores 100000, não preta=true
+  depois-send pedida aos 30.3 s, pronta aos 30.5 s: captura-05-depois-send.png  canvas visível 850x638, claros 0.952, cores 100000, não preta=true
+  fim pedida aos 32.6 s, pronta aos 32.7 s: captura-06-fim.png  canvas visível 850x638, claros 0.952, cores 100000, não preta=true
+
+Console: 12 erros em 2 grupos, 32 avisos em 4 grupos, 188 logs em 155 grupos
+window.ffLog (contagem da página): log 188 em 155 chaves, warn 6 em 2 chaves, error 12 em 2 chaves
+ERROS (2 grupos):
+       6  [9.7 s] Failed to load Mob/fusion_eduardo.kfm - URL Asset bundle has not been loaded WAS: invalid.resourceFile
+          ↳ _003C_003Ec__CompilerGenerated4_MoveNext
+       6  [9.8 s] Failed to load asset Mob/fusion_eduardo.kfm
+          ↳ _003C_003Ec__CompilerGenerated95_MoveNext
+AVISOS (4 grupos):
+      20  [0.7 s] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://127.0.0.1:23310/Build/webgl-trabalho.framework.js)
+       6  [0.3 s] WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://127.0.0.1:23310/Build/webgl-trabalho.framework.js)
+       5  [8.1 s] Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name:
+       1  [25.1 s] [pagina] trava do ponteiro recusada: WrongDocumentError
+          ↳ (anônima)@?auto=1:10

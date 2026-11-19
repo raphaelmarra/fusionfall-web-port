@@ -1,0 +1,3 @@
+[{"espera":2},{"captura":"inicio"},
+ {"clique":[540,610]},{"espera":1},{"captura":"fechou-console"},
+ {"aperta":"Enter"},{"espera":1},{"texto":"/warp 11 1"},{"espera":0.5},{"captura":"antes-send"},{"clique":[307,625]},{"espera":3},{"captura":"depois-send"}]

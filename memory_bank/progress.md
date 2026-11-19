@@ -5,6 +5,8 @@
 
 ## 2026-11-19
 
+- **[sucesso]** Provas no navegador (tests/bench/2026-11-19-provas-navegador): som (AudioContext running), fala com NPC e missão aceita (TASK_START, missão 449), /warp (causa: a janela de erros do Development Build na 23310 toma o clique do SEND; roteiro: SEND + fechar o menu).
+- **[fracasso]** No navegador: efeitos de golpe e de nano não aparecem (protocolo ok); inventário e SETTINGS ficam sob uma camada azul quase opaca; grama ausente na 23311 porque os bundles publicados (19h56) têm o shader de grama antigo.
 - **[decisão]** RM: recursos padrão do Unity 2.5 (Plane 10209, texturas de GUI 11001-11026) vêm do Unity 6 pelo mesmo ID (ADR-0002).
 - **[sucesso]** Patches prontos em derived/pendente/ (aplicar com o Unity fechado): holograma-e-padrao (câmera do Dexter + shaders Realtime compilando), particulas (curvas de largura, altura e rotação de 604/84/218 renderizadores, uvTiles, rastro da espada = Particles/Additive), rotacao-e-fatfactor (rotação de UV em graus com pivô, _FatFactor). Pendentes fora dos patches: stretch 4/5 de 130 sistemas, escala dupla das partículas, rotação das faces do Skybox (2 materiais).
 - **[decisão]** Trabalho paralelo seguro enquanto o Unity converte: provas pelo robô na 23311 e patches preparados em derived/pendente/ com spikes em projetos Unity descartáveis; nada em client/ até a rodada terminar.
