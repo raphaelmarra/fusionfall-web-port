@@ -304,6 +304,19 @@ public static class ConverteMundo
             AssetDatabase.AddObjectToAsset(kv.Key, Conteiner(kv.Value, PastaRecursos)); salvos++;
         }
         AssetDatabase.SaveAssets();
+        // MY STUFF (item 3 da docs/FILA.md, 2ª tentativa, 2026-11-19): os três painéis do UserEquip desenham com
+        // GUI.depth 9. No Unity 6 o primeiro componente ligado fica por cima, e o fundo do Panel_UserClothes cobria
+        // os outros dois (tests/bench/2026-11-19-camada-azul). A 1ª tentativa (executionOrder) não muda a ordem do
+        // OnGUI. Aqui o Panel_UserClothes vai para depois dos outros painéis; o código original não muda.
+        // Desvio registrado: a ordem dos componentes do UserEquip difere do main.unity3d.
+        foreach (var go in UnityEngine.Object.FindObjectsByType<GameObject>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            var roupas = go.GetComponents<Component>().FirstOrDefault(c => c != null && c.GetType().Name == "Panel_UserClothes");
+            if (roupas == null) continue;
+            int passos = 0;
+            while (go.GetComponents<Component>().Last() != roupas && UnityEditorInternal.ComponentUtility.MoveComponentDown(roupas)) passos++;
+            Debug.Log($"[MontaInicio] {go.name}: Panel_UserClothes movido {passos} posição(ões) para o fim");
+        }
         UnityEditor.SceneManagement.EditorSceneManager.SaveScene(cena, $"{Pasta}/Inicio.unity");
         var rel = new StringBuilder();
         rel.AppendLine(mundo.Relatorio.ToString());

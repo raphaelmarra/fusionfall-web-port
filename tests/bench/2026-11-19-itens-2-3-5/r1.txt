@@ -31,3 +31,31 @@
 [ 125.2 s] captura mystuff (pedida aos 125 s): captura-04-mystuff.png (não preta=true, cores 61132)
 [ 125.2 s] ação {"captura":"mystuff"}
 [ 130.3 s] console: 1082 mensagens (363 textos distintos), 1 erros; servidor: 24 linhas novas
+[ 140.3 s] console: 1082 mensagens (363 textos distintos), 1 erros; servidor: 24 linhas novas
+[ 150.3 s] console: 1082 mensagens (363 textos distintos), 1 erros; servidor: 24 linhas novas
+[ 160.3 s] console: 1082 mensagens (363 textos distintos), 1 erros; servidor: 25 linhas novas
+[ 167.9 s] ação {"aperta":"Escape"}
+[ 168.9 s] ação {"espera":1}
+[ 169.0 s] ação {"clique":[916,69]}
+[ 170.0 s] ação {"espera":1}
+[ 170.0 s] ação {"clique":[600,250]}
+[ 170.3 s] console: 1087 mensagens (366 textos distintos), 1 erros; servidor: 26 linhas novas
+[ 171.0 s] ação {"espera":1}
+[ 171.0 s] ação {"aperta":"Enter"}
+[ 173.0 s] ação {"espera":2}
+[ 173.0 s] ação {"clique":[860,257]}
+[ 176.0 s] ação {"espera":3}
+[ 176.1 s] captura settings-antes (pedida aos 176 s): captura-05-settings-antes.png (não preta=true, cores 43700)
+[ 176.1 s] ação {"captura":"settings-antes"}
+[ 176.6 s] ação {"move":{"de":[430,276],"para":[296,276],"botao":"left"}}
+[ 177.6 s] ação {"espera":1}
+[ 177.6 s] captura settings-near (pedida aos 177.6 s): captura-06-settings-near.png (não preta=true, cores 44562)
+[ 177.7 s] ação {"captura":"settings-near"}
+[ 177.7 s] ação {"clique":[737,562]}
+[ 180.3 s] console: 1098 mensagens (369 textos distintos), 1 erros; servidor: 30 linhas novas
+[ 180.7 s] ação {"espera":3}
+[ 180.7 s] ação {"avalia":"(setTimeout(function(){location.reload();},500), \"recarregando\")","valor":"recarregando"}
+[robô] autologin.json respondido com a credencial de fusionfall-teste3.env
+[ 190.4 s] console: 1261 mensagens (379 textos distintos), 1 erros; servidor: 45 linhas novas
+[ 200.4 s] console: 1273 mensagens (382 textos distintos), 1 erros; servidor: 49 linhas novas
+[ 210.4 s] console: 1274 mensagens (382 textos distintos), 1 erros; servidor: 49 linhas novas
