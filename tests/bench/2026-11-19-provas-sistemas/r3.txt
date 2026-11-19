@@ -126,3 +126,199 @@
 [ 206.3 s] ação {"espera":1.5}
 [ 206.5 s] captura ovo-andou (pedida aos 206.3 s): captura-16-ovo-andou.png (não preta=true, cores 86039)
 [ 206.5 s] ação {"captura":"ovo-andou"}
+[ 210.2 s] console: 321 mensagens (184 textos distintos), 0 erros; servidor: 87 linhas novas
+[ 220.2 s] console: 321 mensagens (184 textos distintos), 0 erros; servidor: 87 linhas novas
+[ 230.3 s] console: 321 mensagens (184 textos distintos), 0 erros; servidor: 90 linhas novas
+[ 240.3 s] console: 321 mensagens (184 textos distintos), 0 erros; servidor: 91 linhas novas
+[ 245.5 s] ação {"aperta":"Enter"}
+[ 246.5 s] ação {"espera":1}
+[ 246.7 s] ação {"texto":"/egg 61"}
+[ 247.2 s] ação {"espera":0.5}
+[ 247.3 s] ação {"clique":[307,625]}
+[ 249.3 s] ação {"espera":2}
+[ 249.3 s] ação {"clique":[912,137]}
+[ 250.3 s] console: 323 mensagens (184 textos distintos), 0 erros; servidor: 111 linhas novas
+[ 250.8 s] ação {"espera":1.5}
+[ 250.9 s] captura ovo2 (pedida aos 250.8 s): captura-17-ovo2.png (não preta=true, cores 88363)
+[ 251.0 s] ação {"captura":"ovo2"}
+[ 251.5 s] ação {"tecla":"s","ms":500}
+[ 252.5 s] ação {"espera":1}
+[ 252.6 s] captura ovo2-recuou (pedida aos 252.5 s): captura-18-ovo2-recuou.png (não preta=true, cores 91953)
+[ 252.6 s] ação {"captura":"ovo2-recuou"}
+[ 260.4 s] console: 324 mensagens (184 textos distintos), 0 erros; servidor: 125 linhas novas
+[ 270.4 s] console: 324 mensagens (184 textos distintos), 0 erros; servidor: 157 linhas novas
+[ 279.8 s] ação {"aperta":"Enter"}
+[ 280.4 s] console: 324 mensagens (184 textos distintos), 0 erros; servidor: 175 linhas novas
+[ 280.8 s] ação {"espera":1}
+[ 281.2 s] ação {"texto":"/buff 156 60"}
+[ 281.7 s] ação {"espera":0.5}
+[ 281.7 s] ação {"clique":[307,625]}
+[ 283.7 s] ação {"espera":2}
+[ 283.7 s] ação {"clique":[912,137]}
+[ 285.2 s] ação {"espera":1.5}
+[ 285.4 s] captura buff (pedida aos 285.2 s): captura-19-buff.png (não preta=true, cores 80732)
+[ 285.4 s] ação {"captura":"buff"}
+[ 290.5 s] console: 324 mensagens (184 textos distintos), 0 erros; servidor: 176 linhas novas
+[ 300.5 s] console: 324 mensagens (184 textos distintos), 0 erros; servidor: 176 linhas novas
+[ 302.9 s] ação {"aperta":"Enter"}
+[ 304.4 s] ação {"espera":1.5}
+[ 304.6 s] captura menu (pedida aos 304.4 s): captura-20-menu.png (não preta=true, cores 86780)
+[ 304.6 s] ação {"captura":"menu"}
+[ 310.0 s] console: 325 mensagens (184 textos distintos), 0 erros; servidor: 178 linhas novas
+[ 310.9 s] ação {"clique":[158,474]}
+[ 312.4 s] ação {"espera":1.5}
+[ 312.6 s] captura emote-lista (pedida aos 312.5 s): captura-21-emote-lista.png (não preta=true, cores 88045)
+[ 312.6 s] ação {"captura":"emote-lista"}
+[ 318.4 s] ação {"clique":[257,341]}
+[ 319.2 s] ação {"espera":0.8}
+[ 319.3 s] captura emote-dance (pedida aos 319.2 s): captura-22-emote-dance.png (não preta=true, cores 89661)
+[ 319.3 s] ação {"captura":"emote-dance"}
+[ 320.1 s] console: 325 mensagens (184 textos distintos), 0 erros; servidor: 180 linhas novas
+[ 320.8 s] ação {"espera":1.5}
+[   321 s] captura emote-dance-2 (pedida aos 320.8 s): captura-23-emote-dance-2.png (não preta=true, cores 100000)
+[ 321.0 s] ação {"captura":"emote-dance-2"}
+[ 330.1 s] console: 325 mensagens (184 textos distintos), 0 erros; servidor: 188 linhas novas
+[ 333.7 s] ação {"clique":[356,360]}
+[ 334.5 s] ação {"espera":0.8}
+[ 334.7 s] captura dance1-a (pedida aos 334.5 s): captura-24-dance1-a.png (não preta=true, cores 81490)
+[ 334.7 s] ação {"captura":"dance1-a"}
+[ 335.9 s] ação {"espera":1.2}
+[   336 s] captura dance1-b (pedida aos 335.9 s): captura-25-dance1-b.png (não preta=true, cores 93266)
+[ 336.1 s] ação {"captura":"dance1-b"}
+[ 340.1 s] console: 328 mensagens (184 textos distintos), 0 erros; servidor: 190 linhas novas
+[ 350.2 s] console: 328 mensagens (184 textos distintos), 0 erros; servidor: 224 linhas novas
+[ 353.0 s] ação {"tecla":"w","ms":1500}
+[ 354.0 s] ação {"espera":1}
+[ 354.0 s] ação {"aperta":"Enter"}
+[ 355.0 s] ação {"espera":1}
+[ 355.0 s] ação {"clique":[158,474]}
+[ 356.0 s] ação {"espera":1}
+[ 356.0 s] ação {"clique":[257,341]}
+[ 357.0 s] ação {"espera":1}
+[ 357.0 s] ação {"clique":[356,360]}
+[ 357.5 s] ação {"espera":0.5}
+[ 357.5 s] ação {"clique":[912,137]}
+[ 357.8 s] ação {"espera":0.3}
+[   358 s] captura dance-a (pedida aos 357.8 s): captura-26-dance-a.png (não preta=true, cores 77944)
+[ 358.0 s] ação {"captura":"dance-a"}
+[ 358.7 s] ação {"espera":0.7}
+[ 358.9 s] captura dance-b (pedida aos 358.7 s): captura-27-dance-b.png (não preta=true, cores 77899)
+[ 358.9 s] ação {"captura":"dance-b"}
+[ 359.6 s] ação {"espera":0.7}
+[ 359.7 s] captura dance-c (pedida aos 359.6 s): captura-28-dance-c.png (não preta=true, cores 77853)
+[ 359.7 s] ação {"captura":"dance-c"}
+[ 360.2 s] console: 331 mensagens (184 textos distintos), 0 erros; servidor: 259 linhas novas
+[ 367.6 s] ação {"aperta":"Enter"}
+[ 368.6 s] ação {"espera":1}
+[ 368.6 s] ação {"clique":[860,209]}
+[ 370.2 s] console: 723 mensagens (186 textos distintos), 0 erros; servidor: 262 linhas novas
+[ 370.6 s] ação {"espera":2}
+[ 370.7 s] captura email (pedida aos 370.6 s): captura-29-email.png (não preta=true, cores 30294)
+[ 370.7 s] ação {"captura":"email"}
+[ 377.0 s] ação {"clique":[476,64]}
+[ 379.0 s] ação {"espera":2}
+[ 379.1 s] captura email-novo (pedida aos 379 s): captura-30-email-novo.png (não preta=true, cores 28770)
+[ 379.1 s] ação {"captura":"email-novo"}
+[ 380.2 s] console: 2755 mensagens (188 textos distintos), 0 erros; servidor: 262 linhas novas
+[ 390.3 s] console: 3957 mensagens (188 textos distintos), 0 erros; servidor: 262 linhas novas
+[ 392.4 s] ação {"clique":[300,96]}
+[ 393.0 s] ação {"texto":"Funny Benoitangel"}
+[ 393.0 s] ação {"clique":[364,129]}
+[ 393.2 s] ação {"texto":"prova"}
+[ 393.2 s] ação {"clique":[328,240]}
+[ 393.6 s] ação {"texto":"teste de email"}
+[ 394.1 s] ação {"espera":0.5}
+[ 394.2 s] captura email-preenchido (pedida aos 394.1 s): captura-31-email-preenchido.png (não preta=true, cores 29045)
+[ 394.2 s] ação {"captura":"email-preenchido"}
+[ 394.3 s] ação {"clique":[489,523]}
+[ 396.8 s] ação {"espera":2.5}
+[ 396.8 s] captura email-enviado (pedida aos 396.8 s): captura-32-email-enviado.png (não preta=true, cores 9537)
+[ 396.9 s] ação {"captura":"email-enviado"}
+[ 400.3 s] console: 5402 mensagens (192 textos distintos), 0 erros; servidor: 266 linhas novas
+[ 410.3 s] console: 6602 mensagens (192 textos distintos), 0 erros; servidor: 266 linhas novas
+[ 420.3 s] console: 7804 mensagens (192 textos distintos), 0 erros; servidor: 266 linhas novas
+[ 424.6 s] ação {"clique":[855,186]}
+[ 425.6 s] ação {"espera":1}
+[ 425.6 s] ação {"clique":[165,523]}
+[ 426.6 s] ação {"espera":1}
+[ 426.6 s] ação {"clique":[916,70]}
+[ 428.6 s] ação {"espera":2}
+[ 428.6 s] ação {"aperta":"Enter"}
+[ 429.6 s] ação {"espera":1}
+[ 429.6 s] ação {"clique":[860,161]}
+[ 430.3 s] console: 9036 mensagens (193 textos distintos), 0 erros; servidor: 270 linhas novas
+[ 432.1 s] ação {"espera":2.5}
+[ 432.2 s] captura mystuff (pedida aos 432.1 s): captura-33-mystuff.png (não preta=true, cores 9537)
+[ 432.2 s] ação {"captura":"mystuff"}
+[ 439.1 s] ação {"clique":[690,372]}
+[ 440.1 s] ação {"espera":1}
+[ 440.1 s] ação {"clique":[165,523]}
+[ 440.3 s] console: 10249 mensagens (195 textos distintos), 1 erros; servidor: 270 linhas novas
+[ 441.6 s] ação {"espera":1.5}
+[ 441.7 s] ação {"clique":[916,70]}
+[ 443.7 s] ação {"espera":2}
+[ 443.8 s] captura fechou (pedida aos 443.7 s): captura-34-fechou.png (não preta=true, cores 77475)
+[ 443.8 s] ação {"captura":"fechou"}
+[ 449.9 s] ação {"aperta":"Enter"}
+[ 450.4 s] console: 10420 mensagens (197 textos distintos), 1 erros; servidor: 296 linhas novas
+[ 450.9 s] ação {"espera":1}
+[ 450.9 s] ação {"clique":[860,161]}
+[ 453.4 s] ação {"espera":2.5}
+[ 453.5 s] captura mystuff (pedida aos 453.4 s): captura-35-mystuff.png (não preta=true, cores 53176)
+[ 453.5 s] ação {"captura":"mystuff"}
+[ 460.4 s] console: 10422 mensagens (197 textos distintos), 1 erros; servidor: 321 linhas novas
+[ 462.4 s] ação {"move":{"de":[660,112],"para":[155,390],"passos":30,"ms":25,"botao":"left"}}
+[ 464.4 s] ação {"espera":2}
+[ 464.5 s] captura arrastou-veiculo (pedida aos 464.4 s): captura-36-arrastou-veiculo.png (não preta=true, cores 53231)
+[ 464.5 s] ação {"captura":"arrastou-veiculo"}
+[ 470.4 s] console: 10423 mensagens (197 textos distintos), 1 erros; servidor: 343 linhas novas
+[ 480.5 s] console: 10423 mensagens (197 textos distintos), 1 erros; servidor: 376 linhas novas
+[ 482.0 s] ação {"clique":[916,70]}
+[ 484.0 s] ação {"espera":2}
+[ 484.0 s] ação {"aperta":"Enter"}
+[ 485.0 s] ação {"espera":1}
+[ 485.4 s] ação {"texto":"/equipitem 1"}
+[ 485.9 s] ação {"espera":0.5}
+[ 485.9 s] ação {"clique":[307,625]}
+[ 487.9 s] ação {"espera":2}
+[ 488.1 s] captura equipitem (pedida aos 487.9 s): captura-37-equipitem.png (não preta=true, cores 80812)
+[ 488.1 s] ação {"captura":"equipitem"}
+[ 490.5 s] console: 10429 mensagens (199 textos distintos), 1 erros; servidor: 392 linhas novas
+[ 498.1 s] ação {"texto":"/registerall"}
+[ 498.6 s] ação {"espera":0.5}
+[ 498.7 s] ação {"clique":[307,625]}
+[ 500.0 s] console: 10430 mensagens (199 textos distintos), 1 erros; servidor: 393 linhas novas
+[ 500.7 s] ação {"espera":2}
+[ 500.7 s] ação {"aperta":"Enter"}
+[ 501.7 s] ação {"espera":1}
+[ 502.3 s] ação {"texto":"/goto 6320 1918 -56"}
+[ 502.8 s] ação {"espera":0.5}
+[ 502.8 s] ação {"clique":[307,625]}
+[ 510.1 s] console: 10438 mensagens (202 textos distintos), 1 erros; servidor: 401 linhas novas
+[ 510.8 s] ação {"espera":8}
+[ 510.8 s] ação {"clique":[912,137]}
+[ 512.3 s] ação {"espera":1.5}
+[ 512.4 s] captura perto-599 (pedida aos 512.3 s): captura-38-perto-599.png (não preta=true, cores 45166)
+[ 512.5 s] ação {"captura":"perto-599"}
+[ 519.4 s] ação {"clique":[720,311]}
+[ 520.1 s] console: 10441 mensagens (203 textos distintos), 1 erros; servidor: 402 linhas novas
+[ 521.9 s] ação {"espera":2.5}
+[   522 s] captura warp-lista (pedida aos 521.9 s): captura-39-warp-lista.png (não preta=true, cores 98045)
+[ 522.1 s] ação {"captura":"warp-lista"}
+[ 528.7 s] ação {"clique":[228,205]}
+[ 529.7 s] ação {"espera":1}
+[ 529.7 s] ação {"clique":[310,559]}
+[ 530.1 s] console: 10444 mensagens (204 textos distintos), 1 erros; servidor: 402 linhas novas
+[ 539.7 s] ação {"espera":10}
+[ 539.9 s] captura apos-transporte (pedida aos 539.7 s): captura-40-apos-transporte.png (não preta=true, cores 70735)
+[ 539.9 s] ação {"captura":"apos-transporte"}
+[ 540.2 s] console: 10453 mensagens (209 textos distintos), 2 erros; servidor: 407 linhas novas
+[ 550.2 s] console: 10453 mensagens (209 textos distintos), 2 erros; servidor: 410 linhas novas
+[ 560.2 s] console: 10453 mensagens (209 textos distintos), 2 erros; servidor: 410 linhas novas
+[ 570.3 s] console: 10453 mensagens (209 textos distintos), 2 erros; servidor: 411 linhas novas
+[ 573.7 s] ação {"aperta":"Enter"}
+[ 574.7 s] ação {"espera":1}
+[ 575.3 s] ação {"texto":"/goto 6345 1650 -55"}
+[ 575.8 s] ação {"espera":0.5}
+[ 575.9 s] ação {"clique":[307,625]}
+[ 580.3 s] console: 10463 mensagens (212 textos distintos), 2 erros; servidor: 421 linhas novas

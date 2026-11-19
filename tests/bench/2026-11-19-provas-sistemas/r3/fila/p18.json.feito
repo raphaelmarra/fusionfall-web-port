@@ -1,0 +1,25 @@
+[
+ {
+  "clique": [
+   257,
+   341
+  ],
+  "aos_s": 318.3
+ },
+ {
+  "espera": 0.8,
+  "aos_s": 318.4
+ },
+ {
+  "captura": "emote-dance",
+  "aos_s": 319.2
+ },
+ {
+  "espera": 1.5,
+  "aos_s": 319.3
+ },
+ {
+  "captura": "emote-dance-2",
+  "aos_s": 320.8
+ }
+]

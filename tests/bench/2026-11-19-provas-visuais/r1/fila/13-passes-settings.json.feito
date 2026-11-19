@@ -1,0 +1,99 @@
+[
+ {
+  "avalia": "(async () => { const c = document.querySelector('#unity-canvas') || document.querySelector('canvas'); const gl = c.getContext('webgl2'); const vp = {}, nomes = {}; let quadros = 0, fb = 0; const o = { viewport: gl.viewport, useProgram: gl.useProgram, bindFramebuffer: gl.bindFramebuffer }; gl.viewport = function (x, y, w, h) { const k = w + 'x' + h; vp[k] = (vp[k] || 0) + 1; return o.viewport.call(this, x, y, w, h); }; gl.bindFramebuffer = function (t, f) { fb++; return o.bindFramebuffer.call(this, t, f); }; gl.useProgram = function (p) { if (p) { const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); const us = []; for (let i = 0; i < n; i++) us.push(gl.getActiveUniform(p, i).name); const k = us.sort().join('|').slice(0, 160); nomes[k] = (nomes[k] || 0) + 1; } return o.useProgram.call(this, p); }; await new Promise((r) => { let n = 0; const f = () => { if (++n >= 3) r(); else requestAnimationFrame(f); }; requestAnimationFrame(f); }); Object.assign(gl, o); delete gl.viewport; delete gl.useProgram; delete gl.bindFramebuffer; return { canvas: [c.width, c.height], viewports: vp, bindFramebuffer_em_3_quadros: fb, programas_por_uniformes: Object.entries(nomes).sort((a, b) => b[1] - a[1]).slice(0, 40) }; })()",
+  "valor": {
+   "canvas": [
+    1024,
+    768
+   ],
+   "viewports": {
+    "256x192": 3,
+    "1024x768": 3
+   },
+   "bindFramebuffer_em_3_quadros": 21,
+   "programas_por_uniformes": [
+    [
+     "_AmbColor|_Color|_Emission|_MainTex|_MainTex_ST|glstate_lightmodel_ambient|hlslcc_mtx4x4unity_MatrixInvV[0]|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_Ob",
+     69
+    ],
+    [
+     "_Color|_FatFactor|_MainTex|_MainTex_ST|_ShaderMap|hlslcc_mtx4x4unity_MatrixInvV[0]|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_MatrixV[0]|hlslcc_mtx4x4uni",
+     45
+    ],
+    [
+     "_FatFactor|_Outline|_OutlineColor|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",
+     45
+    ],
+    [
+     "_Emission|_MainTex|_MainTex_ST|glstate_lightmodel_ambient|hlslcc_mtx4x4unity_MatrixInvV[0]|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]|hl",
+     18
+    ],
+    [
+     "_MainTex|_MainTex_ST|_TintColor|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",
+     12
+    ],
+    [
+     "_Control|_LightMap|_Splat0|_Splat0_ST|_Splat1|_Splat1_ST|_Splat2|_Splat2_ST|_Splat3|_Splat3_ST|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0",
+     9
+    ],
+    [
+     "_Color|_MainTex|_MainTex_ST|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",
+     9
+    ],
+    [
+     "_AmbColor|_Color|_Emission|_FatFactor|_MainTex|_MainTex_ST|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_MatrixV[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]|unit",
+     6
+    ],
+    [
+     "_Exposure|_FrontTex|_FrontTex_HDR|_Rotation|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",
+     3
+    ],
+    [
+     "_BackTex|_BackTex_HDR|_Exposure|_Rotation|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",
+     3
+    ],
+    [
+     "_Exposure|_LeftTex|_LeftTex_HDR|_Rotation|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",
+     3
+    ],
+    [
+     "_Exposure|_RightTex|_RightTex_HDR|_Rotation|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",
+     3
+    ],
+    [
+     "_Exposure|_Rotation|_Tint|_UpTex|_UpTex_HDR|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",
+     3
+    ],
+    [
+     "_DownTex|_DownTex_HDR|_Exposure|_Rotation|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",
+     3
+    ],
+    [
+     "_CameraPosition|_CameraRight|_CameraUp|_Cutoff|_MainTex|_WaveAndDistance|_WavingTint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",
+     3
+    ],
+    [
+     "_BumpMap|_Color|_Emission|_MainTex|_MainTex_ST|_ShaderMap|_Speed|_Time|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_MatrixV[0]|hlslcc_mtx4x4unity_ObjectToW",
+     3
+    ],
+    [
+     "_MainTex|_MainTex_ST|_ReflectiveColorCube|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",
+     3
+    ],
+    [
+     "_Color|_MainTex|hlslcc_mtx4x4_TexGen[0]|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",
+     3
+    ],
+    [
+     "_Color|_MainTex|_MainTex_TexelSize|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",
+     3
+    ],
+    [
+     "_GUIClipTexture|_MainTex|_MainTex_ST|_ManualTex2SRGB|hlslcc_mtx4x4unity_GUIClipTextureMatrix[0]|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_MatrixV[0]|hls",
+     3
+    ]
+   ]
+  },
+  "aos_s": 207
+ }
+]

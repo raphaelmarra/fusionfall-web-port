@@ -1,0 +1,83 @@
+[
+ {
+  "tecla": "w",
+  "ms": 1500,
+  "aos_s": 351.5
+ },
+ {
+  "espera": 1,
+  "aos_s": 353
+ },
+ {
+  "aperta": "Enter",
+  "aos_s": 354
+ },
+ {
+  "espera": 1,
+  "aos_s": 354
+ },
+ {
+  "clique": [
+   158,
+   474
+  ],
+  "aos_s": 355
+ },
+ {
+  "espera": 1,
+  "aos_s": 355
+ },
+ {
+  "clique": [
+   257,
+   341
+  ],
+  "aos_s": 356
+ },
+ {
+  "espera": 1,
+  "aos_s": 356
+ },
+ {
+  "clique": [
+   356,
+   360
+  ],
+  "aos_s": 357
+ },
+ {
+  "espera": 0.5,
+  "aos_s": 357
+ },
+ {
+  "clique": [
+   912,
+   137
+  ],
+  "aos_s": 357.5
+ },
+ {
+  "espera": 0.3,
+  "aos_s": 357.5
+ },
+ {
+  "captura": "dance-a",
+  "aos_s": 357.8
+ },
+ {
+  "espera": 0.7,
+  "aos_s": 358
+ },
+ {
+  "captura": "dance-b",
+  "aos_s": 358.7
+ },
+ {
+  "espera": 0.7,
+  "aos_s": 358.9
+ },
+ {
+  "captura": "dance-c",
+  "aos_s": 359.6
+ }
+]

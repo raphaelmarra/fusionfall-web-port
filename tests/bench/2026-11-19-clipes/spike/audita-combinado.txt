@@ -1,0 +1,9 @@
+alvo customassetbundle-ce09c4c9be8a046ca92e0044f22d1b99#34551: original +p2gxtBkMr5dkmk10tA9I0QiN/yUk27t5B/2jMfM928= convertido +p2gxtBkMr5dkmk10tA9I0QiN/yUk27t5B/2jMfM928= IGUAL
+alvo customassetbundle-755e8d758154e4b5cb1ee36c6cdedc63#1733: original Jvu0tR6RzUP/ysdufd7UFXcomzGzLDWE2Wg2UXckB88= convertido Jvu0tR6RzUP/ysdufd7UFXcomzGzLDWE2Wg2UXckB88= IGUAL
+alvo customassetbundle-9b69601ac51b441a3b641916ed45c1f0#208: original Jvu0tR6RzUP/ysdufd7UFXcomzGzLDWE2Wg2UXckB88= convertido Jvu0tR6RzUP/ysdufd7UFXcomzGzLDWE2Wg2UXckB88= IGUAL
+alvo customassetbundle-903ddb08babc94bb1add9a53773d342e#181: original TLVVhhCfEuEWF313RkDpRGi+5ouReXA96zuSDRVY/WI= convertido TLVVhhCfEuEWF313RkDpRGi+5ouReXA96zuSDRVY/WI= IGUAL
+alvo customassetbundle-903ddb08babc94bb1add9a53773d342e#205: original l6uiRs8a7qBKlZgqFfb2p0ZjkudzVhwg3YEOtGVwCpQ= convertido l6uiRs8a7qBKlZgqFfb2p0ZjkudzVhwg3YEOtGVwCpQ= IGUAL
+alvo customassetbundle-bf22cf134e84044c18d80e6c70a99425#2286: original Jvu0tR6RzUP/ysdufd7UFXcomzGzLDWE2Wg2UXckB88= convertido Jvu0tR6RzUP/ysdufd7UFXcomzGzLDWE2Wg2UXckB88= IGUAL
+alvo customassetbundle-d44c8d83281084c7c860065e437b031e#929: original KjddtME5Gzz2DkOIHZC+azy/m2hwjpoM/F7oZ8UIY4E= convertido KjddtME5Gzz2DkOIHZC+azy/m2hwjpoM/F7oZ8UIY4E= IGUAL
+alvo customassetbundle-d44c8d83281084c7c860065e437b031e#1181: original Vbh/s+GV30HrrG4j77wJ5CAeqZ+sCMj44Ba/9Fw0d4I= convertido Vbh/s+GV30HrrG4j77wJ5CAeqZ+sCMj44Ba/9Fw0d4I= IGUAL
+clipes 3302; iguais 3302; divergem 0

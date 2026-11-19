@@ -1,0 +1,123 @@
+[
+ {
+  "clique": [
+   649,
+   364
+  ],
+  "aos_s": 84.4
+ },
+ {
+  "espera": 12,
+  "aos_s": 84.5
+ },
+ {
+  "captura": "renasceu",
+  "aos_s": 96.5
+ },
+ {
+  "aperta": "Enter",
+  "aos_s": 96.6
+ },
+ {
+  "espera": 1,
+  "aos_s": 96.6
+ },
+ {
+  "texto": "/invulnerable",
+  "aos_s": 97.6
+ },
+ {
+  "espera": 0.5,
+  "aos_s": 98.1
+ },
+ {
+  "clique": [
+   307,
+   625
+  ],
+  "aos_s": 98.6
+ },
+ {
+  "espera": 2,
+  "aos_s": 98.6
+ },
+ {
+  "clique": [
+   912,
+   137
+  ],
+  "aos_s": 100.6
+ },
+ {
+  "espera": 1,
+  "aos_s": 100.6
+ },
+ {
+  "aperta": "Enter",
+  "aos_s": 101.6
+ },
+ {
+  "espera": 1,
+  "aos_s": 101.6
+ },
+ {
+  "texto": "/goto 6982 1256",
+  "aos_s": 102.6
+ },
+ {
+  "espera": 0.5,
+  "aos_s": 103.1
+ },
+ {
+  "clique": [
+   307,
+   625
+  ],
+  "aos_s": 103.6
+ },
+ {
+  "espera": 12,
+  "aos_s": 103.6
+ },
+ {
+  "clique": [
+   912,
+   137
+  ],
+  "aos_s": 115.6
+ },
+ {
+  "espera": 2,
+  "aos_s": 115.7
+ },
+ {
+  "captura": "lago-pouso",
+  "aos_s": 117.7
+ },
+ {
+  "roda": [
+   510,
+   300
+  ],
+  "dy": -120,
+  "vezes": 10,
+  "ms": 60,
+  "aos_s": 117.8
+ },
+ {
+  "espera": 2,
+  "aos_s": 118.9
+ },
+ {
+  "captura": "agua-a",
+  "aos_s": 120.9
+ },
+ {
+  "espera": 2,
+  "aos_s": 121.1
+ },
+ {
+  "captura": "agua-b",
+  "aos_s": 123.1
+ }
+]

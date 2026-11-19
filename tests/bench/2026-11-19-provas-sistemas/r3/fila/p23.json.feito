@@ -1,0 +1,58 @@
+[
+ {
+  "clique": [
+   300,
+   96
+  ],
+  "aos_s": 392.4
+ },
+ {
+  "texto": "Funny Benoitangel",
+  "aos_s": 392.4
+ },
+ {
+  "clique": [
+   364,
+   129
+  ],
+  "aos_s": 393
+ },
+ {
+  "texto": "prova",
+  "aos_s": 393
+ },
+ {
+  "clique": [
+   328,
+   240
+  ],
+  "aos_s": 393.2
+ },
+ {
+  "texto": "teste de email",
+  "aos_s": 393.2
+ },
+ {
+  "espera": 0.5,
+  "aos_s": 393.6
+ },
+ {
+  "captura": "email-preenchido",
+  "aos_s": 394.1
+ },
+ {
+  "clique": [
+   489,
+   523
+  ],
+  "aos_s": 394.2
+ },
+ {
+  "espera": 2.5,
+  "aos_s": 394.3
+ },
+ {
+  "captura": "email-enviado",
+  "aos_s": 396.8
+ }
+]

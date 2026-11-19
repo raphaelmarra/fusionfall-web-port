@@ -1,0 +1,57 @@
+[
+ {
+  "aperta": "Enter",
+  "aos_s": 245.5
+ },
+ {
+  "espera": 1,
+  "aos_s": 245.5
+ },
+ {
+  "texto": "/egg 61",
+  "aos_s": 246.5
+ },
+ {
+  "espera": 0.5,
+  "aos_s": 246.7
+ },
+ {
+  "clique": [
+   307,
+   625
+  ],
+  "aos_s": 247.2
+ },
+ {
+  "espera": 2,
+  "aos_s": 247.3
+ },
+ {
+  "clique": [
+   912,
+   137
+  ],
+  "aos_s": 249.3
+ },
+ {
+  "espera": 1.5,
+  "aos_s": 249.3
+ },
+ {
+  "captura": "ovo2",
+  "aos_s": 250.8
+ },
+ {
+  "tecla": "s",
+  "ms": 500,
+  "aos_s": 251
+ },
+ {
+  "espera": 1,
+  "aos_s": 251.5
+ },
+ {
+  "captura": "ovo2-recuou",
+  "aos_s": 252.5
+ }
+]

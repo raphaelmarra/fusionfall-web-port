@@ -1,0 +1,166 @@
+[
+ {
+  "aperta": "Enter",
+  "aos_s": 204.3
+ },
+ {
+  "espera": 1,
+  "aos_s": 204.3
+ },
+ {
+  "texto": "/warp 15 12",
+  "aos_s": 205.3
+ },
+ {
+  "espera": 0.5,
+  "aos_s": 205.6
+ },
+ {
+  "clique": [
+   307,
+   625
+  ],
+  "aos_s": 206.1
+ },
+ {
+  "espera": 15,
+  "aos_s": 206.2
+ },
+ {
+  "clique": [
+   912,
+   137
+  ],
+  "aos_s": 221.2
+ },
+ {
+  "espera": 2,
+  "aos_s": 221.2
+ },
+ {
+  "captura": "ceu-15-12",
+  "aos_s": 223.2
+ },
+ {
+  "avalia": "(async()=>{const gl=(document.querySelector(\"#unity-canvas\")||document.querySelector(\"canvas\")).getContext(\"webgl2\");const ps=new Set();const o=gl.useProgram;gl.useProgram=function(p){ps.add(p);return o.call(this,p)};await new Promise(r=>setTimeout(r,600));delete gl.useProgram;const out={};for(const p of ps){for(const n of [\"_Tint\",\"unity_FogColor\",\"glstate_lightmodel_ambient\",\"unity_LightColor[0]\",\"unity_LightPosition[0]\"]){const l=gl.getUniformLocation(p,n);if(l){const k=n+\"=\"+Array.from(gl.getUniform(p,l)).map(x=>x.toFixed(3)).join(\",\");out[k]=(out[k]||0)+1}}}return out})()",
+  "valor": {
+   "_Tint=0.500,0.500,0.500,1.500": 6,
+   "glstate_lightmodel_ambient=0.100,0.100,0.100,0.500": 11,
+   "unity_LightColor[0]=1.000,1.000,1.000,1.000": 11,
+   "unity_LightPosition[0]=-0.773,0.031,0.633,0.000": 11,
+   "unity_LightPosition[0]=0.729,0.309,0.611,0.000": 4
+  },
+  "aos_s": 223.3
+ },
+ {
+  "move": {
+   "de": [
+    510,
+    350
+   ],
+   "para": [
+    510,
+    250
+   ],
+   "botao": "right",
+   "passos": 20,
+   "ms": 20
+  },
+  "aos_s": 223.9
+ },
+ {
+  "espera": 1,
+  "aos_s": 224.6
+ },
+ {
+  "captura": "ceu-15-12-alto",
+  "aos_s": 225.6
+ },
+ {
+  "aperta": "Enter",
+  "aos_s": 225.7
+ },
+ {
+  "espera": 1,
+  "aos_s": 225.7
+ },
+ {
+  "texto": "/goto 8094 6428",
+  "aos_s": 226.7
+ },
+ {
+  "espera": 0.5,
+  "aos_s": 227.2
+ },
+ {
+  "clique": [
+   307,
+   625
+  ],
+  "aos_s": 227.7
+ },
+ {
+  "espera": 12,
+  "aos_s": 227.7
+ },
+ {
+  "clique": [
+   912,
+   137
+  ],
+  "aos_s": 239.7
+ },
+ {
+  "espera": 2,
+  "aos_s": 239.7
+ },
+ {
+  "captura": "lago-15-12-a",
+  "aos_s": 241.7
+ },
+ {
+  "espera": 2,
+  "aos_s": 241.8
+ },
+ {
+  "captura": "lago-15-12-b",
+  "aos_s": 243.8
+ },
+ {
+  "avalia": "(async () => { const gl = (document.querySelector('#unity-canvas') || document.querySelector('canvas')).getContext('webgl2'); const vis = new Map(); const o = gl.useProgram; gl.useProgram = function (p) { if (p) vis.set(p, (vis.get(p) || 0) + 1); return o.call(this, p); }; await new Promise((r) => setTimeout(r, 700)); delete gl.useProgram; const out = []; for (const [p, n] of vis) { const k = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); const us = []; for (let i = 0; i < k; i++) us.push(gl.getActiveUniform(p, i).name); if (us.some((u) => /Wave|Reflective|Horizon|Refr|Fresnel/.test(u))) { const val = {}; for (const u of us) if (/Wave|Horizon|Refr|_Time|Color/.test(u)) { const v = gl.getUniform(p, gl.getUniformLocation(p, u)); val[u] = v && v.length ? Array.from(v).map((x) => +(+x).toFixed(3)) : v; } out.push({ usos: n, uniformes: us.filter((u) => !/hlslcc_mtx/.test(u)), valores: val }); } } return out; })()",
+  "valor": [
+   {
+    "usos": 42,
+    "uniformes": [
+     "_CameraPosition",
+     "_CameraRight",
+     "_CameraUp",
+     "_WaveAndDistance",
+     "_WavingTint",
+     "_Cutoff",
+     "_MainTex"
+    ],
+    "valores": {
+     "_WaveAndDistance": [
+      0.955,
+      0.2,
+      3,
+      1600
+     ]
+    }
+   },
+   {
+    "usos": 42,
+    "uniformes": [
+     "_MainTex_ST",
+     "_MainTex",
+     "_ReflectiveColorCube"
+    ],
+    "valores": {
+     "_ReflectiveColorCube": 1
+    }
+   }
+  ],
+  "aos_s": 243.9
+ }
+]

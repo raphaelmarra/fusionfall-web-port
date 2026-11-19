@@ -1,0 +1,12 @@
+clipes lidos 8291; com ligação duplicada 8; com duplicata de tempos diferentes 8; erros 0
+maior diferença de valor entre duplicatas (última contra as outras): 1.7706489562988281 em CustomAssetBundle-d44c8d83281084c7c860065e437b031e#929 stand1 Bip01/Bip01 NonAccum/Bip01 Pelvis/Bip01 Spine/Bip01 Neck/Bip01 L Clavicle/Bip01 L UpperArm/Bip01 L Forearm/Bip01 L Hand|localRotation.x t=0.83
+maior ângulo entre a última rotação e a outra: 161.56 graus em CustomAssetBundle-903ddb08babc94bb1add9a53773d342e#181 dodge Bip01/Bip01 NonAccum/Bip01 Pelvis/Bip01 Spine/Bip01 Spine1/Bip01 Neck/Bip01 R Clavicle/Bip01 R UpperArm|localRotation. t=0.26
+maior diferença em posição ou escala: 0.27791616320610046 em CustomAssetBundle-903ddb08babc94bb1add9a53773d342e#181 dodge Bip01/Bip01 NonAccum/Bip01 Pelvis|localPosition.x t=0.2
+customassetbundle-ce09c4c9be8a046ca92e0044f22d1b99#34551	riflestand2
+customassetbundle-9b69601ac51b441a3b641916ed45c1f0#208	melee1upper
+customassetbundle-903ddb08babc94bb1add9a53773d342e#181	dodge
+customassetbundle-903ddb08babc94bb1add9a53773d342e#205	dodgeupper
+customassetbundle-d44c8d83281084c7c860065e437b031e#929	stand1
+customassetbundle-d44c8d83281084c7c860065e437b031e#1181	skill3
+customassetbundle-755e8d758154e4b5cb1ee36c6cdedc63#1733	melee1upper
+customassetbundle-bf22cf134e84044c18d80e6c70a99425#2286	melee1upper

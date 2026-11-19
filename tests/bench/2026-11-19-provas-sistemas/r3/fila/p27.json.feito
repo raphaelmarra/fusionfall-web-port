@@ -1,0 +1,26 @@
+[
+ {
+  "move": {
+   "de": [
+    660,
+    112
+   ],
+   "para": [
+    155,
+    390
+   ],
+   "passos": 30,
+   "ms": 25,
+   "botao": "left"
+  },
+  "aos_s": 461.4
+ },
+ {
+  "espera": 2,
+  "aos_s": 462.4
+ },
+ {
+  "captura": "arrastou-veiculo",
+  "aos_s": 464.4
+ }
+]

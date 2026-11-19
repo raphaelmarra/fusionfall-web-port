@@ -1,0 +1,32 @@
+[
+ {
+  "captura": "refl-com-1",
+  "aos_s": 296.3
+ },
+ {
+  "avalia": "(() => { const gl = (document.querySelector('#unity-canvas') || document.querySelector('canvas')).getContext('webgl2'); const alvo = (p) => { if (!p) return false; if (p.__refl !== undefined) return p.__refl; const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); const us = []; for (let i = 0; i < n; i++) us.push(gl.getActiveUniform(p, i).name); return (p.__refl = us.includes('_ReflectiveColorCube')); }; let atual = null, pulos = 0; const o = { useProgram: gl.useProgram, drawElements: gl.drawElements, drawArrays: gl.drawArrays }; gl.useProgram = function (p) { atual = p; return o.useProgram.call(this, p); }; gl.drawElements = function (...a) { if (alvo(atual)) { pulos++; return; } return o.drawElements.apply(this, a); }; gl.drawArrays = function (...a) { if (alvo(atual)) { pulos++; return; } return o.drawArrays.apply(this, a); }; setTimeout(() => { delete gl.useProgram; delete gl.drawElements; delete gl.drawArrays; window.__pulosRefl = pulos; }, 3000); return 'gancho instalado por 3 s'; })()",
+  "valor": "gancho instalado por 3 s",
+  "aos_s": 296.5
+ },
+ {
+  "espera": 1,
+  "aos_s": 296.5
+ },
+ {
+  "captura": "refl-sem",
+  "aos_s": 297.5
+ },
+ {
+  "espera": 3,
+  "aos_s": 297.6
+ },
+ {
+  "avalia": "window.__pulosRefl",
+  "valor": 180,
+  "aos_s": 300.6
+ },
+ {
+  "captura": "refl-com-2",
+  "aos_s": 300.6
+ }
+]

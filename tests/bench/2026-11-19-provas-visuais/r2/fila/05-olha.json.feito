@@ -1,0 +1,50 @@
+[
+ {
+  "move": {
+   "de": [
+    510,
+    250
+   ],
+   "para": [
+    510,
+    400
+   ],
+   "botao": "right",
+   "passos": 20,
+   "ms": 20
+  },
+  "aos_s": 159.2
+ },
+ {
+  "espera": 1,
+  "aos_s": 159.9
+ },
+ {
+  "captura": "lago-de-cima",
+  "aos_s": 160.9
+ },
+ {
+  "move": {
+   "de": [
+    400,
+    300
+   ],
+   "para": [
+    700,
+    300
+   ],
+   "botao": "right",
+   "passos": 20,
+   "ms": 20
+  },
+  "aos_s": 161
+ },
+ {
+  "espera": 1,
+  "aos_s": 161.7
+ },
+ {
+  "captura": "lago-girado",
+  "aos_s": 162.7
+ }
+]

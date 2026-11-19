@@ -1,0 +1,28 @@
+[
+ {
+  "espera": 15,
+  "aos_s": 253.1
+ },
+ {
+  "captura": "15-12-depois-15s",
+  "aos_s": 268.1
+ },
+ {
+  "avalia": "Object.values(window.ffLog||{}).filter(v=>/15_12|map_15|Map_15|bundle|Bundle/.test(v.texto)).slice(-12).map(v=>v.tipo+\" x\"+v.n+\": \"+v.texto.slice(0,200))",
+  "valor": [
+   "log x1: LoadWWW bundles/DongResources_12_04.resourceFile\n",
+   "log x1: LoadWWW bundles/Map_12_04.unity3d\n",
+   "log x1: LoadWWW bundles/DongResources_11_04.resourceFile\n",
+   "log x1: LoadWWW bundles/Map_11_04.unity3d\n",
+   "log x1: LoadWWW bundles/DongResources_14_12.resourceFile\n",
+   "log x1: LoadWWW bundles/Map_14_12.unity3d\n",
+   "log x1: LoadWWW bundles/DongResources_15_12.resourceFile\n",
+   "log x1: LoadWWW bundles/Map_15_12.unity3d\n",
+   "log x1: LoadWWW bundles/DongResources_14_14.resourceFile\n",
+   "log x1: LoadWWW bundles/Map_14_14.unity3d\n",
+   "error x9: Failed to load Mob/fusion_eduardo.kfm - URL Asset bundle has not been loaded WAS: invalid.resourceFile\n",
+   "error x4: Failed to load sound/FusionEduardo_Wound.wav - URL Asset bundle has not been loaded WAS: invalid.resourceFile\n"
+  ],
+  "aos_s": 268.2
+ }
+]

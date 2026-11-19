@@ -1,0 +1,24 @@
+dodge 181	posição	as duas completas	5
+dodge 181	posição	fica o trecho curto, sai a completa	31
+dodge 181	rotação	as duas completas	19
+dodge 181	rotação	fica o trecho curto, sai a completa	31
+dodgeupper 205	posição	as duas completas	3
+dodgeupper 205	posição	fica o trecho curto, sai a completa	30
+dodgeupper 205	rotação	as duas completas	12
+dodgeupper 205	rotação	fica o trecho curto, sai a completa	30
+melee1upper 1733	posição	as duas completas	2
+melee1upper 208	posição	as duas completas	2
+melee1upper 2286	posição	as duas completas	2
+riflestand2 34551	posição	fica a completa, sai o trecho curto	2
+riflestand2 34551	posição	fica o trecho curto, sai a completa	3
+riflestand2 34551	rotação	as duas completas	19
+riflestand2 34551	rotação	fica a completa, sai o trecho curto	2
+riflestand2 34551	rotação	fica o trecho curto, sai a completa	3
+skill3 1181	escala	as duas completas	1
+skill3 1181	posição	as duas completas	40
+skill3 1181	rotação	as duas completas	40
+stand1 929	posição	as duas completas	3
+stand1 929	rotação	as duas completas	6
+total por caso: {'as duas completas': 154, 'fica o trecho curto, sai a completa': 128, 'fica a completa, sai o trecho curto': 4}
+extremo Bip01 Pelvis|localPosition ('as duas completas', [14, 11])
+extremo Bip01 R UpperArm|localRotation ('as duas completas', [14, 15])

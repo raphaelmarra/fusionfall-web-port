@@ -102,3 +102,66 @@
 [ 200.6 s] ação {"espera":1}
 [ 200.7 s] captura s-glow-off (pedida aos 200.6 s): captura-20-s-glow-off.png (não preta=true, cores 12297)
 [ 200.7 s] ação {"captura":"s-glow-off"}
+[ 207.1 s] ação {"avalia":"(async () => { const c = document.querySelector('#unity-canvas') || document.querySelector('canvas'); const gl = c.getContext('webgl2'); const vp = {}, nomes = {}; let quadros = 0, fb = 0; const o = { viewport: gl.viewport, useProgram: gl.useProgram, bindFramebuffer: gl.bindFramebuffer }; gl.viewport = function (x, y, w, h) { const k = w + 'x' + h; vp[k] = (vp[k] || 0) + 1; return o.viewport.call(this, x, y, w, h); }; gl.bindFramebuffer = function (t, f) { fb++; return o.bindFramebuffer.call(this, t, f); }; gl.useProgram = function (p) { if (p) { const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); const us = []; for (let i = 0; i < n; i++) us.push(gl.getActiveUniform(p, i).name); const k = us.sort().join('|').slice(0, 160); nomes[k] = (nomes[k] || 0) + 1; } return o.useProgram.call(this, p); }; await new Promise((r) => { let n = 0; const f = () => { if (++n >= 3) r(); else requestAnimationFrame(f); }; requestAnimationFrame(f); }); Object.assign(gl, o); delete gl.viewport; delete gl.useProgram; delete gl.bindFramebuffer; return { canvas: [c.width, c.height], viewports: vp, bindFramebuffer_em_3_quadros: fb, programas_por_uniformes: Object.entries(nomes).sort((a, b) => b[1] - a[1]).slice(0, 40) }; })()","valor":{"canvas":[1024,768],"viewports":{"256x192":3,"1024x768":3},"bindFramebuffer_em_3_quadros":21,"programas_por_uniformes":[["_AmbColor|_Color|_Emission|_MainTex|_MainTex_ST|glstate_lightmodel_ambient|hlslcc_mtx4x4unity_MatrixInvV[0]|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_Ob",69],["_Color|_FatFactor|_MainTex|_MainTex_ST|_ShaderMap|hlslcc_mtx4x4unity_MatrixInvV[0]|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_MatrixV[0]|hlslcc_mtx4x4uni",45],["_FatFactor|_Outline|_OutlineColor|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",45],["_Emission|_MainTex|_MainTex_ST|glstate_lightmodel_ambient|hlslcc_mtx4x4unity_MatrixInvV[0]|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]|hl",18],["_MainTex|_MainTex_ST|_TintColor|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",12],["_Control|_LightMap|_Splat0|_Splat0_ST|_Splat1|_Splat1_ST|_Splat2|_Splat2_ST|_Splat3|_Splat3_ST|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0",9],["_Color|_MainTex|_MainTex_ST|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",9],["_AmbColor|_Color|_Emission|_FatFactor|_MainTex|_MainTex_ST|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_MatrixV[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]|unit",6],["_Exposure|_FrontTex|_FrontTex_HDR|_Rotation|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",3],["_BackTex|_BackTex_HDR|_Exposure|_Rotation|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",3],["_Exposure|_LeftTex|_LeftTex_HDR|_Rotation|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",3],["_Exposure|_RightTex|_RightTex_HDR|_Rotation|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",3],["_Exposure|_Rotation|_Tint|_UpTex|_UpTex_HDR|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",3],["_DownTex|_DownTex_HDR|_Exposure|_Rotation|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",3],["_CameraPosition|_CameraRight|_CameraUp|_Cutoff|_MainTex|_WaveAndDistance|_WavingTint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",3],["_BumpMap|_Color|_Emission|_MainTex|_MainTex_ST|_ShaderMap|_Speed|_Time|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_MatrixV[0]|hlslcc_mtx4x4unity_ObjectToW",3],["_MainTex|_MainTex_ST|_ReflectiveColorCube|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",3],["_Color|_MainTex|hlslcc_mtx4x4_TexGen[0]|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",3],["_Color|_MainTex|_MainTex_TexelSize|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",3],["_GUIClipTexture|_MainTex|_MainTex_ST|_ManualTex2SRGB|hlslcc_mtx4x4unity_GUIClipTextureMatrix[0]|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_MatrixV[0]|hls",3]]}}
+[ 210.0 s] console: 14528 mensagens (176 textos distintos), 14238 erros; servidor: - linhas novas
+[ 216.0 s] ação {"move":{"de":[900,100],"para":[918,66],"passos":5}}
+[ 216.0 s] ação {"clique":[918,66]}
+[ 217.5 s] ação {"espera":1.5}
+[ 217.6 s] captura s-exit (pedida aos 217.5 s): captura-21-s-exit.png (não preta=true, cores 12312)
+[ 217.6 s] ação {"captura":"s-exit"}
+[ 217.6 s] ação {"clique":[738,562]}
+[ 219.1 s] ação {"espera":1.5}
+[ 219.2 s] captura s-save (pedida aos 219.1 s): captura-22-s-save.png (não preta=true, cores 12943)
+[ 219.2 s] ação {"captura":"s-save"}
+[ 220.0 s] console: 15742 mensagens (176 textos distintos), 15452 erros; servidor: - linhas novas
+[ 225.2 s] captura fim (pedida aos 225.1 s): captura-23-fim.png (não preta=true, cores 12375)
+Robô L01 — http://127.0.0.1:23311/?auto=1
+Início 2026-11-19T07:40:01.996Z  duração 225.1 s  GPU padrao (ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version))  janela 1020x638x1
+Espera: console:conexão ao shard aberta  →  alcançado aos 6.5 s  fim: ações + 2 s
+P3: evento=true captura_nao_preta=true erros_novos=sem base passou=sem base
+
+A página levou 1 s para ficar estável depois do evento.
+FPS na janela 7.6–225.1 s (depois que a página ficou estável após o evento (30 quadros seguidos abaixo de 100 ms)): 13037 quadros em 217.5 s, FPS mediano 59.9, médio 59.9, p95 16.7 ms, máx 83.4 ms, travadas (>100 ms) 0 somando 0 s
+FPS na rodada inteira: 13438 quadros em 225 s, FPS mediano 59.9, médio 59.7, p95 16.7 ms, máx 233.3 ms, travadas (>100 ms) 4 somando 0.8 s
+Maiores travadas: 233.3 ms aos 3.9 s; 200 ms aos 6.6 s; 183.3 ms aos 0.3 s; 166.7 ms aos 2.5 s
+
+Servidor: sem --log-servidor nesta rodada
+  eventos:
+
+Capturas:
+  evento pedida aos 7.6 s, pronta aos 7.7 s: captura-01-evento.png  canvas visível 850x638, claros 0.683, cores 100000, não preta=true
+  chegada pedida aos 13.1 s, pronta aos 13.3 s: captura-02-chegada.png  canvas visível 850x638, claros 0.968, cores 91224, não preta=true
+  cam-a1 pedida aos 39.9 s, pronta aos 40.1 s: captura-03-cam-a1.png  canvas visível 850x638, claros 0.988, cores 90543, não preta=true
+  cam-a2 pedida aos 41.1 s, pronta aos 41.2 s: captura-04-cam-a2.png  canvas visível 850x638, claros 0.989, cores 88553, não preta=true
+  cam-orbita-direita pedida aos 43 s, pronta aos 43.1 s: captura-05-cam-orbita-direita.png  canvas visível 850x638, claros 0.99, cores 100000, não preta=true
+  cam-orbita-esquerda pedida aos 44.9 s, pronta aos 45 s: captura-06-cam-orbita-esquerda.png  canvas visível 850x638, claros 0.992, cores 100000, não preta=true
+  cam-roda-baixo pedida aos 46.9 s, pronta aos 47 s: captura-07-cam-roda-baixo.png  canvas visível 850x638, claros 0.991, cores 82329, não preta=true
+  cam-roda-cima pedida aos 49.6 s, pronta aos 49.8 s: captura-08-cam-roda-cima.png  canvas visível 850x638, claros 0.994, cores 71156, não preta=true
+  menu pedida aos 72.1 s, pronta aos 72.3 s: captura-09-menu.png  canvas visível 850x638, claros 0.956, cores 74978, não preta=true
+  map pedida aos 79.4 s, pronta aos 79.5 s: captura-10-map.png  canvas visível 850x638, claros 0.991, cores 96279, não preta=true
+  map-2 pedida aos 81.6 s, pronta aos 81.7 s: captura-11-map-2.png  canvas visível 850x638, claros 0.991, cores 96333, não preta=true
+  map-fechado pedida aos 90.5 s, pronta aos 90.6 s: captura-12-map-fechado.png  canvas visível 850x638, claros 0.994, cores 75413, não preta=true
+  settings pedida aos 94.7 s, pronta aos 94.8 s: captura-13-settings.png  canvas visível 850x638, claros 1, cores 13358, não preta=true
+  settings-esc pedida aos 106.5 s, pronta aos 106.6 s: captura-14-settings-esc.png  canvas visível 850x638, claros 1, cores 12344, não preta=true
+  antes-warp pedida aos 141.3 s, pronta aos 141.4 s: captura-15-antes-warp.png  canvas visível 850x638, claros 1, cores 12346, não preta=true
+  ceu-13-02 pedida aos 159.3 s, pronta aos 159.4 s: captura-16-ceu-13-02.png  canvas visível 850x638, claros 1, cores 12332, não preta=true
+  settings-x pedida aos 168.4 s, pronta aos 168.5 s: captura-17-settings-x.png  canvas visível 850x638, claros 1, cores 12333, não preta=true
+  s-a1 pedida aos 198.3 s, pronta aos 198.4 s: captura-18-s-a1.png  canvas visível 850x638, claros 1, cores 12338, não preta=true
+  s-a2 pedida aos 199.5 s, pronta aos 199.6 s: captura-19-s-a2.png  canvas visível 850x638, claros 1, cores 12302, não preta=true
+  s-glow-off pedida aos 200.6 s, pronta aos 200.7 s: captura-20-s-glow-off.png  canvas visível 850x638, claros 1, cores 12297, não preta=true
+  s-exit pedida aos 217.5 s, pronta aos 217.6 s: captura-21-s-exit.png  canvas visível 850x638, claros 1, cores 12312, não preta=true
+  s-save pedida aos 219.1 s, pronta aos 219.2 s: captura-22-s-save.png  canvas visível 850x638, claros 1, cores 12943, não preta=true
+  fim pedida aos 225.1 s, pronta aos 225.2 s: captura-23-fim.png  canvas visível 850x638, claros 1, cores 12375, não preta=true
+
+Console: 16072 erros em 1 grupos, 115 avisos em 4 grupos, 175 logs em 154 grupos
+window.ffLog (contagem da página): log 175 em 154 chaves, warn 7 em 2 chaves, error 16072 em 1 chaves
+ERROS (1 grupos):
+   16072  [92.2 s] IndexOutOfRangeException: Index was outside the bounds of the array.
+AVISOS (4 grupos):
+     102  [0.7 s] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://127.0.0.1:23311/Build/webgl-rm.framework.js)
+       6  [0.3 s] WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://127.0.0.1:23311/Build/webgl-rm.framework.js)
+       4  [6.7 s] Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name:
+       3  [41.3 s] [pagina] trava do ponteiro recusada: WrongDocumentError
+          ↳ (anônima)@?auto=1:9
+
+Chrome fechado: processos restantes do perfil 0, perfil apagado true

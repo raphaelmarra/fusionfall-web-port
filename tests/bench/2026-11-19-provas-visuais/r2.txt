@@ -1,0 +1,223 @@
+[     0 s] navegando para http://127.0.0.1:23311/?auto=1 (Chrome Chrome/157.0.8103.79, ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)); espera console:conexão ao shard aberta até 1800 s
+[robô] autologin.json respondido com a credencial de fusionfall-teste3.env
+[   7.0 s] evento alcançado: console:conexão ao shard aberta; esperando a página ficar estável
+[   7.5 s] página estável 1.0 s depois do evento; medindo 2 s
+[   7.7 s] captura evento (pedida aos 7.5 s): captura-01-evento.png (não preta=true, cores 100000)
+[robô] sessão interativa: esperando ações em /Users/rm/Projects/fusionfall/tests/bench/2026-11-19-provas-visuais/r2/fila
+[  10.0 s] console: 194 mensagens (166 textos distintos), 0 erros; servidor: - linhas novas
+[  11.6 s] ação {"espera":3}
+[  11.8 s] captura chegada (pedida aos 11.6 s): captura-02-chegada.png (não preta=true, cores 88125)
+[  11.8 s] ação {"captura":"chegada"}
+[  12.4 s] ação {"avalia":"(async()=>{const gl=(document.querySelector(\"#unity-canvas\")||document.querySelector(\"canvas\")).getContext(\"webgl2\");const ps=new Set();const o=gl.useProgram;gl.useProgram=function(p){ps.add(p);return o.call(this,p)};await new Promise(r=>setTimeout(r,600));delete gl.useProgram;const out={};for(const p of ps){for(const n of [\"_Tint\",\"unity_FogColor\",\"glstate_lightmodel_ambient\",\"unity_LightColor[0]\",\"unity_LightPosition[0]\"]){const l=gl.getUniformLocation(p,n);if(l){const k=n+\"=\"+Array.from(gl.getUniform(p,l)).map(x=>x.toFixed(3)).join(\",\");out[k]=(out[k]||0)+1}}}return out})()","valor":{"_Tint=0.510,0.790,0.651,1.500":6,"glstate_lightmodel_ambient=0.100,0.100,0.100,0.500":15,"unity_LightColor[0]=1.000,1.000,1.000,1.000":15,"unity_LightPosition[0]=-0.325,0.309,-0.894,0.000":16,"unity_LightPosition[0]=0.729,0.309,0.611,0.000":4}}
+[  17.2 s] ação {"aperta":"Enter"}
+[  18.3 s] ação {"espera":1}
+[  18.6 s] ação {"texto":"/warp 13 2"}
+[  19.1 s] ação {"espera":0.5}
+[  19.1 s] ação {"clique":[307,625]}
+[  20.1 s] console: 221 mensagens (171 textos distintos), 0 erros; servidor: - linhas novas
+[  30.1 s] console: 234 mensagens (177 textos distintos), 6 erros; servidor: - linhas novas
+[  33.1 s] ação {"espera":14}
+[  33.1 s] ação {"clique":[912,137]}
+[  35.1 s] ação {"espera":2}
+[  35.3 s] captura ceu-13-02 (pedida aos 35.1 s): captura-03-ceu-13-02.png (não preta=true, cores 95119)
+[  35.3 s] ação {"captura":"ceu-13-02"}
+[  35.9 s] ação {"avalia":"(async()=>{const gl=(document.querySelector(\"#unity-canvas\")||document.querySelector(\"canvas\")).getContext(\"webgl2\");const ps=new Set();const o=gl.useProgram;gl.useProgram=function(p){ps.add(p);return o.call(this,p)};await new Promise(r=>setTimeout(r,600));delete gl.useProgram;const out={};for(const p of ps){for(const n of [\"_Tint\",\"unity_FogColor\",\"glstate_lightmodel_ambient\",\"unity_LightColor[0]\",\"unity_LightPosition[0]\"]){const l=gl.getUniformLocation(p,n);if(l){const k=n+\"=\"+Array.from(gl.getUniform(p,l)).map(x=>x.toFixed(3)).join(\",\");out[k]=(out[k]||0)+1}}}return out})()","valor":{"_Tint=0.541,0.841,0.700,1.500":6,"glstate_lightmodel_ambient=0.100,0.100,0.100,0.500":11,"unity_LightColor[0]=1.000,1.000,1.000,1.000":11,"unity_LightPosition[0]=-0.325,0.309,-0.894,0.000":11,"unity_LightPosition[0]=0.729,0.309,0.611,0.000":4}}
+[  36.9 s] ação {"espera":1}
+[  37.1 s] captura ceu-13-02-b (pedida aos 36.9 s): captura-04-ceu-13-02-b.png (não preta=true, cores 91212)
+[  37.1 s] ação {"captura":"ceu-13-02-b"}
+[  40.1 s] console: 243 mensagens (178 textos distintos), 7 erros; servidor: - linhas novas
+[  44.1 s] ação {"aperta":"Enter"}
+[  45.1 s] ação {"espera":1}
+[  45.6 s] ação {"texto":"/goto 6982 1256"}
+[  46.1 s] ação {"espera":0.5}
+[  46.1 s] ação {"clique":[307,625]}
+[  50.2 s] console: 247 mensagens (178 textos distintos), 10 erros; servidor: - linhas novas
+[  58.1 s] ação {"espera":12}
+[  58.1 s] ação {"clique":[912,137]}
+[  60.1 s] ação {"espera":2}
+[  60.2 s] console: 247 mensagens (178 textos distintos), 10 erros; servidor: - linhas novas
+[  61.1 s] ação {"roda":[510,300],"dy":-120,"vezes":10,"ms":60}
+[  63.1 s] ação {"espera":2}
+[  63.3 s] captura agua-a (pedida aos 63.1 s): captura-05-agua-a.png (não preta=true, cores 6508)
+[  63.3 s] ação {"captura":"agua-a"}
+[  65.3 s] ação {"espera":2}
+[  65.4 s] captura agua-b (pedida aos 65.3 s): captura-06-agua-b.png (não preta=true, cores 6451)
+[  65.4 s] ação {"captura":"agua-b"}
+[  67.4 s] ação {"espera":2}
+[  67.5 s] captura agua-c (pedida aos 67.4 s): captura-07-agua-c.png (não preta=true, cores 6464)
+[  67.5 s] ação {"captura":"agua-c"}
+[  70.3 s] console: 247 mensagens (178 textos distintos), 10 erros; servidor: - linhas novas
+[  80.3 s] console: 247 mensagens (178 textos distintos), 10 erros; servidor: - linhas novas
+[  84.5 s] ação {"clique":[649,364]}
+[  90.3 s] console: 265 mensagens (181 textos distintos), 16 erros; servidor: - linhas novas
+[  96.5 s] ação {"espera":12}
+[  96.6 s] captura renasceu (pedida aos 96.5 s): captura-08-renasceu.png (não preta=true, cores 100000)
+[  96.6 s] ação {"captura":"renasceu"}
+[  96.6 s] ação {"aperta":"Enter"}
+[  97.6 s] ação {"espera":1}
+[  98.1 s] ação {"texto":"/invulnerable"}
+[  98.6 s] ação {"espera":0.5}
+[  98.6 s] ação {"clique":[307,625]}
+[ 100.4 s] console: 267 mensagens (181 textos distintos), 16 erros; servidor: - linhas novas
+[ 100.6 s] ação {"espera":2}
+[ 100.6 s] ação {"clique":[912,137]}
+[ 101.6 s] ação {"espera":1}
+[ 101.6 s] ação {"aperta":"Enter"}
+[ 102.6 s] ação {"espera":1}
+[ 103.1 s] ação {"texto":"/goto 6982 1256"}
+[ 103.6 s] ação {"espera":0.5}
+[ 103.6 s] ação {"clique":[307,625]}
+[ 110.4 s] console: 280 mensagens (185 textos distintos), 22 erros; servidor: - linhas novas
+[ 115.6 s] ação {"espera":12}
+[ 115.7 s] ação {"clique":[912,137]}
+[ 117.7 s] ação {"espera":2}
+[ 117.8 s] captura lago-pouso (pedida aos 117.7 s): captura-09-lago-pouso.png (não preta=true, cores 100000)
+[ 117.8 s] ação {"captura":"lago-pouso"}
+[ 118.9 s] ação {"roda":[510,300],"dy":-120,"vezes":10,"ms":60}
+[ 120.4 s] console: 285 mensagens (185 textos distintos), 22 erros; servidor: - linhas novas
+[ 120.9 s] ação {"espera":2}
+[   121 s] captura agua-a (pedida aos 120.9 s): captura-10-agua-a.png (não preta=true, cores 100000)
+[ 121.1 s] ação {"captura":"agua-a"}
+[ 123.1 s] ação {"espera":2}
+[ 123.2 s] captura agua-b (pedida aos 123.1 s): captura-11-agua-b.png (não preta=true, cores 100000)
+[ 123.3 s] ação {"captura":"agua-b"}
+[ 130.5 s] console: 286 mensagens (185 textos distintos), 22 erros; servidor: - linhas novas
+[ 140.5 s] console: 286 mensagens (185 textos distintos), 22 erros; servidor: - linhas novas
+[ 150.0 s] console: 286 mensagens (185 textos distintos), 22 erros; servidor: - linhas novas
+[ 159.9 s] ação {"move":{"de":[510,250],"para":[510,400],"botao":"right","passos":20,"ms":20}}
+[ 160.1 s] console: 287 mensagens (185 textos distintos), 22 erros; servidor: - linhas novas
+[ 160.9 s] ação {"espera":1}
+[   161 s] captura lago-de-cima (pedida aos 160.9 s): captura-12-lago-de-cima.png (não preta=true, cores 54237)
+[ 161.0 s] ação {"captura":"lago-de-cima"}
+[ 161.7 s] ação {"move":{"de":[400,300],"para":[700,300],"botao":"right","passos":20,"ms":20}}
+[ 162.7 s] ação {"espera":1}
+[ 162.9 s] captura lago-girado (pedida aos 162.7 s): captura-13-lago-girado.png (não preta=true, cores 84741)
+[ 162.9 s] ação {"captura":"lago-girado"}
+[ 170.1 s] console: 288 mensagens (185 textos distintos), 22 erros; servidor: - linhas novas
+[ 180.1 s] console: 288 mensagens (185 textos distintos), 22 erros; servidor: - linhas novas
+[ 190.2 s] console: 288 mensagens (185 textos distintos), 22 erros; servidor: - linhas novas
+[ 190.8 s] ação {"avalia":"(async () => { const gl = (document.querySelector('#unity-canvas') || document.querySelector('canvas')).getContext('webgl2'); const vis = new Map(); const o = gl.useProgram; gl.useProgram = function (p) { if (p) vis.set(p, (vis.get(p) || 0) + 1); return o.call(this, p); }; await new Promise((r) => setTimeout(r, 700)); delete gl.useProgram; const out = []; for (const [p, n] of vis) { const k = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); const us = []; for (let i = 0; i < k; i++) us.push(gl.getActiveUniform(p, i).name); if (us.some((u) => /Wave|Reflective|Horizon|Refr|Fresnel/.test(u))) { const val = {}; for (const u of us) if (/Wave|Horizon|Refr|_Time|Color/.test(u)) { const v = gl.getUniform(p, gl.getUniformLocation(p, u)); val[u] = v && v.length ? Array.from(v).map((x) => +(+x).toFixed(3)) : v; } out.push({ usos: n, uniformes: us.filter((u) => !/hlslcc_mtx/.test(u)), valores: val }); } } return out; })()","valor":[{"usos":42,"uniformes":["_CameraPosition","_CameraRight","_CameraUp","_WaveAndDistance","_WavingTint","_Cutoff","_MainTex"],"valores":{"_WaveAndDistance":[4.286,0.2,3,1600]}},{"usos":42,"uniformes":["_MainTex_ST","_MainTex","_ReflectiveColorCube"],"valores":{"_ReflectiveColorCube":1}}]}
+[ 191.8 s] ação {"espera":1}
+[ 192.5 s] ação {"avalia":"(async () => { const gl = (document.querySelector('#unity-canvas') || document.querySelector('canvas')).getContext('webgl2'); const vis = new Map(); const o = gl.useProgram; gl.useProgram = function (p) { if (p) vis.set(p, (vis.get(p) || 0) + 1); return o.call(this, p); }; await new Promise((r) => setTimeout(r, 700)); delete gl.useProgram; const out = []; for (const [p, n] of vis) { const k = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); const us = []; for (let i = 0; i < k; i++) us.push(gl.getActiveUniform(p, i).name); if (us.some((u) => /Wave|Reflective|Horizon|Refr|Fresnel/.test(u))) { const val = {}; for (const u of us) if (/Wave|Horizon|Refr|_Time|Color/.test(u)) { const v = gl.getUniform(p, gl.getUniformLocation(p, u)); val[u] = v && v.length ? Array.from(v).map((x) => +(+x).toFixed(3)) : v; } out.push({ usos: n, uniformes: us.filter((u) => !/hlslcc_mtx/.test(u)), valores: val }); } } return out; })()","valor":[{"usos":42,"uniformes":["_CameraPosition","_CameraRight","_CameraUp","_WaveAndDistance","_WavingTint","_Cutoff","_MainTex"],"valores":{"_WaveAndDistance":[4.329,0.2,3,1600]}},{"usos":42,"uniformes":["_MainTex_ST","_MainTex","_ReflectiveColorCube"],"valores":{"_ReflectiveColorCube":1}}]}
+[ 200.2 s] console: 288 mensagens (185 textos distintos), 22 erros; servidor: - linhas novas
+[ 204.3 s] ação {"aperta":"Enter"}
+[ 205.3 s] ação {"espera":1}
+[ 205.6 s] ação {"texto":"/warp 15 12"}
+[ 206.1 s] ação {"espera":0.5}
+[ 206.2 s] ação {"clique":[307,625]}
+[ 210.2 s] console: 296 mensagens (189 textos distintos), 22 erros; servidor: - linhas novas
+[ 220.3 s] console: 297 mensagens (189 textos distintos), 22 erros; servidor: - linhas novas
+[ 221.2 s] ação {"espera":15}
+[ 221.2 s] ação {"clique":[912,137]}
+[ 223.2 s] ação {"espera":2}
+[ 223.2 s] captura ceu-15-12 (pedida aos 223.2 s): captura-14-ceu-15-12.png (não preta=true, cores 19087)
+[ 223.3 s] ação {"captura":"ceu-15-12"}
+[ 223.9 s] ação {"avalia":"(async()=>{const gl=(document.querySelector(\"#unity-canvas\")||document.querySelector(\"canvas\")).getContext(\"webgl2\");const ps=new Set();const o=gl.useProgram;gl.useProgram=function(p){ps.add(p);return o.call(this,p)};await new Promise(r=>setTimeout(r,600));delete gl.useProgram;const out={};for(const p of ps){for(const n of [\"_Tint\",\"unity_FogColor\",\"glstate_lightmodel_ambient\",\"unity_LightColor[0]\",\"unity_LightPosition[0]\"]){const l=gl.getUniformLocation(p,n);if(l){const k=n+\"=\"+Array.from(gl.getUniform(p,l)).map(x=>x.toFixed(3)).join(\",\");out[k]=(out[k]||0)+1}}}return out})()","valor":{"_Tint=0.500,0.500,0.500,1.500":6,"glstate_lightmodel_ambient=0.100,0.100,0.100,0.500":11,"unity_LightColor[0]=1.000,1.000,1.000,1.000":11,"unity_LightPosition[0]=-0.773,0.031,0.633,0.000":11,"unity_LightPosition[0]=0.729,0.309,0.611,0.000":4}}
+[ 224.6 s] ação {"move":{"de":[510,350],"para":[510,250],"botao":"right","passos":20,"ms":20}}
+[ 225.6 s] ação {"espera":1}
+[ 225.7 s] captura ceu-15-12-alto (pedida aos 225.6 s): captura-15-ceu-15-12-alto.png (não preta=true, cores 21210)
+[ 225.7 s] ação {"captura":"ceu-15-12-alto"}
+[ 225.7 s] ação {"aperta":"Enter"}
+[ 226.7 s] ação {"espera":1}
+[ 227.2 s] ação {"texto":"/goto 8094 6428"}
+[ 227.7 s] ação {"espera":0.5}
+[ 227.7 s] ação {"clique":[307,625]}
+[ 230.3 s] console: 305 mensagens (192 textos distintos), 22 erros; servidor: - linhas novas
+[ 239.7 s] ação {"espera":12}
+[ 239.7 s] ação {"clique":[912,137]}
+[ 240.3 s] console: 306 mensagens (192 textos distintos), 22 erros; servidor: - linhas novas
+[ 241.7 s] ação {"espera":2}
+[ 241.8 s] captura lago-15-12-a (pedida aos 241.7 s): captura-16-lago-15-12-a.png (não preta=true, cores 16310)
+[ 241.8 s] ação {"captura":"lago-15-12-a"}
+[ 243.8 s] ação {"espera":2}
+[ 243.9 s] captura lago-15-12-b (pedida aos 243.8 s): captura-17-lago-15-12-b.png (não preta=true, cores 23036)
+[ 243.9 s] ação {"captura":"lago-15-12-b"}
+[ 244.6 s] ação {"avalia":"(async () => { const gl = (document.querySelector('#unity-canvas') || document.querySelector('canvas')).getContext('webgl2'); const vis = new Map(); const o = gl.useProgram; gl.useProgram = function (p) { if (p) vis.set(p, (vis.get(p) || 0) + 1); return o.call(this, p); }; await new Promise((r) => setTimeout(r, 700)); delete gl.useProgram; const out = []; for (const [p, n] of vis) { const k = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); const us = []; for (let i = 0; i < k; i++) us.push(gl.getActiveUniform(p, i).name); if (us.some((u) => /Wave|Reflective|Horizon|Refr|Fresnel/.test(u))) { const val = {}; for (const u of us) if (/Wave|Horizon|Refr|_Time|Color/.test(u)) { const v = gl.getUniform(p, gl.getUniformLocation(p, u)); val[u] = v && v.length ? Array.from(v).map((x) => +(+x).toFixed(3)) : v; } out.push({ usos: n, uniformes: us.filter((u) => !/hlslcc_mtx/.test(u)), valores: val }); } } return out; })()","valor":[{"usos":42,"uniformes":["_CameraPosition","_CameraRight","_CameraUp","_WaveAndDistance","_WavingTint","_Cutoff","_MainTex"],"valores":{"_WaveAndDistance":[0.955,0.2,3,1600]}},{"usos":42,"uniformes":["_MainTex_ST","_MainTex","_ReflectiveColorCube"],"valores":{"_ReflectiveColorCube":1}}]}
+[ 250.4 s] console: 307 mensagens (192 textos distintos), 22 erros; servidor: - linhas novas
+[ 260.4 s] console: 307 mensagens (192 textos distintos), 22 erros; servidor: - linhas novas
+[ 268.1 s] ação {"espera":15}
+[ 268.2 s] captura 15-12-depois-15s (pedida aos 268.1 s): captura-18-15-12-depois-15s.png (não preta=true, cores 25409)
+[ 268.2 s] ação {"captura":"15-12-depois-15s"}
+[ 268.2 s] ação {"avalia":"Object.values(window.ffLog||{}).filter(v=>/15_12|map_15|Map_15|bundle|Bundle/.test(v.texto)).slice(-12).map(v=>v.tipo+\" x\"+v.n+\": \"+v.texto.slice(0,200))","valor":["log x1: LoadWWW bundles/DongResources_12_04.resourceFile\n","log x1: LoadWWW bundles/Map_12_04.unity3d\n","log x1: LoadWWW bundles/DongResources_11_04.resourceFile\n","log x1: LoadWWW bundles/Map_11_04.unity3d\n","log x1: LoadWWW bundles/DongResources_14_12.resourceFile\n","log x1: LoadWWW bundles/Map_14_12.unity3d\n","log x1: LoadWWW bundles/DongResources_15_12.resourceFile\n","log x1: LoadWWW bundles/Map_15_12.unity3d\n","log x1: LoadWWW bundles/DongResources_14_14.resourceFile\n","log x1: LoadWWW bundles/Map_14_14.unity3d\n","error x9: Failed to load Mob/fusion_eduardo.kfm - URL Asset bundle has not been loaded WAS: invalid.resourceFile\n","error x4: Failed to load sound/FusionEduardo_Wound.wav - URL Asset bundle has not been loaded WAS: invalid.resourceFile\n"]}
+[ 270.4 s] console: 307 mensagens (192 textos distintos), 22 erros; servidor: - linhas novas
+[ 278.4 s] captura agua-15-12-a (pedida aos 278.2 s): captura-19-agua-15-12-a.png (não preta=true, cores 25387)
+[ 278.4 s] ação {"captura":"agua-15-12-a"}
+[ 280.4 s] ação {"espera":2}
+[ 280.5 s] console: 307 mensagens (192 textos distintos), 22 erros; servidor: - linhas novas
+[ 280.5 s] captura agua-15-12-b (pedida aos 280.4 s): captura-20-agua-15-12-b.png (não preta=true, cores 25427)
+[ 280.5 s] ação {"captura":"agua-15-12-b"}
+[ 282.5 s] ação {"espera":2}
+[ 282.7 s] captura agua-15-12-c (pedida aos 282.5 s): captura-21-agua-15-12-c.png (não preta=true, cores 25417)
+[ 282.7 s] ação {"captura":"agua-15-12-c"}
+[ 290.5 s] console: 307 mensagens (192 textos distintos), 22 erros; servidor: - linhas novas
+[ 296.4 s] captura refl-com-1 (pedida aos 296.3 s): captura-22-refl-com-1.png (não preta=true, cores 25159)
+[ 296.5 s] ação {"captura":"refl-com-1"}
+[ 296.5 s] ação {"avalia":"(() => { const gl = (document.querySelector('#unity-canvas') || document.querySelector('canvas')).getContext('webgl2'); const alvo = (p) => { if (!p) return false; if (p.__refl !== undefined) return p.__refl; const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); const us = []; for (let i = 0; i < n; i++) us.push(gl.getActiveUniform(p, i).name); return (p.__refl = us.includes('_ReflectiveColorCube')); }; let atual = null, pulos = 0; const o = { useProgram: gl.useProgram, drawElements: gl.drawElements, drawArrays: gl.drawArrays }; gl.useProgram = function (p) { atual = p; return o.useProgram.call(this, p); }; gl.drawElements = function (...a) { if (alvo(atual)) { pulos++; return; } return o.drawElements.apply(this, a); }; gl.drawArrays = function (...a) { if (alvo(atual)) { pulos++; return; } return o.drawArrays.apply(this, a); }; setTimeout(() => { delete gl.useProgram; delete gl.drawElements; delete gl.drawArrays; window.__pulosRefl = pulos; }, 3000); return 'gancho instalado por 3 s'; })()","valor":"gancho instalado por 3 s"}
+[ 297.5 s] ação {"espera":1}
+[ 297.6 s] captura refl-sem (pedida aos 297.5 s): captura-23-refl-sem.png (não preta=true, cores 25810)
+[ 297.6 s] ação {"captura":"refl-sem"}
+[ 300.0 s] console: 307 mensagens (192 textos distintos), 22 erros; servidor: - linhas novas
+[ 300.6 s] ação {"espera":3}
+[ 300.6 s] ação {"avalia":"window.__pulosRefl","valor":180}
+[ 300.8 s] captura refl-com-2 (pedida aos 300.6 s): captura-24-refl-com-2.png (não preta=true, cores 25253)
+[ 300.8 s] ação {"captura":"refl-com-2"}
+[ 310.1 s] console: 307 mensagens (192 textos distintos), 22 erros; servidor: - linhas novas
+[ 320.1 s] console: 307 mensagens (192 textos distintos), 22 erros; servidor: - linhas novas
+[ 330.1 s] console: 307 mensagens (192 textos distintos), 22 erros; servidor: - linhas novas
+[ 340.2 s] console: 307 mensagens (192 textos distintos), 22 erros; servidor: - linhas novas
+[ 343.8 s] captura fim (pedida aos 343.7 s): captura-25-fim.png (não preta=true, cores 25207)
+Robô L01 — http://127.0.0.1:23311/?auto=1
+Início 2026-11-19T07:43:55.849Z  duração 343.7 s  GPU padrao (ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version))  janela 1020x638x1
+Espera: console:conexão ao shard aberta  →  alcançado aos 6.5 s  fim: ações + 2 s
+P3: evento=true captura_nao_preta=true erros_novos=sem base passou=sem base
+
+A página levou 1 s para ficar estável depois do evento.
+FPS na janela 7.5–343.7 s (depois que a página ficou estável após o evento (30 quadros seguidos abaixo de 100 ms)): 20145 quadros em 336.1 s, FPS mediano 59.9, médio 59.9, p95 16.7 ms, máx 66.7 ms, travadas (>100 ms) 0 somando 0 s
+FPS na rodada inteira: 20542 quadros em 343.7 s, FPS mediano 59.9, médio 59.8, p95 16.7 ms, máx 233.3 ms, travadas (>100 ms) 4 somando 0.8 s
+Maiores travadas: 233.3 ms aos 3.9 s; 200 ms aos 0.3 s; 200 ms aos 6.6 s; 166.6 ms aos 2.5 s
+
+Servidor: sem --log-servidor nesta rodada
+  eventos:
+
+Capturas:
+  evento pedida aos 7.5 s, pronta aos 7.7 s: captura-01-evento.png  canvas visível 850x638, claros 0.683, cores 100000, não preta=true
+  chegada pedida aos 11.6 s, pronta aos 11.8 s: captura-02-chegada.png  canvas visível 850x638, claros 0.967, cores 88125, não preta=true
+  ceu-13-02 pedida aos 35.1 s, pronta aos 35.3 s: captura-03-ceu-13-02.png  canvas visível 850x638, claros 0.954, cores 95119, não preta=true
+  ceu-13-02-b pedida aos 36.9 s, pronta aos 37.1 s: captura-04-ceu-13-02-b.png  canvas visível 850x638, claros 0.984, cores 91212, não preta=true
+  agua-a pedida aos 63.1 s, pronta aos 63.3 s: captura-05-agua-a.png  canvas visível 850x638, claros 0.947, cores 6508, não preta=true
+  agua-b pedida aos 65.3 s, pronta aos 65.4 s: captura-06-agua-b.png  canvas visível 850x638, claros 0.946, cores 6451, não preta=true
+  agua-c pedida aos 67.4 s, pronta aos 67.5 s: captura-07-agua-c.png  canvas visível 850x638, claros 0.947, cores 6464, não preta=true
+  renasceu pedida aos 96.5 s, pronta aos 96.6 s: captura-08-renasceu.png  canvas visível 850x638, claros 0.985, cores 100000, não preta=true
+  lago-pouso pedida aos 117.7 s, pronta aos 117.8 s: captura-09-lago-pouso.png  canvas visível 850x638, claros 0.99, cores 100000, não preta=true
+  agua-a pedida aos 120.9 s, pronta aos 121 s: captura-10-agua-a.png  canvas visível 850x638, claros 0.994, cores 100000, não preta=true
+  agua-b pedida aos 123.1 s, pronta aos 123.2 s: captura-11-agua-b.png  canvas visível 850x638, claros 0.994, cores 100000, não preta=true
+  lago-de-cima pedida aos 160.9 s, pronta aos 161 s: captura-12-lago-de-cima.png  canvas visível 850x638, claros 0.994, cores 54237, não preta=true
+  lago-girado pedida aos 162.7 s, pronta aos 162.9 s: captura-13-lago-girado.png  canvas visível 850x638, claros 0.994, cores 84741, não preta=true
+  ceu-15-12 pedida aos 223.2 s, pronta aos 223.2 s: captura-14-ceu-15-12.png  canvas visível 850x638, claros 0.123, cores 19087, não preta=true
+  ceu-15-12-alto pedida aos 225.6 s, pronta aos 225.7 s: captura-15-ceu-15-12-alto.png  canvas visível 850x638, claros 0.386, cores 21210, não preta=true
+  lago-15-12-a pedida aos 241.7 s, pronta aos 241.8 s: captura-16-lago-15-12-a.png  canvas visível 850x638, claros 0.084, cores 16310, não preta=true
+  lago-15-12-b pedida aos 243.8 s, pronta aos 243.9 s: captura-17-lago-15-12-b.png  canvas visível 850x638, claros 0.223, cores 23036, não preta=true
+  15-12-depois-15s pedida aos 268.1 s, pronta aos 268.2 s: captura-18-15-12-depois-15s.png  canvas visível 850x638, claros 0.763, cores 25409, não preta=true
+  agua-15-12-a pedida aos 278.2 s, pronta aos 278.4 s: captura-19-agua-15-12-a.png  canvas visível 850x638, claros 0.763, cores 25387, não preta=true
+  agua-15-12-b pedida aos 280.4 s, pronta aos 280.5 s: captura-20-agua-15-12-b.png  canvas visível 850x638, claros 0.763, cores 25427, não preta=true
+  agua-15-12-c pedida aos 282.5 s, pronta aos 282.7 s: captura-21-agua-15-12-c.png  canvas visível 850x638, claros 0.763, cores 25417, não preta=true
+  refl-com-1 pedida aos 296.3 s, pronta aos 296.4 s: captura-22-refl-com-1.png  canvas visível 850x638, claros 0.763, cores 25159, não preta=true
+  refl-sem pedida aos 297.5 s, pronta aos 297.6 s: captura-23-refl-sem.png  canvas visível 850x638, claros 0.712, cores 25810, não preta=true
+  refl-com-2 pedida aos 300.6 s, pronta aos 300.8 s: captura-24-refl-com-2.png  canvas visível 850x638, claros 0.763, cores 25253, não preta=true
+  fim pedida aos 343.7 s, pronta aos 343.8 s: captura-25-fim.png  canvas visível 850x638, claros 0.763, cores 25207, não preta=true
+
+Console: 22 erros em 3 grupos, 65 avisos em 5 grupos, 220 logs em 167 grupos
+window.ffLog (contagem da página): log 220 em 167 chaves, warn 17 em 2 chaves, error 22 em 3 chaves
+ERROS (3 grupos):
+       9  [21.2 s] Failed to load Mob/fusion_eduardo.kfm - URL Asset bundle has not been loaded WAS: invalid.resourceFile
+       9  [21.3 s] Failed to load asset Mob/fusion_eduardo.kfm
+       4  [39 s] Failed to load sound/FusionEduardo_Wound.wav - URL Asset bundle has not been loaded WAS: invalid.resourceFile
+AVISOS (5 grupos):
+      42  [0.7 s] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://127.0.0.1:23311/Build/webgl-rm.framework.js)
+       9  [6.7 s] Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name:
+       7  [17.2 s] [pagina] trava do ponteiro recusada: WrongDocumentError
+          ↳ (anônima)@?auto=1:9
+       6  [0.3 s] WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://127.0.0.1:23311/Build/webgl-rm.framework.js)
+       1  [206.4 s] Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name: collision
+
+Chrome fechado: processos restantes do perfil 0, perfil apagado true

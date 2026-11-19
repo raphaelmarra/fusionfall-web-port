@@ -1,0 +1,2876 @@
+{
+ "meta": {
+  "url": "http://127.0.0.1:23311/?auto=1",
+  "ate": "console:conexão ao shard aberta",
+  "tempo_s": 1800,
+  "depois_s": 2,
+  "gpu": "padrao",
+  "saida": "r1",
+  "servidor_log": null,
+  "robo_pid": 42459,
+  "chrome": "Chrome/157.0.8103.79",
+  "chrome_args": [
+   "--headless=new",
+   "--remote-debugging-port=0",
+   "--window-size=1020,638",
+   "--no-first-run",
+   "--no-default-browser-check",
+   "--mute-audio",
+   "--disable-background-timer-throttling",
+   "--disable-renderer-backgrounding",
+   "--disable-backgrounding-occluded-windows",
+   "--disable-extensions",
+   "--disable-sync",
+   "--disable-component-update",
+   "about:blank"
+  ],
+  "webgl_renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
+  "credencial": "fusionfall-teste3.env",
+  "t_navegacao": 1795074001996,
+  "t_evento": 1795074008528,
+  "t_responde": 1795074009546,
+  "fila": [
+   {
+    "arquivo": "01-inicio.json",
+    "acoes": [
+     {
+      "espera": 3,
+      "aos_s": 10.1
+     },
+     {
+      "captura": "chegada",
+      "aos_s": 13.1
+     }
+    ]
+   },
+   {
+    "arquivo": "02-neblina.json",
+    "acoes": [
+     {
+      "avalia": "(async () => { const c = document.querySelector('#unity-canvas') || document.querySelector('canvas'); const gl = c.getContext('webgl2'); if (!gl) return 'sem contexto'; const progs = new Set(); const orig = gl.useProgram; gl.useProgram = function (p) { progs.add(p); return orig.call(this, p); }; await new Promise((r) => setTimeout(r, 600)); gl.useProgram = orig; const out = {}; let ubo = 0; for (const p of progs) { for (const n of ['unity_FogColor', 'unity_FogParams', '_Tint', '_LightColor0', 'glstate_lightmodel_ambient', 'unity_AmbientSky']) { const l = gl.getUniformLocation(p, n); if (l) { const v = gl.getUniform(p, l); const k = n + ':' + Array.from(v).map((x) => x.toFixed(3)).join(','); out[k] = (out[k] || 0) + 1; } } ubo += gl.getProgramParameter(p, gl.ACTIVE_UNIFORM_BLOCKS); } return { programas: progs.size, blocos_uniformes: ubo, valores: out }; })()",
+      "valor": {
+       "programas": 54,
+       "blocos_uniformes": 0,
+       "valores": {
+        "_Tint:0.510,0.790,0.651,1.500": 6,
+        "glstate_lightmodel_ambient:0.100,0.100,0.100,0.500": 15
+       }
+      },
+      "aos_s": 22.4
+     }
+    ]
+   },
+   {
+    "arquivo": "03-nomes.json",
+    "acoes": [
+     {
+      "avalia": "(async () => { const c = document.querySelector('#unity-canvas') || document.querySelector('canvas'); const gl = c.getContext('webgl2'); const progs = new Set(); const orig = gl.useProgram; gl.useProgram = function (p) { progs.add(p); return orig.call(this, p); }; await new Promise((r) => setTimeout(r, 600)); gl.useProgram = orig; const nomes = {}; for (const p of progs) { const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++) { const u = gl.getActiveUniform(p, i); if (/fog|tint|light|ambient|glow/i.test(u.name)) { const v = gl.getUniform(p, gl.getUniformLocation(p, u.name)); const k = u.name + '=' + (v && v.length ? Array.from(v).slice(0,4).map((x) => (+x).toFixed(3)).join(',') : String(v)); nomes[k] = (nomes[k] || 0) + 1; } } } return nomes; })()",
+      "valor": {
+       "_LightMap=3": 4,
+       "_Tint=0.510,0.790,0.651,1.500": 6,
+       "_WavingTint=1.000,0.900,0.800,1.000": 1,
+       "glstate_lightmodel_ambient=0.100,0.100,0.100,0.500": 15,
+       "unity_LightColor[0]=1.000,1.000,1.000,1.000": 15,
+       "unity_LightPosition[0]=-0.325,0.309,-0.894,0.000": 16,
+       "unity_VertexLightParams=1.000,0.000,1.000,0.000": 15,
+       "unity_LightPosition[0]=0.729,0.309,0.611,0.000": 4,
+       "_TintColor=0.500,0.500,0.500,0.500": 7
+      },
+      "aos_s": 31.4
+     }
+    ]
+   },
+   {
+    "arquivo": "04-camera.json",
+    "acoes": [
+     {
+      "captura": "cam-a1",
+      "aos_s": 39.9
+     },
+     {
+      "espera": 1,
+      "aos_s": 40.1
+     },
+     {
+      "captura": "cam-a2",
+      "aos_s": 41.1
+     },
+     {
+      "move": {
+       "de": [
+        510,
+        300
+       ],
+       "para": [
+        700,
+        300
+       ],
+       "botao": "right",
+       "passos": 20,
+       "ms": 20
+      },
+      "aos_s": 41.3
+     },
+     {
+      "espera": 1,
+      "aos_s": 42
+     },
+     {
+      "captura": "cam-orbita-direita",
+      "aos_s": 43
+     },
+     {
+      "move": {
+       "de": [
+        510,
+        300
+       ],
+       "para": [
+        700,
+        300
+       ],
+       "botao": "left",
+       "passos": 20,
+       "ms": 20
+      },
+      "aos_s": 43.2
+     },
+     {
+      "espera": 1,
+      "aos_s": 43.9
+     },
+     {
+      "captura": "cam-orbita-esquerda",
+      "aos_s": 44.9
+     },
+     {
+      "roda": [
+       510,
+       300
+      ],
+      "dy": 120,
+      "vezes": 8,
+      "ms": 60,
+      "aos_s": 45
+     },
+     {
+      "espera": 1,
+      "aos_s": 45.9
+     },
+     {
+      "captura": "cam-roda-baixo",
+      "aos_s": 46.9
+     },
+     {
+      "roda": [
+       510,
+       300
+      ],
+      "dy": -120,
+      "vezes": 16,
+      "ms": 60,
+      "aos_s": 47
+     },
+     {
+      "espera": 1,
+      "aos_s": 48.6
+     },
+     {
+      "captura": "cam-roda-cima",
+      "aos_s": 49.6
+     }
+    ]
+   },
+   {
+    "arquivo": "05-menu.json",
+    "acoes": [
+     {
+      "aperta": "Enter",
+      "aos_s": 70.6
+     },
+     {
+      "espera": 1.5,
+      "aos_s": 70.6
+     },
+     {
+      "captura": "menu",
+      "aos_s": 72.1
+     }
+    ]
+   },
+   {
+    "arquivo": "06-map.json",
+    "acoes": [
+     {
+      "clique": [
+       860,
+       233
+      ],
+      "aos_s": 77.4
+     },
+     {
+      "espera": 2,
+      "aos_s": 77.4
+     },
+     {
+      "captura": "map",
+      "aos_s": 79.4
+     },
+     {
+      "espera": 2,
+      "aos_s": 79.6
+     },
+     {
+      "captura": "map-2",
+      "aos_s": 81.6
+     }
+    ]
+   },
+   {
+    "arquivo": "07-settings.json",
+    "acoes": [
+     {
+      "clique": [
+       916,
+       69
+      ],
+      "aos_s": 89
+     },
+     {
+      "espera": 1.5,
+      "aos_s": 89
+     },
+     {
+      "captura": "map-fechado",
+      "aos_s": 90.5
+     },
+     {
+      "aperta": "Enter",
+      "aos_s": 90.6
+     },
+     {
+      "espera": 1.5,
+      "aos_s": 90.6
+     },
+     {
+      "clique": [
+       860,
+       257
+      ],
+      "aos_s": 92.1
+     },
+     {
+      "espera": 2.5,
+      "aos_s": 92.2
+     },
+     {
+      "captura": "settings",
+      "aos_s": 94.7
+     }
+    ]
+   },
+   {
+    "arquivo": "08-glow-log.json",
+    "acoes": [
+     {
+      "avalia": "Object.values(window.ffLog||{}).filter(v=>/glow|GlowEffect|shader/i.test(v.texto)).map(v=>v.tipo+\" x\"+v.n+\": \"+v.texto.slice(0,300))",
+      "valor": [
+       "log x1:  EXT_clip_control EXT_color_buffer_float EXT_color_buffer_half_float EXT_conservative_depth EXT_depth_clamp EXT_disjoint_timer_query_webgl2 EXT_float_blend EXT_polygon_offset_clamp EXT_render_snorm EXT_texture_compression_bptc EXT_texture_compression_rgtc EXT_texture_filter_anisotropic EXT_texture_m",
+       "log x1: depth GL_EXT_depth_clamp GL_EXT_disjoint_timer_query_webgl2 GL_EXT_float_blend GL_EXT_polygon_offset_clamp GL_EXT_render_snorm GL_EXT_texture_compression_bptc GL_EXT_texture_compression_rgtc GL_EXT_texture_filter_anisotropic GL_EXT_texture_mirror_clamp_to_edge GL_EXT_texture_norm16 GL_KHR_parallel_s"
+      ],
+      "aos_s": 105
+     },
+     {
+      "aperta": "Escape",
+      "aos_s": 105
+     },
+     {
+      "espera": 1.5,
+      "aos_s": 105
+     },
+     {
+      "captura": "settings-esc",
+      "aos_s": 106.5
+     }
+    ]
+   },
+   {
+    "arquivo": "09-passes.json",
+    "acoes": [
+     {
+      "avalia": "(async () => { const c = document.querySelector('#unity-canvas') || document.querySelector('canvas'); const gl = c.getContext('webgl2'); const vp = {}, nomes = {}; let quadros = 0, fb = 0; const o = { viewport: gl.viewport, useProgram: gl.useProgram, bindFramebuffer: gl.bindFramebuffer }; gl.viewport = function (x, y, w, h) { const k = w + 'x' + h; vp[k] = (vp[k] || 0) + 1; return o.viewport.call(this, x, y, w, h); }; gl.bindFramebuffer = function (t, f) { fb++; return o.bindFramebuffer.call(this, t, f); }; gl.useProgram = function (p) { if (p) { const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); const us = []; for (let i = 0; i < n; i++) us.push(gl.getActiveUniform(p, i).name); const k = us.sort().join('|').slice(0, 160); nomes[k] = (nomes[k] || 0) + 1; } return o.useProgram.call(this, p); }; await new Promise((r) => { let n = 0; const f = () => { if (++n >= 3) r(); else requestAnimationFrame(f); }; requestAnimationFrame(f); }); Object.assign(gl, o); delete gl.viewport; delete gl.useProgram; delete gl.bindFramebuffer; return { canvas: [c.width, c.height], viewports: vp, bindFramebuffer_em_3_quadros: fb, programas_por_uniformes: Object.entries(nomes).sort((a, b) => b[1] - a[1]).slice(0, 40) }; })()",
+      "valor": {
+       "canvas": [
+        1024,
+        768
+       ],
+       "viewports": {
+        "256x192": 3,
+        "1024x768": 3
+       },
+       "bindFramebuffer_em_3_quadros": 21,
+       "programas_por_uniformes": [
+        [
+         "_AmbColor|_Color|_Emission|_MainTex|_MainTex_ST|glstate_lightmodel_ambient|hlslcc_mtx4x4unity_MatrixInvV[0]|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_Ob",
+         69
+        ],
+        [
+         "_Color|_FatFactor|_MainTex|_MainTex_ST|_ShaderMap|hlslcc_mtx4x4unity_MatrixInvV[0]|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_MatrixV[0]|hlslcc_mtx4x4uni",
+         51
+        ],
+        [
+         "_FatFactor|_Outline|_OutlineColor|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",
+         51
+        ],
+        [
+         "_Emission|_MainTex|_MainTex_ST|glstate_lightmodel_ambient|hlslcc_mtx4x4unity_MatrixInvV[0]|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]|hl",
+         18
+        ],
+        [
+         "_MainTex|_MainTex_ST|_TintColor|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",
+         12
+        ],
+        [
+         "_Control|_LightMap|_Splat0|_Splat0_ST|_Splat1|_Splat1_ST|_Splat2|_Splat2_ST|_Splat3|_Splat3_ST|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0",
+         9
+        ],
+        [
+         "_BumpMap|_Color|_Emission|_MainTex|_MainTex_ST|_ShaderMap|_Speed|_Time|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_MatrixV[0]|hlslcc_mtx4x4unity_ObjectToW",
+         9
+        ],
+        [
+         "_Color|_MainTex|_MainTex_ST|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",
+         9
+        ],
+        [
+         "_AmbColor|_Color|_Emission|_FatFactor|_MainTex|_MainTex_ST|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_MatrixV[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]|unit",
+         6
+        ],
+        [
+         "_Exposure|_FrontTex|_FrontTex_HDR|_Rotation|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",
+         3
+        ],
+        [
+         "_BackTex|_BackTex_HDR|_Exposure|_Rotation|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",
+         3
+        ],
+        [
+         "_Exposure|_LeftTex|_LeftTex_HDR|_Rotation|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",
+         3
+        ],
+        [
+         "_Exposure|_RightTex|_RightTex_HDR|_Rotation|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",
+         3
+        ],
+        [
+         "_Exposure|_Rotation|_Tint|_UpTex|_UpTex_HDR|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",
+         3
+        ],
+        [
+         "_DownTex|_DownTex_HDR|_Exposure|_Rotation|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",
+         3
+        ],
+        [
+         "_CameraPosition|_CameraRight|_CameraUp|_Cutoff|_MainTex|_WaveAndDistance|_WavingTint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",
+         3
+        ],
+        [
+         "_MainTex|_MainTex_ST|_ReflectiveColorCube|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",
+         3
+        ],
+        [
+         "_Color|_MainTex|hlslcc_mtx4x4_TexGen[0]|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",
+         3
+        ],
+        [
+         "_Color|_MainTex|_MainTex_TexelSize|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",
+         3
+        ],
+        [
+         "_GUIClipTexture|_MainTex|_MainTex_ST|_ManualTex2SRGB|hlslcc_mtx4x4unity_GUIClipTextureMatrix[0]|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_MatrixV[0]|hls",
+         3
+        ]
+       ]
+      },
+      "aos_s": 128.9
+     }
+    ]
+   },
+   {
+    "arquivo": "10-warp13.json",
+    "acoes": [
+     {
+      "captura": "antes-warp",
+      "aos_s": 141.3
+     },
+     {
+      "aperta": "Enter",
+      "aos_s": 141.4
+     },
+     {
+      "espera": 1,
+      "aos_s": 141.4
+     },
+     {
+      "texto": "/warp 13 2",
+      "aos_s": 142.4
+     },
+     {
+      "espera": 0.5,
+      "aos_s": 142.7
+     },
+     {
+      "clique": [
+       307,
+       625
+      ],
+      "aos_s": 143.2
+     },
+     {
+      "espera": 14,
+      "aos_s": 143.2
+     },
+     {
+      "clique": [
+       912,
+       137
+      ],
+      "aos_s": 157.2
+     },
+     {
+      "espera": 2,
+      "aos_s": 157.3
+     },
+     {
+      "captura": "ceu-13-02",
+      "aos_s": 159.3
+     }
+    ]
+   },
+   {
+    "arquivo": "11-fecha-settings.json",
+    "acoes": [
+     {
+      "clique": [
+       916,
+       69
+      ],
+      "aos_s": 166.9
+     },
+     {
+      "espera": 1.5,
+      "aos_s": 166.9
+     },
+     {
+      "captura": "settings-x",
+      "aos_s": 168.4
+     }
+    ]
+   },
+   {
+    "arquivo": "12-glow-off.json",
+    "acoes": [
+     {
+      "captura": "s-a1",
+      "aos_s": 198.3
+     },
+     {
+      "espera": 1,
+      "aos_s": 198.4
+     },
+     {
+      "captura": "s-a2",
+      "aos_s": 199.5
+     },
+     {
+      "clique": [
+       328,
+       370
+      ],
+      "aos_s": 199.6
+     },
+     {
+      "espera": 1,
+      "aos_s": 199.6
+     },
+     {
+      "captura": "s-glow-off",
+      "aos_s": 200.6
+     }
+    ]
+   },
+   {
+    "arquivo": "13-passes-settings.json",
+    "acoes": [
+     {
+      "avalia": "(async () => { const c = document.querySelector('#unity-canvas') || document.querySelector('canvas'); const gl = c.getContext('webgl2'); const vp = {}, nomes = {}; let quadros = 0, fb = 0; const o = { viewport: gl.viewport, useProgram: gl.useProgram, bindFramebuffer: gl.bindFramebuffer }; gl.viewport = function (x, y, w, h) { const k = w + 'x' + h; vp[k] = (vp[k] || 0) + 1; return o.viewport.call(this, x, y, w, h); }; gl.bindFramebuffer = function (t, f) { fb++; return o.bindFramebuffer.call(this, t, f); }; gl.useProgram = function (p) { if (p) { const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); const us = []; for (let i = 0; i < n; i++) us.push(gl.getActiveUniform(p, i).name); const k = us.sort().join('|').slice(0, 160); nomes[k] = (nomes[k] || 0) + 1; } return o.useProgram.call(this, p); }; await new Promise((r) => { let n = 0; const f = () => { if (++n >= 3) r(); else requestAnimationFrame(f); }; requestAnimationFrame(f); }); Object.assign(gl, o); delete gl.viewport; delete gl.useProgram; delete gl.bindFramebuffer; return { canvas: [c.width, c.height], viewports: vp, bindFramebuffer_em_3_quadros: fb, programas_por_uniformes: Object.entries(nomes).sort((a, b) => b[1] - a[1]).slice(0, 40) }; })()",
+      "valor": {
+       "canvas": [
+        1024,
+        768
+       ],
+       "viewports": {
+        "256x192": 3,
+        "1024x768": 3
+       },
+       "bindFramebuffer_em_3_quadros": 21,
+       "programas_por_uniformes": [
+        [
+         "_AmbColor|_Color|_Emission|_MainTex|_MainTex_ST|glstate_lightmodel_ambient|hlslcc_mtx4x4unity_MatrixInvV[0]|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_Ob",
+         69
+        ],
+        [
+         "_Color|_FatFactor|_MainTex|_MainTex_ST|_ShaderMap|hlslcc_mtx4x4unity_MatrixInvV[0]|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_MatrixV[0]|hlslcc_mtx4x4uni",
+         45
+        ],
+        [
+         "_FatFactor|_Outline|_OutlineColor|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",
+         45
+        ],
+        [
+         "_Emission|_MainTex|_MainTex_ST|glstate_lightmodel_ambient|hlslcc_mtx4x4unity_MatrixInvV[0]|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]|hl",
+         18
+        ],
+        [
+         "_MainTex|_MainTex_ST|_TintColor|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",
+         12
+        ],
+        [
+         "_Control|_LightMap|_Splat0|_Splat0_ST|_Splat1|_Splat1_ST|_Splat2|_Splat2_ST|_Splat3|_Splat3_ST|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0",
+         9
+        ],
+        [
+         "_Color|_MainTex|_MainTex_ST|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",
+         9
+        ],
+        [
+         "_AmbColor|_Color|_Emission|_FatFactor|_MainTex|_MainTex_ST|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_MatrixV[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]|unit",
+         6
+        ],
+        [
+         "_Exposure|_FrontTex|_FrontTex_HDR|_Rotation|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",
+         3
+        ],
+        [
+         "_BackTex|_BackTex_HDR|_Exposure|_Rotation|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",
+         3
+        ],
+        [
+         "_Exposure|_LeftTex|_LeftTex_HDR|_Rotation|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",
+         3
+        ],
+        [
+         "_Exposure|_RightTex|_RightTex_HDR|_Rotation|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",
+         3
+        ],
+        [
+         "_Exposure|_Rotation|_Tint|_UpTex|_UpTex_HDR|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",
+         3
+        ],
+        [
+         "_DownTex|_DownTex_HDR|_Exposure|_Rotation|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",
+         3
+        ],
+        [
+         "_CameraPosition|_CameraRight|_CameraUp|_Cutoff|_MainTex|_WaveAndDistance|_WavingTint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",
+         3
+        ],
+        [
+         "_BumpMap|_Color|_Emission|_MainTex|_MainTex_ST|_ShaderMap|_Speed|_Time|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_MatrixV[0]|hlslcc_mtx4x4unity_ObjectToW",
+         3
+        ],
+        [
+         "_MainTex|_MainTex_ST|_ReflectiveColorCube|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",
+         3
+        ],
+        [
+         "_Color|_MainTex|hlslcc_mtx4x4_TexGen[0]|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",
+         3
+        ],
+        [
+         "_Color|_MainTex|_MainTex_TexelSize|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",
+         3
+        ],
+        [
+         "_GUIClipTexture|_MainTex|_MainTex_ST|_ManualTex2SRGB|hlslcc_mtx4x4unity_GUIClipTextureMatrix[0]|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_MatrixV[0]|hls",
+         3
+        ]
+       ]
+      },
+      "aos_s": 207
+     }
+    ]
+   },
+   {
+    "arquivo": "14-sai-settings.json",
+    "acoes": [
+     {
+      "move": {
+       "de": [
+        900,
+        100
+       ],
+       "para": [
+        918,
+        66
+       ],
+       "passos": 5
+      },
+      "aos_s": 215.8
+     },
+     {
+      "clique": [
+       918,
+       66
+      ],
+      "aos_s": 216
+     },
+     {
+      "espera": 1.5,
+      "aos_s": 216
+     },
+     {
+      "captura": "s-exit",
+      "aos_s": 217.5
+     },
+     {
+      "clique": [
+       738,
+       562
+      ],
+      "aos_s": 217.6
+     },
+     {
+      "espera": 1.5,
+      "aos_s": 217.6
+     },
+     {
+      "captura": "s-save",
+      "aos_s": 219.1
+     }
+    ]
+   }
+  ],
+  "t_acoes_fim": 1795074224558,
+  "motivo_fim": "ações + 2 s",
+  "t_fim": 1795074227047,
+  "time_origin": 1795074001998.5,
+  "janela": [
+   1020,
+   638,
+   1
+  ],
+  "textos_distintos": 176,
+  "textos_caracteres": 12295,
+  "fechamento": {
+   "processosRestantes": [],
+   "perfilApagado": true
+  },
+  "duracao_s": 225.1,
+  "evento_aos_s": 6.5
+ },
+ "p3": {
+  "evento_alcancado": true,
+  "captura_nao_preta": true,
+  "erros_novos": null,
+  "passou": null,
+  "aviso_conta": null
+ },
+ "console": {
+  "totais": {
+   "erros": 16072,
+   "avisos": 115,
+   "logs": 175,
+   "detalhes": 0
+  },
+  "erros": [
+   {
+    "mensagem": "IndexOutOfRangeException: Index was outside the bounds of the array.",
+    "pilha": "",
+    "chaveNorm": "IndexOutOfRangeException: Index was outside the bounds of the array. | ",
+    "n": 16072,
+    "primeiro_s": 92.2,
+    "ultimo_s": 225.2,
+    "fonte": "console"
+   }
+  ],
+  "avisos": [
+   {
+    "mensagem": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://127.0.0.1:23311/Build/webgl-rm.framework.js)",
+    "pilha": "",
+    "chaveNorm": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://#.#.#.#:#/Build/webgl-rm.framework.js) | ",
+    "n": 102,
+    "primeiro_s": 0.7,
+    "ultimo_s": 41.1,
+    "fonte": "log:other"
+   },
+   {
+    "mensagem": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://127.0.0.1:23311/Build/webgl-rm.framework.js)",
+    "pilha": "",
+    "chaveNorm": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://#.#.#.#:#/Build/webgl-rm.framework.js) | ",
+    "n": 6,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "log:rendering"
+   },
+   {
+    "mensagem": "Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name:",
+    "pilha": "",
+    "chaveNorm": "Detected one or more triangles where the distance between any # vertices is greater than # units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name: | ",
+    "n": 4,
+    "primeiro_s": 6.7,
+    "ultimo_s": 7.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] trava do ponteiro recusada: WrongDocumentError",
+    "pilha": "(anônima)@?auto=1:9",
+    "chaveNorm": "[pagina] trava do ponteiro recusada: WrongDocumentError | (anônima)@?auto=#:#",
+    "n": 3,
+    "primeiro_s": 41.3,
+    "ultimo_s": 90.6,
+    "fonte": "console"
+   }
+  ],
+  "logs": [
+   {
+    "mensagem": "Trying to get length of sound which is not loaded yet.",
+    "pilha": "",
+    "chaveNorm": "Trying to get length of sound which is not loaded yet. | ",
+    "n": 17,
+    "primeiro_s": 4.5,
+    "ultimo_s": 92.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Setting resolution 1024 768 to Windowed",
+    "pilha": "",
+    "chaveNorm": "Setting resolution # # to Windowed | ",
+    "n": 3,
+    "primeiro_s": 0.5,
+    "ultimo_s": 2.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "After Setting resolution 1024 768 to Windowed False",
+    "pilha": "",
+    "chaveNorm": "After Setting resolution # # to Windowed False | ",
+    "n": 3,
+    "primeiro_s": 0.5,
+    "ultimo_s": 2.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 2 Unused Serialized files (Serialized files now loaded: 244)",
+    "pilha": "",
+    "chaveNorm": "Unloading # Unused Serialized files (Serialized files now loaded: #) | ",
+    "n": 2,
+    "primeiro_s": 7.6,
+    "ultimo_s": 89,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[UnityCache] 'http://127.0.0.1:23311/Build/webgl-rm.data' successfully downloaded and stored in the browser cache",
+    "pilha": "",
+    "chaveNorm": "[UnityCache] 'http://#.#.#.#:#/Build/webgl-rm.data' successfully downloaded and stored in the browser cache | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[UnityMemory] Configuration Parameters - Can be set up in boot.config",
+    "pilha": "",
+    "chaveNorm": "[UnityMemory] Configuration Parameters - Can be set up in boot.config | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-allocator-temp-initial-block-size-main=262144\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-allocator-temp-initial-block-size-main=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-allocator-temp-initial-block-size-worker=262144\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-allocator-temp-initial-block-size-worker=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-temp-allocator-size-audio-worker=65536\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-temp-allocator-size-audio-worker=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-remapper-allocator-initial-capacity=32768\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-remapper-allocator-initial-capacity=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-temp-allocator-size-background-worker=32768\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-temp-allocator-size-background-worker=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-bucket-allocator-granularity=16\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-bucket-allocator-granularity=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-bucket-allocator-bucket-count=8\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-bucket-allocator-bucket-count=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-bucket-allocator-block-size=4194304\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-bucket-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-bucket-allocator-block-count=1\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-bucket-allocator-block-count=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-main-allocator-block-size=16777216\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-main-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-thread-allocator-block-size=16777216\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-thread-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-gfx-main-allocator-block-size=16777216\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-gfx-main-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-gfx-thread-allocator-block-size=16777216\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-gfx-thread-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-cache-allocator-block-size=4194304\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-cache-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-typetree-allocator-block-size=2097152\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-typetree-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-bucket-allocator-granularity=16\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-bucket-allocator-granularity=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-bucket-allocator-bucket-count=8\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-bucket-allocator-bucket-count=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-bucket-allocator-block-size=4194304\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-bucket-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-bucket-allocator-block-count=1\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-bucket-allocator-block-count=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-allocator-block-size=16777216\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-editor-allocator-block-size=1048576\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-editor-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-temp-allocator-size-main=4194304\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-temp-allocator-size-main=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-job-temp-allocator-block-size=2097152\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-job-temp-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-job-temp-allocator-block-size-background=1048576\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-job-temp-allocator-block-size-background=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-job-temp-allocator-reduction-small-platforms=262144\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-job-temp-allocator-reduction-small-platforms=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Initialized fallback backend.",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Initialized fallback backend. | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Id: 0xdecafbad",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Id: #x# | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Loading player data from data.unity3d",
+    "pilha": "",
+    "chaveNorm": "Loading player data from data.unity#d | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Initialize engine version: 6000.3.28f1 (8f082d2fe476)",
+    "pilha": "",
+    "chaveNorm": "Initialize engine version: #.#.#f# (#f#d#fe#) | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Creating WebGL 2.0 context.",
+    "pilha": "",
+    "chaveNorm": "Creating WebGL #.# context. | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Renderer: WebKit WebGL",
+    "pilha": "",
+    "chaveNorm": "Renderer: WebKit WebGL | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Vendor:   WebKit",
+    "pilha": "",
+    "chaveNorm": "Vendor:   WebKit | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Version:  OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))",
+    "pilha": "",
+    "chaveNorm": "Version:  OpenGL ES #.# (WebGL #.# (OpenGL ES #.# Chromium)) | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "GLES:     3",
+    "pilha": "",
+    "chaveNorm": "GLES:     # | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "EXT_clip_control EXT_color_buffer_float EXT_color_buffer_half_float EXT_conservative_depth EXT_depth_clamp EXT_disjoint_timer_query_webgl2 EXT_float_blend EXT_polygon_offset_clamp EXT_render_snorm EXT_texture_compression_bptc EXT_texture_compression_rgtc EXT_texture_filter_anisotropic EXT_texture_mi",
+    "pilha": "",
+    "chaveNorm": "EXT_clip_control EXT_color_buffer_float EXT_color_buffer_half_float EXT_conservative_depth EXT_depth_clamp EXT_disjoint_timer_query_webgl# EXT_float_blend EXT_polygon_offset_clamp EXT_render_snorm EXT_texture_compression_bptc EXT_texture_compression_rgtc EXT_texture_filter_anisotropic EXT_texture_mi | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "depth GL_EXT_depth_clamp GL_EXT_disjoint_timer_query_webgl2 GL_EXT_float_blend GL_EXT_polygon_offset_clamp GL_EXT_render_snorm GL_EXT_texture_compression_bptc GL_EXT_texture_compression_rgtc GL_EXT_texture_filter_anisotropic GL_EXT_texture_mirror_clamp_to_edge GL_EXT_texture_norm16 GL_KHR_parallel_s",
+    "pilha": "",
+    "chaveNorm": "depth GL_EXT_depth_clamp GL_EXT_disjoint_timer_query_webgl# GL_EXT_float_blend GL_EXT_polygon_offset_clamp GL_EXT_render_snorm GL_EXT_texture_compression_bptc GL_EXT_texture_compression_rgtc GL_EXT_texture_filter_anisotropic GL_EXT_texture_mirror_clamp_to_edge GL_EXT_texture_norm# GL_KHR_parallel_s | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "OPENGL LOG: Creating OpenGL ES 3.0 graphics device ; Context level  <OpenGL ES 3.0> ; Context handle 1",
+    "pilha": "",
+    "chaveNorm": "OPENGL LOG: Creating OpenGL ES #.# graphics device ; Context level  <OpenGL ES #.#> ; Context handle # | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Selected backend.",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Selected backend. | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Name: PhysX",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Name: PhysX | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Id: 0xf2b8ea05",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Id: #x# | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] SDK Version: 4.1.2",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] SDK Version: #.#.# | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Integration Version: 1.0.0",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Integration Version: #.#.# | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Threading Mode: Single-Threaded",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Threading Mode: Single-Threaded | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Input Manager initialize...",
+    "pilha": "",
+    "chaveNorm": "Input Manager initialize... | ",
+    "n": 1,
+    "primeiro_s": 0.4,
+    "ultimo_s": 0.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "UnloadTime: 0.300000 ms",
+    "pilha": "",
+    "chaveNorm": "UnloadTime: #.# ms | ",
+    "n": 1,
+    "primeiro_s": 0.4,
+    "ultimo_s": 0.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] MarkProgress 1",
+    "pilha": "window.<computed>@?auto=1:12",
+    "chaveNorm": "[pagina] MarkProgress # | window.<computed>@?auto=#:#",
+    "n": 1,
+    "primeiro_s": 0.4,
+    "ultimo_s": 0.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SetTEGid fftesteb02563",
+    "pilha": "",
+    "chaveNorm": "SetTEGid fftesteb# | ",
+    "n": 1,
+    "primeiro_s": 0.5,
+    "ultimo_s": 0.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SetAuthid [senha]",
+    "pilha": "",
+    "chaveNorm": "SetAuthid [senha] | ",
+    "n": 1,
+    "primeiro_s": 0.5,
+    "ultimo_s": 0.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] login automático enviado",
+    "pilha": "",
+    "chaveNorm": "[pagina] login automático enviado | ",
+    "n": 1,
+    "primeiro_s": 0.5,
+    "ultimo_s": 0.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "local data Local:0",
+    "pilha": "",
+    "chaveNorm": "local data Local:# | ",
+    "n": 1,
+    "primeiro_s": 2.6,
+    "ultimo_s": 2.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SetLocalState",
+    "pilha": "",
+    "chaveNorm": "SetLocalState | ",
+    "n": 1,
+    "primeiro_s": 2.6,
+    "ultimo_s": 2.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SetLocalState: Local:0",
+    "pilha": "",
+    "chaveNorm": "SetLocalState: Local:# | ",
+    "n": 1,
+    "primeiro_s": 2.6,
+    "ultimo_s": 2.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LocalState",
+    "pilha": "",
+    "chaveNorm": "LocalState | ",
+    "n": 1,
+    "primeiro_s": 2.6,
+    "ultimo_s": 2.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Local US",
+    "pilha": "",
+    "chaveNorm": "Local US | ",
+    "n": 1,
+    "primeiro_s": 2.6,
+    "ultimo_s": 2.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Load GameTips Text : US",
+    "pilha": "",
+    "chaveNorm": "Load GameTips Text : US | ",
+    "n": 1,
+    "primeiro_s": 2.6,
+    "ultimo_s": 2.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] authDoCallback LoginMode(Clone) (UnityEngine.GameObject)",
+    "pilha": "window.<computed>@?auto=1:12",
+    "chaveNorm": "[pagina] authDoCallback LoginMode(Clone) (UnityEngine.GameObject) | window.<computed>@?auto=#:#",
+    "n": 1,
+    "primeiro_s": 2.7,
+    "ultimo_s": 2.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "English Skin",
+    "pilha": "",
+    "chaveNorm": "English Skin | ",
+    "n": 1,
+    "primeiro_s": 3.6,
+    "ultimo_s": 3.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[FFWS] abrindo ws://127.0.0.1:23200/",
+    "pilha": "",
+    "chaveNorm": "[FFWS] abrindo ws://#.#.#.#:#/ | ",
+    "n": 1,
+    "primeiro_s": 3.6,
+    "ultimo_s": 3.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "loginid : fftesteb02563",
+    "pilha": "",
+    "chaveNorm": "loginid : fftesteb# | ",
+    "n": 1,
+    "primeiro_s": 3.6,
+    "ultimo_s": 3.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 5 Unused Serialized files (Serialized files now loaded: 13)",
+    "pilha": "",
+    "chaveNorm": "Unloading # Unused Serialized files (Serialized files now loaded: #) | ",
+    "n": 1,
+    "primeiro_s": 3.6,
+    "ultimo_s": 3.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 379 unused Assets to reduce memory usage. Loaded Objects now: 2512.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 3.7,
+    "ultimo_s": 3.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 16.500000 ms (FindLiveObjects: 0.100001 ms CreateObjectMapping: 0.100000 ms MarkObjects: 15.599999 ms  DeleteObjects: 0.700000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 3.7,
+    "ultimo_s": 3.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_00_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 3.7,
+    "ultimo_s": 3.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_01_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 3.8,
+    "ultimo_s": 3.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_02_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 3.8,
+    "ultimo_s": 3.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_00_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 3.8,
+    "ultimo_s": 3.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_01_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 3.9,
+    "ultimo_s": 3.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] login aceito",
+    "pilha": "",
+    "chaveNorm": "[pagina] login aceito | ",
+    "n": 1,
+    "primeiro_s": 3.9,
+    "ultimo_s": 3.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Us_sP_LS2CL_REP_LOGIN_SUCC:",
+    "pilha": "",
+    "chaveNorm": "Us_sP_LS#CL_REP_LOGIN_SUCC: | ",
+    "n": 1,
+    "primeiro_s": 3.9,
+    "ultimo_s": 3.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_02_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 4.1,
+    "ultimo_s": 4.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_00_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 4.2,
+    "ultimo_s": 4.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_01_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 4.2,
+    "ultimo_s": 4.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_02_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 4.2,
+    "ultimo_s": 4.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 1 Unused Serialized files (Serialized files now loaded: 51)",
+    "pilha": "",
+    "chaveNorm": "Unloading # Unused Serialized files (Serialized files now loaded: #) | ",
+    "n": 1,
+    "primeiro_s": 4.3,
+    "ultimo_s": 4.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 1012 unused Assets to reduce memory usage. Loaded Objects now: 4902.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 4.4,
+    "ultimo_s": 4.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 48.700001 ms (FindLiveObjects: 0.100001 ms CreateObjectMapping: 0.100000 ms MarkObjects: 46.900000 ms  DeleteObjects: 1.600000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 4.4,
+    "ultimo_s": 4.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_13_00.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 4.6,
+    "ultimo_s": 4.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_13_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 4.6,
+    "ultimo_s": 4.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_12_00.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 4.7,
+    "ultimo_s": 4.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_12_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 4.7,
+    "ultimo_s": 4.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_00.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 4.8,
+    "ultimo_s": 4.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 4.8,
+    "ultimo_s": 4.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_13_01.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 4.8,
+    "ultimo_s": 4.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_13_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 4.9,
+    "ultimo_s": 4.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_12_01.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 4.9,
+    "ultimo_s": 4.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_12_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5,
+    "ultimo_s": 5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_01.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5,
+    "ultimo_s": 5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5,
+    "ultimo_s": 5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_11_00.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.1,
+    "ultimo_s": 5.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_11_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.1,
+    "ultimo_s": 5.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_15_00.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.1,
+    "ultimo_s": 5.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_15_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.2,
+    "ultimo_s": 5.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_11_01.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.2,
+    "ultimo_s": 5.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_11_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.2,
+    "ultimo_s": 5.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_15_01.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.3,
+    "ultimo_s": 5.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_15_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.3,
+    "ultimo_s": 5.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_13_02.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.3,
+    "ultimo_s": 5.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_13_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.4,
+    "ultimo_s": 5.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_12_02.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.4,
+    "ultimo_s": 5.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_12_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.5,
+    "ultimo_s": 5.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_02.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.6,
+    "ultimo_s": 5.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.6,
+    "ultimo_s": 5.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_10_00.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.6,
+    "ultimo_s": 5.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_10_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.7,
+    "ultimo_s": 5.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_11_02.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.7,
+    "ultimo_s": 5.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_11_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.7,
+    "ultimo_s": 5.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_15_02.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.7,
+    "ultimo_s": 5.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_15_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.8,
+    "ultimo_s": 5.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_10_01.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.8,
+    "ultimo_s": 5.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_10_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.8,
+    "ultimo_s": 5.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_13_03.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.8,
+    "ultimo_s": 5.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_13_03.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.9,
+    "ultimo_s": 5.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_12_03.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.9,
+    "ultimo_s": 5.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_12_03.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6,
+    "ultimo_s": 6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_03.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 6,
+    "ultimo_s": 6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_03.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6,
+    "ultimo_s": 6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_10_02.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 6.1,
+    "ultimo_s": 6.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_10_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6.1,
+    "ultimo_s": 6.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_11_03.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 6.1,
+    "ultimo_s": 6.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_11_03.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6.1,
+    "ultimo_s": 6.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_15_03.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 6.2,
+    "ultimo_s": 6.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_15_03.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6.2,
+    "ultimo_s": 6.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_13_04.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 6.2,
+    "ultimo_s": 6.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_13_04.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6.2,
+    "ultimo_s": 6.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_12_04.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 6.3,
+    "ultimo_s": 6.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_12_04.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6.3,
+    "ultimo_s": 6.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_11_04.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 6.3,
+    "ultimo_s": 6.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_11_04.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6.3,
+    "ultimo_s": 6.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_12.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 6.4,
+    "ultimo_s": 6.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_12.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6.4,
+    "ultimo_s": 6.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_15_12.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 6.4,
+    "ultimo_s": 6.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_15_12.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6.5,
+    "ultimo_s": 6.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_14.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 6.5,
+    "ultimo_s": 6.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] Play",
+    "pilha": "",
+    "chaveNorm": "[pagina] Play | ",
+    "n": 1,
+    "primeiro_s": 6.5,
+    "ultimo_s": 6.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] conexão ao shard aberta",
+    "pilha": "",
+    "chaveNorm": "[pagina] conexão ao shard aberta | ",
+    "n": 1,
+    "primeiro_s": 6.5,
+    "ultimo_s": 6.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[FFWS] abrindo ws://127.0.0.1:23201/",
+    "pilha": "",
+    "chaveNorm": "[FFWS] abrindo ws://#.#.#.#:#/ | ",
+    "n": 1,
+    "primeiro_s": 6.5,
+    "ultimo_s": 6.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_14.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6.5,
+    "ultimo_s": 6.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadPosition :(6320.32, -55.00, 1871.77)",
+    "pilha": "",
+    "chaveNorm": "LoadPosition :(#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 6.6,
+    "ultimo_s": 6.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 3 Unused Serialized files (Serialized files now loaded: 244)",
+    "pilha": "",
+    "chaveNorm": "Unloading # Unused Serialized files (Serialized files now loaded: #) | ",
+    "n": 1,
+    "primeiro_s": 6.7,
+    "ultimo_s": 6.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 1313 unused Assets to reduce memory usage. Loaded Objects now: 21584.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 6.8,
+    "ultimo_s": 6.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 51.400001 ms (FindLiveObjects: 0.400001 ms CreateObjectMapping: 0.099999 ms MarkObjects: 48.400001 ms  DeleteObjects: 2.500000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 6.8,
+    "ultimo_s": 6.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 270 unused Assets to reduce memory usage. Loaded Objects now: 23784.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 7.7,
+    "ultimo_s": 7.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 49.099999 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.099999 ms MarkObjects: 47.900001 ms  DeleteObjects: 0.599999 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 7.7,
+    "ultimo_s": 7.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Vehicle StopCoroutine",
+    "pilha": "",
+    "chaveNorm": "Vehicle StopCoroutine | ",
+    "n": 1,
+    "primeiro_s": 7.7,
+    "ultimo_s": 7.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "owstatus is null",
+    "pilha": "",
+    "chaveNorm": "owstatus is null | ",
+    "n": 1,
+    "primeiro_s": 7.7,
+    "ultimo_s": 7.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Audio context resumed after 40.988 seconds.",
+    "pilha": "",
+    "chaveNorm": "Audio context resumed after #.# seconds. | ",
+    "n": 1,
+    "primeiro_s": 41.3,
+    "ultimo_s": 41.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 172 unused Assets to reduce memory usage. Loaded Objects now: 40670.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 89.1,
+    "ultimo_s": 89.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 52.600001 ms (FindLiveObjects: 1.300001 ms CreateObjectMapping: 0.399999 ms MarkObjects: 50.500000 ms  DeleteObjects: 0.400001 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 89.1,
+    "ultimo_s": 89.1,
+    "fonte": "console"
+   }
+  ],
+  "detalhes": []
+ },
+ "ffLog": {
+  "log": {
+   "chaves": 154,
+   "n": 175
+  },
+  "warn": {
+   "chaves": 2,
+   "n": 7
+  },
+  "error": {
+   "chaves": 1,
+   "n": 16072
+  }
+ },
+ "servidor": {
+  "pacotes": {
+   "P_CL2LS": {},
+   "P_CL2FE": {},
+   "outros": {}
+  },
+  "totais": {
+   "P_CL2LS": 0,
+   "P_CL2FE": 0,
+   "outros": 0
+  },
+  "eventos": {},
+  "entradas": 0,
+  "playersFinal": null,
+  "loginFalhas": 0,
+  "pedidosDeLogin": 0,
+  "contaminacao": {
+   "suspeita": false,
+   "motivos": [],
+   "loginsDaPagina": 1
+  }
+ },
+ "fps": {
+  "janela": {
+   "de_s": 7.6,
+   "ate_s": 225.1,
+   "referencia": "depois que a página ficou estável após o evento (30 quadros seguidos abaixo de 100 ms)"
+  },
+  "travada_apos_evento_s": 1,
+  "na_janela": {
+   "quadros": 13037,
+   "duracao_s": 217.5,
+   "fps_medio": 59.9,
+   "fps_mediano": 59.9,
+   "quadro_p95_ms": 16.7,
+   "quadro_max_ms": 83.4,
+   "travadas": 0,
+   "tempo_travado_s": 0
+  },
+  "rodada_inteira": {
+   "quadros": 13438,
+   "duracao_s": 225,
+   "fps_medio": 59.7,
+   "fps_mediano": 59.9,
+   "quadro_p95_ms": 16.7,
+   "quadro_max_ms": 233.3,
+   "travadas": 4,
+   "tempo_travado_s": 0.8
+  },
+  "maiores_travadas": [
+   {
+    "aos_s": 3.9,
+    "duracao_ms": 233.3
+   },
+   {
+    "aos_s": 6.6,
+    "duracao_ms": 200
+   },
+   {
+    "aos_s": 0.3,
+    "duracao_ms": 183.3
+   },
+   {
+    "aos_s": 2.5,
+    "duracao_ms": 166.7
+   }
+  ]
+ },
+ "capturas": [
+  {
+   "momento": "evento",
+   "aos_s": 7.6,
+   "pronta_s": 7.7,
+   "arquivo": "captura-01-evento.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.683,
+    "luminancia_media": 57,
+    "cores_distintas": 100000,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "chegada",
+   "aos_s": 13.1,
+   "pronta_s": 13.3,
+   "arquivo": "captura-02-chegada.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.968,
+    "luminancia_media": 75,
+    "cores_distintas": 91224,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "cam-a1",
+   "aos_s": 39.9,
+   "pronta_s": 40.1,
+   "arquivo": "captura-03-cam-a1.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.988,
+    "luminancia_media": 77,
+    "cores_distintas": 90543,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "cam-a2",
+   "aos_s": 41.1,
+   "pronta_s": 41.2,
+   "arquivo": "captura-04-cam-a2.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.989,
+    "luminancia_media": 77,
+    "cores_distintas": 88553,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "cam-orbita-direita",
+   "aos_s": 43,
+   "pronta_s": 43.1,
+   "arquivo": "captura-05-cam-orbita-direita.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.99,
+    "luminancia_media": 75,
+    "cores_distintas": 100000,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "cam-orbita-esquerda",
+   "aos_s": 44.9,
+   "pronta_s": 45,
+   "arquivo": "captura-06-cam-orbita-esquerda.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.992,
+    "luminancia_media": 66,
+    "cores_distintas": 100000,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "cam-roda-baixo",
+   "aos_s": 46.9,
+   "pronta_s": 47,
+   "arquivo": "captura-07-cam-roda-baixo.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.991,
+    "luminancia_media": 65,
+    "cores_distintas": 82329,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "cam-roda-cima",
+   "aos_s": 49.6,
+   "pronta_s": 49.8,
+   "arquivo": "captura-08-cam-roda-cima.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.994,
+    "luminancia_media": 71,
+    "cores_distintas": 71156,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "menu",
+   "aos_s": 72.1,
+   "pronta_s": 72.3,
+   "arquivo": "captura-09-menu.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.956,
+    "luminancia_media": 69,
+    "cores_distintas": 74978,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "map",
+   "aos_s": 79.4,
+   "pronta_s": 79.5,
+   "arquivo": "captura-10-map.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.991,
+    "luminancia_media": 106,
+    "cores_distintas": 96279,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "map-2",
+   "aos_s": 81.6,
+   "pronta_s": 81.7,
+   "arquivo": "captura-11-map-2.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.991,
+    "luminancia_media": 106,
+    "cores_distintas": 96333,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "map-fechado",
+   "aos_s": 90.5,
+   "pronta_s": 90.6,
+   "arquivo": "captura-12-map-fechado.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.994,
+    "luminancia_media": 72,
+    "cores_distintas": 75413,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "settings",
+   "aos_s": 94.7,
+   "pronta_s": 94.8,
+   "arquivo": "captura-13-settings.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 1,
+    "luminancia_media": 52,
+    "cores_distintas": 13358,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "settings-esc",
+   "aos_s": 106.5,
+   "pronta_s": 106.6,
+   "arquivo": "captura-14-settings-esc.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 1,
+    "luminancia_media": 52,
+    "cores_distintas": 12344,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "antes-warp",
+   "aos_s": 141.3,
+   "pronta_s": 141.4,
+   "arquivo": "captura-15-antes-warp.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 1,
+    "luminancia_media": 52,
+    "cores_distintas": 12346,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "ceu-13-02",
+   "aos_s": 159.3,
+   "pronta_s": 159.4,
+   "arquivo": "captura-16-ceu-13-02.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 1,
+    "luminancia_media": 52,
+    "cores_distintas": 12332,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "settings-x",
+   "aos_s": 168.4,
+   "pronta_s": 168.5,
+   "arquivo": "captura-17-settings-x.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 1,
+    "luminancia_media": 52,
+    "cores_distintas": 12333,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "s-a1",
+   "aos_s": 198.3,
+   "pronta_s": 198.4,
+   "arquivo": "captura-18-s-a1.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 1,
+    "luminancia_media": 52,
+    "cores_distintas": 12338,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "s-a2",
+   "aos_s": 199.5,
+   "pronta_s": 199.6,
+   "arquivo": "captura-19-s-a2.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 1,
+    "luminancia_media": 52,
+    "cores_distintas": 12302,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "s-glow-off",
+   "aos_s": 200.6,
+   "pronta_s": 200.7,
+   "arquivo": "captura-20-s-glow-off.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 1,
+    "luminancia_media": 52,
+    "cores_distintas": 12297,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "s-exit",
+   "aos_s": 217.5,
+   "pronta_s": 217.6,
+   "arquivo": "captura-21-s-exit.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 1,
+    "luminancia_media": 52,
+    "cores_distintas": 12312,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "s-save",
+   "aos_s": 219.1,
+   "pronta_s": 219.2,
+   "arquivo": "captura-22-s-save.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 1,
+    "luminancia_media": 52,
+    "cores_distintas": 12943,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "fim",
+   "aos_s": 225.1,
+   "pronta_s": 225.2,
+   "arquivo": "captura-23-fim.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 1,
+    "luminancia_media": 52,
+    "cores_distintas": 12375,
+    "nao_preta": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+== ordem 1: clipes rotacao-e-fatfactor particulas
+   árvore depois da 1a: cbb7d200a8d7c573; depois da 2a: cbb7d200a8d7c573
+== ordem 2: clipes particulas rotacao-e-fatfactor
+   árvore depois da 1a: cbb7d200a8d7c573; depois da 2a: cbb7d200a8d7c573
+== ordem 3: rotacao-e-fatfactor clipes particulas
+   árvore depois da 1a: cbb7d200a8d7c573; depois da 2a: cbb7d200a8d7c573
+== ordem 4: rotacao-e-fatfactor particulas clipes
+   árvore depois da 1a: cbb7d200a8d7c573; depois da 2a: cbb7d200a8d7c573
+== ordem 5: particulas clipes rotacao-e-fatfactor
+   árvore depois da 1a: cbb7d200a8d7c573; depois da 2a: cbb7d200a8d7c573
+== ordem 6: particulas rotacao-e-fatfactor clipes
+   árvore depois da 1a: cbb7d200a8d7c573; depois da 2a: cbb7d200a8d7c573

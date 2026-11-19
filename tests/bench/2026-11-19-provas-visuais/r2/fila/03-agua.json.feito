@@ -1,0 +1,74 @@
+[
+ {
+  "aperta": "Enter",
+  "aos_s": 44.1
+ },
+ {
+  "espera": 1,
+  "aos_s": 44.1
+ },
+ {
+  "texto": "/goto 6982 1256",
+  "aos_s": 45.1
+ },
+ {
+  "espera": 0.5,
+  "aos_s": 45.6
+ },
+ {
+  "clique": [
+   307,
+   625
+  ],
+  "aos_s": 46.1
+ },
+ {
+  "espera": 12,
+  "aos_s": 46.1
+ },
+ {
+  "clique": [
+   912,
+   137
+  ],
+  "aos_s": 58.1
+ },
+ {
+  "espera": 2,
+  "aos_s": 58.1
+ },
+ {
+  "roda": [
+   510,
+   300
+  ],
+  "dy": -120,
+  "vezes": 10,
+  "ms": 60,
+  "aos_s": 60.1
+ },
+ {
+  "espera": 2,
+  "aos_s": 61.1
+ },
+ {
+  "captura": "agua-a",
+  "aos_s": 63.1
+ },
+ {
+  "espera": 2,
+  "aos_s": 63.3
+ },
+ {
+  "captura": "agua-b",
+  "aos_s": 65.3
+ },
+ {
+  "espera": 2,
+  "aos_s": 65.4
+ },
+ {
+  "captura": "agua-c",
+  "aos_s": 67.4
+ }
+]

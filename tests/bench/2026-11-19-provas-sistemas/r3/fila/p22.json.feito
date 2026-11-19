@@ -1,0 +1,17 @@
+[
+ {
+  "clique": [
+   476,
+   64
+  ],
+  "aos_s": 377
+ },
+ {
+  "espera": 2,
+  "aos_s": 377
+ },
+ {
+  "captura": "email-novo",
+  "aos_s": 379
+ }
+]

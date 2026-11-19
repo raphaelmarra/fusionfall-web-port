@@ -1,0 +1,1 @@
+[{"espera":15},{"captura":"15-12-depois-15s"},{"avalia":"Object.values(window.ffLog||{}).filter(v=>/15_12|map_15|Map_15|bundle|Bundle/.test(v.texto)).slice(-12).map(v=>v.tipo+\" x\"+v.n+\": \"+v.texto.slice(0,200))"}]

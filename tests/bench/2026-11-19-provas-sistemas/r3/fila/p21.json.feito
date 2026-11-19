@@ -1,0 +1,25 @@
+[
+ {
+  "aperta": "Enter",
+  "aos_s": 367.6
+ },
+ {
+  "espera": 1,
+  "aos_s": 367.6
+ },
+ {
+  "clique": [
+   860,
+   209
+  ],
+  "aos_s": 368.6
+ },
+ {
+  "espera": 2,
+  "aos_s": 368.6
+ },
+ {
+  "captura": "email",
+  "aos_s": 370.6
+ }
+]

@@ -1,0 +1,63 @@
+[
+ {
+  "texto": "/registerall",
+  "aos_s": 497.7
+ },
+ {
+  "espera": 0.5,
+  "aos_s": 498.1
+ },
+ {
+  "clique": [
+   307,
+   625
+  ],
+  "aos_s": 498.6
+ },
+ {
+  "espera": 2,
+  "aos_s": 498.7
+ },
+ {
+  "aperta": "Enter",
+  "aos_s": 500.7
+ },
+ {
+  "espera": 1,
+  "aos_s": 500.7
+ },
+ {
+  "texto": "/goto 6320 1918 -56",
+  "aos_s": 501.7
+ },
+ {
+  "espera": 0.5,
+  "aos_s": 502.3
+ },
+ {
+  "clique": [
+   307,
+   625
+  ],
+  "aos_s": 502.8
+ },
+ {
+  "espera": 8,
+  "aos_s": 502.8
+ },
+ {
+  "clique": [
+   912,
+   137
+  ],
+  "aos_s": 510.8
+ },
+ {
+  "espera": 1.5,
+  "aos_s": 510.8
+ },
+ {
+  "captura": "perto-599",
+  "aos_s": 512.3
+ }
+]

@@ -5,6 +5,8 @@
 
 ## 2026-11-19
 
+- **[sucesso]** Clipes «t» (8): causa = mesma ligação (osso+propriedade) duas vezes no clipe original; o Unity 6 une os tempos no SetCurve. Patch derived/pendente/clipes: fica a última curva; com os 3 patches os 3.302 clipes do spike batem por hash.
+- **[decisão]** Manter «fica a última curva» por ora: no sistema legado, curvas da mesma ligação são avaliadas em sequência e a última escrita prevalece em todo quadro (hipótese; 128 ligações em dodge/dodgeupper/riflestand2 dependem disso). Reversível; conferir no gabarito visual.
 - **[sucesso]** Portão de terreno: tools/terreno/confere.py compara alturas, camadas, alfa, grama e ajustes com o original. Positivo (zona livre publicada) 38/38 passam; controle negativo (completo antigo) 170/170 divergem. Patch da fase «terreno» no migrar.sh em derived/pendente/portoes (aplicar com o migrar.sh parado).
 - **[sucesso]** Ordem dos componentes do UserEquip medida: igual no original e no convertido (CnEquip, Panel_UserClothes, Panel_PCStuffScript, Panel_Equip); a camada azul vem do desempate do motor.
 - **[sucesso]** Camada azul (tests/bench/2026-11-19-camada-azul): MY STUFF = 3 painéis com GUI.depth 9 e o fundo de tela cheia do Panel_UserClothes sai na frente no Unity 6; SETTINGS = campo bool[] (LPDownFlag, também CnGuiChat.bAlert) gravado como bytes no 2.5 e descartado pelo conversor (IndexOutOfRange a cada quadro).

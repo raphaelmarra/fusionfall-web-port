@@ -1,0 +1,36 @@
+1.01 log  EXT_clip_control EXT_color_buffer_float EXT_color_buffer_half_float EXT_conservative_depth EXT_depth_clamp EXT_disjoint_timer_query_webgl2 EXT_float_blend EXT_polygon_offset_clamp EXT_render_snorm EXT_texture_compression_bptc EXT_texture_compression_rgtc EXT_texture_filter_anisotropic EXT_texture_mirror_clamp_to_edge EXT_texture_norm16 KHR_parallel_shader_compile NV_shader_noperspective_interpolation OES_draw_buffers_indexed OES_sample_variables OES_shader_multisample_interpolation OES_texture_float_linear WEBGL_blend_func_extended WEBGL_clip_cull_distance WEBGL_compressed_texture_astc WEBGL_compressed_texture_etc WEBGL_compressed_texture_etc1 WEBGL_compressed_texture_pvrtc WEBGL_compressed_texture_s3tc WEBGL_compressed_texture_s3tc_srgb WEBGL_debug_renderer_info WEBGL_debug_shaders WEBGL_lose_context WEBGL_multi_draw WEBGL_polygon_mode WEBGL_provoking_vertex WEBGL_render_shared_exponent WEBGL_stencil_texturing GL_EXT_clip_control GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_conservative_
+
+1.01 log depth GL_EXT_depth_clamp GL_EXT_disjoint_timer_query_webgl2 GL_EXT_float_blend GL_EXT_polygon_offset_clamp GL_EXT_render_snorm GL_EXT_texture_compression_bptc GL_EXT_texture_compression_rgtc GL_EXT_texture_filter_anisotropic GL_EXT_texture_mirror_clamp_to_edge GL_EXT_texture_norm16 GL_KHR_parallel_shader_compile GL_NV_shader_noperspective_interpolation GL_OES_draw_buffers_indexed GL_OES_sample_variables GL_OES_shader_multisample_interpolation GL_OES_texture_float_linear GL_WEBGL_blend_func_extended GL_WEBGL_clip_cull_distance GL_WEBGL_compressed_texture_astc GL_WEBGL_compressed_texture_etc GL_WEBGL_compressed_texture_etc1 GL_WEBGL_compressed_texture_pvrtc GL_WEBGL_compressed_texture_s3tc GL_WEBGL_compressed_texture_s3tc_srgb GL_WEBGL_debug_renderer_info GL_WEBGL_debug_shaders GL_WEBGL_lose_context GL_WEBGL_multi_draw GL_WEBGL_polygon_mode GL_WEBGL_provoking_vertex GL_WEBGL_render_shared_exponent GL_WEBGL_stencil_texturing
+
+1.06 log [spike] T1 Thread.Sleep(1000): stopwatch 0 ms, realtime 0 ms
+
+1.07 error InvalidOperationException: Insecure connection not allowed
+
+
+
+1.07 log [spike] T2 laço GameFrame: 1 volta(s), 12 ms, bFlag=False, Awake segue
+
+3.08 log [spike] T3 Compat25.Dorme(2000): stopwatch 2000 ms, realtime 2000 ms, frames no meio 0
+
+5.13 error Failed to call function SetAvatar of class Alvo
+Calling function SetAvatar with no parameters but the function requires 1.
+
+5.13 log [spike] T4a SendMessage("SetAvatar", null): chamadas=0
+
+5.13 error Failed to call function SetAvatar of class Alvo
+Calling function SetAvatar with no parameters but the function requires 1.
+
+5.13 log [spike] T4b SendMessage("SetAvatar", (Transform)null): chamadas=0
+
+5.13 log [spike] T4c SendMessage("SetAvatar", transform): chamadas=1 null=False
+
+5.13 error Scene 'Map_03_11' couldn't be loaded because it has not been added to the active build profile or shared scene list or the AssetBundle has not been loaded.
+To add a scene to the active build profile or shared scene list use the menu File->Build Profiles
+
+5.13 log [spike] T5 LoadSceneAsync(cena fora do build) = null
+
+5.13 log [spike] T6 RuntimeTextSettings=True defaultTextSettings=True m_FontLookup=True InitializeFontReferenceLookup=True m_AtlasWidth=True m_AtlasHeight=True m_AtlasRenderMode=True m_AtlasPadding=True
+
+5.41 log [spike] FIM
+
+maior intervalo sem resposta da página: 2505 ms

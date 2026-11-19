@@ -1,0 +1,21 @@
+[
+ {
+  "espera": 3,
+  "aos_s": 8.6
+ },
+ {
+  "captura": "chegada",
+  "aos_s": 11.6
+ },
+ {
+  "avalia": "(async()=>{const gl=(document.querySelector(\"#unity-canvas\")||document.querySelector(\"canvas\")).getContext(\"webgl2\");const ps=new Set();const o=gl.useProgram;gl.useProgram=function(p){ps.add(p);return o.call(this,p)};await new Promise(r=>setTimeout(r,600));delete gl.useProgram;const out={};for(const p of ps){for(const n of [\"_Tint\",\"unity_FogColor\",\"glstate_lightmodel_ambient\",\"unity_LightColor[0]\",\"unity_LightPosition[0]\"]){const l=gl.getUniformLocation(p,n);if(l){const k=n+\"=\"+Array.from(gl.getUniform(p,l)).map(x=>x.toFixed(3)).join(\",\");out[k]=(out[k]||0)+1}}}return out})()",
+  "valor": {
+   "_Tint=0.510,0.790,0.651,1.500": 6,
+   "glstate_lightmodel_ambient=0.100,0.100,0.100,0.500": 15,
+   "unity_LightColor[0]=1.000,1.000,1.000,1.000": 15,
+   "unity_LightPosition[0]=-0.325,0.309,-0.894,0.000": 16,
+   "unity_LightPosition[0]=0.729,0.309,0.611,0.000": 4
+  },
+  "aos_s": 11.8
+ }
+]

@@ -1,0 +1,28 @@
+[
+ {
+  "clique": [
+   228,
+   205
+  ],
+  "aos_s": 528.7
+ },
+ {
+  "espera": 1,
+  "aos_s": 528.7
+ },
+ {
+  "clique": [
+   310,
+   559
+  ],
+  "aos_s": 529.7
+ },
+ {
+  "espera": 10,
+  "aos_s": 529.7
+ },
+ {
+  "captura": "apos-transporte",
+  "aos_s": 539.7
+ }
+]
