@@ -1,5 +1,5 @@
 // Traduzido de Hidden_TerrainEngine_Splatmap_Realtime-FirstPass.shader por tools/shaders/traduz.py
-// Avisos: 17 variantes de vértice e 17 de fragmento: usada a primeira; LightMode "Pixel" → "Vertex" (modo removido no Unity 3); LightMode "PixelOrNone" → "Vertex" (modo removido no Unity 3); atenuação de luz aproximada (unity_LightAtten); program.local[0] sem Local no cabeçalho; program.local[1] sem Local no cabeçalho; program.local[2] sem Local no cabeçalho; program.local[3] sem Local no cabeçalho; program.local[4] sem Local no cabeçalho
+// Avisos: 17 variantes de vértice e 17 de fragmento: usada a primeira; Fog { Color [_AddFog] } sem equivalente no Unity 6: cor da névoa da cena; LightMode "Pixel" → "Vertex" (modo removido no Unity 3); LightMode "PixelOrNone" → "Vertex" (modo removido no Unity 3); atenuação de luz aproximada (unity_LightAtten); program.local[0] sem Local no cabeçalho; program.local[1] sem Local no cabeçalho; program.local[2] sem Local no cabeçalho; program.local[3] sem Local no cabeçalho; program.local[4] sem Local no cabeçalho
 Shader "Hidden/TerrainEngine/Splatmap/Realtime-FirstPass" {
 Properties {
 	_Control ("Control (RGBA)", 2D) = "red" {}

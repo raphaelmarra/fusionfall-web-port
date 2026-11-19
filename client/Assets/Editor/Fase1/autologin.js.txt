@@ -18,7 +18,7 @@
 })();
 (function () {
   if (!/[?&]auto=1/.test(location.search)) return;
-  var shard = false, loginOk = false;
+  var shard = false, loginOk = false, entrou = false;
   var WS = window.WebSocket;
   window.WebSocket = function (url, p) {
     if (/:23201\//.test(url)) { shard = true; console.log('[pagina] conexão ao shard aberta'); }
@@ -30,6 +30,8 @@
   console.log = function () {
     var t = [].join.call(arguments, ' ');
     if (!loginOk && t.indexOf('LOGIN_SUCC') >= 0) { loginOk = true; log.call(console, '[pagina] login aceito'); }
+    // 2026-11-19: o tutorial não abre o shard; sem esta parada, cada Play refazia a entrada no tutorial (tela preta).
+    if (!entrou && t.indexOf('LoadPosition') >= 0) { entrou = true; log.call(console, '[pagina] jogo entrou: Play parado'); }
     return log.apply(console, arguments);
   };
   fetch('autologin.json').then(function (r) { return r.json(); }).then(function (c) {
@@ -43,7 +45,7 @@
       log.call(console, '[pagina] login automático enviado');
       var n = 0;
       var jogar = setInterval(function () {
-        if (shard || ++n > 60) { clearInterval(jogar); return; }
+        if (shard || entrou || ++n > 60) { clearInterval(jogar); return; }
         if (loginOk) { u.SendMessage('CharSelectionMode(Clone)', 'Play'); log.call(console, '[pagina] Play'); }
       }, 3000);
     }, 500);

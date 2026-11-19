@@ -899,20 +899,20 @@ public class ConfigurableInput : MonoBehaviour
 
 	public static void WriteMappings()
 	{
-		PlayerPrefs.SetInt("InputVer", 2);
-		PlayerPrefs.SetInt("PadType", iJoyType);
-		PlayerPrefs.SetFloat("Camera Sensitivity", CameraSensitivity);
+		Compat25.PrefsSetInt("InputVer", 2);
+		Compat25.PrefsSetInt("PadType", iJoyType);
+		Compat25.PrefsSetFloat("Camera Sensitivity", CameraSensitivity);
 		foreach (object value in Enum.GetValues(typeof(Key)))
 		{
 			int num = (int)value;
-			PlayerPrefs.SetInt(((Key)num).ToString() + "Mapping", (int)mapping[num].key);
-			PlayerPrefs.SetInt(((Key)num).ToString() + "AxisMapping", mapping[num].axis);
-			PlayerPrefs.SetInt(((Key)num).ToString() + "AltMapping", (int)altMapping[num].key);
-			PlayerPrefs.SetInt(((Key)num).ToString() + "AltAxisMapping", altMapping[num].axis);
-			PlayerPrefs.SetInt(((Key)num).ToString() + "PadMapping", (int)padMapping[num].key);
-			PlayerPrefs.SetInt(((Key)num).ToString() + "PadAxisMapping", padMapping[num].axis);
+			Compat25.PrefsSetInt(((Key)num).ToString() + "Mapping", (int)mapping[num].key);
+			Compat25.PrefsSetInt(((Key)num).ToString() + "AxisMapping", mapping[num].axis);
+			Compat25.PrefsSetInt(((Key)num).ToString() + "AltMapping", (int)altMapping[num].key);
+			Compat25.PrefsSetInt(((Key)num).ToString() + "AltAxisMapping", altMapping[num].axis);
+			Compat25.PrefsSetInt(((Key)num).ToString() + "PadMapping", (int)padMapping[num].key);
+			Compat25.PrefsSetInt(((Key)num).ToString() + "PadAxisMapping", padMapping[num].axis);
 		}
-		PlayerPrefs.SetInt(Axis.CameraY.ToString() + "flip", axisKeyMappings[3].flip ? 1 : 0);
+		Compat25.PrefsSetInt(Axis.CameraY.ToString() + "flip", axisKeyMappings[3].flip ? 1 : 0);
 	}
 
 	private void Start()

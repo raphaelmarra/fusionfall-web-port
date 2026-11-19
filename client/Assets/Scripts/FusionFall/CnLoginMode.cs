@@ -821,12 +821,12 @@ public class CnLoginMode : MonoBehaviour
 			{
 				if (loginUI.bToggleSave)
 				{
-					PlayerPrefs.SetInt("IDSaved", 1);
-					PlayerPrefs.SetString("UserID", structT2.szID);
+					Compat25.PrefsSetInt("IDSaved", 1);
+					Compat25.PrefsSetString("UserID", structT2.szID);
 				}
 				else
 				{
-					PlayerPrefs.SetInt("IDSaved", 0);
+					Compat25.PrefsSetInt("IDSaved", 0);
 				}
 				bAutoLogin = false;
 				cnEvent sendevent3 = new cnEvent(18, 1);

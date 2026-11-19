@@ -422,23 +422,23 @@ public class cnOption
 
 		public DetailLevel GetCurrentLevel()
 		{
-			if (SystemInfo.graphicsMemorySize >= 512 && SystemInfo.systemMemorySize >= 2000 && SystemInfo.processorCount >= 2)
+			if (Compat25.GraphicsMemorySize >= 512 && Compat25.SystemMemorySize >= 2000 && Compat25.ProcessorCount >= 2)
 			{
 				return DetailLevel.BestQuality;
 			}
-			if (SystemInfo.graphicsMemorySize >= 512 && SystemInfo.processorCount >= 2)
+			if (Compat25.GraphicsMemorySize >= 512 && Compat25.ProcessorCount >= 2)
 			{
 				return DetailLevel.GoodQuality;
 			}
-			if (SystemInfo.graphicsMemorySize >= 512 && SystemInfo.systemMemorySize >= 2000)
+			if (Compat25.GraphicsMemorySize >= 512 && Compat25.SystemMemorySize >= 2000)
 			{
 				return DetailLevel.Balanced;
 			}
-			if (SystemInfo.processorCount >= 2)
+			if (Compat25.ProcessorCount >= 2)
 			{
 				return DetailLevel.Balanced;
 			}
-			if (SystemInfo.graphicsMemorySize >= 256)
+			if (Compat25.GraphicsMemorySize >= 256)
 			{
 				return DetailLevel.GoodPerformance;
 			}
@@ -1090,44 +1090,44 @@ public class cnOption
 
 	public static void SetValue(string key, int iFlag)
 	{
-		PlayerPrefs.SetInt(key, iFlag);
+		Compat25.PrefsSetInt(key, iFlag);
 	}
 
 	public static void SetValue(string key, float fFlag)
 	{
-		PlayerPrefs.SetFloat(key, fFlag);
+		Compat25.PrefsSetFloat(key, fFlag);
 	}
 
 	public static void SetValue(string key, DetailLevel eValue)
 	{
-		PlayerPrefs.SetInt(key, (int)eValue);
+		Compat25.PrefsSetInt(key, (int)eValue);
 	}
 
 	public static void SetValue(string key, ShadowDetail eValue)
 	{
-		PlayerPrefs.SetInt(key, (int)eValue);
+		Compat25.PrefsSetInt(key, (int)eValue);
 	}
 
 	public static void SetValue(string key, TextureQuality eValue)
 	{
-		PlayerPrefs.SetInt(key, (int)eValue);
+		Compat25.PrefsSetInt(key, (int)eValue);
 	}
 
 	public static void SetValue(string key, bool bFlag)
 	{
 		if (bFlag)
 		{
-			PlayerPrefs.SetString(key, "true");
+			Compat25.PrefsSetString(key, "true");
 		}
 		else
 		{
-			PlayerPrefs.SetString(key, "false");
+			Compat25.PrefsSetString(key, "false");
 		}
 	}
 
 	public static void SetValue(string key, string value)
 	{
-		PlayerPrefs.SetString(key, value);
+		Compat25.PrefsSetString(key, value);
 	}
 
 	public static int GetValue(string key, int iFlag)

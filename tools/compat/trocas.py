@@ -67,6 +67,20 @@ REGRAS = [
      r"static int \1 => LayerMask.NameToLayer(\2);", "LayerMask.NameToLayer(", "Unity 6 proíbe NameToLayer em inicializador estático de MonoBehaviour"),
     ("TerrainData.lightmap", r"\bterrainData\.lightmap\b", "Compat25.GetTerrainLightmap(terrainData)",
      "Compat25.GetTerrainLightmap(", "lightmap de terreno do Unity 2.x"),
+    ("SystemInfo.processorCount", r"\bSystemInfo\.processorCount\b", "Compat25.ProcessorCount", "Compat25.ProcessorCount",
+     "no WebGL o Unity 6 informa 1 núcleo; o web player 2.5 informava a máquina real (SystemInfo da máquina)"),
+    ("SystemInfo.graphicsMemorySize", r"\bSystemInfo\.graphicsMemorySize\b", "Compat25.GraphicsMemorySize", "Compat25.GraphicsMemorySize",
+     "mesma fonte da máquina real (SystemInfo da máquina)"),
+    ("SystemInfo.systemMemorySize", r"\bSystemInfo\.systemMemorySize\b", "Compat25.SystemMemorySize", "Compat25.SystemMemorySize",
+     "mesma fonte da máquina real (SystemInfo da máquina)"),
+    ("Thread.Sleep", r"\bThread\.Sleep\(", "Compat25.Dorme(", "Compat25.Dorme(",
+     "no WebGL Thread.Sleep volta na hora; Compat25.Dorme prende como o original (E1, 2026-11-19)"),
+    ("PlayerPrefs.SetInt", r"\bPlayerPrefs\.SetInt\(", "Compat25.PrefsSetInt(", "Compat25.PrefsSetInt(",
+     "o código nunca chama Save; no WebGL só o Save grava; o web player 2.5 gravava ao sair (E1/F1, 2026-11-19)"),
+    ("PlayerPrefs.SetFloat", r"\bPlayerPrefs\.SetFloat\(", "Compat25.PrefsSetFloat(", "Compat25.PrefsSetFloat(",
+     "mesma razão do PlayerPrefs.SetInt"),
+    ("PlayerPrefs.SetString", r"\bPlayerPrefs\.SetString\(", "Compat25.PrefsSetString(", "Compat25.PrefsSetString(",
+     "mesma razão do PlayerPrefs.SetInt"),
 ]
 
 

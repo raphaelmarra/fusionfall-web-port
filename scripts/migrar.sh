@@ -2,7 +2,8 @@
 # Comando único da migração (pacote U01 de docs/CONTRATO.md).
 # Uso: scripts/migrar.sh [perfil] [fases]
 #   perfil: arquivo scripts/migracao/<perfil>.env com FF_BUNDLES e FF_TILES (padrão: zona-livre)
-#   fases:  lista separada por vírgula entre tiles,bundles,terreno,auditoria,hash,cena,amostra,build (padrão: todas)
+#   fases:  lista separada por vírgula entre tiles,bundles,shaders,terreno,auditoria,hash,cena,amostra,build (padrão: todas)
+#   shaders: refaz só os bundles mudados (em geral o "shaders") na pasta de saída, sem converter; depois use build.
 #   terreno: tools/terreno/confere.py fora do Unity (portão P1c); o Unity roda antes e depois dela.
 #   FF_DEV=0 gera build de produção (padrão 1, desenvolvimento).
 # Saída: 0 passou; 1 portão falhou; 2 erro de execução; 3 outro Unity aberto.
@@ -32,7 +33,7 @@ echo "rodada $FF_RODADA; perfil $PERFIL; fases $FASES; log $LOG"
 # caffeinate: o Mac não entra em repouso durante a rodada (uma rodada de 45 min durou 11 h com repouso)
 # Fase terreno (portão P1c): roda fora do Unity, entre bundles e auditoria. O Migracao.cs regrava o
 # fases.tsv a cada chamada; as linhas das chamadas são juntadas aqui com um só cabeçalho.
-TODAS=",tiles,bundles,terreno,auditoria,hash,cena,amostra,build,"
+TODAS=",tiles,bundles,shaders,terreno,auditoria,hash,cena,amostra,build,"
 TSV="$RAIZ/$FF_RODADA/fases.tsv"
 LINHAS=""; CODIGO=0; BLOQUEIO=""; T=$'\t'
 so() { local r="" f; for f in ${FASES//,/ }; do case ",$1," in *",$f,"*) r="$r,$f";; esac; done; echo "${r#,}"; }
@@ -47,7 +48,7 @@ unity() {
 for f in ${FASES//,/ }; do
   case "$TODAS" in *",$f,"*) ;; *) LINHAS="-${T}0${T}ERRO: fase desconhecida: $f"$'\n'; grava; echo "--- fases"; cat "$TSV"; echo "--- código de saída: 2"; exit 2;; esac
 done
-ANTES="$(so tiles,bundles)"; DEPOIS="$(so auditoria,hash,cena,amostra,build)"
+ANTES="$(so tiles,bundles,shaders)"; DEPOIS="$(so auditoria,hash,cena,amostra,build)"
 [ -n "$ANTES" ] && { unity "$ANTES" "$LOG"; [ $? -eq 1 ] && BLOQUEIO="portão P1 falhou"; }
 if [ $CODIGO -lt 2 ] && [ -n "$(so terreno)" ]; then
   T0=$(date +%s); SAIDA="${FF_SAIDA:-derived/webgl-trabalho}"; case "$SAIDA" in /*) ;; *) SAIDA="$RAIZ/$SAIDA";; esac

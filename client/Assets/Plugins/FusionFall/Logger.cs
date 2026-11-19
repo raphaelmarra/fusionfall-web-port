@@ -100,7 +100,7 @@ public class Logger : MonoBehaviour
 	public static void SetMode(Mode m)
 	{
 		mode = m;
-		PlayerPrefs.SetInt("DebugLogging", (int)mode);
+		Compat25.PrefsSetInt("DebugLogging", (int)mode);
 		inited = true;
 	}
 

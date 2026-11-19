@@ -13,7 +13,7 @@ using UnityEngine;
 
 public static class Migracao
 {
-    static readonly string[] Ordem = { "tiles", "bundles", "auditoria", "hash", "cena", "amostra", "build" };
+    static readonly string[] Ordem = { "tiles", "bundles", "shaders", "auditoria", "hash", "cena", "amostra", "build" };
     static string Raiz => Path.GetFullPath(Path.Combine(Application.dataPath, "../.."));
 
     public static void Rodada()
@@ -89,6 +89,12 @@ public static class Migracao
                     if (ConversorDeBundles.DependenciasForaDoOriginal > 0) return $"FALHOU: {ConversorDeBundles.DependenciasForaDoOriginal} dependências entre resourceFiles que o original não tinha (conversao-bundles.txt)";
                     return sem == 0 ? "ok" : $"FALHOU: {sem} caminhos sem asset";
                 }
+            case "shaders":
+                // Fase incremental (2026-11-19): só refaz bundles mudados (em geral o "shaders"), sem converter de novo.
+                ConversorDeBundles.rel.Clear();
+                ConversorDeBundles.GeraBundlesIncremental();
+                File.WriteAllText(Path.Combine(pasta, "conversao-shaders.txt"), ConversorDeBundles.rel.ToString());
+                return ConversorDeBundles.DependenciasForaDoOriginal > 0 ? $"FALHOU: {ConversorDeBundles.DependenciasForaDoOriginal} dependências fora do original" : "ok";
             case "auditoria":
                 {
                     int d = AuditoriaConservacao.Audita(pasta);

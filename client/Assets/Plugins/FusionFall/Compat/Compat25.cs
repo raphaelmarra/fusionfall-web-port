@@ -4,6 +4,7 @@
 // Itens marcados "APROXIMAÇÃO" precisam de gabarito antes de valerem como fiéis.
 using System;
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using UnityEngine;
 using UnityEngine.Networking;
@@ -208,6 +209,31 @@ public static class RefVazio<T>
 
 public static class Compat25
 {
+    // PlayerPrefs (2026-11-19, E1/F1): o código do jogo nunca chama Save. O web player 2.5 gravava ao sair;
+    // no WebGL a aba fecha sem esse passo. Gravar a cada mudança preserva o efeito do original.
+    public static void PrefsSetInt(string k, int v) { PlayerPrefs.SetInt(k, v); PlayerPrefs.Save(); }
+    public static void PrefsSetFloat(string k, float v) { PlayerPrefs.SetFloat(k, v); PlayerPrefs.Save(); }
+    public static void PrefsSetString(string k, string v) { PlayerPrefs.SetString(k, v); PlayerPrefs.Save(); }
+    // SystemInfo da máquina (2026-11-19, tests/bench/2026-11-19-distancia): o cnOption escolhe a qualidade gráfica
+    // (e a distância de visão) pela máquina. O web player 2.5 informava a máquina real; no WebGL o Unity 6 informa 1 núcleo.
+    // Núcleos: navigator.hardwareConcurrency. Memórias: o valor do Unity, sem mudança. Uma linha [sistema] no console.
+    public static int ProcessorCount { get { Registra(); return nucleos; } }
+    public static int GraphicsMemorySize { get { Registra(); return SystemInfo.graphicsMemorySize; } }
+    public static int SystemMemorySize { get { Registra(); return SystemInfo.systemMemorySize; } }
+    static bool registrado;
+    static int nucleos;
+#if UNITY_WEBGL && !UNITY_EDITOR
+    [DllImport("__Internal")] static extern int FFSistema_Nucleos();
+#else
+    static int FFSistema_Nucleos() => SystemInfo.processorCount;
+#endif
+    static void Registra()
+    {
+        if (registrado) return;
+        registrado = true;
+        nucleos = Math.Max(SystemInfo.processorCount, FFSistema_Nucleos());
+        Debug.Log($"[sistema] nucleos unity={SystemInfo.processorCount} entregue={nucleos} memoriaVideo={SystemInfo.graphicsMemorySize} memoria={SystemInfo.systemMemorySize} gpu={SystemInfo.graphicsDeviceName}");
+    }
     // Thread.Sleep do Unity 2.5: prendia a thread principal pelo tempo pedido.
     // No WebGL, Thread.Sleep volta na hora (spike 4a); esta espera ocupada prende como o original.
     // Teto: se o relógio não anda em 10^8 voltas, para (evita laço infinito).

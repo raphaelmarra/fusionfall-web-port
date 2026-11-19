@@ -2227,7 +2227,7 @@ public class cnGUINanocom : MonoBehaviour
 			}
 			else
 			{
-				Thread.Sleep(2000);
+				Compat25.Dorme(2000);
 				sendevent = new cnEvent(9, 6);
 				cnEvent.SendEvent(sendevent);
 				sendevent = new cnEvent(2, 0);
@@ -2276,7 +2276,7 @@ public class cnGUINanocom : MonoBehaviour
 		}
 		else
 		{
-			Thread.Sleep(2000);
+			Compat25.Dorme(2000);
 			sendevent = new cnEvent(9, 6);
 			cnEvent.SendEvent(sendevent);
 			sendevent = new cnEvent(2, 0);
@@ -2326,7 +2326,7 @@ public class cnGUINanocom : MonoBehaviour
 			}
 			else
 			{
-				Thread.Sleep(2000);
+				Compat25.Dorme(2000);
 				sendevent = new cnEvent(9, 6);
 				cnEvent.SendEvent(sendevent);
 				sendevent = new cnEvent(2, 0);

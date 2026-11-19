@@ -1,5 +1,5 @@
 // Traduzido de Hidden_TerrainEngine_Splatmap_Lightmap-AddPass.shader por tools/shaders/traduz.py
-// Avisos: passe sem programa de vértice ARB: mantido como função fixa; program.local[0] sem Local no cabeçalho
+// Avisos: névoa com a cor do original (0,0,0,0); passe sem programa de vértice ARB: mantido como função fixa; program.local[0] sem Local no cabeçalho
 Shader "Hidden/TerrainEngine/Splatmap/Lightmap-AddPass" {
 Properties {
 	_Control ("Control (RGBA)", 2D) = "black" {}
@@ -93,7 +93,7 @@ Category {
 				R1 = (R1 + R2);
 				R0 = (R1 + R0);
 				col = (R0 * R5);
-				UNITY_APPLY_FOG(i.fogCoord, col);
+				UNITY_APPLY_FOG_COLOR(i.fogCoord, col, fixed4(0,0,0,0));   // Fog { Color (0,0,0,0) } do 2.5
 				return col;
 		}
 		ENDCG

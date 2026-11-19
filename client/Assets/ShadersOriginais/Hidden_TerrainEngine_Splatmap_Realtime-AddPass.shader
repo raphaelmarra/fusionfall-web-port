@@ -1,5 +1,5 @@
 // Traduzido de Hidden_TerrainEngine_Splatmap_Realtime-AddPass.shader por tools/shaders/traduz.py
-// Avisos: 17 variantes de vértice e 17 de fragmento: usada a primeira; LightMode "Pixel" → "Vertex" (modo removido no Unity 3); LightMode "PixelOrNone" → "Vertex" (modo removido no Unity 3); atenuação de luz aproximada (unity_LightAtten); program.local[0] sem Local no cabeçalho; program.local[1] sem Local no cabeçalho; program.local[2] sem Local no cabeçalho; program.local[3] sem Local no cabeçalho; program.local[4] sem Local no cabeçalho
+// Avisos: 17 variantes de vértice e 17 de fragmento: usada a primeira; LightMode "Pixel" → "Vertex" (modo removido no Unity 3); LightMode "PixelOrNone" → "Vertex" (modo removido no Unity 3); atenuação de luz aproximada (unity_LightAtten); névoa com a cor do original (0,0,0,0); program.local[0] sem Local no cabeçalho; program.local[1] sem Local no cabeçalho; program.local[2] sem Local no cabeçalho; program.local[3] sem Local no cabeçalho; program.local[4] sem Local no cabeçalho
 Shader "Hidden/TerrainEngine/Splatmap/Realtime-AddPass" {
 Properties {
 	_Control ("Control (RGBA)", 2D) = "black" {}
@@ -101,7 +101,7 @@ SubShader {
 				R0 = (R1 + R0);
 				R0 = (R0 * R2);
 				col = (R0 * (c[1]).xxxy);
-				UNITY_APPLY_FOG(i.fogCoord, col);
+				UNITY_APPLY_FOG_COLOR(i.fogCoord, col, fixed4(0,0,0,0));   // Fog { Color (0,0,0,0) } do 2.5
 				return col;
 		}
 		ENDCG
@@ -257,7 +257,7 @@ SubShader {
 				R1 = (R1 + R2);
 				R0 = (R1 + R0);
 				col = (R0 * R5);
-				UNITY_APPLY_FOG(i.fogCoord, col);
+				UNITY_APPLY_FOG_COLOR(i.fogCoord, col, fixed4(0,0,0,0));   // Fog { Color (0,0,0,0) } do 2.5
 				return col;
 		}
 		ENDCG
@@ -364,7 +364,7 @@ SubShader {
 				R0.xyz = ((R0 * c[0])).xyz;
 				col.xyz = ((R0 * (R0).wwww)).xyz;
 				col.w = ((c[1]).xxxx).w;
-				UNITY_APPLY_FOG(i.fogCoord, col);
+				UNITY_APPLY_FOG_COLOR(i.fogCoord, col, fixed4(0,0,0,0));   // Fog { Color (0,0,0,0) } do 2.5
 				return col;
 		}
 		ENDCG

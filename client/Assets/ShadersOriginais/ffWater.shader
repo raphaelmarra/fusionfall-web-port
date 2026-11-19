@@ -1,5 +1,5 @@
 // Traduzido de ffWater.shader por tools/shaders/traduz.py
-// Avisos: TexGen removido (o Unity 5 ignora); _ObjectSpaceCameraPos calculado de unity_WorldToObject e _WorldSpaceCameraPos
+// Avisos: TexGen removido (o Unity 5 ignora); _ObjectSpaceCameraPos calculado de unity_WorldToObject e _WorldSpaceCameraPos; fragmento ATIfs (Radeon 9000) traduzido para HLSL; palavras do 2.5 declaradas: WATER_SIMPLE
 Shader "ffWater" { 
 Properties {
 	_WaveScale ("Wave scale", Range (0.001,0.15)) = 0.063
@@ -112,8 +112,7 @@ Subshader {
 // -----------------------------------------------------------
 // Radeon 9000 cards
 
-#warning Upgrade NOTE: SubShader commented out because of manual shader assembly
-/*Subshader {
+Subshader {
 	Tags {
 		"WaterMode" = "Reflective"
 		"Queue" = "Transparent+2" // foam uses -110
@@ -122,51 +121,16 @@ Subshader {
 		
 		ColorMask RGB
 		Blend SrcAlpha OneMinusSrcAlpha
-	
-
-
-
-Program "" {
-SubProgram {
-	Keywords { "WATER_SIMPLE" }
-	
-	
-	
-	Local 0, [_HorizonColor]
-
-"!!ATIfs1.0
-StartConstants;
-	CONSTANT c0 = program.local[0];
-EndConstants;
-
-StartPrelimPass;
-	SampleMap r0, t0.str;
-	SampleMap r1, t1.str;
-	PassTexCoord r2, t2.str;
-	
-	ADD r1, r0.bias, r1.bias;	# bump = bump1 + bump2 - 1
-	DOT3 r2, r1, r2;			# fresnel: dot (bump, viewer-pos)
-EndPass;
-
-StartOutputPass;
- 	SampleMap r2, r2.str;
-
-	#MOV r0.rgb, r2;
-	LERP r0.rgb, r2.a, c0, r2;	# fade in reflection
-	MOV r0.a, c0.a;
-EndPass;
-"
- 
-}
-}
 
 		CGPROGRAM
 		#pragma vertex vert
 		#pragma fragment frag
 		#pragma multi_compile_fog
+		#pragma multi_compile __ WATER_SIMPLE
 		#include "UnityCG.cginc"
 			float4 WaveSpeed;
 			sampler2D _BumpMap;
+			float4 _HorizonColor;
 			sampler2D _ReflectiveColor;
 			float _WaveScale;
 		struct entrada { float4 vertex : POSITION; float3 normal : NORMAL; float4 texcoord : TEXCOORD0; float4 texcoord1 : TEXCOORD1; float4 color : COLOR; float4 tangent : TANGENT; };
@@ -222,14 +186,24 @@ EndPass;
 				float4 primary = i.col; float4 col = 0;
 				float4 c[1];
 
-				float4 previous = primary;
-				col = previous;
+				float4 r0 = 0;
+				float4 r1 = 0;
+				float4 r2 = 0;
+				r0 = tex2D(_BumpMap, (float4(i.t0.xyz, 1)).xy);
+				r1 = tex2D(_BumpMap, (float4(i.t1.xyz, 1)).xy);
+				r2 = float4(i.t2.xyz, 1);
+				r1 = ((r0 - 0.5) + (r1 - 0.5));
+				r2 = dot((r1).rgb, (r2).rgb).xxxx;
+				r2 = tex2D(_ReflectiveColor, (r2).xy);
+				r0.rgb = (lerp(r2, _HorizonColor, (r2).aaaa)).rgb;
+				r0.a = ((_HorizonColor).aaaa).a;
+				col = r0;
 				UNITY_APPLY_FOG(i.fogCoord, col);
 				return col;
 		}
 		ENDCG
 }
-}*/
+}
 
 // -----------------------------------------------------------
 //  Old cards

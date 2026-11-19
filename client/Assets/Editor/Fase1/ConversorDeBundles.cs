@@ -345,6 +345,40 @@ public static class ConversorDeBundles
             R($"tabela {Path.GetFileName(f)}: {new FileInfo(f).Length / 1024} KB");
     }
 
+    // Shaders num bundle próprio (2026-11-19): antes cada bundle levava a sua cópia de cada shader (6.073 cópias, D1),
+    // e corrigir um shader pedia refazer todos os bundles. Agora os outros bundles dependem do "shaders".
+    internal const string BundleDeShaders = "shaders";
+    internal const string ListaDeBundles = "bundles-lista.tsv";   // nome, asset, endereço: base da fase incremental "shaders"
+
+    static AssetBundleBuild ShadersDoProjeto() => new AssetBundleBuild
+    {
+        assetBundleName = BundleDeShaders,
+        assetNames = AssetDatabase.FindAssets("t:Shader", new[] { "Assets/ShadersOriginais" })
+            .Select(AssetDatabase.GUIDToAssetPath).Where(a => a.EndsWith(".shader")).OrderBy(a => a, StringComparer.Ordinal).ToArray()
+    };
+
+    // Fase "shaders": refaz os bundles na mesma pasta, sem converter de novo e sem apagar a pasta. O build incremental
+    // do Unity reescreve só os bundles que mudaram, e o manifesto (hashes que o WWWCached usa) sai certo.
+    internal static void GeraBundlesIncremental()
+    {
+        string pasta = Path.Combine(Saida, "bundles");
+        string lista = Path.Combine(pasta, ListaDeBundles);
+        if (!File.Exists(lista)) throw new Exception($"sem {lista}: rode a fase bundles uma vez antes");
+        var builds = File.ReadAllLines(lista).Select(l => l.Split('\t')).Where(p => p.Length == 3 && p[0] != BundleDeShaders)
+            .GroupBy(p => p[0]).Select(g => new AssetBundleBuild
+            {
+                assetBundleName = g.Key,
+                assetNames = g.Select(p => p[1]).ToArray(),
+                addressableNames = g.All(p => p[2] == "") ? null : g.Select(p => p[2] == "" ? p[1] : p[2]).ToArray()
+            }).ToList();
+        builds.Add(ShadersDoProjeto());
+        var t0 = DateTime.Now;
+        var m = BuildPipeline.BuildAssetBundles(pasta, builds.ToArray(), BuildAssetBundleOptions.ChunkBasedCompression, BuildTarget.WebGL);
+        if (m == null) throw new Exception("BuildAssetBundles falhou");
+        R($"incremental: {builds.Count} bundles na lista; BuildAssetBundles em {(DateTime.Now - t0).TotalSeconds:0} s");
+        RelataBundles(pasta, m);
+    }
+
     internal static void GeraBundles(List<Entrada> entradas)
     {
         string pasta = Path.Combine(Saida, "bundles");
@@ -381,8 +415,16 @@ public static class ConversorDeBundles
         R($"tiles como cena: {tiles.Length}; contêineres do mundo usados: {doMundo.Count}");
         foreach (var g in Directory.GetFiles(Path.Combine(Raiz, "client", Pasta, "rec"), "*.asset").GroupBy(SemParte))
             builds.Add(new AssetBundleBuild { assetBundleName = "rec/" + g.Key, assetNames = g.Select(c => $"{Pasta}/rec/{Path.GetFileName(c)}").OrderBy(x => x, StringComparer.Ordinal).ToArray() });
+        builds.Add(ShadersDoProjeto());
+        File.WriteAllLines(Path.Combine(pasta, ListaDeBundles), builds.SelectMany(b => b.assetNames.Select((a, i) =>
+            $"{b.assetBundleName}\t{a}\t{(b.addressableNames != null ? b.addressableNames[i] : "")}")));
         var m = BuildPipeline.BuildAssetBundles(pasta, builds.ToArray(), BuildAssetBundleOptions.ChunkBasedCompression, BuildTarget.WebGL);
         if (m == null) throw new Exception("BuildAssetBundles falhou");
+        RelataBundles(pasta, m);
+    }
+
+    static void RelataBundles(string pasta, AssetBundleManifest m)
+    {
         foreach (string b in m.GetAllAssetBundles().Where(b => !b.StartsWith("rec/") && !b.StartsWith("mundo/")))
             R($"bundle {b}: {new FileInfo(Path.Combine(pasta, b)).Length / 1024} KB; dependências: {string.Join(", ", m.GetAllDependencies(b))}");
         // Portão: um resourceFile convertido só depende (direto ou pelo rec/) dos resourceFiles de que o original dependia.
@@ -437,6 +479,7 @@ public static class ConversorDeBundles
     internal static void Compila()
     {
         PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Disabled;
+        PlayerSettings.runInBackground = true;   // C1 (2026-11-19): igual ao original (runInBackground 1 no mainData)
         PlayerSettings.WebGL.decompressionFallback = false;
         PlayerSettings.defaultWebScreenWidth = 1020; PlayerSettings.defaultWebScreenHeight = 638;   // B02: tamanho Web do original (PlayerSettings do mainData)
         // FF_DEV=1: build de desenvolvimento com símbolos embutidos (nomes de função na pilha de erro).
