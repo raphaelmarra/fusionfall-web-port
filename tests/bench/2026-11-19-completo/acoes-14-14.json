@@ -1,0 +1,1 @@
+[{"espera":3},{"aperta":"Enter"},{"espera":1},{"texto":"/warp 14 14"},{"clique":[307,625]},{"espera":4},{"clique":[912,137]},{"espera":25},{"captura":"tile-14-14"},{"aperta":"Enter"},{"espera":1},{"texto":"/summon 1 1"},{"clique":[307,625]},{"espera":4},{"clique":[912,137]},{"espera":8},{"captura":"summon-14-14"}]
