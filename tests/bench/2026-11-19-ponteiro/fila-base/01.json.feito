@@ -1,0 +1,42 @@
+[
+ {
+  "clique": [
+   510,
+   319
+  ],
+  "aos_s": 52.6
+ },
+ {
+  "aperta": "Enter",
+  "aos_s": 52.7
+ },
+ {
+  "espera": 1,
+  "aos_s": 52.7
+ },
+ {
+  "texto": "/warp 8 9",
+  "aos_s": 53.7
+ },
+ {
+  "espera": 1,
+  "aos_s": 54
+ },
+ {
+  "aperta": "Enter",
+  "aos_s": 55
+ },
+ {
+  "espera": 15,
+  "aos_s": 55
+ },
+ {
+  "captura": "warp",
+  "aos_s": 70
+ },
+ {
+  "avalia": "JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})",
+  "valor": "{\"heapMB\":1189,\"envios\":2,\"errados\":0,\"ultimo\":null}",
+  "aos_s": 70.1
+ }
+]

@@ -1,0 +1,103 @@
+[     0 s] navegando para http://127.0.0.1:23314/?auto=1 (Chrome Chrome/157.0.8103.79, ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)); espera servidor:P_CL2FE_REQ_PC_LOADING_COMPLETE até 900 s
+[  10.0 s] console: 204 mensagens (186 textos distintos), 0 erros; servidor: 13 linhas novas
+[  10.5 s] evento alcançado: servidor:P_CL2FE_REQ_PC_LOADING_COMPLETE; esperando a página ficar estável
+[  11.0 s] página estável 0.5 s depois do evento; medindo 5 s
+[  11.2 s] captura evento (pedida aos 11 s): captura-01-evento.png (não preta=true, cores 70445)
+[  11.2 s] ação {"clique":[510,319]}
+[  11.2 s] ação {"avalia":"(()=>{if(window.__ffEnvio)return 'ja';window.__ffEnvio={total:0,ruins:[]};const o=WebSocket.prototype.send;WebSocket.prototype.send=function(d){try{const u=d instanceof Uint8Array?d:new Uint8Array(d);const n=u.length>=4?((u[0]|u[1]<<8|u[2]<<16|u[3]<<24)>>>0):-1;window.__ffEnvio.total++;if(n+4!==u.length){const r={t:Math.round(performance.now()),len:u.length,declarado:n,ini:Array.from(u.slice(0,8)).map(x=>x.toString(16).padStart(2,'0')).join('')};window.__ffEnvio.ruins.push(r);console.warn('[envio] tamanho errado '+JSON.stringify(r));}}catch(e){}return o.call(this,d);};return 'escuta ligada';})()","valor":"escuta ligada"}
+[  11.2 s] ação {"clique":[510,319]}
+[  11.2 s] ação {"aperta":"Enter"}
+[  12.2 s] ação {"espera":1}
+[  12.5 s] ação {"texto":"/warp 8 9"}
+[  13.5 s] ação {"espera":1}
+[  13.6 s] ação {"clique":[307,625]}
+[  20.1 s] console: 466 mensagens (441 textos distintos), 2 erros; servidor: 44 linhas novas
+[  30.1 s] console: 469 mensagens (441 textos distintos), 2 erros; servidor: 80 linhas novas
+[  33.6 s] ação {"espera":20}
+[  33.6 s] ação {"clique":[912,137]}
+[  34.6 s] ação {"espera":1}
+[  34.6 s] ação {"aperta":"Escape"}
+[  35.6 s] ação {"espera":1}
+[  35.6 s] ação {"clique":[600,250]}
+[  36.6 s] ação {"espera":1}
+[  36.6 s] ação {"avalia":"JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})","valor":"{\"heapMB\":3109,\"envios\":58,\"errados\":0,\"ultimo\":null}"}
+[  39.1 s] ação {"tecla":"w","ms":2500}
+[  39.7 s] ação {"tecla":"a","ms":600}
+[  40.1 s] console: 474 mensagens (441 textos distintos), 2 erros; servidor: 95 linhas novas
+[  42.2 s] ação {"tecla":"s","ms":2500}
+[  42.2 s] ação {"avalia":"JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})","valor":"{\"heapMB\":3109,\"envios\":76,\"errados\":0,\"ultimo\":null}"}
+[  44.7 s] ação {"tecla":"w","ms":2500}
+[  45.3 s] ação {"tecla":"a","ms":600}
+[  47.8 s] ação {"tecla":"s","ms":2500}
+[  47.8 s] ação {"avalia":"JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})","valor":"{\"heapMB\":3109,\"envios\":95,\"errados\":0,\"ultimo\":null}"}
+[  50.1 s] console: 474 mensagens (441 textos distintos), 2 erros; servidor: 128 linhas novas
+[  50.3 s] ação {"tecla":"w","ms":2500}
+[  50.9 s] ação {"tecla":"a","ms":600}
+[  53.4 s] ação {"tecla":"s","ms":2500}
+[  53.4 s] ação {"avalia":"JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})","valor":"{\"heapMB\":3109,\"envios\":114,\"errados\":0,\"ultimo\":null}"}
+[  55.9 s] ação {"tecla":"w","ms":2500}
+[  56.5 s] ação {"tecla":"a","ms":600}
+[  59.0 s] ação {"tecla":"s","ms":2500}
+[  59.0 s] ação {"avalia":"JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})","valor":"{\"heapMB\":3109,\"envios\":132,\"errados\":0,\"ultimo\":null}"}
+[  60.1 s] console: 474 mensagens (441 textos distintos), 2 erros; servidor: 161 linhas novas
+[  61.5 s] ação {"tecla":"w","ms":2500}
+[  62.1 s] ação {"tecla":"a","ms":600}
+[  64.6 s] ação {"tecla":"s","ms":2500}
+[  64.6 s] ação {"avalia":"JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})","valor":"{\"heapMB\":3109,\"envios\":151,\"errados\":0,\"ultimo\":null}"}
+[  67.2 s] ação {"tecla":"w","ms":2500}
+[  67.8 s] ação {"tecla":"a","ms":600}
+[  70.2 s] console: 474 mensagens (441 textos distintos), 2 erros; servidor: 194 linhas novas
+[  70.3 s] ação {"tecla":"s","ms":2500}
+[  70.3 s] ação {"avalia":"JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})","valor":"{\"heapMB\":3109,\"envios\":170,\"errados\":0,\"ultimo\":null}"}
+[  72.8 s] ação {"tecla":"w","ms":2500}
+[  73.4 s] ação {"tecla":"a","ms":600}
+[  75.9 s] ação {"tecla":"s","ms":2500}
+[  75.9 s] ação {"avalia":"JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})","valor":"{\"heapMB\":3213,\"envios\":190,\"errados\":0,\"ultimo\":null}"}
+[  78.4 s] ação {"tecla":"w","ms":2500}
+[  79.0 s] ação {"tecla":"a","ms":600}
+[  80.2 s] console: 474 mensagens (441 textos distintos), 2 erros; servidor: 229 linhas novas
+[  81.5 s] ação {"tecla":"s","ms":2500}
+[  81.5 s] ação {"avalia":"JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})","valor":"{\"heapMB\":3213,\"envios\":209,\"errados\":0,\"ultimo\":null}"}
+[  84.0 s] ação {"tecla":"w","ms":2500}
+[  84.6 s] ação {"tecla":"a","ms":600}
+[  87.1 s] ação {"tecla":"s","ms":2500}
+[  87.1 s] ação {"avalia":"JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})","valor":"{\"heapMB\":3213,\"envios\":228,\"errados\":0,\"ultimo\":null}"}
+[  89.6 s] ação {"tecla":"w","ms":2500}
+[  90.2 s] ação {"tecla":"a","ms":600}
+[  90.2 s] console: 474 mensagens (441 textos distintos), 2 erros; servidor: 266 linhas novas
+[  92.7 s] ação {"tecla":"s","ms":2500}
+[  92.7 s] ação {"avalia":"JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})","valor":"{\"heapMB\":3213,\"envios\":247,\"errados\":0,\"ultimo\":null}"}
+[  95.2 s] ação {"tecla":"w","ms":2500}
+[  95.8 s] ação {"tecla":"a","ms":600}
+[  98.3 s] ação {"tecla":"s","ms":2500}
+[  98.3 s] ação {"avalia":"JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})","valor":"{\"heapMB\":3213,\"envios\":266,\"errados\":0,\"ultimo\":null}"}
+[ 100.2 s] console: 474 mensagens (441 textos distintos), 2 erros; servidor: 299 linhas novas
+[ 100.8 s] ação {"tecla":"w","ms":2500}
+[ 101.4 s] ação {"tecla":"a","ms":600}
+[ 103.9 s] ação {"tecla":"s","ms":2500}
+[ 103.9 s] ação {"avalia":"JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})","valor":"{\"heapMB\":3213,\"envios\":285,\"errados\":0,\"ultimo\":null}"}
+[ 106.4 s] ação {"tecla":"w","ms":2500}
+[ 107.0 s] ação {"tecla":"a","ms":600}
+[ 109.5 s] ação {"tecla":"s","ms":2500}
+[ 109.5 s] ação {"avalia":"JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})","valor":"{\"heapMB\":3213,\"envios\":304,\"errados\":0,\"ultimo\":null}"}
+[ 110.3 s] console: 476 mensagens (441 textos distintos), 4 erros; servidor: 333 linhas novas
+[ 112.0 s] ação {"tecla":"w","ms":2500}
+[ 112.6 s] ação {"tecla":"a","ms":600}
+[ 115.1 s] ação {"tecla":"s","ms":2500}
+[ 115.1 s] ação {"avalia":"JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})","valor":"{\"heapMB\":3213,\"envios\":323,\"errados\":0,\"ultimo\":null}"}
+[ 117.6 s] ação {"tecla":"w","ms":2500}
+[ 118.2 s] ação {"tecla":"a","ms":600}
+[ 120.3 s] console: 476 mensagens (441 textos distintos), 4 erros; servidor: 367 linhas novas
+[ 120.7 s] ação {"tecla":"s","ms":2500}
+[ 120.7 s] ação {"avalia":"JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})","valor":"{\"heapMB\":3213,\"envios\":342,\"errados\":0,\"ultimo\":null}"}
+[ 123.2 s] ação {"tecla":"w","ms":2500}
+[ 123.8 s] ação {"tecla":"a","ms":600}
+[ 126.3 s] ação {"tecla":"s","ms":2500}
+[ 126.3 s] ação {"avalia":"JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})","valor":"{\"heapMB\":3213,\"envios\":361,\"errados\":0,\"ultimo\":null}"}
+[ 128.8 s] ação {"tecla":"w","ms":2500}
+[ 129.4 s] ação {"tecla":"a","ms":600}
+[ 130.3 s] console: 476 mensagens (441 textos distintos), 4 erros; servidor: 401 linhas novas
+[ 131.9 s] ação {"tecla":"s","ms":2500}
+[ 131.9 s] ação {"avalia":"JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})","valor":"{\"heapMB\":3213,\"envios\":380,\"errados\":0,\"ultimo\":null}"}
+[ 134.5 s] ação {"tecla":"w","ms":2500}
+[ 135.1 s] ação {"tecla":"a","ms":600}

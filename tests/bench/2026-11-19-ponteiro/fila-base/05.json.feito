@@ -1,0 +1,196 @@
+[
+ {
+  "clique": [
+   912,
+   137
+  ],
+  "aos_s": 215.6
+ },
+ {
+  "espera": 1,
+  "aos_s": 215.7
+ },
+ {
+  "aperta": "Escape",
+  "aos_s": 216.7
+ },
+ {
+  "espera": 1,
+  "aos_s": 216.7
+ },
+ {
+  "clique": [
+   600,
+   250
+  ],
+  "aos_s": 217.7
+ },
+ {
+  "espera": 1,
+  "aos_s": 217.7
+ },
+ {
+  "tecla": "w",
+  "ms": 2000,
+  "aos_s": 218.7
+ },
+ {
+  "captura": "andou",
+  "aos_s": 220.7
+ },
+ {
+  "avalia": "JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})",
+  "valor": "{\"heapMB\":3156,\"envios\":69,\"errados\":0,\"ultimo\":null}",
+  "aos_s": 220.8
+ },
+ {
+  "tecla": "w",
+  "ms": 2000,
+  "aos_s": 220.8
+ },
+ {
+  "tecla": "s",
+  "ms": 2000,
+  "aos_s": 222.9
+ },
+ {
+  "avalia": "JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})",
+  "valor": "{\"heapMB\":3156,\"envios\":82,\"errados\":0,\"ultimo\":null}",
+  "aos_s": 224.9
+ },
+ {
+  "tecla": "w",
+  "ms": 2000,
+  "aos_s": 224.9
+ },
+ {
+  "tecla": "s",
+  "ms": 2000,
+  "aos_s": 226.9
+ },
+ {
+  "avalia": "JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})",
+  "valor": "{\"heapMB\":3156,\"envios\":96,\"errados\":0,\"ultimo\":null}",
+  "aos_s": 228.9
+ },
+ {
+  "tecla": "w",
+  "ms": 2000,
+  "aos_s": 228.9
+ },
+ {
+  "tecla": "s",
+  "ms": 2000,
+  "aos_s": 230.9
+ },
+ {
+  "avalia": "JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})",
+  "valor": "{\"heapMB\":3156,\"envios\":110,\"errados\":0,\"ultimo\":null}",
+  "aos_s": 232.9
+ },
+ {
+  "tecla": "w",
+  "ms": 2000,
+  "aos_s": 232.9
+ },
+ {
+  "tecla": "s",
+  "ms": 2000,
+  "aos_s": 234.9
+ },
+ {
+  "avalia": "JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})",
+  "valor": "{\"heapMB\":3156,\"envios\":123,\"errados\":0,\"ultimo\":null}",
+  "aos_s": 236.9
+ },
+ {
+  "tecla": "w",
+  "ms": 2000,
+  "aos_s": 236.9
+ },
+ {
+  "tecla": "s",
+  "ms": 2000,
+  "aos_s": 238.9
+ },
+ {
+  "avalia": "JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})",
+  "valor": "{\"heapMB\":3156,\"envios\":137,\"errados\":0,\"ultimo\":null}",
+  "aos_s": 240.9
+ },
+ {
+  "tecla": "w",
+  "ms": 2000,
+  "aos_s": 240.9
+ },
+ {
+  "tecla": "s",
+  "ms": 2000,
+  "aos_s": 242.9
+ },
+ {
+  "avalia": "JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})",
+  "valor": "{\"heapMB\":3156,\"envios\":151,\"errados\":0,\"ultimo\":null}",
+  "aos_s": 244.9
+ },
+ {
+  "tecla": "w",
+  "ms": 2000,
+  "aos_s": 244.9
+ },
+ {
+  "tecla": "s",
+  "ms": 2000,
+  "aos_s": 246.9
+ },
+ {
+  "avalia": "JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})",
+  "valor": "{\"heapMB\":3156,\"envios\":164,\"errados\":0,\"ultimo\":null}",
+  "aos_s": 248.9
+ },
+ {
+  "tecla": "w",
+  "ms": 2000,
+  "aos_s": 248.9
+ },
+ {
+  "tecla": "s",
+  "ms": 2000,
+  "aos_s": 250.9
+ },
+ {
+  "avalia": "JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})",
+  "valor": "{\"heapMB\":3156,\"envios\":178,\"errados\":0,\"ultimo\":null}",
+  "aos_s": 252.9
+ },
+ {
+  "tecla": "w",
+  "ms": 2000,
+  "aos_s": 252.9
+ },
+ {
+  "tecla": "s",
+  "ms": 2000,
+  "aos_s": 254.9
+ },
+ {
+  "avalia": "JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})",
+  "valor": "{\"heapMB\":3156,\"envios\":191,\"errados\":0,\"ultimo\":null}",
+  "aos_s": 256.9
+ },
+ {
+  "tecla": "w",
+  "ms": 2000,
+  "aos_s": 256.9
+ },
+ {
+  "tecla": "s",
+  "ms": 2000,
+  "aos_s": 258.9
+ },
+ {
+  "avalia": "JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})",
+  "valor": "{\"heapMB\":3156,\"envios\":205,\"errados\":0,\"ultimo\":null}",
+  "aos_s": 260.9
+ }
+]

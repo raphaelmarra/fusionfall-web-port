@@ -1,0 +1,1 @@
+[{"clique": [510, 319]}, {"aperta": "Enter"}, {"espera": 1}, {"texto": "/warp 8 9"}, {"espera": 1}, {"aperta": "Enter"}, {"espera": 15}, {"captura": "warp"}, {"avalia": "JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})"}]

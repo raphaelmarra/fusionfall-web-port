@@ -1,0 +1,502 @@
+[
+ {
+  "tecla": "w",
+  "ms": 2500,
+  "aos_s": 297.1
+ },
+ {
+  "tecla": "a",
+  "ms": 600,
+  "aos_s": 299.6
+ },
+ {
+  "tecla": "s",
+  "ms": 2500,
+  "aos_s": 300.2
+ },
+ {
+  "avalia": "JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})",
+  "valor": "{\"heapMB\":3156,\"envios\":226,\"errados\":0,\"ultimo\":null}",
+  "aos_s": 302.7
+ },
+ {
+  "tecla": "w",
+  "ms": 2500,
+  "aos_s": 302.7
+ },
+ {
+  "tecla": "a",
+  "ms": 600,
+  "aos_s": 305.2
+ },
+ {
+  "tecla": "s",
+  "ms": 2500,
+  "aos_s": 305.8
+ },
+ {
+  "avalia": "JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})",
+  "valor": "{\"heapMB\":3156,\"envios\":245,\"errados\":0,\"ultimo\":null}",
+  "aos_s": 308.3
+ },
+ {
+  "tecla": "w",
+  "ms": 2500,
+  "aos_s": 308.3
+ },
+ {
+  "tecla": "a",
+  "ms": 600,
+  "aos_s": 310.8
+ },
+ {
+  "tecla": "s",
+  "ms": 2500,
+  "aos_s": 311.4
+ },
+ {
+  "avalia": "JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})",
+  "valor": "{\"heapMB\":3252,\"envios\":263,\"errados\":0,\"ultimo\":null}",
+  "aos_s": 313.9
+ },
+ {
+  "tecla": "w",
+  "ms": 2500,
+  "aos_s": 313.9
+ },
+ {
+  "tecla": "a",
+  "ms": 600,
+  "aos_s": 316.4
+ },
+ {
+  "tecla": "s",
+  "ms": 2500,
+  "aos_s": 317
+ },
+ {
+  "avalia": "JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})",
+  "valor": "{\"heapMB\":3252,\"envios\":282,\"errados\":0,\"ultimo\":null}",
+  "aos_s": 319.5
+ },
+ {
+  "tecla": "w",
+  "ms": 2500,
+  "aos_s": 319.5
+ },
+ {
+  "tecla": "a",
+  "ms": 600,
+  "aos_s": 322
+ },
+ {
+  "tecla": "s",
+  "ms": 2500,
+  "aos_s": 322.6
+ },
+ {
+  "avalia": "JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})",
+  "valor": "{\"heapMB\":3252,\"envios\":301,\"errados\":0,\"ultimo\":null}",
+  "aos_s": 325.1
+ },
+ {
+  "tecla": "w",
+  "ms": 2500,
+  "aos_s": 325.1
+ },
+ {
+  "tecla": "a",
+  "ms": 600,
+  "aos_s": 327.6
+ },
+ {
+  "tecla": "s",
+  "ms": 2500,
+  "aos_s": 328.2
+ },
+ {
+  "avalia": "JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})",
+  "valor": "{\"heapMB\":3252,\"envios\":320,\"errados\":0,\"ultimo\":null}",
+  "aos_s": 330.7
+ },
+ {
+  "tecla": "w",
+  "ms": 2500,
+  "aos_s": 330.7
+ },
+ {
+  "tecla": "a",
+  "ms": 600,
+  "aos_s": 333.2
+ },
+ {
+  "tecla": "s",
+  "ms": 2500,
+  "aos_s": 333.8
+ },
+ {
+  "avalia": "JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})",
+  "valor": "{\"heapMB\":3252,\"envios\":338,\"errados\":0,\"ultimo\":null}",
+  "aos_s": 336.3
+ },
+ {
+  "tecla": "w",
+  "ms": 2500,
+  "aos_s": 336.3
+ },
+ {
+  "tecla": "a",
+  "ms": 600,
+  "aos_s": 338.9
+ },
+ {
+  "tecla": "s",
+  "ms": 2500,
+  "aos_s": 339.5
+ },
+ {
+  "avalia": "JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})",
+  "valor": "{\"heapMB\":3252,\"envios\":357,\"errados\":0,\"ultimo\":null}",
+  "aos_s": 342
+ },
+ {
+  "tecla": "w",
+  "ms": 2500,
+  "aos_s": 342
+ },
+ {
+  "tecla": "a",
+  "ms": 600,
+  "aos_s": 344.5
+ },
+ {
+  "tecla": "s",
+  "ms": 2500,
+  "aos_s": 345.1
+ },
+ {
+  "avalia": "JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})",
+  "valor": "{\"heapMB\":3252,\"envios\":376,\"errados\":0,\"ultimo\":null}",
+  "aos_s": 347.6
+ },
+ {
+  "tecla": "w",
+  "ms": 2500,
+  "aos_s": 347.6
+ },
+ {
+  "tecla": "a",
+  "ms": 600,
+  "aos_s": 350.1
+ },
+ {
+  "tecla": "s",
+  "ms": 2500,
+  "aos_s": 350.7
+ },
+ {
+  "avalia": "JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})",
+  "valor": "{\"heapMB\":3252,\"envios\":395,\"errados\":0,\"ultimo\":null}",
+  "aos_s": 353.2
+ },
+ {
+  "tecla": "w",
+  "ms": 2500,
+  "aos_s": 353.2
+ },
+ {
+  "tecla": "a",
+  "ms": 600,
+  "aos_s": 355.7
+ },
+ {
+  "tecla": "s",
+  "ms": 2500,
+  "aos_s": 356.3
+ },
+ {
+  "avalia": "JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})",
+  "valor": "{\"heapMB\":3252,\"envios\":414,\"errados\":0,\"ultimo\":null}",
+  "aos_s": 358.8
+ },
+ {
+  "tecla": "w",
+  "ms": 2500,
+  "aos_s": 358.8
+ },
+ {
+  "tecla": "a",
+  "ms": 600,
+  "aos_s": 361.3
+ },
+ {
+  "tecla": "s",
+  "ms": 2500,
+  "aos_s": 361.9
+ },
+ {
+  "avalia": "JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})",
+  "valor": "{\"heapMB\":3252,\"envios\":433,\"errados\":0,\"ultimo\":null}",
+  "aos_s": 364.4
+ },
+ {
+  "tecla": "w",
+  "ms": 2500,
+  "aos_s": 364.4
+ },
+ {
+  "tecla": "a",
+  "ms": 600,
+  "aos_s": 366.9
+ },
+ {
+  "tecla": "s",
+  "ms": 2500,
+  "aos_s": 367.5
+ },
+ {
+  "avalia": "JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})",
+  "valor": "{\"heapMB\":3252,\"envios\":452,\"errados\":0,\"ultimo\":null}",
+  "aos_s": 370
+ },
+ {
+  "tecla": "w",
+  "ms": 2500,
+  "aos_s": 370
+ },
+ {
+  "tecla": "a",
+  "ms": 600,
+  "aos_s": 372.5
+ },
+ {
+  "tecla": "s",
+  "ms": 2500,
+  "aos_s": 373.1
+ },
+ {
+  "avalia": "JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})",
+  "valor": "{\"heapMB\":3252,\"envios\":471,\"errados\":0,\"ultimo\":null}",
+  "aos_s": 375.6
+ },
+ {
+  "tecla": "w",
+  "ms": 2500,
+  "aos_s": 375.6
+ },
+ {
+  "tecla": "a",
+  "ms": 600,
+  "aos_s": 378.1
+ },
+ {
+  "tecla": "s",
+  "ms": 2500,
+  "aos_s": 378.7
+ },
+ {
+  "avalia": "JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})",
+  "valor": "{\"heapMB\":3252,\"envios\":490,\"errados\":0,\"ultimo\":null}",
+  "aos_s": 381.2
+ },
+ {
+  "tecla": "w",
+  "ms": 2500,
+  "aos_s": 381.2
+ },
+ {
+  "tecla": "a",
+  "ms": 600,
+  "aos_s": 383.7
+ },
+ {
+  "tecla": "s",
+  "ms": 2500,
+  "aos_s": 384.3
+ },
+ {
+  "avalia": "JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})",
+  "valor": "{\"heapMB\":3252,\"envios\":508,\"errados\":0,\"ultimo\":null}",
+  "aos_s": 386.8
+ },
+ {
+  "tecla": "w",
+  "ms": 2500,
+  "aos_s": 386.8
+ },
+ {
+  "tecla": "a",
+  "ms": 600,
+  "aos_s": 389.3
+ },
+ {
+  "tecla": "s",
+  "ms": 2500,
+  "aos_s": 389.9
+ },
+ {
+  "avalia": "JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})",
+  "valor": "{\"heapMB\":3252,\"envios\":527,\"errados\":0,\"ultimo\":null}",
+  "aos_s": 392.4
+ },
+ {
+  "tecla": "w",
+  "ms": 2500,
+  "aos_s": 392.4
+ },
+ {
+  "tecla": "a",
+  "ms": 600,
+  "aos_s": 394.9
+ },
+ {
+  "tecla": "s",
+  "ms": 2500,
+  "aos_s": 395.5
+ },
+ {
+  "avalia": "JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})",
+  "valor": "{\"heapMB\":3252,\"envios\":546,\"errados\":0,\"ultimo\":null}",
+  "aos_s": 398.1
+ },
+ {
+  "tecla": "w",
+  "ms": 2500,
+  "aos_s": 398.1
+ },
+ {
+  "tecla": "a",
+  "ms": 600,
+  "aos_s": 400.6
+ },
+ {
+  "tecla": "s",
+  "ms": 2500,
+  "aos_s": 401.2
+ },
+ {
+  "avalia": "JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})",
+  "valor": "{\"heapMB\":3252,\"envios\":565,\"errados\":0,\"ultimo\":null}",
+  "aos_s": 403.7
+ },
+ {
+  "tecla": "w",
+  "ms": 2500,
+  "aos_s": 403.7
+ },
+ {
+  "tecla": "a",
+  "ms": 600,
+  "aos_s": 406.2
+ },
+ {
+  "tecla": "s",
+  "ms": 2500,
+  "aos_s": 406.8
+ },
+ {
+  "avalia": "JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})",
+  "valor": "{\"heapMB\":3252,\"envios\":584,\"errados\":0,\"ultimo\":null}",
+  "aos_s": 409.3
+ },
+ {
+  "tecla": "w",
+  "ms": 2500,
+  "aos_s": 409.3
+ },
+ {
+  "tecla": "a",
+  "ms": 600,
+  "aos_s": 411.8
+ },
+ {
+  "tecla": "s",
+  "ms": 2500,
+  "aos_s": 412.4
+ },
+ {
+  "avalia": "JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})",
+  "valor": "{\"heapMB\":3252,\"envios\":603,\"errados\":0,\"ultimo\":null}",
+  "aos_s": 414.9
+ },
+ {
+  "tecla": "w",
+  "ms": 2500,
+  "aos_s": 414.9
+ },
+ {
+  "tecla": "a",
+  "ms": 600,
+  "aos_s": 417.4
+ },
+ {
+  "tecla": "s",
+  "ms": 2500,
+  "aos_s": 418
+ },
+ {
+  "avalia": "JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})",
+  "valor": "{\"heapMB\":3252,\"envios\":622,\"errados\":0,\"ultimo\":null}",
+  "aos_s": 420.5
+ },
+ {
+  "tecla": "w",
+  "ms": 2500,
+  "aos_s": 420.5
+ },
+ {
+  "tecla": "a",
+  "ms": 600,
+  "aos_s": 423
+ },
+ {
+  "tecla": "s",
+  "ms": 2500,
+  "aos_s": 423.6
+ },
+ {
+  "avalia": "JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})",
+  "valor": "{\"heapMB\":3252,\"envios\":641,\"errados\":0,\"ultimo\":null}",
+  "aos_s": 426.1
+ },
+ {
+  "tecla": "w",
+  "ms": 2500,
+  "aos_s": 426.1
+ },
+ {
+  "tecla": "a",
+  "ms": 600,
+  "aos_s": 428.6
+ },
+ {
+  "tecla": "s",
+  "ms": 2500,
+  "aos_s": 429.2
+ },
+ {
+  "avalia": "JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})",
+  "valor": "{\"heapMB\":3252,\"envios\":661,\"errados\":0,\"ultimo\":null}",
+  "aos_s": 431.7
+ },
+ {
+  "tecla": "w",
+  "ms": 2500,
+  "aos_s": 431.7
+ },
+ {
+  "tecla": "a",
+  "ms": 600,
+  "aos_s": 434.2
+ },
+ {
+  "tecla": "s",
+  "ms": 2500,
+  "aos_s": 434.8
+ },
+ {
+  "avalia": "JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})",
+  "valor": "{\"heapMB\":3252,\"envios\":679,\"errados\":0,\"ultimo\":null}",
+  "aos_s": 437.3
+ }
+]

@@ -1,0 +1,22 @@
+[
+ {
+  "clique": [
+   307,
+   625
+  ],
+  "aos_s": 92.4
+ },
+ {
+  "espera": 20,
+  "aos_s": 92.4
+ },
+ {
+  "captura": "warp2",
+  "aos_s": 112.4
+ },
+ {
+  "avalia": "JSON.stringify({heapMB:Math.round(window.ffUnity.Module.HEAPU8.length/1048576),envios:window.__ffEnvio.total,errados:window.__ffEnvio.ruins.length,ultimo:window.__ffEnvio.ruins.slice(-1)[0]||null})",
+  "valor": "{\"heapMB\":3156,\"envios\":59,\"errados\":0,\"ultimo\":null}",
+  "aos_s": 112.6
+ }
+]
