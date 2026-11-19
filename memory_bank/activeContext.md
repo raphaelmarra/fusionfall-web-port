@@ -46,7 +46,7 @@ Plano aprovado pelo RM em 2026-11-16: `docs/PLANO.md`. Portar o cliente original
 
 ## Agora (2026-11-19)
 
-**Perfil completo publicado na 23311 e jogável** (tests/bench/2026-11-19-completo): sem OOM, 0 caminhos sem asset, monstro da zona paga visível no tile dele. Próximo: aplicar os 8 patches de derived/pendente (holograma-e-padrao, particulas, rotacao-e-fatfactor, camada-azul só o bool[], portoes, clipes, riscos, nevoa), adaptar a ordem de desenho do inventário pela ordem de execução, nova rodada completa e repetir as provas que falharam (névoa, água, efeitos, inventário, brilho, veículo, tela preta no 2º login do tutorial). Listas: tests/bench/2026-11-18-descoberta/lista-unica.md e os resultados de 2026-11-19-*.
+**Perfil completo publicado na 23311 e jogável** (tests/bench/2026-11-19-completo): sem OOM, 0 caminhos sem asset, monstro da zona paga visível no tile dele. Patches aplicados (692e856). Em andamento: spike da zona livre com todos os patches; depois rodada completa. Antes: (holograma-e-padrao, particulas, rotacao-e-fatfactor, camada-azul só o bool[], portoes, clipes, riscos, nevoa), adaptar a ordem de desenho do inventário pela ordem de execução, nova rodada completa e repetir as provas que falharam (névoa, água, efeitos, inventário, brilho, veículo, tela preta no 2º login do tutorial). Listas: tests/bench/2026-11-18-descoberta/lista-unica.md e os resultados de 2026-11-19-*.
 
 ## Próximos passos
 

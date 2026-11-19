@@ -5,6 +5,8 @@
 
 ## 2026-11-19
 
+- **[sucesso]** Patches aplicados (commit 692e856): holograma, Realtime, partículas, rotação e céu, clipes, bool[], riscos, névoa, portão do terreno no migrar.sh, recursos padrão do 2.5 pelo mesmo ID (ADR-0002) e executionOrder -1 no Panel_UserClothes (sentido do desempate a confirmar na captura).
+- **[fracasso]** O aplica.py da camada azul ignorou --verifica e aplicou a troca de GUI.depth recusada; desfeita com git checkout antes do commit. Lição: rodar aplica.py de terceiros numa cópia antes do repositório.
 - **[marco]** Perfil completo jogável no navegador e publicado na 23311: entra no mundo sem OOM (seleção 191 MB), 0 caminhos sem asset, cena e amostra sem divergência; o Fusion Eduardo aparece e ataca no tile 14_14 (em Peach Creek o modelo não carrega, como no original).
 - **[sucesso]** Provas visuais com conta 3 (tests/bench/2026-11-19-provas-visuais): câmera (órbita e zoom), mapa grande e céu por zona passam; cor da névoa e luz mudam por zona (uniformes lidos).
 - **[fracasso]** Névoa não é desenhada: nenhum dos 54 programas tem unity_FogColor; hipótese principal m_FogStripping automático (a névoa só liga por código, o build tira as variantes). Água sem ondas na 23311 (bundles anteriores à correção do ffWater). Brilho sem A/B (SETTINGS coberto). Defeito no robo/cria-conta.mjs: senha com «-» recusada pelo OpenFusion.
