@@ -1,3 +1,4 @@
 [     0 s] navegando para http://127.0.0.1:23310/?auto=1 (Chrome Chrome/157.0.8103.79, ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)); espera console:jogo entrou até 400 s
 [robô] autologin.json respondido com a credencial de fusionfall-teste4.env
 [  10.0 s] console: 180 mensagens (161 textos distintos), 0 erros; servidor: 4 linhas novas
+[  20.0 s] console: 209 mensagens (161 textos distintos), 0 erros; servidor: 5 linhas novas
