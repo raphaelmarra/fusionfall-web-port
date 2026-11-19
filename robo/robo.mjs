@@ -31,7 +31,9 @@ Opções da rodada:
   --forcar                 roda mesmo com jogador no servidor (derruba a sessão da mesma conta)
   --acoes <arq.json>       depois que a página fica estável no mundo, executa uma lista de ações e mede:
                            [{"espera":2},{"tecla":"w","ms":1500},{"aperta":"Enter"},{"texto":"/help"},
-                            {"clique":[510,319]},{"captura":"nome"}]; o fim da rodada é o fim das ações + --depois
+                            {"clique":[510,319]},{"captura":"nome"},{"avalia":"<expressão JS>"}]; o fim da rodada é o fim das ações + --depois
+                           "avalia" grava o valor da expressão no log e em relatorio.json → meta.acoes;
+                           window.__roboAudio guarda cada AudioContext criado pela página (ex.: {"avalia":"window.__roboAudio.map(c=>c.state)"})
   --perfil                 grava o perfil de CPU da página (perfil.cpuprofile.gz e perfil-topo.txt):
                            tempo próprio por função, para achar a causa de uma travada
 Saída: código 0 quando a rodada termina; 3 quando o robô recusa (jogador no servidor ou outra rodada); 1 em falha do robô.
@@ -254,7 +256,7 @@ function tecla(k) {
 }
 async function executaAcoes(lista) {
   const reg = [];
-  for (const a of lista) {
+  for (let a of lista) {
     const t0 = agora();
     if (a.espera) await dorme(a.espera * 1000);
     else if (a.tecla) {
@@ -278,6 +280,7 @@ async function executaAcoes(lista) {
       for (const type of ["mouseMoved", "mousePressed", "mouseReleased"])
         await chrome.cdp.envia("Input.dispatchMouseEvent", { type, x, y, button: "left", clickCount: 1 }, sid);
     } else if (a.captura) await captura(a.captura);
+    else if (a.avalia) a = { ...a, valor: await avalia(a.avalia).catch((e) => "erro: " + e.message) };
     reg.push({ ...a, aos_s: +((t0 - meta.t_navegacao) / 1000).toFixed(1) });
     console.log(`[${((agora() - meta.t_navegacao) / 1000).toFixed(1).padStart(6)} s] ação ${JSON.stringify(a)}`);
   }
@@ -303,6 +306,8 @@ try {
   }
   meta.webgl_renderer = await avalia(`(() => { const gl = document.createElement("canvas").getContext("webgl2"); if (!gl) return "sem webgl2"; const e = gl.getExtension("WEBGL_debug_renderer_info"); return e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER); })()`);
   await chrome.cdp.envia("Page.addScriptToEvaluateOnNewDocument", { source: `(() => { const q = window.__roboQuadros = []; let ant = 0; const f = (t) => { if (ant) q.push([Math.round(ant), Math.round((t - ant) * 10) / 10]); ant = t; requestAnimationFrame(f); }; requestAnimationFrame(f); })();` }, sid);
+  // Guarda cada AudioContext criado, para a ação "avalia" ler o estado do som (running/suspended).
+  await chrome.cdp.envia("Page.addScriptToEvaluateOnNewDocument", { source: `(() => { const l = window.__roboAudio = []; for (const n of ["AudioContext", "webkitAudioContext"]) { const O = window[n]; if (!O) continue; window[n] = new Proxy(O, { construct(t, args) { const c = Reflect.construct(t, args); l.push(c); return c; } }); } })();` }, sid);
 
   if (args.logServidor) { leitor = new LeitorDeLog(args.logServidor); meta.servidor_offset = leitor.inicio; }
   meta.t_navegacao = agora();
