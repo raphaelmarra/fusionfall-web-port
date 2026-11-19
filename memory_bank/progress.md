@@ -5,6 +5,7 @@
 
 ## 2026-11-19
 
+- **[fracasso parcial]** 1ª fase incremental: BuildAssetBundles em 6 s, mas o portão acusou 183 dependências porque a lista de permitidas só existia na conversão. Correção em curso: gravar a lista em disco e calculá-la sem converter; a 1ª refatoração deixou `internos` fora de escopo (corrigir ao fim da 2ª rodada).
 - **[marco]** Rodada da zona livre 163310: tiles ok em 435 s; fase bundles em andamento.
 - **[marco]** Pipeline: bundle "shaders" compartilhado e fase incremental `shaders`; lote de correções da fila aplicado (fbacfa6); rodada da zona livre 163310 em andamento.
 - **[decisão]** Rodada completa 150412 parada pelo pedido do RM às 16:31 (só a fase tiles terminou): otimizar o pipeline com bundle de shaders compartilhado e conversão incremental antes de nova rodada.
