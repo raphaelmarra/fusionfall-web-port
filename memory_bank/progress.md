@@ -5,6 +5,7 @@
 
 ## 2026-11-19
 
+- **[sucesso]** Itens 1 e 24 provados: SETTINGS em BestQuality com a máquina real (18 núcleos, 32.768 MB).
 - **[marco]** Item 1, 2ª tentativa: `[sistema] ... memoria unity=251 entregue=32768`; build do player só levou 449 s. Falta ler a qualidade no SETTINGS (r7-settings).
 - **[sucesso]** Fila: itens 4, 7 e 10 provados na zona livre (r5). Novos: 33 (login intermitente lento) e 34 (mancha no painel de som).
 - **[marco]** A/B com 1 núcleo: login também em 110 s; núcleos e build de desenvolvimento descartados. Suspeita: bundle "shaders" compartilhado. Robô com perfil de CPU (r4-perfil) em andamento.

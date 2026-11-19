@@ -27,7 +27,7 @@ Fonte: `docs/AUDITORIA.md` (seção 5) em 2026-11-19. O agente executa um item p
 
 | # | Classe | Item | Estado | Prova exigida | Evidência |
 |---|---|---|---|---|---|
-| 1 | A | Distância de visão: núcleos reais da máquina (`derived/pendente/qualidade`) | em andamento | linha `[sistema]` no console; câmera com a distância do original para esta máquina | 1ª tentativa (núcleos): `[sistema] nucleos unity=1 entregue=18 memoriaVideo=512 memoria=251`; SETTINGS mostra GoodQuality (450 m), não BestQuality: a memória que o Unity informa é o heap. 2ª tentativa (memória por `navigator.deviceMemory`) escrita no commit 5f5522f, falta build |
+| 1 | A | Distância de visão: núcleos reais da máquina (`derived/pendente/qualidade`) | provado | linha `[sistema]` no console; câmera com a distância do original para esta máquina | r6 e r7 (`tests/bench/2026-11-19-lote-zl`): `[sistema] nucleos unity=1 entregue=18 memoriaVideo=512 memoria unity=251 entregue=32768`; SETTINGS com DetailLevel BestQuality e Visibility no máximo (`r7-settings/captura-03-settings.png`), a escolha do original para esta máquina (`cnOption.cs:425`). Perfil de navegador novo a cada rodada (sem opção salva). 1ª tentativa (só núcleos) parou em GoodQuality. Commits fbacfa6 e 5f5522f |
 | 2 | A | `runInBackground` igual ao original (`derived/pendente/grupo1`) | em andamento | `ProjectSettings` = 1; jogo segue com a aba sem foco | |
 | 3 | A | MY STUFF coberto: `executionOrder` 1 (`derived/pendente/grupo1`) | em andamento | captura do inventário com os três painéis visíveis | |
 | 4 | A | 3 `Thread.Sleep` → `Compat25.Dorme` (`derived/pendente/grupo1`) | provado | `trocas.py` OK; 0 `Thread.Sleep` no código | 0 `Thread.Sleep(` no código (grep); `trocas.py` OK com a regra; commit fbacfa6 |
@@ -50,7 +50,7 @@ Fonte: `docs/AUDITORIA.md` (seção 5) em 2026-11-19. O agente executa um item p
 | 21 | E | Retângulo rosa | pendente | causa provada; 0 pixels magenta na varredura | |
 | 22 | E | Mini mapa | pendente | causa provada; captura com o mapa desenhado | |
 | 23 | E | Brilho (Glow) | pendente | A/B ligado e desligado acima do ruído | |
-| 24 | E | Memória que o Unity informa no navegador | pendente | linha `[sistema]`; decisão se precisar de estimativa | |
+| 24 | E | Memória que o Unity informa no navegador | provado | linha `[sistema]`; decisão se precisar de estimativa | Medido: o Unity informa memória = heap do wasm (251 MB) e vídeo 512 MB. Correção: memória por `navigator.deviceMemory` (32.768 MB entregue); sem estimativa inventada. Mesma evidência do item 1 |
 | 25 | E | Objetos ligados e desligados (regra do Unity 6, 36 usos) | pendente | cada uso classificado; defeito reproduzido ou descartado | |
 | 26 | E | Trava do cursor só depois de clique (87 usos) | pendente | giro de câmera igual ao original | |
 | 27 | E | Veículo: refazer o teste soltando no avatar | pendente | `VEHICLE_ON` no log; HOP ON VEHICLE aceso | |
