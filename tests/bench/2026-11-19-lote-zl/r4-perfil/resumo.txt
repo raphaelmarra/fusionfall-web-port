@@ -1,0 +1,38 @@
+Robô L01 — http://127.0.0.1:23310/?auto=1
+Início 2026-11-19T22:03:11.092Z  duração 17 s  GPU padrao (ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version))  janela 1020x638x1
+Espera: console:conexão ao shard aberta  →  alcançado aos 10.1 s  fim: página estável + 5 s
+P3: evento=true captura_nao_preta=true erros_novos=sem base passou=sem base
+
+A página levou 1.6 s para ficar estável depois do evento.
+FPS na janela 11.7–17 s (depois que a página ficou estável após o evento (30 quadros seguidos abaixo de 100 ms)): 68 quadros em 2.3 s, FPS mediano 30, médio 30, p95 33.4 ms, máx 33.4 ms, travadas (>100 ms) 0 somando 0 s
+FPS na rodada inteira: 278 quadros em 14 s, FPS mediano 30, médio 19.9, p95 33.4 ms, máx 1333.3 ms, travadas (>100 ms) 7 somando 4.8 s
+Maiores travadas: 1333.3 ms aos 3.5 s; 1233.3 ms aos 0.2 s; 900 ms aos 6.1 s; 566.7 ms aos 7.6 s; 333.3 ms aos 3.2 s; 299.9 ms aos 10.5 s; 166.7 ms aos 9.4 s
+
+Servidor (linhas novas: 16): P_CL2LS 2, P_CL2FE 3, entradas 1, pedidos de login 1 (página enviou 1), recusas de login 0
+       1  P_CL2LS_REQ_LOGIN
+       1  P_CL2LS_REQ_CHAR_SELECT
+       1  P_CL2FE_REQ_PC_ENTER
+       1  P_CL2FE_REQ_PC_LOADING_COMPLETE
+       1  P_CL2FE_REQ_PC_STOP
+  eventos:
+       1  New login connection! 127.0.0.1
+       1  Login Server: Login success. Welcome fftesteb02563 [7]
+       1  Login Server: Loaded 1 character
+       1  Login Server: Selected character [4]
+       1  Connecting to shard server
+       1  Login Server: Account [7] disconnected from login server
+       1  New shard connection! 127.0.0.1
+       1  (GM) Prova Visualfbba [4] has joined!
+       1  1 players
+
+Capturas:
+  evento pedida aos 11.7 s, pronta aos 12 s: captura-01-evento.png  canvas visível 850x638, claros 0.693, cores 100000, não preta=true
+  fim pedida aos 17 s, pronta aos 17.2 s: captura-02-fim.png  canvas visível 850x638, claros 0.909, cores 83011, não preta=true
+
+Console: 0 erros em 0 grupos, 36 avisos em 3 grupos, 159 logs em 152 grupos
+window.ffLog (contagem da página): log 159 em 152 chaves, warn 1 em 1 chaves
+ERROS (0 grupos):
+AVISOS (3 grupos):
+      29  [1.5 s] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://127.0.0.1:23310/Build/webgl-trabalho.framework.js)
+       6  [0.3 s] WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://127.0.0.1:23310/Build/webgl-trabalho.framework.js)
+       1  [11.5 s] Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name: collision

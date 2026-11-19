@@ -5,6 +5,7 @@
 
 ## 2026-11-19
 
+- **[marco]** A/B com 1 núcleo: login também em 110 s; núcleos e build de desenvolvimento descartados. Suspeita: bundle "shaders" compartilhado. Robô com perfil de CPU (r4-perfil) em andamento.
 - **[fracasso]** Lote na zona livre: com 18 núcleos o login levou 107 s (antes 7 s) e o cliente parou de responder ao servidor (Network Close local por tempo limite). A/B com 1 núcleo em andamento. `[sistema]` mostrou memória 251 MB (heap do wasm); 2ª tentativa do item 1 (navigator.deviceMemory) escrita, não compilada.
 - **[marco]** Robô do lote na zona livre (23310) em andamento; resultado pendente.
 - **[sucesso]** Fase incremental provada: `scripts/migrar.sh zona-livre shaders,build` em 32 s (antes, rodada inteira de 45 min a 3,5 h); 0 dependências fora do original. D1 na zona livre: névoa compilada em 178/178 shaders dos bundles. Robô do lote (tests/bench/2026-11-19-lote-zl) rodando.
