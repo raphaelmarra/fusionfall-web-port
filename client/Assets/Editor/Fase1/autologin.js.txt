@@ -43,11 +43,16 @@
       u.SendMessage('GlobalManager', 'SetAuthid', c.senha);
       u.SendMessage('GlobalManager', 'DoAuth', 0);
       log.call(console, '[pagina] login automático enviado');
-      var n = 0;
+      // 2026-11-19 (item 6 da fila, 2ª tentativa): um Play só; repete apenas se o jogo não entrar em 60 s (até 3 vezes).
+      // A carga do tutorial leva ~45 s; o Play a cada 3 s refazia a entrada durante a carga.
+      var n = 0, enviados = 0, ultimo = -1e9;
       var jogar = setInterval(function () {
-        if (shard || entrou || ++n > 60) { clearInterval(jogar); return; }
-        if (loginOk) { u.SendMessage('CharSelectionMode(Clone)', 'Play'); log.call(console, '[pagina] Play'); }
-      }, 3000);
+        if (shard || entrou || ++n > 200 || enviados >= 3) { clearInterval(jogar); return; }
+        if (loginOk && performance.now() - ultimo >= 60000) {
+          u.SendMessage('CharSelectionMode(Clone)', 'Play'); enviados++; ultimo = performance.now();
+          log.call(console, '[pagina] Play');
+        }
+      }, 1000);
     }, 500);
   });
 })();

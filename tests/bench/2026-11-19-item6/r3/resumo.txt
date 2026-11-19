@@ -1,0 +1,35 @@
+Robô L01 — http://127.0.0.1:23310/?auto=1
+Início 2026-11-19T23:18:02.481Z  duração 111.7 s  GPU padrao (ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version))  janela 1020x638x1
+Espera: console:jogo entrou  →  alcançado aos 50.2 s  fim: página estável + 60 s
+P3: evento=true captura_nao_preta=true erros_novos=sem base passou=sem base
+
+A página levou 1.4 s para ficar estável depois do evento.
+FPS na janela 51.6–111.7 s (depois que a página ficou estável após o evento (30 quadros seguidos abaixo de 100 ms)): 3608 quadros em 60.1 s, FPS mediano 59.9, médio 60, p95 16.7 ms, máx 16.8 ms, travadas (>100 ms) 0 somando 0 s
+FPS na rodada inteira: 6425 quadros em 111.7 s, FPS mediano 59.9, médio 57.5, p95 16.8 ms, máx 1283.3 ms, travadas (>100 ms) 5 somando 3.9 s
+Maiores travadas: 1283.3 ms aos 0.3 s; 1183.2 ms aos 3.6 s; 833.3 ms aos 6 s; 516.6 ms aos 49.9 s; 100.1 ms aos 51 s
+
+Servidor (linhas novas: 18): P_CL2LS 7, P_CL2FE 4, entradas 0, pedidos de login 1 (página enviou 1), recusas de login 0
+       6  P_CL2LS_REP_LIVE_CHECK
+       1  P_CL2LS_REQ_LOGIN
+       4  P_CL2FE_REP_LIVE_CHECK
+  eventos:
+       2  [INFO] Saving 1 players to DB...
+       2  [INFO] Done.
+       1  New login connection! 127.0.0.1
+       1  Login Server: Login success. Welcome fftestee2f54c [8]
+       1  Login Server: Loaded 1 character
+
+Capturas:
+  evento pedida aos 51.6 s, pronta aos 51.8 s: captura-01-evento.png  canvas visível 850x638, claros 0.852, cores 26587, não preta=true
+  fim pedida aos 111.7 s, pronta aos 111.9 s: captura-02-fim.png  canvas visível 850x638, claros 0.993, cores 97327, não preta=true
+
+Console: 12 erros em 1 grupos, 281 avisos em 4 grupos, 821 logs em 212 grupos
+window.ffLog (contagem da página): log 821 em 212 chaves, warn 3 em 2 chaves, error 12 em 1 chaves
+ERROS (1 grupos):
+      12  [50.4 s] NullReferenceException: Object reference not set to an instance of an object.
+          ↳ at UnityEngine.Bindings.ThrowHelper.ThrowNullReferenceException (System.Object obj)
+AVISOS (4 grupos):
+     272  [1.6 s] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://127.0.0.1:23310/Build/webgl-trabalho.framework.js)
+       6  [0.3 s] WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://127.0.0.1:23310/Build/webgl-trabalho.framework.js)
+       2  [7.7 s] Requested RenderTexture format BGRA8 UNorm (59) is not supported on this platform, using RGBA8 UNorm (8) fallback format.
+       1  [50.3 s] Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name: collision
