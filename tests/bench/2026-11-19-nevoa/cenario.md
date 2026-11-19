@@ -28,3 +28,14 @@ Registro `[nevoa]` no console, uma linha a cada 5 s.
 Mesmo build com a densidade ×10, só na 23314. Critério:
 - chão do horizonte fica quase branco → os shaders desenham a névoa; o problema é a distância do mundo carregado;
 - chão continua verde → os shaders não desenham a névoa.
+
+## Resultado do A/B (rodada-x10)
+
+- Densidade 0,079: a 30 m a névoa deveria cobrir 99% da cor. Chão no meio da tela: (115, 130, 59), igual à rodada sem ×10. Personagem igual. **Os shaders não desenham a névoa.**
+
+## Causa provada
+
+- O shader do terreno no bundle `mundo` (`derived/webgl-mem/bundles`, igual ao da 23312) declara `FOG_LINEAR`, `FOG_EXP` e `FOG_EXP2`, mas só tem a variante compilada sem palavra-chave (leitura com UnityPy, `m_PlayerSubPrograms`).
+- Os bundles foram gerados às 06:31. O patch que passou `m_FogStripping` de 0 (automático) para 1 (manual, mantém os três modos) entrou às 06:49 (692e856). No modo automático, o Unity descarta a névoa porque a cena `Inicio` não tem névoa.
+- Correção: gerar de novo os bundles com o patch (rodada completa pendente). Nenhuma mudança de código é necessária.
+- O diagnóstico temporário saiu de `cnPlayerCamera.cs`.

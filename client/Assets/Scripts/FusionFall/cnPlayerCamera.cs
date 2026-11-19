@@ -18,8 +18,6 @@ public class cnPlayerCamera : MonoBehaviour
 
 	private Transform Avatar;
 
-	private float fDiagNevoa;
-
 	public float Distance = 5f;
 
 	public float RotationX;
@@ -330,13 +328,6 @@ public class cnPlayerCamera : MonoBehaviour
 			skyOut.a = 0f;
 			((Skybox)GetComponent(typeof(Skybox))).material.SetColor("_Tint", fogOut);
 			((GlowEffect)GetComponent(typeof(GlowEffect))).filterColor = lightOut;
-			// Diagnóstico temporário (2026-11-19, névoa ausente): uma linha a cada 5 s com a névoa aplicada.
-			RenderSettings.fogDensity *= 10f;   // TESTE A/B TEMPORÁRIO: densidade ×10 só para ver se os shaders desenham a névoa
-			if (Time.time - fDiagNevoa > 5f)
-			{
-				fDiagNevoa = Time.time;
-				Debug.Log($"[nevoa] pos=({transform.position.x:0},{transform.position.z:0}) fog={RenderSettings.fog} modo={RenderSettings.fogMode} dens={RenderSettings.fogDensity:0.0000} prof={fogDepthOut:0.000} cor={fogOut} luz={lightOut} far={GetComponent<Camera>().farClipPlane:0} glow={((GlowEffect)GetComponent(typeof(GlowEffect))).enabled}");
-			}
 			MeshRenderer meshRenderer = (MeshRenderer)GetComponentInChildren(typeof(MeshRenderer));
 			if (meshRenderer != null && (bool)meshRenderer.material && meshRenderer.material.name.IndexOf("Default") == 0)
 			{

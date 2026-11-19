@@ -5,6 +5,7 @@
 
 ## 2026-11-19
 
+- **[sucesso]** Causa da névoa provada: shaders dos bundles de 06:31 só têm a variante sem névoa (remoção automática antes do patch 692e856); A/B com densidade ×10 sem efeito. Correção = rodada completa de bundles. RM relatou também problema no mini mapa.
 - **[marco]** Névoa ligada em execução com valores próximos do original; hipótese de dados perdidos derrubada. Horizonte quase sem névoa: A/B com densidade ×10 em andamento para separar shader de distância carregada.
 - **[marco]** Build com o diagnóstico `[nevoa]` pronto e trocado na 23314; robô da névoa em andamento (tests/bench/2026-11-19-nevoa/rodada).
 - **[marco]** Névoa: o original esconde o corte de 300 m com névoa por posição (densidade 0,01); na captura do RM não há névoa. Descartados: falta do DongColorSetup nos bundles e remoção de variantes de névoa. Diagnóstico `[nevoa]` posto no cliente e build em andamento.

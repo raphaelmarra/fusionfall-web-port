@@ -46,7 +46,7 @@ Plano aprovado pelo RM em 2026-11-16: `docs/PLANO.md`. Portar o cliente original
 
 ## Agora (2026-11-19)
 
-**Névoa (em andamento, tests/bench/2026-11-19-nevoa/cenario.md):** a névoa É ligada (densidade 0,0079, cor quase branca, câmera 200 m), mas o horizonte quase não clareia. Teste A/B com densidade ×10 rodando na 23314 (rodada-x10). ATENÇÃO: cnPlayerCamera.cs tem o registro `[nevoa]` e a linha `fogDensity *= 10f` TEMPORÁRIOS; remover antes de qualquer build para o RM.
+**Névoa: causa provada (tests/bench/2026-11-19-nevoa/cenario.md).** Os bundles das 23312/23314 (06:31) saíram antes do patch de `m_FogStripping` (06:49) e só têm a variante sem névoa. Correção: rodada completa de bundles com o patch. Diagnóstico temporário já removido. Fila do RM: brilho, retângulo rosa, mini mapa (novo).
 
 **«Network Close» no internacional: RESOLVIDO (tests/bench/2026-11-19-ponteiro/cenario.md).** Causa: ponteiro com sinal no `_FFWS_Envia` acima de 2 GB; correção `ptr >>>= 0` (ec91dc6). Sessão do RM na 23312: 141 de 150 envios corrigidos, 0 errados, sem queda. Próximo pedido do RM: comparar com o original a distância de visão (original: câmera 300, objetos 75–175, névoa por posição via DongLoader.GetPositionColor), o brilho (GlowEffect.filterColor por posição) e o retângulo rosa (shader com erro).
 
