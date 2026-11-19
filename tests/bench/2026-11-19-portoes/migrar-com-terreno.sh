@@ -50,8 +50,8 @@ done
 ANTES="$(so tiles,bundles)"; DEPOIS="$(so auditoria,hash,cena,amostra,build)"
 [ -n "$ANTES" ] && { unity "$ANTES" "$LOG"; [ $? -eq 1 ] && BLOQUEIO="portão P1 falhou"; }
 if [ $CODIGO -lt 2 ] && [ -n "$(so terreno)" ]; then
-  T0=$(date +%s)
-  "$RAIZ/.venv/bin/python" -I "$RAIZ/tools/terreno/confere.py" "$PERFIL" "${FF_SAIDA:-$RAIZ/derived/webgl-trabalho}/bundles" "$RAIZ/$FF_RODADA" > "$RAIZ/$FF_RODADA/terreno.txt" 2>&1
+  T0=$(date +%s); SAIDA="${FF_SAIDA:-derived/webgl-trabalho}"; case "$SAIDA" in /*) ;; *) SAIDA="$RAIZ/$SAIDA";; esac
+  env -u FF_CONFERE_TILES "$RAIZ/.venv/bin/python" -I "$RAIZ/tools/terreno/confere.py" "$PERFIL" "$SAIDA/bundles" "$RAIZ/$FF_RODADA" > "$RAIZ/$FF_RODADA/terreno.txt" 2>&1
   CT=$?
   case $CT in
     0) R="ok";;

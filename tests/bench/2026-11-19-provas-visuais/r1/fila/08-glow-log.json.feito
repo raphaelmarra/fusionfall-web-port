@@ -1,0 +1,22 @@
+[
+ {
+  "avalia": "Object.values(window.ffLog||{}).filter(v=>/glow|GlowEffect|shader/i.test(v.texto)).map(v=>v.tipo+\" x\"+v.n+\": \"+v.texto.slice(0,300))",
+  "valor": [
+   "log x1:  EXT_clip_control EXT_color_buffer_float EXT_color_buffer_half_float EXT_conservative_depth EXT_depth_clamp EXT_disjoint_timer_query_webgl2 EXT_float_blend EXT_polygon_offset_clamp EXT_render_snorm EXT_texture_compression_bptc EXT_texture_compression_rgtc EXT_texture_filter_anisotropic EXT_texture_m",
+   "log x1: depth GL_EXT_depth_clamp GL_EXT_disjoint_timer_query_webgl2 GL_EXT_float_blend GL_EXT_polygon_offset_clamp GL_EXT_render_snorm GL_EXT_texture_compression_bptc GL_EXT_texture_compression_rgtc GL_EXT_texture_filter_anisotropic GL_EXT_texture_mirror_clamp_to_edge GL_EXT_texture_norm16 GL_KHR_parallel_s"
+  ],
+  "aos_s": 105
+ },
+ {
+  "aperta": "Escape",
+  "aos_s": 105
+ },
+ {
+  "espera": 1.5,
+  "aos_s": 105
+ },
+ {
+  "captura": "settings-esc",
+  "aos_s": 106.5
+ }
+]

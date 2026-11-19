@@ -23,6 +23,16 @@ Regra de evidência: o log do servidor não identifica o jogador nas linhas de p
 - **1. Tutorial:** depois da criação, a captura mostra o cenário do tutorial (tiles `Map_00_0x`) e ao menos uma fala; no fim, o log tem `completed tutorial` para o personagem novo. Se o jogo pular o tutorial, o resultado é "não começa", com a causa medida.
 - **2. Criação de personagem:** o log tem `P_CL2LS_REQ_SAVE_CHAR_NAME` (ou `CHECK_CHAR_NAME`) e `P_CL2LS_REQ_CHAR_CREATE` com "Character creation completed"; as capturas mostram a tela de aparência, o nome e o personagem no mundo (`P_CL2FE_REQ_PC_LOADING_COMPLETE` depois da criação).
 
+Critérios dos itens 3 a 9, escritos depois dos itens 1 e 2 e antes das rodadas deles. Dados de `run/openfusion/tdata` (só leitura): nascimento padrão (632032, 187177); vendedores a cerca de 13 m (Power Shopkeeper, tipo 1982, em 642747, 179856); Numbuh 599 (tipo 967, transporte) a 5 m; NPC de warp Time Lab (tipo 1134) a 11 m; veículo Tempest Jetbike = `/itemN 10 4 1` (nível mínimo 10; tipo 10 = tabela de veículos no OpenFusion); ovos de tipo 60 a 64 em `eggs.json`.
+
+- **3. Vendedor:** depois de `/taros 100000` e do clique no vendedor, o log tem `P_CL2FE_REQ_PC_VENDOR_START` e, depois da compra, `P_CL2FE_REQ_PC_VENDOR_ITEM_BUY`; a captura mostra a janela da loja.
+- **4. Transporte:** depois de `/registerall`, o log tem `P_CL2FE_REQ_PC_WARP_USE_TRANSPORTATION` ou `P_CL2FE_REQ_PC_WARP_USE_NPC`, e a captura mostra o personagem noutro lugar.
+- **5. Emote:** o log tem `P_CL2FE_REQ_PC_AVATAR_EMOTES_CHAT` depois da escolha no menu EMOTE; a captura mostra a animação ou o texto do emote.
+- **6. Ovo e buff:** depois de `/egg <tipo>` e do toque no ovo, o log tem `P_CL2FE_REQ_SHINY_PICKUP`; depois de `/buff`, o log tem a resposta do comando e a captura mostra o ícone do efeito.
+- **7. Veículo:** depois de `/level 10`, `/itemN 10 4 1` e de equipar, o log tem `P_CL2FE_REQ_PC_VEHICLE_ON`; a captura mostra o personagem no veículo.
+- **8. E-mail:** o log tem `P_CL2FE_REQ_PC_SEND_EMAIL` depois do envio pela tela de e-mail.
+- **9. Corrida:** o log tem `P_CL2FE_REQ_EP_RACE_START`, se o ponto de largada for achado.
+
 ## Resultados
 
 | Item | Resultado | Evidência | Causa provável se falhou |

@@ -13,9 +13,9 @@ bash -n ok
 stub ok
 
 === padrão, tudo passa
-UNITY FF_FASES=tiles,bundles log /private/tmp/claude-501/-Users-rm-Projects-fusionfall/8ec70699-31c5-4ea6-9638-dd214f02ab1f/scratchpad/teste-portao-043855/raiz/derived/logs/2026-11-19-rodada-043855.log
-PYTHON -I tools/terreno/confere.py zona-livre derived/webgl-trabalho/bundles tests/bench/2026-11-19-rodada-043855
-UNITY FF_FASES=auditoria,hash,cena,amostra,build log /private/tmp/claude-501/-Users-rm-Projects-fusionfall/8ec70699-31c5-4ea6-9638-dd214f02ab1f/scratchpad/teste-portao-043855/raiz/derived/logs/2026-11-19-rodada-043855-depois.log
+UNITY FF_FASES=tiles,bundles log /private/tmp/claude-501/-Users-rm-Projects-fusionfall/8ec70699-31c5-4ea6-9638-dd214f02ab1f/scratchpad/teste-portao-044210/raiz/derived/logs/2026-11-19-rodada-044210.log
+PYTHON -I tools/terreno/confere.py zona-livre derived/webgl-trabalho/bundles tests/bench/2026-11-19-rodada-044210
+UNITY FF_FASES=auditoria,hash,cena,amostra,build log /private/tmp/claude-501/-Users-rm-Projects-fusionfall/8ec70699-31c5-4ea6-9638-dd214f02ab1f/scratchpad/teste-portao-044210/raiz/derived/logs/2026-11-19-rodada-044210-depois.log
 --- fases
 fase	segundos	resultado
 tiles	1	ok
@@ -31,9 +31,9 @@ tiles no perfil 38; conferidos 38; passam 35; divergem 0; erros de leitura 0
 --- código de saída: 0
 
 === terreno falha: build pulado
-UNITY FF_FASES=tiles,bundles log /private/tmp/claude-501/-Users-rm-Projects-fusionfall/8ec70699-31c5-4ea6-9638-dd214f02ab1f/scratchpad/teste-portao-043855/raiz/derived/logs/2026-11-19-rodada-043855.log
-PYTHON -I tools/terreno/confere.py zona-livre derived/webgl-trabalho/bundles tests/bench/2026-11-19-rodada-043855
-UNITY FF_FASES=auditoria,hash,cena,amostra log /private/tmp/claude-501/-Users-rm-Projects-fusionfall/8ec70699-31c5-4ea6-9638-dd214f02ab1f/scratchpad/teste-portao-043855/raiz/derived/logs/2026-11-19-rodada-043855-depois.log
+UNITY FF_FASES=tiles,bundles log /private/tmp/claude-501/-Users-rm-Projects-fusionfall/8ec70699-31c5-4ea6-9638-dd214f02ab1f/scratchpad/teste-portao-044210/raiz/derived/logs/2026-11-19-rodada-044210.log
+PYTHON -I tools/terreno/confere.py zona-livre derived/webgl-trabalho/bundles tests/bench/2026-11-19-rodada-044210
+UNITY FF_FASES=auditoria,hash,cena,amostra log /private/tmp/claude-501/-Users-rm-Projects-fusionfall/8ec70699-31c5-4ea6-9638-dd214f02ab1f/scratchpad/teste-portao-044210/raiz/derived/logs/2026-11-19-rodada-044210-depois.log
 --- fases
 fase	segundos	resultado
 tiles	1	ok
@@ -49,8 +49,8 @@ tiles no perfil 38; conferidos 38; passam 35; divergem 3; erros de leitura 0
 --- código de saída: 1
 
 === terreno com erro: para
-UNITY FF_FASES=tiles,bundles log /private/tmp/claude-501/-Users-rm-Projects-fusionfall/8ec70699-31c5-4ea6-9638-dd214f02ab1f/scratchpad/teste-portao-043855/raiz/derived/logs/2026-11-19-rodada-043855.log
-PYTHON -I tools/terreno/confere.py zona-livre derived/webgl-trabalho/bundles tests/bench/2026-11-19-rodada-043855
+UNITY FF_FASES=tiles,bundles log /private/tmp/claude-501/-Users-rm-Projects-fusionfall/8ec70699-31c5-4ea6-9638-dd214f02ab1f/scratchpad/teste-portao-044210/raiz/derived/logs/2026-11-19-rodada-044210.log
+PYTHON -I tools/terreno/confere.py zona-livre derived/webgl-trabalho/bundles tests/bench/2026-11-19-rodada-044210
 --- fases
 fase	segundos	resultado
 tiles	1	ok
@@ -61,9 +61,9 @@ tiles no perfil 38; conferidos 38; passam 35; divergem 0; erros de leitura 0
 --- código de saída: 2
 
 === bundles falha (1): terreno roda, build pulado
-UNITY FF_FASES=tiles,bundles log /private/tmp/claude-501/-Users-rm-Projects-fusionfall/8ec70699-31c5-4ea6-9638-dd214f02ab1f/scratchpad/teste-portao-043855/raiz/derived/logs/2026-11-19-rodada-043855.log
-PYTHON -I tools/terreno/confere.py zona-livre derived/webgl-trabalho/bundles tests/bench/2026-11-19-rodada-043855
-UNITY FF_FASES=auditoria,hash,cena,amostra log /private/tmp/claude-501/-Users-rm-Projects-fusionfall/8ec70699-31c5-4ea6-9638-dd214f02ab1f/scratchpad/teste-portao-043855/raiz/derived/logs/2026-11-19-rodada-043855-depois.log
+UNITY FF_FASES=tiles,bundles log /private/tmp/claude-501/-Users-rm-Projects-fusionfall/8ec70699-31c5-4ea6-9638-dd214f02ab1f/scratchpad/teste-portao-044210/raiz/derived/logs/2026-11-19-rodada-044210.log
+PYTHON -I tools/terreno/confere.py zona-livre derived/webgl-trabalho/bundles tests/bench/2026-11-19-rodada-044210
+UNITY FF_FASES=auditoria,hash,cena,amostra log /private/tmp/claude-501/-Users-rm-Projects-fusionfall/8ec70699-31c5-4ea6-9638-dd214f02ab1f/scratchpad/teste-portao-044210/raiz/derived/logs/2026-11-19-rodada-044210-depois.log
 --- fases
 fase	segundos	resultado
 tiles	1	ok
@@ -79,7 +79,7 @@ tiles no perfil 38; conferidos 38; passam 35; divergem 0; erros de leitura 0
 --- código de saída: 1
 
 === bundles erro (2): para
-UNITY FF_FASES=tiles,bundles log /private/tmp/claude-501/-Users-rm-Projects-fusionfall/8ec70699-31c5-4ea6-9638-dd214f02ab1f/scratchpad/teste-portao-043855/raiz/derived/logs/2026-11-19-rodada-043855.log
+UNITY FF_FASES=tiles,bundles log /private/tmp/claude-501/-Users-rm-Projects-fusionfall/8ec70699-31c5-4ea6-9638-dd214f02ab1f/scratchpad/teste-portao-044210/raiz/derived/logs/2026-11-19-rodada-044210.log
 --- fases
 fase	segundos	resultado
 tiles	1	ok
@@ -89,7 +89,7 @@ tiles no perfil 38; conferidos 38; passam 35; divergem 0; erros de leitura 0
 --- código de saída: 2
 
 === só terreno
-PYTHON -I tools/terreno/confere.py zona-livre derived/webgl-trabalho/bundles tests/bench/2026-11-19-rodada-043855
+PYTHON -I tools/terreno/confere.py zona-livre derived/webgl-trabalho/bundles tests/bench/2026-11-19-rodada-044210
 --- fases
 fase	segundos	resultado
 terreno	0	ok
@@ -98,7 +98,7 @@ tiles no perfil 38; conferidos 38; passam 35; divergem 0; erros de leitura 0
 --- código de saída: 0
 
 === sem terreno
-UNITY FF_FASES=auditoria,build log /private/tmp/claude-501/-Users-rm-Projects-fusionfall/8ec70699-31c5-4ea6-9638-dd214f02ab1f/scratchpad/teste-portao-043855/raiz/derived/logs/2026-11-19-rodada-043855-depois.log
+UNITY FF_FASES=auditoria,build log /private/tmp/claude-501/-Users-rm-Projects-fusionfall/8ec70699-31c5-4ea6-9638-dd214f02ab1f/scratchpad/teste-portao-044210/raiz/derived/logs/2026-11-19-rodada-044210-depois.log
 --- fases
 fase	segundos	resultado
 auditoria	1	ok

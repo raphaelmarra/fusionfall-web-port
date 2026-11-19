@@ -1,0 +1,1 @@
+[{"avalia":"Object.values(window.ffLog||{}).filter(v=>/glow|GlowEffect|shader/i.test(v.texto)).map(v=>v.tipo+\" x\"+v.n+\": \"+v.texto.slice(0,300))"},{"aperta":"Escape"},{"espera":1.5},{"captura":"settings-esc"}]

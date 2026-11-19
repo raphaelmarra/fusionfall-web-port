@@ -1,0 +1,98 @@
+[
+ {
+  "captura": "cam-a1",
+  "aos_s": 39.9
+ },
+ {
+  "espera": 1,
+  "aos_s": 40.1
+ },
+ {
+  "captura": "cam-a2",
+  "aos_s": 41.1
+ },
+ {
+  "move": {
+   "de": [
+    510,
+    300
+   ],
+   "para": [
+    700,
+    300
+   ],
+   "botao": "right",
+   "passos": 20,
+   "ms": 20
+  },
+  "aos_s": 41.3
+ },
+ {
+  "espera": 1,
+  "aos_s": 42
+ },
+ {
+  "captura": "cam-orbita-direita",
+  "aos_s": 43
+ },
+ {
+  "move": {
+   "de": [
+    510,
+    300
+   ],
+   "para": [
+    700,
+    300
+   ],
+   "botao": "left",
+   "passos": 20,
+   "ms": 20
+  },
+  "aos_s": 43.2
+ },
+ {
+  "espera": 1,
+  "aos_s": 43.9
+ },
+ {
+  "captura": "cam-orbita-esquerda",
+  "aos_s": 44.9
+ },
+ {
+  "roda": [
+   510,
+   300
+  ],
+  "dy": 120,
+  "vezes": 8,
+  "ms": 60,
+  "aos_s": 45
+ },
+ {
+  "espera": 1,
+  "aos_s": 45.9
+ },
+ {
+  "captura": "cam-roda-baixo",
+  "aos_s": 46.9
+ },
+ {
+  "roda": [
+   510,
+   300
+  ],
+  "dy": -120,
+  "vezes": 16,
+  "ms": 60,
+  "aos_s": 47
+ },
+ {
+  "espera": 1,
+  "aos_s": 48.6
+ },
+ {
+  "captura": "cam-roda-cima",
+  "aos_s": 49.6
+ }
+]

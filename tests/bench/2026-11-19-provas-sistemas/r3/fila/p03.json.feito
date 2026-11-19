@@ -1,0 +1,28 @@
+[
+ {
+  "tecla": "e",
+  "ms": 500,
+  "aos_s": 67.8
+ },
+ {
+  "espera": 0.5,
+  "aos_s": 68.3
+ },
+ {
+  "captura": "girou",
+  "aos_s": 68.8
+ },
+ {
+  "tecla": "z",
+  "ms": 100,
+  "aos_s": 69
+ },
+ {
+  "espera": 2,
+  "aos_s": 69.1
+ },
+ {
+  "captura": "z",
+  "aos_s": 71.1
+ }
+]

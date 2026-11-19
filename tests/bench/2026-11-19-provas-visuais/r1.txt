@@ -1,0 +1,94 @@
+[     0 s] navegando para http://127.0.0.1:23311/?auto=1 (Chrome Chrome/157.0.8103.79, ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)); espera console:conexão ao shard aberta até 1800 s
+[robô] autologin.json respondido com a credencial de fusionfall-teste3.env
+[   7.0 s] evento alcançado: console:conexão ao shard aberta; esperando a página ficar estável
+[   7.5 s] página estável 1.0 s depois do evento; medindo 2 s
+[   7.7 s] captura evento (pedida aos 7.6 s): captura-01-evento.png (não preta=true, cores 100000)
+[robô] sessão interativa: esperando ações em /Users/rm/Projects/fusionfall/tests/bench/2026-11-19-provas-visuais/r1/fila
+[  10.0 s] console: 198 mensagens (168 textos distintos), 0 erros; servidor: - linhas novas
+[  13.1 s] ação {"espera":3}
+[  13.3 s] captura chegada (pedida aos 13.1 s): captura-02-chegada.png (não preta=true, cores 91224)
+[  13.3 s] ação {"captura":"chegada"}
+[  20.1 s] console: 224 mensagens (168 textos distintos), 0 erros; servidor: - linhas novas
+[  23.0 s] ação {"avalia":"(async () => { const c = document.querySelector('#unity-canvas') || document.querySelector('canvas'); const gl = c.getContext('webgl2'); if (!gl) return 'sem contexto'; const progs = new Set(); const orig = gl.useProgram; gl.useProgram = function (p) { progs.add(p); return orig.call(this, p); }; await new Promise((r) => setTimeout(r, 600)); gl.useProgram = orig; const out = {}; let ubo = 0; for (const p of progs) { for (const n of ['unity_FogColor', 'unity_FogParams', '_Tint', '_LightColor0', 'glstate_lightmodel_ambient', 'unity_AmbientSky']) { const l = gl.getUniformLocation(p, n); if (l) { const v = gl.getUniform(p, l); const k = n + ':' + Array.from(v).map((x) => x.toFixed(3)).join(','); out[k] = (out[k] || 0) + 1; } } ubo += gl.getProgramParameter(p, gl.ACTIVE_UNIFORM_BLOCKS); } return { programas: progs.size, blocos_uniformes: ubo, valores: out }; })()","valor":{"programas":54,"blocos_uniformes":0,"valores":{"_Tint:0.510,0.790,0.651,1.500":6,"glstate_lightmodel_ambient:0.100,0.100,0.100,0.500":15}}}
+[  30.1 s] console: 249 mensagens (168 textos distintos), 0 erros; servidor: - linhas novas
+[  32.0 s] ação {"avalia":"(async () => { const c = document.querySelector('#unity-canvas') || document.querySelector('canvas'); const gl = c.getContext('webgl2'); const progs = new Set(); const orig = gl.useProgram; gl.useProgram = function (p) { progs.add(p); return orig.call(this, p); }; await new Promise((r) => setTimeout(r, 600)); gl.useProgram = orig; const nomes = {}; for (const p of progs) { const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++) { const u = gl.getActiveUniform(p, i); if (/fog|tint|light|ambient|glow/i.test(u.name)) { const v = gl.getUniform(p, gl.getUniformLocation(p, u.name)); const k = u.name + '=' + (v && v.length ? Array.from(v).slice(0,4).map((x) => (+x).toFixed(3)).join(',') : String(v)); nomes[k] = (nomes[k] || 0) + 1; } } } return nomes; })()","valor":{"_LightMap=3":4,"_Tint=0.510,0.790,0.651,1.500":6,"_WavingTint=1.000,0.900,0.800,1.000":1,"glstate_lightmodel_ambient=0.100,0.100,0.100,0.500":15,"unity_LightColor[0]=1.000,1.000,1.000,1.000":15,"unity_LightPosition[0]=-0.325,0.309,-0.894,0.000":16,"unity_VertexLightParams=1.000,0.000,1.000,0.000":15,"unity_LightPosition[0]=0.729,0.309,0.611,0.000":4,"_TintColor=0.500,0.500,0.500,0.500":7}}
+[  40.1 s] captura cam-a1 (pedida aos 39.9 s): captura-03-cam-a1.png (não preta=true, cores 90543)
+[  40.1 s] ação {"captura":"cam-a1"}
+[  40.1 s] console: 274 mensagens (168 textos distintos), 0 erros; servidor: - linhas novas
+[  41.1 s] ação {"espera":1}
+[  41.2 s] captura cam-a2 (pedida aos 41.1 s): captura-04-cam-a2.png (não preta=true, cores 88553)
+[  41.3 s] ação {"captura":"cam-a2"}
+[  42.0 s] ação {"move":{"de":[510,300],"para":[700,300],"botao":"right","passos":20,"ms":20}}
+[  43.0 s] ação {"espera":1}
+[  43.1 s] captura cam-orbita-direita (pedida aos 43 s): captura-05-cam-orbita-direita.png (não preta=true, cores 100000)
+[  43.2 s] ação {"captura":"cam-orbita-direita"}
+[  43.9 s] ação {"move":{"de":[510,300],"para":[700,300],"botao":"left","passos":20,"ms":20}}
+[  44.9 s] ação {"espera":1}
+[    45 s] captura cam-orbita-esquerda (pedida aos 44.9 s): captura-06-cam-orbita-esquerda.png (não preta=true, cores 100000)
+[  45.0 s] ação {"captura":"cam-orbita-esquerda"}
+[  45.9 s] ação {"roda":[510,300],"dy":120,"vezes":8,"ms":60}
+[  46.9 s] ação {"espera":1}
+[    47 s] captura cam-roda-baixo (pedida aos 46.9 s): captura-07-cam-roda-baixo.png (não preta=true, cores 82329)
+[  47.0 s] ação {"captura":"cam-roda-baixo"}
+[  48.6 s] ação {"roda":[510,300],"dy":-120,"vezes":16,"ms":60}
+[  49.6 s] ação {"espera":1}
+[  49.8 s] captura cam-roda-cima (pedida aos 49.6 s): captura-08-cam-roda-cima.png (não preta=true, cores 71156)
+[  49.8 s] ação {"captura":"cam-roda-cima"}
+[  50.2 s] console: 281 mensagens (172 textos distintos), 0 erros; servidor: - linhas novas
+[  60.2 s] console: 281 mensagens (172 textos distintos), 0 erros; servidor: - linhas novas
+[  70.3 s] console: 281 mensagens (172 textos distintos), 0 erros; servidor: - linhas novas
+[  70.6 s] ação {"aperta":"Enter"}
+[  72.1 s] ação {"espera":1.5}
+[  72.3 s] captura menu (pedida aos 72.1 s): captura-09-menu.png (não preta=true, cores 74978)
+[  72.3 s] ação {"captura":"menu"}
+[  77.4 s] ação {"clique":[860,233]}
+[  79.4 s] ação {"espera":2}
+[  79.5 s] captura map (pedida aos 79.4 s): captura-10-map.png (não preta=true, cores 96279)
+[  79.6 s] ação {"captura":"map"}
+[  80.3 s] console: 283 mensagens (172 textos distintos), 0 erros; servidor: - linhas novas
+[  81.6 s] ação {"espera":2}
+[  81.7 s] captura map-2 (pedida aos 81.6 s): captura-11-map-2.png (não preta=true, cores 96333)
+[  81.7 s] ação {"captura":"map-2"}
+[  89.0 s] ação {"clique":[916,69]}
+[  90.3 s] console: 288 mensagens (174 textos distintos), 0 erros; servidor: - linhas novas
+[  90.5 s] ação {"espera":1.5}
+[  90.6 s] captura map-fechado (pedida aos 90.5 s): captura-12-map-fechado.png (não preta=true, cores 75413)
+[  90.6 s] ação {"captura":"map-fechado"}
+[  90.6 s] ação {"aperta":"Enter"}
+[  92.1 s] ação {"espera":1.5}
+[  92.2 s] ação {"clique":[860,257]}
+[  94.7 s] ação {"espera":2.5}
+[  94.8 s] captura settings (pedida aos 94.7 s): captura-13-settings.png (não preta=true, cores 13358)
+[  94.8 s] ação {"captura":"settings"}
+[ 100.4 s] console: 1274 mensagens (176 textos distintos), 984 erros; servidor: - linhas novas
+[ 105.0 s] ação {"avalia":"Object.values(window.ffLog||{}).filter(v=>/glow|GlowEffect|shader/i.test(v.texto)).map(v=>v.tipo+\" x\"+v.n+\": \"+v.texto.slice(0,300))","valor":["log x1:  EXT_clip_control EXT_color_buffer_float EXT_color_buffer_half_float EXT_conservative_depth EXT_depth_clamp EXT_disjoint_timer_query_webgl2 EXT_float_blend EXT_polygon_offset_clamp EXT_render_snorm EXT_texture_compression_bptc EXT_texture_compression_rgtc EXT_texture_filter_anisotropic EXT_texture_m","log x1: depth GL_EXT_depth_clamp GL_EXT_disjoint_timer_query_webgl2 GL_EXT_float_blend GL_EXT_polygon_offset_clamp GL_EXT_render_snorm GL_EXT_texture_compression_bptc GL_EXT_texture_compression_rgtc GL_EXT_texture_filter_anisotropic GL_EXT_texture_mirror_clamp_to_edge GL_EXT_texture_norm16 GL_KHR_parallel_s"]}
+[ 105.0 s] ação {"aperta":"Escape"}
+[ 106.5 s] ação {"espera":1.5}
+[ 106.6 s] captura settings-esc (pedida aos 106.5 s): captura-14-settings-esc.png (não preta=true, cores 12344)
+[ 106.6 s] ação {"captura":"settings-esc"}
+[ 110.4 s] console: 2480 mensagens (176 textos distintos), 2190 erros; servidor: - linhas novas
+[ 120.4 s] console: 3680 mensagens (176 textos distintos), 3390 erros; servidor: - linhas novas
+[ 128.9 s] ação {"avalia":"(async () => { const c = document.querySelector('#unity-canvas') || document.querySelector('canvas'); const gl = c.getContext('webgl2'); const vp = {}, nomes = {}; let quadros = 0, fb = 0; const o = { viewport: gl.viewport, useProgram: gl.useProgram, bindFramebuffer: gl.bindFramebuffer }; gl.viewport = function (x, y, w, h) { const k = w + 'x' + h; vp[k] = (vp[k] || 0) + 1; return o.viewport.call(this, x, y, w, h); }; gl.bindFramebuffer = function (t, f) { fb++; return o.bindFramebuffer.call(this, t, f); }; gl.useProgram = function (p) { if (p) { const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); const us = []; for (let i = 0; i < n; i++) us.push(gl.getActiveUniform(p, i).name); const k = us.sort().join('|').slice(0, 160); nomes[k] = (nomes[k] || 0) + 1; } return o.useProgram.call(this, p); }; await new Promise((r) => { let n = 0; const f = () => { if (++n >= 3) r(); else requestAnimationFrame(f); }; requestAnimationFrame(f); }); Object.assign(gl, o); delete gl.viewport; delete gl.useProgram; delete gl.bindFramebuffer; return { canvas: [c.width, c.height], viewports: vp, bindFramebuffer_em_3_quadros: fb, programas_por_uniformes: Object.entries(nomes).sort((a, b) => b[1] - a[1]).slice(0, 40) }; })()","valor":{"canvas":[1024,768],"viewports":{"256x192":3,"1024x768":3},"bindFramebuffer_em_3_quadros":21,"programas_por_uniformes":[["_AmbColor|_Color|_Emission|_MainTex|_MainTex_ST|glstate_lightmodel_ambient|hlslcc_mtx4x4unity_MatrixInvV[0]|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_Ob",69],["_Color|_FatFactor|_MainTex|_MainTex_ST|_ShaderMap|hlslcc_mtx4x4unity_MatrixInvV[0]|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_MatrixV[0]|hlslcc_mtx4x4uni",51],["_FatFactor|_Outline|_OutlineColor|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",51],["_Emission|_MainTex|_MainTex_ST|glstate_lightmodel_ambient|hlslcc_mtx4x4unity_MatrixInvV[0]|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]|hl",18],["_MainTex|_MainTex_ST|_TintColor|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",12],["_Control|_LightMap|_Splat0|_Splat0_ST|_Splat1|_Splat1_ST|_Splat2|_Splat2_ST|_Splat3|_Splat3_ST|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0",9],["_BumpMap|_Color|_Emission|_MainTex|_MainTex_ST|_ShaderMap|_Speed|_Time|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_MatrixV[0]|hlslcc_mtx4x4unity_ObjectToW",9],["_Color|_MainTex|_MainTex_ST|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",9],["_AmbColor|_Color|_Emission|_FatFactor|_MainTex|_MainTex_ST|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_MatrixV[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]|unit",6],["_Exposure|_FrontTex|_FrontTex_HDR|_Rotation|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",3],["_BackTex|_BackTex_HDR|_Exposure|_Rotation|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",3],["_Exposure|_LeftTex|_LeftTex_HDR|_Rotation|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",3],["_Exposure|_RightTex|_RightTex_HDR|_Rotation|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",3],["_Exposure|_Rotation|_Tint|_UpTex|_UpTex_HDR|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",3],["_DownTex|_DownTex_HDR|_Exposure|_Rotation|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",3],["_CameraPosition|_CameraRight|_CameraUp|_Cutoff|_MainTex|_WaveAndDistance|_WavingTint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",3],["_MainTex|_MainTex_ST|_ReflectiveColorCube|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",3],["_Color|_MainTex|hlslcc_mtx4x4_TexGen[0]|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",3],["_Color|_MainTex|_MainTex_TexelSize|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]",3],["_GUIClipTexture|_MainTex|_MainTex_ST|_ManualTex2SRGB|hlslcc_mtx4x4unity_GUIClipTextureMatrix[0]|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_MatrixV[0]|hls",3]]}}
+[ 130.4 s] console: 4884 mensagens (176 textos distintos), 4594 erros; servidor: - linhas novas
+[ 140.4 s] console: 6084 mensagens (176 textos distintos), 5794 erros; servidor: - linhas novas
+[ 141.4 s] captura antes-warp (pedida aos 141.3 s): captura-15-antes-warp.png (não preta=true, cores 12346)
+[ 141.4 s] ação {"captura":"antes-warp"}
+[ 141.4 s] ação {"aperta":"Enter"}
+[ 142.4 s] ação {"espera":1}
+[ 142.7 s] ação {"texto":"/warp 13 2"}
+[ 143.2 s] ação {"espera":0.5}
+[ 143.2 s] ação {"clique":[307,625]}
+[ 150.4 s] console: 7358 mensagens (176 textos distintos), 7068 erros; servidor: - linhas novas
+[ 157.2 s] ação {"espera":14}
+[ 157.3 s] ação {"clique":[912,137]}
+[ 159.3 s] ação {"espera":2}
+[ 159.4 s] captura ceu-13-02 (pedida aos 159.3 s): captura-16-ceu-13-02.png (não preta=true, cores 12332)
+[ 159.4 s] ação {"captura":"ceu-13-02"}
+[ 160.4 s] console: 8566 mensagens (176 textos distintos), 8276 erros; servidor: - linhas novas
+[ 166.9 s] ação {"clique":[916,69]}
+[ 168.4 s] ação {"espera":1.5}
+[ 168.5 s] captura settings-x (pedida aos 168.4 s): captura-17-settings-x.png (não preta=true, cores 12333)
+[ 168.5 s] ação {"captura":"settings-x"}
+[ 170.4 s] console: 9774 mensagens (176 textos distintos), 9484 erros; servidor: - linhas novas
+[ 180.5 s] console: 10976 mensagens (176 textos distintos), 10686 erros; servidor: - linhas novas
+[ 190.5 s] console: 12178 mensagens (176 textos distintos), 11888 erros; servidor: - linhas novas

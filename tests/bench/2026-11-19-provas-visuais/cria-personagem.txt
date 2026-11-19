@@ -1,0 +1,6 @@
+login aceito; personagens: 0
+SAVE_CHAR_NAME_SUCC
+CHAR_CREATE_SUCC
+sessão 1: criado
+login de conferência: personagens = 1
+recebido 0x21000003 (204 bytes)

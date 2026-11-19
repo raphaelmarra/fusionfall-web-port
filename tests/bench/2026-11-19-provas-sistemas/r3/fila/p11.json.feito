@@ -1,0 +1,17 @@
+[
+ {
+  "clique": [
+   662,
+   112
+  ],
+  "aos_s": 171.7
+ },
+ {
+  "espera": 1.5,
+  "aos_s": 171.8
+ },
+ {
+  "captura": "clique-veiculo",
+  "aos_s": 173.3
+ }
+]

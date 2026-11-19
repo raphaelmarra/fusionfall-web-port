@@ -1,0 +1,82 @@
+[
+ {
+  "clique": [
+   916,
+   70
+  ],
+  "aos_s": 132.3
+ },
+ {
+  "espera": 2,
+  "aos_s": 132.3
+ },
+ {
+  "aperta": "Enter",
+  "aos_s": 134.3
+ },
+ {
+  "espera": 1,
+  "aos_s": 134.3
+ },
+ {
+  "texto": "/level 10",
+  "aos_s": 135.3
+ },
+ {
+  "espera": 0.5,
+  "aos_s": 135.6
+ },
+ {
+  "clique": [
+   307,
+   625
+  ],
+  "aos_s": 136.1
+ },
+ {
+  "espera": 2,
+  "aos_s": 136.1
+ },
+ {
+  "aperta": "Enter",
+  "aos_s": 138.1
+ },
+ {
+  "espera": 1,
+  "aos_s": 138.1
+ },
+ {
+  "texto": "/itemN 10 4 1",
+  "aos_s": 139.1
+ },
+ {
+  "espera": 0.5,
+  "aos_s": 139.6
+ },
+ {
+  "clique": [
+   307,
+   625
+  ],
+  "aos_s": 140.1
+ },
+ {
+  "espera": 2,
+  "aos_s": 140.1
+ },
+ {
+  "clique": [
+   912,
+   137
+  ],
+  "aos_s": 142.1
+ },
+ {
+  "espera": 1.5,
+  "aos_s": 142.1
+ },
+ {
+  "captura": "level-item",
+  "aos_s": 143.6
+ }
+]

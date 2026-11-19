@@ -1,0 +1,40 @@
+[
+ {
+  "clique": [
+   916,
+   69
+  ],
+  "aos_s": 89
+ },
+ {
+  "espera": 1.5,
+  "aos_s": 89
+ },
+ {
+  "captura": "map-fechado",
+  "aos_s": 90.5
+ },
+ {
+  "aperta": "Enter",
+  "aos_s": 90.6
+ },
+ {
+  "espera": 1.5,
+  "aos_s": 90.6
+ },
+ {
+  "clique": [
+   860,
+   257
+  ],
+  "aos_s": 92.1
+ },
+ {
+  "espera": 2.5,
+  "aos_s": 92.2
+ },
+ {
+  "captura": "settings",
+  "aos_s": 94.7
+ }
+]

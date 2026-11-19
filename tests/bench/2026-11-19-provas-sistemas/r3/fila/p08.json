@@ -1,0 +1,1 @@
+[{"clique":[916,70]},{"espera":2},{"aperta":"Enter"},{"espera":1},{"texto":"/level 10"},{"espera":0.5},{"clique":[307,625]},{"espera":2},{"aperta":"Enter"},{"espera":1},{"texto":"/itemN 10 4 1"},{"espera":0.5},{"clique":[307,625]},{"espera":2},{"clique":[912,137]},{"espera":1.5},{"captura":"level-item"}]

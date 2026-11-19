@@ -553,12 +553,14 @@ def main():
               f"tiles no perfil {len(tiles)}; conferidos {len(linhas)}; passam {passam}; divergem {divergem}; erros de leitura {erros}",
               "tiles que divergem por campo: " + ", ".join(f"{k} {v}" for k, v in contagem.items()),
               f"tabela: {os.path.join(saida, 'terreno.tsv')}; detalhe por tile: {os.path.join(saida, 'terreno')}/"]
+    if os.environ.get("FF_CONFERE_TILES"):
+        resumo.append(f"RECORTE: só os tiles de FF_CONFERE_TILES ({len(tiles)}); não vale como portão")
     if len(linhas) != len(tiles):
         resumo.append("ERRO: número de linhas diferente do perfil")
     with open(os.path.join(saida, "terreno-resumo.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(resumo) + "\n")
     print("\n".join(resumo))
-    return 0 if divergem == 0 and len(linhas) == len(tiles) else 1
+    return 0 if divergem == 0 and len(linhas) == len(tiles) and not os.environ.get("FF_CONFERE_TILES") else 1
 
 
 if __name__ == "__main__":

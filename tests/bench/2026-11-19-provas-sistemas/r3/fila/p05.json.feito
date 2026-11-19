@@ -1,0 +1,25 @@
+[
+ {
+  "move": {
+   "de": [
+    136,
+    230
+   ],
+   "para": [
+    605,
+    112
+   ],
+   "passos": 30,
+   "botao": "left"
+  },
+  "aos_s": 85.2
+ },
+ {
+  "espera": 2,
+  "aos_s": 86.2
+ },
+ {
+  "captura": "arrastou",
+  "aos_s": 88.2
+ }
+]

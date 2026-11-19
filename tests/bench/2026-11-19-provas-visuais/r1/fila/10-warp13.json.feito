@@ -1,0 +1,48 @@
+[
+ {
+  "captura": "antes-warp",
+  "aos_s": 141.3
+ },
+ {
+  "aperta": "Enter",
+  "aos_s": 141.4
+ },
+ {
+  "espera": 1,
+  "aos_s": 141.4
+ },
+ {
+  "texto": "/warp 13 2",
+  "aos_s": 142.4
+ },
+ {
+  "espera": 0.5,
+  "aos_s": 142.7
+ },
+ {
+  "clique": [
+   307,
+   625
+  ],
+  "aos_s": 143.2
+ },
+ {
+  "espera": 14,
+  "aos_s": 143.2
+ },
+ {
+  "clique": [
+   912,
+   137
+  ],
+  "aos_s": 157.2
+ },
+ {
+  "espera": 2,
+  "aos_s": 157.3
+ },
+ {
+  "captura": "ceu-13-02",
+  "aos_s": 159.3
+ }
+]

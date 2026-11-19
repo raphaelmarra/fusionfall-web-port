@@ -1,0 +1,25 @@
+[
+ {
+  "clique": [
+   860,
+   233
+  ],
+  "aos_s": 77.4
+ },
+ {
+  "espera": 2,
+  "aos_s": 77.4
+ },
+ {
+  "captura": "map",
+  "aos_s": 79.4
+ },
+ {
+  "espera": 2,
+  "aos_s": 79.6
+ },
+ {
+  "captura": "map-2",
+  "aos_s": 81.6
+ }
+]

@@ -1,0 +1,14 @@
+[
+ {
+  "avalia": "(async () => { const c = document.querySelector('#unity-canvas') || document.querySelector('canvas'); const gl = c.getContext('webgl2'); if (!gl) return 'sem contexto'; const progs = new Set(); const orig = gl.useProgram; gl.useProgram = function (p) { progs.add(p); return orig.call(this, p); }; await new Promise((r) => setTimeout(r, 600)); gl.useProgram = orig; const out = {}; let ubo = 0; for (const p of progs) { for (const n of ['unity_FogColor', 'unity_FogParams', '_Tint', '_LightColor0', 'glstate_lightmodel_ambient', 'unity_AmbientSky']) { const l = gl.getUniformLocation(p, n); if (l) { const v = gl.getUniform(p, l); const k = n + ':' + Array.from(v).map((x) => x.toFixed(3)).join(','); out[k] = (out[k] || 0) + 1; } } ubo += gl.getProgramParameter(p, gl.ACTIVE_UNIFORM_BLOCKS); } return { programas: progs.size, blocos_uniformes: ubo, valores: out }; })()",
+  "valor": {
+   "programas": 54,
+   "blocos_uniformes": 0,
+   "valores": {
+    "_Tint:0.510,0.790,0.651,1.500": 6,
+    "glstate_lightmodel_ambient:0.100,0.100,0.100,0.500": 15
+   }
+  },
+  "aos_s": 22.4
+ }
+]

@@ -1,0 +1,78 @@
+[
+ {
+  "clique": [
+   510,
+   320
+  ],
+  "aos_s": 42.3
+ },
+ {
+  "aperta": "Enter",
+  "aos_s": 42.4
+ },
+ {
+  "espera": 1,
+  "aos_s": 42.4
+ },
+ {
+  "texto": "/taros 100000",
+  "aos_s": 43.4
+ },
+ {
+  "espera": 0.5,
+  "aos_s": 43.8
+ },
+ {
+  "clique": [
+   307,
+   625
+  ],
+  "aos_s": 44.3
+ },
+ {
+  "espera": 2,
+  "aos_s": 44.3
+ },
+ {
+  "aperta": "Enter",
+  "aos_s": 46.3
+ },
+ {
+  "espera": 1,
+  "aos_s": 46.3
+ },
+ {
+  "texto": "/goto 6427 1795 -56",
+  "aos_s": 47.3
+ },
+ {
+  "espera": 0.5,
+  "aos_s": 47.9
+ },
+ {
+  "clique": [
+   307,
+   625
+  ],
+  "aos_s": 48.4
+ },
+ {
+  "espera": 8,
+  "aos_s": 48.5
+ },
+ {
+  "clique": [
+   912,
+   137
+  ],
+  "aos_s": 56.5
+ },
+ {
+  "espera": 1.5,
+  "aos_s": 56.5
+ },
+ {
+  "captura": "no-vendedor",
+  "aos_s": 58
+ }
+]

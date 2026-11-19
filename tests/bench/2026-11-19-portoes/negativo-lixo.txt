@@ -172,5 +172,4 @@ terreno: perfil completo; bundles /Users/rm/Projects/fusionfall/derived/lixo-bun
 tiles no perfil 170; conferidos 170; passam 0; divergem 170; erros de leitura 0
 tiles que divergem por campo: alturas 0, camadas 0, alfa 150, grama 89, ajustes 170
 tabela: /Users/rm/Projects/fusionfall/tests/bench/2026-11-19-portoes/negativo-lixo/terreno.tsv; detalhe por tile: /Users/rm/Projects/fusionfall/tests/bench/2026-11-19-portoes/negativo-lixo/terreno/
-.venv/bin/python -I tools/terreno/confere.py completo  $B/negativo-lixo >  2>  27.99s user 0.77s system 98% cpu 29.198 total
 código de saída: 1

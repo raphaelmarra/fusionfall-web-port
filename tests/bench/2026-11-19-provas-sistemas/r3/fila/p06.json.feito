@@ -1,0 +1,17 @@
+[
+ {
+  "clique": [
+   300,
+   230
+  ],
+  "aos_s": 112.8
+ },
+ {
+  "espera": 2,
+  "aos_s": 112.8
+ },
+ {
+  "captura": "clicou-item",
+  "aos_s": 114.8
+ }
+]

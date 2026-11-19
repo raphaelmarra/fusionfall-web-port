@@ -40,5 +40,4 @@ terreno: perfil zona-livre; bundles /Users/rm/Projects/fusionfall/derived/webgl-
 tiles no perfil 38; conferidos 38; passam 38; divergem 0; erros de leitura 0
 tiles que divergem por campo: alturas 0, camadas 0, alfa 0, grama 0, ajustes 0
 tabela: /Users/rm/Projects/fusionfall/tests/bench/2026-11-19-portoes/positivo-webgl-rm/terreno.tsv; detalhe por tile: /Users/rm/Projects/fusionfall/tests/bench/2026-11-19-portoes/positivo-webgl-rm/terreno/
-.venv/bin/python -I tools/terreno/confere.py zona-livre  $B/positivo-webgl-rm  5.30s user 0.22s system 98% cpu 5.616 total
 código de saída: 0
