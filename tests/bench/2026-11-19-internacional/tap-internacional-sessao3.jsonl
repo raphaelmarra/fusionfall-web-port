@@ -1,0 +1,72 @@
+{"t":"2026-11-19T13:53:14.123Z","c":1,"porta":23000,"evento":"conexão aberta"}
+{"t":"2026-11-19T13:53:14.125Z","c":1,"porta":23000,"evento":"conexão fechada","por":"cliente"}
+{"t":"2026-11-19T13:53:14.125Z","c":1,"porta":23000,"evento":"conexão fechada","por":"servidor"}
+{"t":"2026-11-19T13:53:14.129Z","c":2,"porta":23001,"evento":"conexão aberta"}
+{"t":"2026-11-19T13:53:14.132Z","c":2,"porta":23001,"evento":"conexão fechada","por":"cliente"}
+{"t":"2026-11-19T13:53:14.132Z","c":2,"porta":23001,"evento":"conexão fechada","por":"servidor"}
+{"t":"2026-11-19T13:53:30.673Z","c":3,"porta":23000,"evento":"conexão aberta"}
+{"t":"2026-11-19T13:53:30.673Z","c":3,"porta":23000,"dir":"C>S","tipo":"P_CL2LS_REQ_LOGIN","n":472}
+{"t":"2026-11-19T13:53:31.428Z","c":3,"porta":23000,"dir":"S>C","tipo":"P_LS2CL_REP_LOGIN_FAIL","n":76}
+{"t":"2026-11-19T13:53:42.226Z","c":3,"porta":23000,"evento":"conexão fechada","por":"cliente"}
+{"t":"2026-11-19T13:53:42.227Z","c":3,"porta":23000,"evento":"conexão fechada","por":"servidor"}
+{"t":"2026-11-19T13:53:42.298Z","c":4,"porta":23000,"evento":"conexão aberta"}
+{"t":"2026-11-19T13:53:42.298Z","c":4,"porta":23000,"dir":"C>S","tipo":"P_CL2LS_REQ_LOGIN","n":472}
+{"t":"2026-11-19T13:53:43.049Z","c":4,"porta":23000,"dir":"S>C","tipo":"P_LS2CL_REP_LOGIN_SUCC","n":88}
+{"t":"2026-11-19T13:53:43.049Z","c":4,"porta":23000,"dir":"S>C","tipo":"?0xd7e0a35e","n":208}
+{"t":"2026-11-19T13:53:43.049Z","c":4,"porta":23000,"dir":"S>C","tipo":"?0xd7e0a35e","n":208}
+{"t":"2026-11-19T13:53:43.050Z","c":4,"porta":23000,"dir":"S>C","tipo":"?0xd7e0a35e","n":208}
+{"t":"2026-11-19T13:53:43.050Z","c":4,"porta":23000,"dir":"S>C","tipo":"?0xd7e0a35e","n":208}
+{"t":"2026-11-19T13:53:44.626Z","c":4,"porta":23000,"dir":"C>S","tipo":"?0xe4e0a358","n":12,"aviso":"5 tipos desconhecidos seguidos: nenhuma chave candidata decifrou"}
+{"t":"2026-11-19T13:53:44.772Z","c":4,"porta":23000,"dir":"S>C","tipo":"?0xd7e0a352","n":32}
+{"t":"2026-11-19T13:53:44.775Z","c":4,"porta":23000,"evento":"conexão fechada","por":"cliente"}
+{"t":"2026-11-19T13:53:44.775Z","c":4,"porta":23000,"evento":"conexão fechada","por":"servidor"}
+{"t":"2026-11-19T13:53:44.882Z","c":5,"porta":23001,"evento":"conexão aberta"}
+{"t":"2026-11-19T13:53:44.882Z","c":5,"porta":23001,"dir":"C>S","tipo":"P_CL2FE_REQ_PC_ENTER","n":84}
+{"t":"2026-11-19T13:53:45.457Z","c":5,"porta":23001,"dir":"S>C","tipo":"P_FE2CL_REP_PC_ENTER_SUCC","n":2704,"chaves":"E do cliente derivada; versão do cliente achada: 8"}
+{"t":"2026-11-19T13:53:46.780Z","c":5,"porta":23001,"dir":"S>C","tipo":"P_FE2CL_REP_PC_TICK","n":36}
+{"t":"2026-11-19T13:53:47.747Z","c":5,"porta":23001,"dir":"C>S","tipo":"?0xc61a3223","n":8}
+{"t":"2026-11-19T13:53:47.966Z","c":5,"porta":23001,"dir":"S>C","tipo":"P_FE2CL_NPC_AROUND","n":944}
+{"t":"2026-11-19T13:53:47.966Z","c":5,"porta":23001,"dir":"S>C","tipo":"P_FE2CL_REP_PC_LOADING_COMPLETE_SUCC","n":8}
+{"t":"2026-11-19T13:53:47.966Z","c":5,"porta":23001,"dir":"S>C","tipo":"P_FE2CL_PC_MOTD_LOGIN","n":1030}
+{"t":"2026-11-19T13:53:47.966Z","c":5,"porta":23001,"dir":"S>C","tipo":"P_FE2CL_REP_PC_BUDDYLIST_INFO_SUCC","n":740}
+{"t":"2026-11-19T13:53:48.004Z","c":5,"porta":23001,"dir":"C>S","tipo":"?0xc61a32aa","n":24}
+{"t":"2026-11-19T13:53:48.165Z","c":5,"porta":23001,"dir":"S>C","tipo":"P_FE2CL_NPC_MOVE","n":28}
+{"t":"2026-11-19T13:53:48.165Z","c":5,"porta":23001,"dir":"S>C","tipo":"P_FE2CL_NPC_MOVE","n":28}
+{"t":"2026-11-19T13:53:48.165Z","c":5,"porta":23001,"dir":"S>C","tipo":"P_FE2CL_NPC_MOVE","n":28}
+{"t":"2026-11-19T13:53:48.165Z","c":5,"porta":23001,"dir":"S>C","tipo":"P_FE2CL_NPC_MOVE","n":28}
+{"t":"2026-11-19T13:53:48.165Z","c":5,"porta":23001,"dir":"S>C","tipo":"P_FE2CL_NPC_MOVE","n":28}
+{"t":"2026-11-19T13:53:48.165Z","c":5,"porta":23001,"dir":"S>C","tipo":"P_FE2CL_NPC_MOVE","n":28}
+{"t":"2026-11-19T13:53:48.167Z","c":5,"porta":23001,"dir":"S>C","tipo":"P_FE2CL_NPC_MOVE","n":28}
+{"t":"2026-11-19T13:53:48.167Z","c":5,"porta":23001,"dir":"S>C","tipo":"P_FE2CL_NPC_MOVE","n":28}
+{"t":"2026-11-19T13:53:48.167Z","c":5,"porta":23001,"dir":"S>C","tipo":"P_FE2CL_NPC_MOVE","n":28}
+{"t":"2026-11-19T13:53:48.167Z","c":5,"porta":23001,"dir":"S>C","tipo":"P_FE2CL_NPC_MOVE","n":28}
+{"t":"2026-11-19T13:53:48.167Z","c":5,"porta":23001,"dir":"S>C","tipo":"P_FE2CL_NPC_MOVE","n":28}
+{"t":"2026-11-19T13:53:48.167Z","c":5,"porta":23001,"dir":"S>C","tipo":"P_FE2CL_NPC_MOVE","n":28}
+{"t":"2026-11-19T13:53:48.167Z","c":5,"porta":23001,"dir":"S>C","tipo":"P_FE2CL_NPC_MOVE","n":28}
+{"t":"2026-11-19T13:53:48.167Z","c":5,"porta":23001,"dir":"S>C","tipo":"P_FE2CL_NPC_MOVE","n":28}
+{"t":"2026-11-19T13:53:48.167Z","c":5,"porta":23001,"dir":"S>C","tipo":"P_FE2CL_NPC_MOVE","n":28}
+{"t":"2026-11-19T13:53:48.167Z","c":5,"porta":23001,"dir":"S>C","tipo":"P_FE2CL_NPC_MOVE","n":28}
+{"t":"2026-11-19T13:53:48.578Z","c":5,"porta":23001,"dir":"S>C","tipo":"P_FE2CL_NPC_MOVE","n":28}
+{"t":"2026-11-19T13:53:48.578Z","c":5,"porta":23001,"dir":"S>C","tipo":"P_FE2CL_NPC_MOVE","n":28}
+{"t":"2026-11-19T13:53:48.578Z","c":5,"porta":23001,"dir":"S>C","tipo":"P_FE2CL_NPC_MOVE","n":28}
+{"t":"2026-11-19T13:53:48.578Z","c":5,"porta":23001,"dir":"S>C","tipo":"P_FE2CL_NPC_MOVE","n":28}
+{"t":"2026-11-19T13:53:48.578Z","c":5,"porta":23001,"dir":"S>C","tipo":"P_FE2CL_NPC_MOVE","n":28}
+{"t":"2026-11-19T13:53:48.578Z","c":5,"porta":23001,"dir":"S>C","tipo":"P_FE2CL_NPC_MOVE","n":28}
+{"t":"2026-11-19T13:53:48.578Z","c":5,"porta":23001,"dir":"S>C","tipo":"P_FE2CL_NPC_MOVE","n":28}
+{"t":"2026-11-19T13:53:48.849Z","c":5,"porta":23001,"dir":"S>C","tipo":"P_FE2CL_REP_PC_TICK","n":36}
+{"t":"2026-11-19T13:53:49.193Z","c":5,"porta":23001,"dir":"S>C","tipo":"P_FE2CL_NPC_MOVE","n":28}
+{"t":"2026-11-19T13:53:49.670Z","c":5,"porta":23001,"dir":"C>S","tipo":"?0xc61a32a8","n":12}
+{"t":"2026-11-19T13:53:49.865Z","c":5,"porta":23001,"dir":"S>C","tipo":"?0x31000014","n":36}
+{"t":"2026-11-19T13:53:49.871Z","c":5,"porta":23001,"dir":"C>S","tipo":"?0xc61a329d","n":8}
+{"t":"2026-11-19T13:53:49.983Z","c":5,"porta":23001,"dir":"S>C","tipo":"P_FE2CL_NPC_MOVE","n":28}
+{"t":"2026-11-19T13:53:50.622Z","c":5,"porta":23001,"dir":"S>C","tipo":"P_FE2CL_NPC_MOVE","n":28}
+{"t":"2026-11-19T13:53:50.623Z","c":5,"porta":23001,"dir":"S>C","tipo":"?0x31000016","n":36}
+{"t":"2026-11-19T13:53:50.674Z","c":5,"porta":23001,"dir":"C>S","tipo":"?0xc61a32a8","n":12}
+{"t":"2026-11-19T13:53:50.832Z","c":5,"porta":23001,"dir":"S>C","tipo":"P_FE2CL_REP_REWARD_ITEM","n":40}
+{"t":"2026-11-19T13:53:50.832Z","c":5,"porta":23001,"dir":"S>C","tipo":"?0x31000014","n":36}
+{"t":"2026-11-19T13:53:50.880Z","c":5,"porta":23001,"dir":"S>C","tipo":"P_FE2CL_REP_PC_TICK","n":36}
+{"t":"2026-11-19T13:53:52.925Z","c":5,"porta":23001,"dir":"S>C","tipo":"P_FE2CL_REP_PC_TICK","n":36}
+{"t":"2026-11-19T13:53:52.928Z","c":5,"porta":23001,"dir":"S>C","tipo":"P_FE2CL_NPC_EXIT","n":8}
+{"t":"2026-11-19T13:53:53.080Z","c":5,"erro":"upstream ECONNRESET"}
+{"t":"2026-11-19T13:53:53.081Z","c":5,"porta":23001,"evento":"conexão fechada","por":"servidor"}
+{"t":"2026-11-19T13:53:53.081Z","c":5,"porta":23001,"evento":"conexão fechada","por":"cliente"}

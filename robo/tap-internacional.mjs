@@ -22,10 +22,11 @@ const PORTA_LOGIN = Number(arg("login", 23000)), PORTA_SHARD = Number(arg("shard
 const ESCUTA_LOGIN = Number(arg("escuta-login", 23400)), ESCUTA_SHARD = Number(arg("escuta-shard", 23401));
 const SAIDA = arg("saida", "run/infra/tap-internacional.jsonl");
 
-const TIPO_LOGIN = 0x12000001, TIPO_ENTER_SUCC = 0x31000002;
+const TIPO_LOGIN = 0x12000001, TIPO_ENTER_SUCC = 0x31000002, TIPO_LOADING_COMPLETE = 0x1300008d, TIPO_ATTACK_NPCS = 0x13000006;
+const ZERO = new Uint8Array(8);
 const nomes = new Map();
 for (const l of fs.readFileSync(new URL("../vendor/OpenFusion/src/core/Defines.hpp", import.meta.url), "utf8").split("\n")) {
-  const m = l.match(/^\s*(P_[A-Z0-9_]+)\s*=\s*(0x[0-9a-fA-F]+)/);
+  const m = l.match(/^\s*(P_[A-Za-z0-9_]+)\s*=\s*(0x[0-9a-fA-F]+)/);
   if (m) nomes.set(parseInt(m[2], 16) >>> 0, m[1]);
 }
 const padrao64 = Buffer.from(CHAVE_PADRAO).readBigUInt64LE(0);
@@ -39,6 +40,14 @@ const grava = (o) => { const l = JSON.stringify({ t: new Date().toISOString(), .
 // e a chave E derivada do REP_PC_ENTER_SUCC.
 const reconhecido = (claro) => nomes.has(new DataView(claro.buffer, claro.byteOffset).getUint32(0, true) >>> 0);
 function decifraComTeste(c, dir, corpo) {
+  if (dir === "C>S" && c.esperaLC && corpo.length === 8) {
+    // texto conhecido: tipo REQ_PC_LOADING_COMPLETE + iPC_ID (da entrada). chave = (bytes trocados do cifrado) XOR texto.
+    const perm = decifra(corpo.slice(), ZERO);
+    const claro = new Uint8Array(8), dv = new DataView(claro.buffer); dv.setUint32(0, TIPO_LOADING_COMPLETE, true); dv.setInt32(4, c.idPC, true);
+    const k = new Uint8Array(8); for (let i = 0; i < 8; i++) k[i] = perm[i] ^ claro[i];
+    c.chaveCS = k; c.esperaLC = false; c.chaveRecuperada = true;
+    return claro;
+  }
   const atual = dir === "C>S" ? c.chaveCS : c.chaveSC;
   let claro = decifra(corpo.slice(), atual);
   if (reconhecido(claro)) return claro;
@@ -72,10 +81,33 @@ function trata(c, dir, corpo) {
   if (dir === "S>C" && (tipo >>> 0) === TIPO_ENTER_SUCC && struct.length >= 2700) {
     const dv = new DataView(struct.buffer, struct.byteOffset);
     const chaveE = novaChave(dv.getBigUint64(2692, true), dv.getInt32(0, true), dv.getInt32(112, true));
-    c.outras.push(chaveE); c.chaveCS = chaveE;   // o cliente passa a cifrar com a chave E nova
-    evento.chaves = "E do cliente derivada" + (c.versaoAchada ? `; versão do cliente achada: ${c.versaoAchada}` : "");
+    c.outras.push(chaveE); c.chaveCS = chaveE; c.esperaLC = true; c.idPC = dv.getInt32(0, true);   // a chave do cliente sai do 1º pacote C>S (LOADING_COMPLETE)
+    evento.chaves = "E do cliente a recuperar" + (c.versaoAchada ? `; versão do cliente achada: ${c.versaoAchada}` : "");
   }
+  if (dir === "C>S" && (tipo >>> 0) === TIPO_ATTACK_NPCS && c.chaveRecuperada && struct.length >= 8) {
+    const dv = new DataView(struct.buffer, struct.byteOffset); const n = dv.getInt32(0, true);
+    evento.alvos = []; for (let i = 0; i < Math.min(n, 8) && 4 + 4 * i + 4 <= struct.length; i++) evento.alvos.push(dv.getInt32(4 + 4 * i, true));
+  }
+  if (c.chaveRecuperada && dir === "C>S" && !c.confirmada && nomes.has(tipo >>> 0)) { c.confirmada = true; evento.chaves = "chave do cliente confirmada (tipo reconhecido)"; }
   grava(evento);
+}
+
+// Depois que o SERVIDOR derruba o shard: sonda as portas por 30 s para saber se o servidor caiu e reiniciou (conexão recusada)
+// ou se só fechou esta conexão. Também lê o número de jogadores da API pública.
+async function sonda(c) {
+  const t0 = Date.now(); let ant = null;
+  const jogadores = async () => { try { const r = await fetch("https://api.dexlabs.systems/status", { signal: AbortSignal.timeout(4000) }); return (await r.json()).player_count; } catch { return "erro"; } };
+  grava({ c: c.id, sonda: "início", jogadores: await jogadores() });
+  while (Date.now() - t0 < 30000) {
+    for (const porta of [PORTA_LOGIN, PORTA_SHARD]) {
+      const ok = await new Promise((res) => { const s = net.connect({ port: porta, host: ALVO }); const f = (v) => { s.destroy(); res(v); }; s.setTimeout(1500, () => f("tempo")); s.on("connect", () => f("ok")); s.on("error", (e) => f(e.code || "erro")); });
+      const chave = porta + ":" + ok;
+      if (ant === null || ant[porta] !== ok) { grava({ c: c.id, sonda: "mudança", porta, estado: ok, apos_ms: Date.now() - t0 }); }
+      (ant = ant || {})[porta] = ok;
+    }
+    await new Promise((r) => setTimeout(r, 400));
+  }
+  grava({ c: c.id, sonda: "fim", jogadores: await jogadores() });
 }
 
 function ponte(escuta, portaAlvo) {
@@ -83,7 +115,7 @@ function ponte(escuta, portaAlvo) {
     const c = { id: ++seq, porta: portaAlvo, chaveCS: CHAVE_PADRAO, chaveSC: CHAVE_PADRAO, outras: [], feAchada: false, desconhecidos: 0, cs: new Remontador(), sc: new Remontador() };
     const up = net.connect(portaAlvo, ALVO);
     grava({ c: c.id, porta: portaAlvo, evento: "conexão aberta" });
-    const fecha = (quem) => { grava({ c: c.id, porta: portaAlvo, evento: "conexão fechada", por: quem }); cli.destroy(); up.destroy(); };
+    const fecha = (quem) => { if (c.fechada) return; c.fechada = true; grava({ c: c.id, porta: portaAlvo, evento: "conexão fechada", por: quem }); cli.destroy(); up.destroy(); if (quem === "servidor" && portaAlvo === PORTA_SHARD && c.idPC != null) sonda(c); };
     cli.on("data", (d) => { up.write(d); try { for (const p of c.cs.adiciona(d)) trata(c, "C>S", p); } catch (e) { grava({ c: c.id, erro: String(e) }); } });
     up.on("data", (d) => { cli.write(d); try { for (const p of c.sc.adiciona(d)) trata(c, "S>C", p); } catch (e) { grava({ c: c.id, erro: String(e) }); } });
     cli.on("close", () => fecha("cliente")); up.on("close", () => fecha("servidor"));
