@@ -115,3 +115,14 @@
 [ 193.6 s] ação {"espera":1.5}
 [ 193.8 s] captura ovo (pedida aos 193.6 s): captura-14-ovo.png (não preta=true, cores 77193)
 [ 193.8 s] ação {"captura":"ovo"}
+[ 200.2 s] console: 320 mensagens (184 textos distintos), 0 erros; servidor: 80 linhas novas
+[ 201.2 s] ação {"tecla":"z","ms":100}
+[ 202.7 s] ação {"espera":1.5}
+[ 202.8 s] captura ovo-z (pedida aos 202.7 s): captura-15-ovo-z.png (não preta=true, cores 76962)
+[ 202.8 s] ação {"captura":"ovo-z"}
+[ 203.4 s] ação {"tecla":"s","ms":600}
+[ 203.9 s] ação {"espera":0.5}
+[ 204.8 s] ação {"tecla":"w","ms":900}
+[ 206.3 s] ação {"espera":1.5}
+[ 206.5 s] captura ovo-andou (pedida aos 206.3 s): captura-16-ovo-andou.png (não preta=true, cores 86039)
+[ 206.5 s] ação {"captura":"ovo-andou"}

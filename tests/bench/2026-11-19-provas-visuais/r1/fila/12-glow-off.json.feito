@@ -1,0 +1,29 @@
+[
+ {
+  "captura": "s-a1",
+  "aos_s": 198.3
+ },
+ {
+  "espera": 1,
+  "aos_s": 198.4
+ },
+ {
+  "captura": "s-a2",
+  "aos_s": 199.5
+ },
+ {
+  "clique": [
+   328,
+   370
+  ],
+  "aos_s": 199.6
+ },
+ {
+  "espera": 1,
+  "aos_s": 199.6
+ },
+ {
+  "captura": "s-glow-off",
+  "aos_s": 200.6
+ }
+]

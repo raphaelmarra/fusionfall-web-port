@@ -1,0 +1,37 @@
+[
+ {
+  "tecla": "z",
+  "ms": 100,
+  "aos_s": 201.1
+ },
+ {
+  "espera": 1.5,
+  "aos_s": 201.2
+ },
+ {
+  "captura": "ovo-z",
+  "aos_s": 202.7
+ },
+ {
+  "tecla": "s",
+  "ms": 600,
+  "aos_s": 202.8
+ },
+ {
+  "espera": 0.5,
+  "aos_s": 203.4
+ },
+ {
+  "tecla": "w",
+  "ms": 900,
+  "aos_s": 203.9
+ },
+ {
+  "espera": 1.5,
+  "aos_s": 204.8
+ },
+ {
+  "captura": "ovo-andou",
+  "aos_s": 206.3
+ }
+]

@@ -92,3 +92,13 @@
 [ 170.4 s] console: 9774 mensagens (176 textos distintos), 9484 erros; servidor: - linhas novas
 [ 180.5 s] console: 10976 mensagens (176 textos distintos), 10686 erros; servidor: - linhas novas
 [ 190.5 s] console: 12178 mensagens (176 textos distintos), 11888 erros; servidor: - linhas novas
+[ 198.4 s] captura s-a1 (pedida aos 198.3 s): captura-18-s-a1.png (não preta=true, cores 12338)
+[ 198.4 s] ação {"captura":"s-a1"}
+[ 199.5 s] ação {"espera":1}
+[ 199.6 s] captura s-a2 (pedida aos 199.5 s): captura-19-s-a2.png (não preta=true, cores 12302)
+[ 199.6 s] ação {"captura":"s-a2"}
+[ 199.6 s] ação {"clique":[328,370]}
+[ 200.5 s] console: 13386 mensagens (176 textos distintos), 13096 erros; servidor: - linhas novas
+[ 200.6 s] ação {"espera":1}
+[ 200.7 s] captura s-glow-off (pedida aos 200.6 s): captura-20-s-glow-off.png (não preta=true, cores 12297)
+[ 200.7 s] ação {"captura":"s-glow-off"}
