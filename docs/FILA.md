@@ -27,12 +27,12 @@ Fonte: `docs/AUDITORIA.md` (seção 5) em 2026-11-19. O agente executa um item p
 
 | # | Classe | Item | Estado | Prova exigida | Evidência |
 |---|---|---|---|---|---|
-| 1 | A | Distância de visão: núcleos reais da máquina (`derived/pendente/qualidade`) | pendente | linha `[sistema]` no console; câmera com a distância do original para esta máquina | |
-| 2 | A | `runInBackground` igual ao original (`derived/pendente/grupo1`) | pendente | `ProjectSettings` = 1; jogo segue com a aba sem foco | |
-| 3 | A | MY STUFF coberto: `executionOrder` 1 (`derived/pendente/grupo1`) | pendente | captura do inventário com os três painéis visíveis | |
-| 4 | A | 3 `Thread.Sleep` → `Compat25.Dorme` (`derived/pendente/grupo1`) | pendente | `trocas.py` OK; 0 `Thread.Sleep` no código | |
-| 5 | A | Opções gravadas a cada mudança (`derived/pendente/grupo1`) | pendente | mudar opção, recarregar a página, opção mantida | |
-| 6 | A | Roteiro do robô: laço de `Play` no tutorial (`derived/pendente/grupo1`) | pendente | robô no tutorial sem tela preta e sem NRE repetido | |
+| 1 | A | Distância de visão: núcleos reais da máquina (`derived/pendente/qualidade`) | em andamento | linha `[sistema]` no console; câmera com a distância do original para esta máquina | |
+| 2 | A | `runInBackground` igual ao original (`derived/pendente/grupo1`) | em andamento | `ProjectSettings` = 1; jogo segue com a aba sem foco | |
+| 3 | A | MY STUFF coberto: `executionOrder` 1 (`derived/pendente/grupo1`) | em andamento | captura do inventário com os três painéis visíveis | |
+| 4 | A | 3 `Thread.Sleep` → `Compat25.Dorme` (`derived/pendente/grupo1`) | em andamento | `trocas.py` OK; 0 `Thread.Sleep` no código | |
+| 5 | A | Opções gravadas a cada mudança (`derived/pendente/grupo1`) | em andamento | mudar opção, recarregar a página, opção mantida | |
+| 6 | A | Roteiro do robô: laço de `Play` no tutorial (`derived/pendente/grupo1`) | em andamento | robô no tutorial sem tela preta e sem NRE repetido | |
 | 7 | B | Água: subshader `WATER_SIMPLE` traduzido (`derived/pendente/shaders`) | em andamento | D1 sem falta de `WATER_*`; captura com ondas mudando em 2 s | Patch pronto (`derived/pendente/shaders/LEIAME.md`). Por leitura, o Unity usa o 1º subshader e o traduzido não desenha: a captura decide |
 | 8 | B | Névoa nos 7 shaders com código próprio, incluindo `shadow` | em andamento | D1 sem falta; A/B de densidade muda a cor | Só o `shadow` precisava: os outros 6 têm `Fog {Mode Off}` no original. Tradutor também passou a ler o `Fog` do escopo Category/SubShader (5 aditivos do terreno com névoa preta) |
 | 9 | C | Névoa em 65 shaders dos bundles | pendente | D1 nos bundles novos: 0 falta de `FOG_EXP2`; captura com horizonte esbranquiçado | |

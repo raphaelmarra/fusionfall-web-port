@@ -50,6 +50,8 @@ Plano aprovado pelo RM em 2026-11-16: `docs/PLANO.md`. Portar o cliente original
 
 **Plano de auditoria:** docs/AUDITORIA.md (camadas A–K, auditorias novas C1, D1, E1, F1, G1, H1; decisões R1–R4 do RM).
 
+**Pipeline otimizado (fbacfa6):** bundle "shaders" compartilhado e fase incremental `shaders` (scripts/migrar.sh <perfil> shaders,build). Lote aplicado: qualidade, grupo 1, shaders. Rodada da zona livre 163310 rodando (run/rodada-zl/saida.txt); depois medir a incremental e provar os itens 1–9 da FILA.
+
 **Grupo 1 pronto (derived/pendente/grupo1/aplica.py, testado em cópia):** runInBackground, executionOrder 1 do MY STUFF, Thread.Sleep→Dorme, PlayerPrefs com Save, autologin sem laço. Aplicar depois da rodada, junto com derived/pendente/qualidade. Grupo 2 (shaders da água e névoa) com subagente em derived/pendente/shaders.
 
 **Distância (aprovado):** patch pronto em derived/pendente/qualidade/aplica.py; aplicar com o Unity parado depois da rodada, build do player, ler a linha [sistema].
