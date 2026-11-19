@@ -3,6 +3,10 @@
 > Registro cronológico de tudo que aconteceu: sucessos, fracassos, versões, decisões.
 > Novas entradas NO TOPO. Nunca apagar entradas — a história é o ativo.
 
+## 2026-11-19
+
+- **[decisão]** Trabalho paralelo seguro enquanto o Unity converte: provas pelo robô na 23311 e patches preparados em derived/pendente/ com spikes em projetos Unity descartáveis; nada em client/ até a rodada terminar.
+
 ## 2026-11-18
 
 - **[fracasso]** Rodada completa 202341: OOM resolvido (seleção 190 MB, 0 dependências fora do original) e chão em 150 tiles, mas 8.629 caminhos «cópia sem original» e 12 amostras com prefab ausente: a troca do prefab principal para o bundle dono deixava cópias apontando para uma entrada sem arquivo. Corrigido seguindo a cadeia até a entrada principal.
