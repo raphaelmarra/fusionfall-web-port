@@ -5,6 +5,8 @@
 
 ## 2026-11-19
 
+- **[decisão]** Fila com critérios de velocidade: 2 tentativas por item, prova só determinística, lotes de build.
+
 - **[decisão]** Fila de migração em arquivo (docs/FILA.md), para o pipeline contínuo sobreviver a reinício de sessão.
 - **[sucesso]** Patch do grupo 1 pronto e testado numa cópia (25 trocas; 2ª rodada sem mudança): runInBackground, ordem do MY STUFF, Thread.Sleep, PlayerPrefs.Save e autologin.
 - **[marco]** Auditorias C1, D1, E1 e F1 rodadas (subagentes, só leitura): névoa ausente em 65 shaders dos bundles; água sem o subshader WATER_SIMPLE; runInBackground divergente; PlayerPrefs sem Save; 34 APIs diferentes no WebGL; o patch de núcleos sozinho não chega à melhor qualidade (memória informada decide). Lista em docs/AUDITORIA.md.

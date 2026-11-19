@@ -15,6 +15,14 @@ Fonte: `docs/AUDITORIA.md` (seção 5) em 2026-11-19. O agente executa um item p
 - **Item que depende do RM:** vai para `docs/PENDENCIAS.md`, e a fila segue.
 - **Fim:** a fila acaba quando todo item está `provado` ou `decisão do RM`.
 
+## Critérios de velocidade
+
+- **Limite de 2 tentativas:** cada item tem no máximo 2 tentativas, com soluções diferentes. Se as duas falharem, marque `bloqueado`, registre as duas tentativas e a falha de cada uma na coluna «Evidência» e passe ao próximo item. Não tente uma 3ª vez na mesma volta.
+- **Prova só determinística:** a prova é um comando que dá sempre o mesmo resultado: script, contagem, hash, log do servidor ou medição de pixels com limiar fixo. Opinião ou olho não contam. Item sem prova determinística possível fica `decisão do RM`.
+- **Ordem:** primeiro os itens com patch pronto, depois os de causa conhecida, por fim os de medir. Junte os itens que pedem build e faça um build por lote, não um por item.
+- **Tempo:** se um item passar de 1 h sem avanço medido, conta como uma tentativa falha.
+- **Sem retrabalho:** item `bloqueado` só volta para a fila quando o RM pedir ou quando outro item mudar a causa dele.
+
 ## Fila
 
 | # | Classe | Item | Estado | Prova exigida | Evidência |
