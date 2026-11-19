@@ -1,0 +1,22 @@
+[     0 s] navegando para http://127.0.0.1:23311/?auto=1 (Chrome Chrome/157.0.8103.79, ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)); espera console:login aceito até 1700 s
+[robô] autologin.json respondido com a credencial de fusionfall-teste2.env
+[   4.0 s] evento alcançado: console:login aceito; esperando a página ficar estável
+[   4.5 s] página estável 0.7 s depois do evento; medindo 20 s
+[   4.6 s] captura evento (pedida aos 4.5 s): captura-01-evento.png (não preta=false, cores 362)
+[robô] sessão interativa: esperando ações em /Users/rm/Projects/fusionfall/tests/bench/2026-11-19-provas-sistemas/r1/fila
+[  10.0 s] console: 276 mensagens (156 textos distintos), 96 erros; servidor: 4 linhas novas
+[  20.0 s] console: 905 mensagens (156 textos distintos), 696 erros; servidor: 16 linhas novas
+[  24.7 s] ação {"espera":8}
+[  24.8 s] captura tela-inicial (pedida aos 24.7 s): captura-02-tela-inicial.png (não preta=true, cores 61605)
+[  24.8 s] ação {"captura":"tela-inicial"}
+[  30.0 s] console: 1120 mensagens (156 textos distintos), 882 erros; servidor: 25 linhas novas
+[  36.3 s] ação {"clique":[739,335]}
+[  37.8 s] ação {"espera":1.5}
+[  37.9 s] captura nome-random (pedida aos 37.8 s): captura-03-nome-random.png (não preta=true, cores 61694)
+[  37.9 s] ação {"captura":"nome-random"}
+[  40.1 s] console: 1141 mensagens (158 textos distintos), 882 erros; servidor: 28 linhas novas
+[  43.6 s] ação {"clique":[722,447]}
+[  47.6 s] ação {"espera":4}
+[  47.8 s] captura depois-continue (pedida aos 47.6 s): captura-04-depois-continue.png (não preta=true, cores 69098)
+[  47.8 s] ação {"captura":"depois-continue"}
+[  50.1 s] console: 1145 mensagens (158 textos distintos), 882 erros; servidor: 33 linhas novas

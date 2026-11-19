@@ -1,0 +1,5 @@
+[{"espera":2},
+ {"tecla":"i","ms":100},{"espera":2},{"captura":"inventario-antes"},
+ {"avalia":"window.ffUnity.SendMessage('UserEquip(Clone)','FreeAssets'), 'ok'"},
+ {"espera":1},{"captura":"inventario-sem-panelback"},
+ {"tecla":"i","ms":100},{"espera":1}]

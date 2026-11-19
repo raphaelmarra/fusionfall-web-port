@@ -1,0 +1,21 @@
+== Rodada 4: escala do objeto ==
+  conformToScale True, Local: largura 4 (2.5: 2), centro x 1.5 (2.5: 1.5)
+  NÃO bate com a conta do 2.5
+  conformToScale True, Hierarchy: largura 5 (2.5: 2), centro x 1.5 (2.5: 1.5)
+  NÃO bate com a conta do 2.5
+  conformToScale True, Shape: largura 2 (2.5: 2), centro x 1.5 (2.5: 1.5)
+PASSOU R4 Shape bate com a conta do 2.5 (conformToScale True)
+  conformToScale False, Local: largura 2 (2.5: 1), centro x 1.5 (2.5: 1.5)
+  NÃO bate com a conta do 2.5
+  conformToScale False, Hierarchy: largura 4 (2.5: 1), centro x 1.5 (2.5: 1.5)
+  NÃO bate com a conta do 2.5
+  conformToScale False, Shape: largura 1 (2.5: 1), centro x 1.5 (2.5: 1.5)
+PASSOU R4 Shape bate com a conta do 2.5 (conformToScale False)
+
+== Rodada 5: modos 4 e 5 no Unity 6 ==
+  modo 0 -> Billboard: px acesos vista de cima 1600, de frente 1600
+  modo 4 -> HorizontalBillboard: px acesos vista de cima 784, de frente 0
+FALHOU R5 modo 4 = deitado no plano XZ (visível de cima, de perfil de frente)
+  modo 5 -> VerticalBillboard: px acesos vista de cima 0, de frente 784
+FALHOU R5 modo 5 = de pé (visível de frente, de perfil de cima)
+falhas: 2

@@ -1,0 +1,123 @@
+// Rodadas 4 e 5: escala do objeto (scalingMode) e modo de render (stretch 4 e 5).
+using System;
+using System.IO;
+using System.Linq;
+using System.Text;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+
+public static class Spike2
+{
+    static readonly StringBuilder sb = new StringBuilder();
+    static int falhas;
+    static void L(string s) => sb.AppendLine(s);
+    static void Ok(bool ok, string s) { if (!ok) falhas++; L((ok ? "PASSOU " : "FALHOU ") + s); }
+    const int PX = 200; const float ORTO = 5f; // 1 unidade = 20 px
+
+    public static void Roda()
+    {
+        try { EditorSceneManager.NewScene(NewSceneSetup.EmptyScene); if (Environment.GetEnvironmentVariable("SO_MODOS") == null) Escala(); Modos(); }
+        catch (Exception e) { falhas++; L("EXCEÇÃO " + e); }
+        L("falhas: " + falhas);
+        File.WriteAllText(Environment.GetEnvironmentVariable("SPIKE_OUT"), sb.ToString());
+    }
+
+    static Material Branco()
+    {
+        var t = new Texture2D(4, 4, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point };
+        t.SetPixels32(Enumerable.Repeat(new Color32(255, 255, 255, 255), 16).ToArray()); t.Apply();
+        var m = new Material(Shader.Find("Particles/Additive")) { mainTexture = t }; m.SetColor("_TintColor", new Color(0.5f, 0.5f, 0.5f, 0.5f));
+        return m;
+    }
+
+    // Mesmo sistema do conversor (SistemaDe + Emissor) com os compats, filho de um pai com escala, como no EffectEmitterController.
+    static (GameObject pai, GameObject go) Sistema(ParticleSystemScalingMode modo, ParticleSystemRenderMode render, Material mat, AnimationCurve largura, float tam)
+    {
+        var pai = new GameObject("pai");
+        var go = new GameObject("PS"); go.transform.SetParent(pai.transform, false);
+        var ps = go.AddComponent<ParticleSystem>();
+        ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        var m = ps.main; m.startSpeed = 0f; m.playOnAwake = false; m.simulationSpace = ParticleSystemSimulationSpace.World; m.startLifetime = 3f; m.scalingMode = modo;
+        var em = ps.emission; em.enabled = false; var sh = ps.shape; sh.enabled = true; sh.shapeType = ParticleSystemShapeType.Sphere; sh.scale = Vector3.one;
+        var psr = go.GetComponent<ParticleSystemRenderer>(); psr.sharedMaterial = mat; psr.renderMode = render;
+        var e = go.AddComponent<ParticleEmitter>(); e.minEnergy = e.maxEnergy = 3f;
+        var pec = go.AddComponent<ParticleEmitterController>(); pec.lifeTime = 1f; pec.initialSize = tam; pec.textureKeys = new Rect[0];
+        var r = go.AddComponent<ParticleRenderer>(); r.widthCurve = largura;
+        return (pai, go);
+    }
+
+    // Renderiza e devolve largura e centro (em unidades do mundo) da mancha na linha do meio.
+    static (float largura, float centro, int acesos) Mede(Vector3 posCam, Vector3 olhar, Vector3 cima)
+    {
+        var rt = new RenderTexture(PX, PX, 24, RenderTextureFormat.ARGB32);
+        var cam = new GameObject("cam").AddComponent<Camera>();
+        cam.orthographic = true; cam.orthographicSize = ORTO; cam.transform.position = posCam; cam.transform.LookAt(posCam + olhar, cima);
+        cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = Color.black; cam.targetTexture = rt; cam.nearClipPlane = 0.01f; cam.farClipPlane = 100f;
+        cam.Render();
+        RenderTexture.active = rt;
+        var t = new Texture2D(PX, PX, TextureFormat.RGBA32, false); t.ReadPixels(new Rect(0, 0, PX, PX), 0, 0); t.Apply(); RenderTexture.active = null;
+        int pri = -1, ult = -1, acesos = 0;
+        for (int x = 0; x < PX; x++) if (t.GetPixel(x, PX / 2).r > 0.1f) { if (pri < 0) pri = x; ult = x; }
+        for (int y = 0; y < PX; y++) for (int x = 0; x < PX; x++) if (t.GetPixel(x, y).r > 0.1f) acesos++;
+        UnityEngine.Object.DestroyImmediate(cam.gameObject);
+        float u = PX / (2f * ORTO);
+        return pri < 0 ? (0f, float.NaN, 0) : ((ult - pri + 1) / u, ((pri + ult + 1) / 2f - PX / 2f) / u, acesos);
+    }
+
+    // Conta do 2.5 (hipótese: o renderizador legado não aplica a escala do objeto; só o ConformToScale escala):
+    // largura = curva(idade) × s quando conformToScale, curva(idade) quando não; posição = transform.position + deslocamento sem escala.
+    static void Escala()
+    {
+        L("== Rodada 4: escala do objeto ==");
+        var mat = Branco();
+        var largura = new AnimationCurve(new Keyframe(0f, 1f), new Keyframe(1f, 1f)); // 1 unidade constante
+        float s = 2f; var desloc = new Vector3(1.5f, 0f, 0f);
+        foreach (bool conforma in new[] { true, false })
+            foreach (var modo in new[] { ParticleSystemScalingMode.Local, ParticleSystemScalingMode.Hierarchy, ParticleSystemScalingMode.Shape })
+            {
+                var (pai, go) = Sistema(modo, ParticleSystemRenderMode.Billboard, mat, new AnimationCurve(largura.keys), 1f);
+                // EffectEmitterController: o filho recebe a escala do pai e, com conformToScale, chama ConformToScale(escala.x)
+                pai.transform.localScale = Vector3.one * s; go.transform.localScale = pai.transform.localScale;
+                var pec = go.GetComponent<ParticleEmitterController>();
+                if (conforma) pec.ConformToScale(go.transform.localScale.x);
+                var ps = go.GetComponent<ParticleSystem>();
+                ps.Simulate(0f, true, true, false);
+                // PEC.EmitParticlesHandler: Emit(transform.position + position, ..., initialSize, lifeTime)
+                go.GetComponent<ParticleEmitter>().Emit(go.transform.position + desloc, Vector3.zero, pec.initialSize, pec.lifeTime, Color.white);
+                ps.Simulate(0.1f, true, false, false);
+                var (w, c, _) = Mede(new Vector3(0, 0, -10), Vector3.forward, Vector3.up);
+                float ew = conforma ? s : 1f;
+                bool ok = Mathf.Abs(w - ew) <= 0.1f && Mathf.Abs(c - desloc.x) <= 0.1f;
+                L($"  conformToScale {conforma}, {modo}: largura {w:0.##} (2.5: {ew:0.##}), centro x {c:0.##} (2.5: {desloc.x:0.##})");
+                if (modo == ParticleSystemScalingMode.Shape) Ok(ok, $"R4 Shape bate com a conta do 2.5 (conformToScale {conforma})");
+                else L($"  {(ok ? "bate" : "NÃO bate")} com a conta do 2.5");
+                UnityEngine.Object.DestroyImmediate(pai);
+            }
+    }
+
+    // Mapeamento proposto para m_StretchParticles (enum legado: 0 Billboard, 2 SortedBillboard, 3 Stretch, 4 Horizontal, 5 Vertical).
+    public static ParticleSystemRenderMode Modo(int modo) => modo == 3 ? ParticleSystemRenderMode.Stretch : modo == 4 ? ParticleSystemRenderMode.HorizontalBillboard
+        : modo == 5 ? ParticleSystemRenderMode.VerticalBillboard : ParticleSystemRenderMode.Billboard;
+
+    // Câmera de cima: o horizontal aparece inteiro (deitado no chão); o vertical some (fica de pé, de perfil);
+    // câmera inclinada 45°: o vertical aparece com a altura inteira, sem inclinar.
+    static void Modos()
+    {
+        L("\n== Rodada 5: modos 4 e 5 no Unity 6 ==");
+        var mat = Branco();
+        foreach (int md in new[] { 0, 4, 5 })
+        {
+            var rm = Modo(md);
+            var (pai, go) = Sistema(ParticleSystemScalingMode.Shape, rm, mat, new AnimationCurve(new Keyframe(0f, 2f), new Keyframe(1f, 2f)), 1f);
+            var ps = go.GetComponent<ParticleSystem>(); ps.Simulate(0f, true, true, false);
+            go.GetComponent<ParticleEmitter>().Emit(Vector3.zero, Vector3.zero, 1f, 1f, Color.white); ps.Simulate(0.1f, true, false, false);
+            var cima = Mede(new Vector3(0, 10, 0), Vector3.down, Vector3.forward);
+            var lado = Mede(new Vector3(0, 0, -10), Vector3.forward, Vector3.up);
+            L($"  modo {md} -> {go.GetComponent<ParticleSystemRenderer>().renderMode}: px acesos vista de cima {cima.acesos}, de frente {lado.acesos}; largura na linha do meio: de cima {cima.largura:0.##}, de frente {lado.largura:0.##} (curva = 2)");
+            if (md == 4) Ok(go.GetComponent<ParticleSystemRenderer>().renderMode == ParticleSystemRenderMode.HorizontalBillboard && cima.acesos > 0 && lado.acesos == 0, "R5 modo 4 = deitado no plano XZ (visível de cima, de perfil de frente)");
+            if (md == 5) Ok(go.GetComponent<ParticleSystemRenderer>().renderMode == ParticleSystemRenderMode.VerticalBillboard && cima.acesos == 0 && lado.acesos > 0, "R5 modo 5 = de pé (visível de frente, de perfil de cima)");
+            UnityEngine.Object.DestroyImmediate(pai);
+        }
+    }
+}

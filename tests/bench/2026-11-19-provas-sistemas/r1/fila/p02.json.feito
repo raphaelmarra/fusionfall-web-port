@@ -1,0 +1,17 @@
+[
+ {
+  "clique": [
+   739,
+   335
+  ],
+  "aos_s": 36.2
+ },
+ {
+  "espera": 1.5,
+  "aos_s": 36.3
+ },
+ {
+  "captura": "nome-random",
+  "aos_s": 37.8
+ }
+]

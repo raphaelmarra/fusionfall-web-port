@@ -1,0 +1,6 @@
+PASSOU 14599 shockwave_02: m_StretchParticles 4 -> HorizontalBillboard (esperado HorizontalBillboard), scalingMode Shape
+PASSOU 16194 warp_portal20: m_StretchParticles 4 -> HorizontalBillboard (esperado HorizontalBillboard), scalingMode Shape
+PASSOU 17370 game_icon_1: m_StretchParticles 5 -> VerticalBillboard (esperado VerticalBillboard), scalingMode Shape
+PASSOU 14212 buttercup_hologram: m_StretchParticles 5 -> VerticalBillboard (esperado VerticalBillboard), scalingMode Shape
+PASSOU 14154 mon_Skill_melee_Sp00a: m_StretchParticles 0 -> Billboard (esperado Billboard), scalingMode Shape
+falhas: 0

@@ -1,0 +1,30 @@
+// Rodada 6: modo de render e scalingMode saindo do conversor com o patch, dados originais.
+using System; using System.IO; using System.Linq; using System.Text; using UnityEngine;
+using Dict = System.Collections.Generic.Dictionary<string, object>;
+public static class SpikeE2E2
+{
+    public static void Roda()
+    {
+        var sb = new StringBuilder(); int falhas = 0;
+        try
+        {
+            string raiz = Path.GetFullPath(Path.Combine(Application.dataPath, "../.."));
+            string tsv = Path.Combine(raiz, "derived/beta-20100104/indice-bundles.tsv");
+            S5.Mundo.LimpaCaches(); var loja = new S5.Loja(tsv); var mundo = new S5.Mundo(loja) { LigarScripts = true };
+            string interno = File.ReadAllLines(tsv).Select(l => l.Split('\t')).First(p => p.Length == 2 && p[1] == "Effects.resourceFile")[0];
+            var sf = loja.Arquivo(interno);
+            foreach (var (pid, esperado) in new[] { (14599L, ParticleSystemRenderMode.HorizontalBillboard), (16194L, ParticleSystemRenderMode.HorizontalBillboard), (17370L, ParticleSystemRenderMode.VerticalBillboard), (14212L, ParticleSystemRenderMode.VerticalBillboard), (14154L, ParticleSystemRenderMode.Billboard) })
+            {
+                Dict d = loja.Le(sf, loja.Objetos(sf).First(o => o.PathId == pid));
+                var go = mundo.ObjetoDoConteiner(sf, d["m_GameObject"], typeof(GameObject)) as GameObject;
+                var psr = go.GetComponent<ParticleSystemRenderer>(); var ps = go.GetComponent<ParticleSystem>();
+                bool ok = psr.renderMode == esperado && ps.main.scalingMode == ParticleSystemScalingMode.Shape;
+                if (!ok) falhas++;
+                sb.AppendLine($"{(ok ? "PASSOU" : "FALHOU")} {pid} {go.GetComponent<ParticleEmitterController>()?.particleName}: m_StretchParticles {d["m_StretchParticles"]} -> {psr.renderMode} (esperado {esperado}), scalingMode {ps.main.scalingMode}");
+            }
+        }
+        catch (Exception e) { falhas++; sb.AppendLine("EXCEÇÃO " + e); }
+        sb.AppendLine("falhas: " + falhas);
+        File.WriteAllText(Environment.GetEnvironmentVariable("SPIKE_OUT"), sb.ToString());
+    }
+}

@@ -1,0 +1,17 @@
+[
+ {
+  "clique": [
+   722,
+   447
+  ],
+  "aos_s": 43.6
+ },
+ {
+  "espera": 4,
+  "aos_s": 43.6
+ },
+ {
+  "captura": "depois-continue",
+  "aos_s": 47.6
+ }
+]

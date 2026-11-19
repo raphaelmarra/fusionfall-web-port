@@ -1,0 +1,8 @@
+
+== Rodada 5: modos 4 e 5 no Unity 6 ==
+  modo 0 -> Billboard: px acesos vista de cima 1600, de frente 1600; largura na linha do meio: de cima 2, de frente 2 (curva = 2)
+  modo 4 -> HorizontalBillboard: px acesos vista de cima 784, de frente 0; largura na linha do meio: de cima 1.4, de frente 0 (curva = 2)
+PASSOU R5 modo 4 = deitado no plano XZ (visível de cima, de perfil de frente)
+  modo 5 -> VerticalBillboard: px acesos vista de cima 0, de frente 784; largura na linha do meio: de cima 0, de frente 1.4 (curva = 2)
+PASSOU R5 modo 5 = de pé (visível de frente, de perfil de cima)
+falhas: 0
