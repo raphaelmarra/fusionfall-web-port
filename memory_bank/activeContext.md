@@ -46,7 +46,7 @@ Plano aprovado pelo RM em 2026-11-16: `docs/PLANO.md`. Portar o cliente original
 
 ## Agora (2026-11-19)
 
-**Névoa: causa provada (tests/bench/2026-11-19-nevoa/cenario.md).** Os bundles das 23312/23314 (06:31) saíram antes do patch de `m_FogStripping` (06:49) e só têm a variante sem névoa. Correção: rodada completa de bundles com o patch. Diagnóstico temporário já removido. Fila do RM: brilho, retângulo rosa, mini mapa (novo).
+**Névoa: causa provada (tests/bench/2026-11-19-nevoa/cenario.md).** Os bundles das 23312/23314 (06:31) saíram antes do patch de `m_FogStripping` (06:49) e só têm a variante sem névoa. Correção: rodada completa de bundles com o patch. Diagnóstico temporário já removido. Fila do RM: brilho, retângulo rosa, mini mapa (novo). **Rodada completa iniciada às 15:04 (tests/bench/2026-11-19-rodada-150412, saída derived/webgl-completo2, log em run/rodada-completa2/saida.txt; NÃO editar client/ até o FIM).** Depois: publicar na 23312 (trocar Build/ e bundles/, manter ffPortas e sem autologin) e conferir névoa, água, SETTINGS, rosa, mini mapa (shader MiniMapRender: alfa vem do _DecalTex) e brilho.
 
 **«Network Close» no internacional: RESOLVIDO (tests/bench/2026-11-19-ponteiro/cenario.md).** Causa: ponteiro com sinal no `_FFWS_Envia` acima de 2 GB; correção `ptr >>>= 0` (ec91dc6). Sessão do RM na 23312: 141 de 150 envios corrigidos, 0 errados, sem queda. Próximo pedido do RM: comparar com o original a distância de visão (original: câmera 300, objetos 75–175, névoa por posição via DongLoader.GetPositionColor), o brilho (GlowEffect.filterColor por posição) e o retângulo rosa (shader com erro).
 
