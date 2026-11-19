@@ -141,6 +141,47 @@ public static class Spike {
         string cont2 = string.Join("; ", Conv.Contador.Select(kv => kv.Key + "=" + kv.Value)); L("  C4 com o índice 3 diferente: " + cont2);
         Crit("C4 _FatFactor (10 curvas → 1 ligação; valor na sequência do ActorSkinCombiner)", ligS.Length == 1 && ligS[0].propertyName == "material._FatFactor" && Math.Abs(f4 - esp4) < 1e-6 && cont2.Contains("diferente (perda): [3]._FatFactor=1"), "");
 
+        // ---------------- C6 skybox RenderFX/Skybox traduzido
+        UnityEngine.Object.DestroyImmediate(quad); UnityEngine.Object.DestroyImmediate(corpo);
+        Texture2D Face(int id, TextureWrapMode w) { var t = new Texture2D(256, 256, TextureFormat.RGBA32, false, true) { wrapMode = w, filterMode = FilterMode.Point };
+            var q = new Color32[256 * 256]; for (int y = 0; y < 256; y++) for (int x = 0; x < 256; x++) q[y * 256 + x] = new Color32((byte)x, (byte)y, (byte)(40 + id * 30), 255); t.SetPixels32(q); t.Apply(); return t; }
+        string[] faces = { "_FrontTex", "_BackTex", "_LeftTex", "_RightTex", "_UpTex", "_DownTex" };
+        var nosso = new Material(Shader.Find("RenderFX/Skybox (rot)")); var deles = new Material(Shader.Find("Skybox/6 Sided"));
+        L("  C6 shader traduzido: " + (nosso.shader ? nosso.shader.name : "nulo") + ", passes " + nosso.passCount + ", suportado " + nosso.shader.isSupported + "; tem _UpTex_Rot " + nosso.HasProperty("_UpTex_Rot"));
+        for (int f = 0; f < 6; f++) { var t = Face(f, f == 4 ? TextureWrapMode.Repeat : TextureWrapMode.Clamp); nosso.SetTexture(faces[f], t); deles.SetTexture(faces[f], t); }
+        nosso.SetColor("_Tint", new Color(0.5f, 0.5f, 0.5f, 0.5f)); deles.SetColor("_Tint", new Color(0.5f, 0.5f, 0.5f, 0.5f)); deles.SetFloat("_Exposure", 1f); deles.SetFloat("_Rotation", 0f);
+        cam.orthographic = false; cam.fieldOfView = 90f; cam.transform.position = Vector3.zero; cam.clearFlags = CameraClearFlags.Skybox;
+        var sky = cam.gameObject.AddComponent<Skybox>();
+        var dirs = new (string n, Quaternion q)[] { ("frente", Quaternion.identity), ("trás", Quaternion.Euler(0, 180, 0)), ("esquerda", Quaternion.Euler(0, -90, 0)), ("direita", Quaternion.Euler(0, 90, 0)), ("cima", Quaternion.Euler(-90, 0, 0)), ("baixo", Quaternion.Euler(90, 0, 0)) };
+        bool c6a = true; var d6 = new List<string>();
+        foreach (var dr in dirs) {
+            cam.transform.rotation = dr.q; sky.material = nosso; var pn = Render(); sky.material = deles; var pd = Render();
+            int dmax = 0; for (int k = 0; k < pn.Length; k++) dmax = Math.Max(dmax, Math.Max(Math.Abs(pn[k].r - pd[k].r), Math.Max(Math.Abs(pn[k].g - pd[k].g), Math.Abs(pn[k].b - pd[k].b))));
+            int face = (pn[N / 2 * N + N / 2].b - 40 + 15) / 30; d6.Add($"{dr.n}: face no centro {face}, dif. máx. com Skybox/6 Sided {dmax}"); if (dmax > 1) c6a = false;
+        }
+        L("  C6a " + string.Join("; ", d6));
+        Crit("C6a skybox θ=0, tint 0,5: mesmas faces e pixels do Skybox/6 Sided", c6a, "6 direções");
+        // C6b: rotação do _UpTex (180 e 270, pivô (0;0), Repeat como os originais), lida pelo UV do pixel
+        cam.transform.rotation = Quaternion.Euler(-90, 0, 0); sky.material = nosso; nosso.SetFloat("_UpTex_Rot", 0f); var p0 = Render();
+        bool c6b = true;
+        foreach (float th in new[] { 180f, 270f }) {
+            nosso.SetFloat("_UpTex_Rot", th); nosso.SetVector("_UpTex_Pivot", Vector4.zero); var pr = Render();
+            double a = th * Math.PI / 180, c = Math.Cos(a), sn = Math.Sin(a), e = 0, eInv = 0;
+            for (int k = 0; k < pr.Length; k++) {
+                double u = (p0[k].r + 0.5) / 256, v = (p0[k].g + 0.5) / 256, mu = (pr[k].r + 0.5) / 256, mv = (pr[k].g + 0.5) / 256;
+                double Circ(double x, double m) { double fr = x - Math.Floor(x); double dd = Math.Abs(fr - m); return Math.Min(dd, 1 - dd); }
+                e = Math.Max(e, Math.Max(Circ(c * u - sn * v, mu), Circ(sn * u + c * v, mv))); eInv = Math.Max(eInv, Math.Max(Circ(c * u + sn * v, mu), Circ(-sn * u + c * v, mv)));
+            }
+            L($"  C6b _UpTex_Rot={th}: erro máx. {e * 256:F2} texel (sentido contrário {eInv * 256:F1})");
+            if (e * 256 > 2.5) c6b = false;   // o UV de referência já vem quantizado do render com θ=0
+        }
+        Crit("C6b skybox _UpTex girado (180 e 270) = fórmula", c6b, "");
+        // C6c: tint do 2.5 = soma com sinal (tex + tint - 0,5); tint do material Skybox original (0,5; 0,589; 0,5; 1,5)
+        nosso.SetFloat("_UpTex_Rot", 0f); nosso.SetColor("_Tint", new Color(0.5f, 0.589189350605011f, 0.5f, 1.5f)); var pt = Render();
+        double dR = 0, dG = 0, dB = 0; int nn = 0; for (int k = 0; k < pt.Length; k++) if (p0[k].g < 200) { dR += pt[k].r - p0[k].r; dG += pt[k].g - p0[k].g; dB += pt[k].b - p0[k].b; nn++; }
+        L($"  C6c tint: diferença média R {dR / nn:F2}, G {dG / nn:F2} (esperado {0.089189350605011 * 255:F2}), B {dB / nn:F2}; pixels {nn}");
+        Crit("C6c tint como soma com sinal", Math.Abs(dR / nn) < 0.6 && Math.Abs(dB / nn) < 0.6 && Math.Abs(dG / nn - 0.089189350605011 * 255) < 1.0, "");
+
         // ---------------- C5 tradução do atributo
         var at = new[] { "_MainTex.rotation", "[3]._FatFactor", "_FatFactor", "_MainTex.offset.y", "_Color.r", "[x]._A", "_MainTex.qualquer" };
         string r5 = string.Join("; ", at.Select(a => a + " → " + (Conv.PropriedadeDeMaterial(a) ?? "null"))); L("  C5 " + r5);

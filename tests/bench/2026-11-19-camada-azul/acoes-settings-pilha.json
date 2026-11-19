@@ -1,0 +1,4 @@
+[{"espera":3},{"captura":"antes"},
+ {"clique":[540,610]},{"espera":1},
+ {"aperta":"Enter"},{"espera":1},{"clique":[860,257]},{"espera":2},{"captura":"settings"},
+ {"avalia":"Object.values(window.ffLog).filter(v=>/IndexOutOfRange|Exception/.test(v.texto)).map(v=>v.n+' :: '+v.texto.slice(0,3000))"}]

@@ -20,3 +20,29 @@
 [  47.8 s] captura depois-continue (pedida aos 47.6 s): captura-04-depois-continue.png (não preta=true, cores 69098)
 [  47.8 s] ação {"captura":"depois-continue"}
 [  50.1 s] console: 1145 mensagens (158 textos distintos), 882 erros; servidor: 33 linhas novas
+[  53.8 s] ação {"clique":[598,99]}
+[  55.8 s] ação {"espera":2}
+[  55.8 s] ação {"clique":[656,254]}
+[  56.8 s] ação {"espera":1}
+[  56.8 s] ação {"clique":[752,401]}
+[  58.8 s] ação {"espera":2}
+[    59 s] captura aparencia-mudada (pedida aos 58.8 s): captura-05-aparencia-mudada.png (não preta=true, cores 68290)
+[  59.0 s] ação {"captura":"aparencia-mudada"}
+[  60.1 s] console: 1150 mensagens (158 textos distintos), 882 erros; servidor: 34 linhas novas
+[  65.6 s] ação {"clique":[278,526]}
+[  68.6 s] ação {"espera":3}
+[  68.7 s] captura pos-criacao-3s (pedida aos 68.6 s): captura-06-pos-criacao-3s.png (não preta=true, cores 53968)
+[  68.7 s] ação {"captura":"pos-criacao-3s"}
+[  70.1 s] console: 1425 mensagens (158 textos distintos), 1151 erros; servidor: 52 linhas novas
+[  75.7 s] ação {"espera":7}
+[  75.8 s] captura pos-criacao-10s (pedida aos 75.7 s): captura-07-pos-criacao-10s.png (não preta=true, cores 53979)
+[  75.8 s] ação {"captura":"pos-criacao-10s"}
+[  80.1 s] console: 2032 mensagens (158 textos distintos), 1751 erros; servidor: 52 linhas novas
+[  85.8 s] ação {"espera":10}
+[  85.9 s] captura pos-criacao-20s (pedida aos 85.9 s): captura-08-pos-criacao-20s.png (não preta=true, cores 53771)
+[  86.0 s] ação {"captura":"pos-criacao-20s"}
+[  90.1 s] console: 2641 mensagens (158 textos distintos), 2352 erros; servidor: 53 linhas novas
+[ 100.1 s] console: 3252 mensagens (158 textos distintos), 2953 erros; servidor: 69 linhas novas
+[ 103.3 s] ação {"espera":8}
+[ 103.4 s] captura intro-a (pedida aos 103.3 s): captura-09-intro-a.png (não preta=true, cores 53219)
+[ 103.4 s] ação {"captura":"intro-a"}

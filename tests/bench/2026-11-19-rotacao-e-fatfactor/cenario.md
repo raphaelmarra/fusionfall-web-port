@@ -32,6 +32,11 @@ Escrito antes de rodar. Projeto descartável: `scratchpad/spike-rotacao/proj` (U
    peso 1, `Sample()`, estado desligado), o bloco tem o valor da curva em 0,25 s.
 5. **C5 leitura de volta do conversor:** a `PropriedadeDeMaterial` nova traduz `_MainTex.rotation` e `[3]._FatFactor`.
 
+6. **C6 skybox** (acrescentado na segunda rodada, junto com o código do spike e antes de rodar): o `RenderFX/Skybox`
+   traduzido dá, com θ = 0 e tint 0,5, os mesmos pixels do `Skybox/6 Sided` nas 6 direções. `_UpTex` com 180° e 270°,
+   pivô (0; 0) e Repeat bate com a fórmula, com erro de até 2,5 texels. O tint do material original soma
+   (tint − 0,5) em cada canal, com erro de até 1/255.
+
 ## Veredito
 
 - PASSOU: os 5 critérios passam. O patch fica pronto para aplicar com o Unity fechado.

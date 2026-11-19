@@ -22,6 +22,14 @@ PASSOU C3 curva (θ animado no bloco, pivô intacto, pixel = fórmula):
   C4b height e shape juntos: _FatFactor = 0.0018844 (shape sozinho 0.0037687; metade 0.0018844) — informativo, mesma mistura de camada nos dois motores é hipótese
   C4 com o índice 3 diferente: curvas de material=1; curva por índice de material colapsada: material._FatFactor=8; curva por índice de material diferente (perda): [3]._FatFactor=1
 PASSOU C4 _FatFactor (10 curvas → 1 ligação; valor na sequência do ActorSkinCombiner): 
+  C6 shader traduzido: RenderFX/Skybox (rot), passes 6, suportado True; tem _UpTex_Rot True
+  C6a frente: face no centro 0, dif. máx. com Skybox/6 Sided 0; trás: face no centro 1, dif. máx. com Skybox/6 Sided 0; esquerda: face no centro 3, dif. máx. com Skybox/6 Sided 0; direita: face no centro 2, dif. máx. com Skybox/6 Sided 0; cima: face no centro 4, dif. máx. com Skybox/6 Sided 0; baixo: face no centro 5, dif. máx. com Skybox/6 Sided 0
+PASSOU C6a skybox θ=0, tint 0,5: mesmas faces e pixels do Skybox/6 Sided: 6 direções
+  C6b _UpTex_Rot=180: erro máx. 1.00 texel (sentido contrário 1.0)
+  C6b _UpTex_Rot=270: erro máx. 1.00 texel (sentido contrário 125.0)
+PASSOU C6b skybox _UpTex girado (180 e 270) = fórmula: 
+  C6c tint: diferença média R 0.00, G 23.00 (esperado 22.74), B 0.00; pixels 3200
+PASSOU C6c tint como soma com sinal: 
   C5 _MainTex.rotation → material._MainTex_Rot; [3]._FatFactor → material._FatFactor; _FatFactor → material._FatFactor; _MainTex.offset.y → material._MainTex_ST.w; _Color.r → material._Color.r; [x]._A → null; _MainTex.qualquer → null
 PASSOU C5 PropriedadeDeMaterial: 
 VEREDITO: PASSOU (todos os critérios)

@@ -1,0 +1,33 @@
+[
+ {
+  "clique": [
+   278,
+   526
+  ],
+  "aos_s": 65.6
+ },
+ {
+  "espera": 3,
+  "aos_s": 65.6
+ },
+ {
+  "captura": "pos-criacao-3s",
+  "aos_s": 68.6
+ },
+ {
+  "espera": 7,
+  "aos_s": 68.7
+ },
+ {
+  "captura": "pos-criacao-10s",
+  "aos_s": 75.7
+ },
+ {
+  "espera": 10,
+  "aos_s": 75.8
+ },
+ {
+  "captura": "pos-criacao-20s",
+  "aos_s": 85.8
+ }
+]
