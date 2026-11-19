@@ -5,6 +5,7 @@
 
 ## 2026-11-19
 
+- **[marco]** Item 6: robô com a conta teste4 (1º e 2º login no tutorial) em andamento.
 - **[marco]** Item 6: r1 (teste2) inválido, conta fora do tutorial. Conta local nova teste4 com personagem no tutorial (cria-personagem.mjs --sem-tutorial); 1º e 2º login em teste.
 - **[marco]** Item 6 (tutorial) em teste com a conta teste2 (tests/bench/2026-11-19-item6).
 - **[sucesso]** Item 5 provado: opção Near mantida depois de recarregar a página. Item 34: a mancha é o destaque de passagem do mouse.
