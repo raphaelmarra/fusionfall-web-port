@@ -46,3 +46,7 @@
 [ 103.3 s] ação {"espera":8}
 [ 103.4 s] captura intro-a (pedida aos 103.3 s): captura-09-intro-a.png (não preta=true, cores 53219)
 [ 103.4 s] ação {"captura":"intro-a"}
+[ 110.2 s] console: 3515 mensagens (164 textos distintos), 3201 erros; servidor: 73 linhas novas
+[ 111.4 s] ação {"espera":8}
+[ 111.5 s] captura intro-b (pedida aos 111.4 s): captura-10-intro-b.png (não preta=true, cores 60117)
+[ 111.5 s] ação {"captura":"intro-b"}

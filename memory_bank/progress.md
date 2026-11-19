@@ -5,6 +5,7 @@
 
 ## 2026-11-19
 
+- **[sucesso]** Patch rotacao-e-fatfactor completo: shader RenderFX/Skybox reconstruído do 2.x com rotação por face (C6 passou: sem rotação igual ao 6 Sided; 180° e 270° com erro de 1 texel); tint passa a somar como no 2.x e a escala (1; 2) das faces laterais passa a valer.
 - **[sucesso]** Patch de partículas completo (6 passos): escala com scalingMode Shape (única que bate a conta do 2.5) e stretch 4 = horizontal, 5 = vertical (hipótese forte pelos nomes; tamanho 1/√2 do quadro em aberto).
 - **[fracasso]** Gabarito visual: nenhuma fonte web lida mostra Peach Creek, Tutorial, grama ou estradas do cliente original (tests/bench/2026-11-19-gabarito-visual/fontes.md); o gabarito fiel continua sendo o cliente beta-20100104.
 - **[marco]** 10 frentes paralelas ativas (camada azul, partículas, rotação do céu, provas de sistemas e visuais com contas próprias, riscos, clipes, portões de terreno, gabarito visual, rodada completa); arquivos parciais delas entram nos commits conforme chegam.

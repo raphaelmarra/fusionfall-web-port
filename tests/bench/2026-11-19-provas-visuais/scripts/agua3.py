@@ -27,8 +27,9 @@ for tile in sys.argv[1:]:
                 k = (n, mat.m_Name); cont[k] += 1
                 if k not in ex:
                     go = r.m_GameObject.read(); t = None
-                    for c in go.m_Components:
-                        cc = c.read()
+                    for c in go.m_Component:
+                        pp = c[1] if isinstance(c, (list, tuple)) else getattr(c, "component", c)
+                        cc = pp.read()
                         if type(cc).__name__ == "Transform": t = cc
                     p = [0.0, 0.0, 0.0]
                     while t is not None:
