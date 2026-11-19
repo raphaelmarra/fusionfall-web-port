@@ -1,0 +1,131 @@
+[
+ {
+  "aperta": "Escape",
+  "aos_s": 167.9
+ },
+ {
+  "espera": 1,
+  "aos_s": 167.9
+ },
+ {
+  "clique": [
+   916,
+   69
+  ],
+  "aos_s": 168.9
+ },
+ {
+  "espera": 1,
+  "aos_s": 169
+ },
+ {
+  "clique": [
+   600,
+   250
+  ],
+  "aos_s": 170
+ },
+ {
+  "espera": 1,
+  "aos_s": 170
+ },
+ {
+  "aperta": "Enter",
+  "aos_s": 171
+ },
+ {
+  "espera": 2,
+  "aos_s": 171
+ },
+ {
+  "clique": [
+   860,
+   257
+  ],
+  "aos_s": 173
+ },
+ {
+  "espera": 3,
+  "aos_s": 173
+ },
+ {
+  "captura": "settings-antes",
+  "aos_s": 176
+ },
+ {
+  "move": {
+   "de": [
+    430,
+    276
+   ],
+   "para": [
+    296,
+    276
+   ],
+   "botao": "left"
+  },
+  "aos_s": 176.1
+ },
+ {
+  "espera": 1,
+  "aos_s": 176.6
+ },
+ {
+  "captura": "settings-near",
+  "aos_s": 177.6
+ },
+ {
+  "clique": [
+   737,
+   562
+  ],
+  "aos_s": 177.7
+ },
+ {
+  "espera": 3,
+  "aos_s": 177.7
+ },
+ {
+  "avalia": "(setTimeout(function(){location.reload();},500), \"recarregando\")",
+  "valor": "recarregando",
+  "aos_s": 180.7
+ },
+ {
+  "espera": 60,
+  "aos_s": 180.7
+ },
+ {
+  "clique": [
+   600,
+   250
+  ],
+  "aos_s": 240.7
+ },
+ {
+  "espera": 1,
+  "aos_s": 240.7
+ },
+ {
+  "aperta": "Enter",
+  "aos_s": 241.7
+ },
+ {
+  "espera": 2,
+  "aos_s": 241.7
+ },
+ {
+  "clique": [
+   860,
+   257
+  ],
+  "aos_s": 243.7
+ },
+ {
+  "espera": 3,
+  "aos_s": 243.7
+ },
+ {
+  "captura": "settings-apos-recarga",
+  "aos_s": 246.7
+ }
+]

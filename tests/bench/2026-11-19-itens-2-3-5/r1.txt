@@ -61,3 +61,16 @@
 [ 210.4 s] console: 1274 mensagens (382 textos distintos), 1 erros; servidor: 49 linhas novas
 [ 220.4 s] console: 1274 mensagens (382 textos distintos), 1 erros; servidor: 49 linhas novas
 [ 230.4 s] console: 1274 mensagens (382 textos distintos), 1 erros; servidor: 50 linhas novas
+[ 240.5 s] console: 1274 mensagens (382 textos distintos), 1 erros; servidor: 52 linhas novas
+[ 240.7 s] ação {"espera":60}
+[ 240.7 s] ação {"clique":[600,250]}
+[ 241.7 s] ação {"espera":1}
+[ 241.7 s] ação {"aperta":"Enter"}
+[ 243.7 s] ação {"espera":2}
+[ 243.7 s] ação {"clique":[860,257]}
+[ 246.7 s] ação {"espera":3}
+[ 246.8 s] captura settings-apos-recarga (pedida aos 246.7 s): captura-07-settings-apos-recarga.png (não preta=true, cores 46097)
+[ 246.8 s] ação {"captura":"settings-apos-recarga"}
+[ 250.5 s] console: 1277 mensagens (382 textos distintos), 1 erros; servidor: 53 linhas novas
+[ 260.0 s] console: 1277 mensagens (382 textos distintos), 1 erros; servidor: 53 linhas novas
+[ 270.0 s] console: 1277 mensagens (382 textos distintos), 1 erros; servidor: 53 linhas novas
