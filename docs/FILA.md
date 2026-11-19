@@ -1,5 +1,13 @@
 # Fila de migração
 
+## Plano simples (RM, 2026-11-19 21h)
+
+1. **Investigar o motor, não os dados.** Os dados já batem com o original por hash. O que falta está no motor: o que o Unity 2.5 fazia e o nosso porte não faz. Três frentes: desenho do terreno (estrada e calçada sem textura), carga do mundo (só carrega andando) e censo do motor (classes vazias, emuladas ou ausentes). Resultados em `tests/bench/2026-11-19-terreno-render`, `-carga-mundo` e `-censo-motor`.
+2. **Corrigir por lote.** As correções do motor entram juntas, provadas na zona livre pela fase rápida (`scripts/migrar.sh zona-livre shaders,build`, 32 s) ou por uma rodada só.
+3. **Publicar na 23312** o perfil completo com tudo, e o RM joga.
+
+A tabela abaixo é o registro de cada item. Ela não muda a ordem acima.
+
 Fonte: `docs/AUDITORIA.md` (seção 5) em 2026-11-19. O agente executa um item por volta e atualiza esta tabela no mesmo commit da correção.
 
 ## Regras

@@ -5,6 +5,7 @@
 
 ## 2026-11-19
 
+- **[decisão]** RM pediu para simplificar: o problema está no motor, não nos dados. Achado: GUIText, GUITexture e MovieTexture são esboços vazios (uso: contador de FPS e vídeos das cenas). A correção da calçada (f0882cc) é anterior aos bundles da 23312, logo a calçada sem textura é defeito de desenho. Três investigações em paralelo.
 - **[decisão]** O RM viu chão e calçada sem textura na 23312: a página usa bundles de 06:31, anteriores às correções (terreno, névoa, água). Rodada da zona livre 202329 parada; perfil completo 205300 lançado (FF_DEV=0, derived/webgl-completo3) para publicar na 23312.
 - **[marco]** Aguardando a rodada 202329 (zona livre) para provar o item 3.
 - **[marco]** Rodada da zona livre 202329 iniciada (MontaInicio com o Panel_UserClothes por último).

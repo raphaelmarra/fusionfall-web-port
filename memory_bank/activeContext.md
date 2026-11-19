@@ -50,6 +50,8 @@ Plano aprovado pelo RM em 2026-11-16: `docs/PLANO.md`. Portar o cliente original
 
 **Plano de auditoria:** docs/AUDITORIA.md (camadas A–K, auditorias novas C1, D1, E1, F1, G1, H1; decisões R1–R4 do RM).
 
+**Plano simples (RM, 21h):** investigar o motor (terreno, carga do mundo, censo do motor; 3 subagentes), corrigir por lote, publicar o completo na 23312. Perfil completo 205300 rodando.
+
 **Fila (docs/FILA.md):** provados 1, 2, 4, 5, 6, 7, 10, 24, 35. Perfil completo 205300 rodando (derived/webgl-completo3); ao fim: publicar na 23312 (Build/ e bundles/, manter ffPortas, sem autologin) e provar 3, 8, 9, 11. Próximo lote de bundles leva a 2ª tentativa do item 3 (MontaInicio). Itens abertos novos: 33 (login lento intermitente), 34 (destaque do mouse com textura errada), 35 (NRE na cena de abertura do tutorial). Item 6: 2ª tentativa (um Play) em teste.
 
 **Pipeline otimizado (fbacfa6, f636750; correção de shader em 32 s pela fase `shaders,build`):** bundle "shaders" compartilhado e fase incremental `shaders` (scripts/migrar.sh <perfil> shaders,build). Lote aplicado: qualidade, grupo 1, shaders. Rodada da zona livre 163310 rodando (run/rodada-zl/saida.txt); depois medir a incremental e provar os itens 1–9 da FILA.
