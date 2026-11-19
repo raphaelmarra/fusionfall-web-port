@@ -29,3 +29,10 @@ Registrar `SystemInfo.processorCount`, `graphicsMemorySize`, `systemMemorySize`,
 ## Correção proposta (depois da rodada completa, Unity livre)
 
 Informar ao jogo a máquina real, como fazia o web player 2.5: núcleos por `navigator.hardwareConcurrency` e memória de vídeo pela placa. A troca fica na camada de compatibilidade, sem mudar a lógica do `cnOption`. Exige só build do player.
+
+## Patch preparado (aprovado pelo RM, «promove»)
+
+- `derived/pendente/qualidade/aplica.py`: 3 regras em `tools/compat/trocas.py` trocam `SystemInfo.processorCount`, `graphicsMemorySize` e `systemMemorySize` por funções da `Compat25`; plugin `FFSistema.jslib` lê `navigator.hardwareConcurrency`. A lógica do `cnOption` fica igual ao original.
+- Memórias: o patch entrega o valor do Unity sem mudança. A linha `[sistema]` no console mostra os valores brutos; se a memória de vídeo vier abaixo de 512, a escolha ainda não fica igual e o caso volta ao RM.
+- Teste numa cópia no rascunho: 9 trocas em `cnOption.cs` (3 + 4 + 2); a 2ª rodada não troca nada.
+- Aplicar com o Unity parado, depois da rodada completa; depois, build só do player.
