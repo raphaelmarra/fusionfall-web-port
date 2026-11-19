@@ -7,7 +7,9 @@ var FFWebSocket = {
   FFWS_Abre: function (portaTcp) {
     var id = FFWS.proximo++;
     var protocolo = location.protocol === "https:" ? "wss://" : "ws://";
-    var url = protocolo + location.hostname + ":" + (portaTcp + 100) + "/";
+    var mapa = (typeof window !== "undefined" && window.ffPortas) || null;   // página do servidor internacional
+    var porta = mapa && mapa[portaTcp] ? mapa[portaTcp] : portaTcp + 100;
+    var url = protocolo + location.hostname + ":" + porta + "/";
     var c = { ws: new WebSocket(url, ["binary"]), fila: [], pendentes: [], bytes: 0, estado: 0 };
     c.ws.binaryType = "arraybuffer";
     c.ws.onopen = function () { c.estado = 1; for (var i = 0; i < c.pendentes.length; i++) c.ws.send(c.pendentes[i]); c.pendentes = []; };
