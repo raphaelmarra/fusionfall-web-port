@@ -47,3 +47,9 @@ O registrador agora mostra os bytes pendentes, o tamanho declarado do pedaço pe
 ### Rodada corrigida (build webgl-ptr, 23314)
 
 - Warp, heap em 3.213 MB, 266 envios até a leitura, 0 com tamanho errado, sem queda. Login, warp e caminhada funcionam com o build corrigido (sem regressão). Os 2 erros do console já existiam na base.
+
+### Sessão do RM na 23312 (build corrigido)
+
+- O RM jogou, matou monstros e o servidor não fechou a conexão.
+- Contadores aos 130 s: 150 envios, **141 com endereço negativo corrigido** (`__ffPtrNeg`), 0 com tamanho errado, heap 3.321 MB.
+- Veredito pela tabela: **sem queda e `__ffPtrNeg` > 0 → causa confirmada e corrigida.** Sem a correção, 141 de 150 pacotes teriam saído com bytes de outro lugar da memória.
