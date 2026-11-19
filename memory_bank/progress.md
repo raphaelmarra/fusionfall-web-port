@@ -5,6 +5,7 @@
 
 ## 2026-11-19
 
+- **[sucesso]** Ordem dos componentes do UserEquip medida: igual no original e no convertido (CnEquip, Panel_UserClothes, Panel_PCStuffScript, Panel_Equip); a camada azul vem do desempate do motor.
 - **[sucesso]** Camada azul (tests/bench/2026-11-19-camada-azul): MY STUFF = 3 painéis com GUI.depth 9 e o fundo de tela cheia do Panel_UserClothes sai na frente no Unity 6; SETTINGS = campo bool[] (LPDownFlag, também CnGuiChat.bAlert) gravado como bytes no 2.5 e descartado pelo conversor (IndexOutOfRange a cada quadro).
 - **[decisão]** Não aceitar a troca de GUI.depth 9→10 no código do jogo (muda o original). Adaptação fiel no motor: reproduzir a ordem de desempate do 2.5 (ordem de execução dos scripts). A correção do bool[] no conversor entra como está.
 - **[sucesso]** Patch rotacao-e-fatfactor completo: shader RenderFX/Skybox reconstruído do 2.x com rotação por face (C6 passou: sem rotação igual ao 6 Sided; 180° e 270° com erro de 1 texel); tint passa a somar como no 2.x e a escala (1; 2) das faces laterais passa a valer.

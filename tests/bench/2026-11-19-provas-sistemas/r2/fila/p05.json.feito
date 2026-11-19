@@ -1,0 +1,24 @@
+[
+ {
+  "avalia": "Object.values(window.ffLog).sort((a,b)=>b.t-a.t).slice(0,12).map(v=>v.tipo+\" \"+v.t+\" \"+v.texto.slice(0,200))",
+  "valor": [
+   "log 129599 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 21619.\n",
+   "log 129599 Total: 49.200001 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.300001 ms MarkObjects: 48.400000 ms  DeleteObjects: 0.000000 ms)\n\n",
+   "log 126597 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 21598.\n",
+   "log 126597 Total: 48.600000 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.300000 ms MarkObjects: 47.800000 ms  DeleteObjects: 0.000000 ms)\n\n",
+   "log 123599 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 21579.\n",
+   "log 123599 Total: 49.000000 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.200000 ms MarkObjects: 48.300000 ms  DeleteObjects: 0.000000 ms)\n\n",
+   "log 120599 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 21560.\n",
+   "log 120599 Total: 48.100000 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.100000 ms MarkObjects: 47.400000 ms  DeleteObjects: 0.100000 ms)\n\n",
+   "log 117604 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 21545.\n",
+   "log 117604 Total: 53.399999 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.100000 ms MarkObjects: 52.799999 ms  DeleteObjects: 0.000000 ms)\n\n",
+   "log 114600 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 21537.\n",
+   "log 114600 Total: 49.200000 ms (FindLiveObjects: 0.399999 ms CreateObjectMapping: 0.200001 ms MarkObjects: 48.600000 ms  DeleteObjects: 0.000000 ms)\n\n"
+  ],
+  "aos_s": 130.8
+ },
+ {
+  "captura": "agora",
+  "aos_s": 130.8
+ }
+]

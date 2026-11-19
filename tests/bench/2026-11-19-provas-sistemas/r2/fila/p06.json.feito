@@ -1,0 +1,24 @@
+[
+ {
+  "avalia": "Object.values(window.ffLog).filter(v=>v.tipo!==\"log\").sort((a,b)=>b.n-a.n).slice(0,8).map(v=>v.n+\" \"+v.t+\" \"+v.texto.slice(0,300))",
+  "valor": [
+   "7145 6599 DrawGUITexture: texture is null\n",
+   "14 58670 NullReferenceException: Object reference not set to an instance of an object.\n  at UnityEngine.Bindings.ThrowHelper.ThrowNullReferenceException (System.Object obj) [0x00000] in <00000000000000000000000000000000>:0 \n\n",
+   "3 50292 [pagina] trava do ponteiro recusada: WrongDocumentError",
+   "1 24253 Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name: collision\n"
+  ],
+  "aos_s": 138.7
+ },
+ {
+  "avalia": "Object.values(window.ffLog).filter(v=>/pagina/.test(v.texto)).map(v=>v.n+\" \"+v.t+\" \"+v.texto.slice(0,100))",
+  "valor": [
+   "1 409 [pagina] MarkProgress 1",
+   "1 525 [pagina] login automático enviado",
+   "1 2672 [pagina] authDoCallback LoginMode(Clone) (UnityEngine.GameObject)",
+   "1 3774 [pagina] login aceito",
+   "45 6539 [pagina] Play",
+   "3 50292 [pagina] trava do ponteiro recusada: WrongDocumentError"
+  ],
+  "aos_s": 138.7
+ }
+]

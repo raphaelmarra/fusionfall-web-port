@@ -1,0 +1,1 @@
+[{"avalia":"Object.values(window.ffLog).filter(v=>v.t>40000 && v.t<70000).map(v=>v.n+\" \"+v.t+\" \"+v.texto.slice(0,700))"}]

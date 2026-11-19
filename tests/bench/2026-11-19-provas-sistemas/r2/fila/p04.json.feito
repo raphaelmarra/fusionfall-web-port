@@ -1,0 +1,78 @@
+[
+ {
+  "espera": 45,
+  "aos_s": 73
+ },
+ {
+  "captura": "marcador",
+  "aos_s": 118
+ },
+ {
+  "move": {
+   "de": [
+    510,
+    320
+   ],
+   "para": [
+    900,
+    320
+   ],
+   "passos": 40
+  },
+  "aos_s": 118
+ },
+ {
+  "espera": 1,
+  "aos_s": 119.3
+ },
+ {
+  "captura": "move-sem-botao",
+  "aos_s": 120.3
+ },
+ {
+  "move": {
+   "de": [
+    510,
+    320
+   ],
+   "para": [
+    900,
+    320
+   ],
+   "passos": 40,
+   "botao": "right"
+  },
+  "aos_s": 120.4
+ },
+ {
+  "espera": 1,
+  "aos_s": 121.7
+ },
+ {
+  "captura": "move-direito",
+  "aos_s": 122.7
+ },
+ {
+  "move": {
+   "de": [
+    510,
+    320
+   ],
+   "para": [
+    900,
+    320
+   ],
+   "passos": 40,
+   "botao": "left"
+  },
+  "aos_s": 122.8
+ },
+ {
+  "espera": 1,
+  "aos_s": 124
+ },
+ {
+  "captura": "move-esquerdo",
+  "aos_s": 125
+ }
+]

@@ -1,0 +1,48 @@
+Robô L01 — http://127.0.0.1:23311/?auto=1
+Início 2026-11-19T07:35:29.530Z  duração 204.5 s  GPU padrao (ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version))  janela 1020x638x1
+Espera: console:login aceito  →  alcançado aos 3.8 s  fim: ações + 20 s
+P3: evento=true captura_nao_preta=true erros_novos=sem base passou=sem base
+AVISO: suspeita de outro cliente ou nova tentativa de login do jogo: 1 "Login fail"; 2 REQ_LOGIN no servidor e 1 logins enviados pela página
+
+A página levou 0.8 s para ficar estável depois do evento.
+FPS na janela 4.6–204.5 s (depois que a página ficou estável após o evento (30 quadros seguidos abaixo de 100 ms)): 11853 quadros em 199.9 s, FPS mediano 59.9, médio 59.3, p95 16.8 ms, máx 83.3 ms, travadas (>100 ms) 0 somando 0 s
+FPS na rodada inteira: 12087 quadros em 204.5 s, FPS mediano 59.9, médio 59.1, p95 16.8 ms, máx 216.7 ms, travadas (>100 ms) 3 somando 0.6 s
+Maiores travadas: 216.7 ms aos 3.8 s; 166.7 ms aos 0.3 s; 166.7 ms aos 2.5 s
+
+Servidor (linhas novas: 21): P_CL2LS 15, P_CL2FE 0, entradas 0, pedidos de login 2 (página enviou 1), recusas de login 1
+      13  P_CL2LS_REP_LIVE_CHECK
+       2  P_CL2LS_REQ_LOGIN
+  eventos:
+       2  New login connection! 127.0.0.1
+       1  Login Server: Login success. Welcome ffteste4c1c4b [6]
+       1  Login Server: Loaded 1 character
+       1  Login Server: Login fail. Error code 4
+       1  Login Server: Account [0] disconnected from login server
+
+Capturas:
+  evento pedida aos 4.6 s, pronta aos 4.7 s: captura-01-evento.png  canvas visível 850x638, claros 0.763, cores 100000, não preta=true
+  inicio pedida aos 15.4 s, pronta aos 15.5 s: captura-02-inicio.png  canvas visível 850x638, claros 0.697, cores 53979, não preta=true
+  pulou pedida aos 36.2 s, pronta aos 36.3 s: captura-03-pulou.png  canvas visível 850x638, claros 0.69, cores 53779, não preta=true
+  move-sem-botao pedida aos 38.7 s, pronta aos 38.8 s: captura-04-move-sem-botao.png  canvas visível 850x638, claros 0.69, cores 53914, não preta=true
+  move-direito pedida aos 41.2 s, pronta aos 41.3 s: captura-05-move-direito.png  canvas visível 850x638, claros 0.69, cores 53697, não preta=true
+  pulou pedida aos 65.3 s, pronta aos 65.4 s: captura-06-pulou.png  canvas visível 850x638, claros 0.699, cores 53990, não preta=true
+  marcador pedida aos 118 s, pronta aos 118 s: captura-07-marcador.png  canvas visível 850x638, claros 1, cores 5, não preta=false
+  move-sem-botao pedida aos 120.3 s, pronta aos 120.4 s: captura-08-move-sem-botao.png  canvas visível 850x638, claros 0.005, cores 5, não preta=false
+  move-direito pedida aos 122.7 s, pronta aos 122.8 s: captura-09-move-direito.png  canvas visível 850x638, claros 0.005, cores 5, não preta=false
+  move-esquerdo pedida aos 125 s, pronta aos 125.1 s: captura-10-move-esquerdo.png  canvas visível 850x638, claros 0.005, cores 5, não preta=false
+  agora pedida aos 130.8 s, pronta aos 130.9 s: captura-11-agora.png  canvas visível 850x638, claros 0.005, cores 5, não preta=false
+  apos-play-loop pedida aos 164.5 s, pronta aos 164.5 s: captura-12-apos-play-loop.png  canvas visível 850x638, claros 0.005, cores 5, não preta=false
+  fim pedida aos 204.5 s, pronta aos 204.6 s: captura-13-fim.png  canvas visível 850x638, claros 0.005, cores 5, não preta=false
+
+Console: 9527 erros em 2 grupos, 69 avisos em 4 grupos, 1159 logs em 329 grupos
+window.ffLog (contagem da página): log 1159 em 329 chaves, error 9527 em 2 chaves, warn 4 em 2 chaves
+ERROS (2 grupos):
+    9491  [6.6 s] DrawGUITexture: texture is null
+      36  [58.7 s] NullReferenceException: Object reference not set to an instance of an object.
+          ↳ at UnityEngine.Bindings.ThrowHelper.ThrowNullReferenceException (System.Object obj)
+AVISOS (4 grupos):
+      59  [0.7 s] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://127.0.0.1:23311/Build/webgl-rm.framework.js)
+       6  [0.3 s] WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://127.0.0.1:23311/Build/webgl-rm.framework.js)
+       3  [50.3 s] [pagina] trava do ponteiro recusada: WrongDocumentError
+          ↳ (anônima)@?auto=1:9
+       1  [24.3 s] Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name: collision

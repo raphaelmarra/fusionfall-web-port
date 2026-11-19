@@ -1,0 +1,114 @@
+=== aplica (verifica, aplica, reaplica)
+confere: '#   fases:  lista separada por vírgula entre tiles,bundles,a'
+confere: 'FASES="${2:-tiles,bundles,auditoria,hash,cena,amostra,build}'
+confere: 'caffeinate -i "$UNITY" -batchmode -projectPath "$RAIZ/client'
+aplicada: '#   fases:  lista separada por vírgula entre tiles,bundles,a'
+aplicada: 'FASES="${2:-tiles,bundles,auditoria,hash,cena,amostra,build}'
+aplicada: 'caffeinate -i "$UNITY" -batchmode -projectPath "$RAIZ/client'
+gravado: scripts/migrar.sh
+já aplicada: '#   fases:  lista separada por vírgula entre tiles,bundles,a'
+já aplicada: 'FASES="${2:-tiles,bundles,auditoria,hash,cena,amostra,build}'
+já aplicada: 'caffeinate -i "$UNITY" -batchmode -projectPath "$RAIZ/client'
+bash -n ok
+stub ok
+
+=== padrão, tudo passa
+UNITY FF_FASES=tiles,bundles log /private/tmp/claude-501/-Users-rm-Projects-fusionfall/8ec70699-31c5-4ea6-9638-dd214f02ab1f/scratchpad/teste-portao-043855/raiz/derived/logs/2026-11-19-rodada-043855.log
+PYTHON -I tools/terreno/confere.py zona-livre derived/webgl-trabalho/bundles tests/bench/2026-11-19-rodada-043855
+UNITY FF_FASES=auditoria,hash,cena,amostra,build log /private/tmp/claude-501/-Users-rm-Projects-fusionfall/8ec70699-31c5-4ea6-9638-dd214f02ab1f/scratchpad/teste-portao-043855/raiz/derived/logs/2026-11-19-rodada-043855-depois.log
+--- fases
+fase	segundos	resultado
+tiles	1	ok
+bundles	1	ok
+terreno	0	ok
+auditoria	1	ok
+hash	1	ok
+cena	1	ok
+amostra	1	ok
+build	1	ok
+--- terreno
+tiles no perfil 38; conferidos 38; passam 35; divergem 0; erros de leitura 0
+--- código de saída: 0
+
+=== terreno falha: build pulado
+UNITY FF_FASES=tiles,bundles log /private/tmp/claude-501/-Users-rm-Projects-fusionfall/8ec70699-31c5-4ea6-9638-dd214f02ab1f/scratchpad/teste-portao-043855/raiz/derived/logs/2026-11-19-rodada-043855.log
+PYTHON -I tools/terreno/confere.py zona-livre derived/webgl-trabalho/bundles tests/bench/2026-11-19-rodada-043855
+UNITY FF_FASES=auditoria,hash,cena,amostra log /private/tmp/claude-501/-Users-rm-Projects-fusionfall/8ec70699-31c5-4ea6-9638-dd214f02ab1f/scratchpad/teste-portao-043855/raiz/derived/logs/2026-11-19-rodada-043855-depois.log
+--- fases
+fase	segundos	resultado
+tiles	1	ok
+bundles	1	ok
+terreno	0	FALHOU (P1c, terreno): 3 tiles com terreno diferente do original (terreno-resumo.txt)
+auditoria	1	ok
+hash	1	ok
+cena	1	ok
+amostra	1	ok
+build	0	pulada: portão terreno falhou
+--- terreno
+tiles no perfil 38; conferidos 38; passam 35; divergem 3; erros de leitura 0
+--- código de saída: 1
+
+=== terreno com erro: para
+UNITY FF_FASES=tiles,bundles log /private/tmp/claude-501/-Users-rm-Projects-fusionfall/8ec70699-31c5-4ea6-9638-dd214f02ab1f/scratchpad/teste-portao-043855/raiz/derived/logs/2026-11-19-rodada-043855.log
+PYTHON -I tools/terreno/confere.py zona-livre derived/webgl-trabalho/bundles tests/bench/2026-11-19-rodada-043855
+--- fases
+fase	segundos	resultado
+tiles	1	ok
+bundles	1	ok
+terreno	0	ERRO: confere.py saiu com 2 (terreno.txt)
+--- terreno
+tiles no perfil 38; conferidos 38; passam 35; divergem 0; erros de leitura 0
+--- código de saída: 2
+
+=== bundles falha (1): terreno roda, build pulado
+UNITY FF_FASES=tiles,bundles log /private/tmp/claude-501/-Users-rm-Projects-fusionfall/8ec70699-31c5-4ea6-9638-dd214f02ab1f/scratchpad/teste-portao-043855/raiz/derived/logs/2026-11-19-rodada-043855.log
+PYTHON -I tools/terreno/confere.py zona-livre derived/webgl-trabalho/bundles tests/bench/2026-11-19-rodada-043855
+UNITY FF_FASES=auditoria,hash,cena,amostra log /private/tmp/claude-501/-Users-rm-Projects-fusionfall/8ec70699-31c5-4ea6-9638-dd214f02ab1f/scratchpad/teste-portao-043855/raiz/derived/logs/2026-11-19-rodada-043855-depois.log
+--- fases
+fase	segundos	resultado
+tiles	1	ok
+bundles	1	FALHOU: stub
+terreno	0	ok
+auditoria	1	ok
+hash	1	ok
+cena	1	ok
+amostra	1	ok
+build	0	pulada: portão P1 falhou
+--- terreno
+tiles no perfil 38; conferidos 38; passam 35; divergem 0; erros de leitura 0
+--- código de saída: 1
+
+=== bundles erro (2): para
+UNITY FF_FASES=tiles,bundles log /private/tmp/claude-501/-Users-rm-Projects-fusionfall/8ec70699-31c5-4ea6-9638-dd214f02ab1f/scratchpad/teste-portao-043855/raiz/derived/logs/2026-11-19-rodada-043855.log
+--- fases
+fase	segundos	resultado
+tiles	1	ok
+bundles	1	ERRO: stub
+--- terreno
+tiles no perfil 38; conferidos 38; passam 35; divergem 0; erros de leitura 0
+--- código de saída: 2
+
+=== só terreno
+PYTHON -I tools/terreno/confere.py zona-livre derived/webgl-trabalho/bundles tests/bench/2026-11-19-rodada-043855
+--- fases
+fase	segundos	resultado
+terreno	0	ok
+--- terreno
+tiles no perfil 38; conferidos 38; passam 35; divergem 0; erros de leitura 0
+--- código de saída: 0
+
+=== sem terreno
+UNITY FF_FASES=auditoria,build log /private/tmp/claude-501/-Users-rm-Projects-fusionfall/8ec70699-31c5-4ea6-9638-dd214f02ab1f/scratchpad/teste-portao-043855/raiz/derived/logs/2026-11-19-rodada-043855-depois.log
+--- fases
+fase	segundos	resultado
+auditoria	1	ok
+build	1	ok
+--- terreno
+tiles no perfil 38; conferidos 38; passam 35; divergem 0; erros de leitura 0
+--- código de saída: 0
+
+=== fase desconhecida
+--- fases
+fase	segundos	resultado
+-	0	ERRO: fase desconhecida: xyz
+--- código de saída: 2

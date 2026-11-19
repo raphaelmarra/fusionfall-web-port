@@ -36,3 +36,88 @@
 [  80.2 s] console: 4862 mensagens (272 textos distintos), 4201 erros; servidor: 9 linhas novas
 [  90.2 s] console: 5535 mensagens (278 textos distintos), 4796 erros; servidor: 10 linhas novas
 [ 100.3 s] console: 5833 mensagens (292 textos distintos), 5025 erros; servidor: 10 linhas novas
+[ 110.3 s] console: 6302 mensagens (298 textos distintos), 5482 erros; servidor: 11 linhas novas
+[ 118.0 s] ação {"espera":45}
+[   118 s] captura marcador (pedida aos 118 s): captura-07-marcador.png (não preta=false, cores 5)
+[ 118.0 s] ação {"captura":"marcador"}
+[ 119.3 s] ação {"move":{"de":[510,320],"para":[900,320],"passos":40}}
+[ 120.3 s] ação {"espera":1}
+[ 120.3 s] console: 6925 mensagens (304 textos distintos), 6077 erros; servidor: 11 linhas novas
+[ 120.4 s] captura move-sem-botao (pedida aos 120.3 s): captura-08-move-sem-botao.png (não preta=false, cores 5)
+[ 120.4 s] ação {"captura":"move-sem-botao"}
+[ 121.7 s] ação {"move":{"de":[510,320],"para":[900,320],"passos":40,"botao":"right"}}
+[ 122.7 s] ação {"espera":1}
+[ 122.8 s] captura move-direito (pedida aos 122.7 s): captura-09-move-direito.png (não preta=false, cores 5)
+[ 122.8 s] ação {"captura":"move-direito"}
+[ 124.0 s] ação {"move":{"de":[510,320],"para":[900,320],"passos":40,"botao":"left"}}
+[ 125.0 s] ação {"espera":1}
+[ 125.1 s] captura move-esquerdo (pedida aos 125 s): captura-10-move-esquerdo.png (não preta=false, cores 5)
+[ 125.1 s] ação {"captura":"move-esquerdo"}
+[ 130.3 s] console: 7586 mensagens (312 textos distintos), 6670 erros; servidor: 12 linhas novas
+[ 130.8 s] ação {"avalia":"Object.values(window.ffLog).sort((a,b)=>b.t-a.t).slice(0,12).map(v=>v.tipo+\" \"+v.t+\" \"+v.texto.slice(0,200))","valor":["log 129599 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 21619.\n","log 129599 Total: 49.200001 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.300001 ms MarkObjects: 48.400000 ms  DeleteObjects: 0.000000 ms)\n\n","log 126597 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 21598.\n","log 126597 Total: 48.600000 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.300000 ms MarkObjects: 47.800000 ms  DeleteObjects: 0.000000 ms)\n\n","log 123599 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 21579.\n","log 123599 Total: 49.000000 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.200000 ms MarkObjects: 48.300000 ms  DeleteObjects: 0.000000 ms)\n\n","log 120599 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 21560.\n","log 120599 Total: 48.100000 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.100000 ms MarkObjects: 47.400000 ms  DeleteObjects: 0.100000 ms)\n\n","log 117604 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 21545.\n","log 117604 Total: 53.399999 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.100000 ms MarkObjects: 52.799999 ms  DeleteObjects: 0.000000 ms)\n\n","log 114600 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 21537.\n","log 114600 Total: 49.200000 ms (FindLiveObjects: 0.399999 ms CreateObjectMapping: 0.200001 ms MarkObjects: 48.600000 ms  DeleteObjects: 0.000000 ms)\n\n"]}
+[ 130.9 s] captura agora (pedida aos 130.8 s): captura-11-agora.png (não preta=false, cores 5)
+[ 130.9 s] ação {"captura":"agora"}
+[ 138.7 s] ação {"avalia":"Object.values(window.ffLog).filter(v=>v.tipo!==\"log\").sort((a,b)=>b.n-a.n).slice(0,8).map(v=>v.n+\" \"+v.t+\" \"+v.texto.slice(0,300))","valor":["7145 6599 DrawGUITexture: texture is null\n","14 58670 NullReferenceException: Object reference not set to an instance of an object.\n  at UnityEngine.Bindings.ThrowHelper.ThrowNullReferenceException (System.Object obj) [0x00000] in <00000000000000000000000000000000>:0 \n\n","3 50292 [pagina] trava do ponteiro recusada: WrongDocumentError","1 24253 Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name: collision\n"]}
+[ 138.7 s] ação {"avalia":"Object.values(window.ffLog).filter(v=>/pagina/.test(v.texto)).map(v=>v.n+\" \"+v.t+\" \"+v.texto.slice(0,100))","valor":["1 409 [pagina] MarkProgress 1","1 525 [pagina] login automático enviado","1 2672 [pagina] authDoCallback LoginMode(Clone) (UnityEngine.GameObject)","1 3774 [pagina] login aceito","45 6539 [pagina] Play","3 50292 [pagina] trava do ponteiro recusada: WrongDocumentError"]}
+[ 140.3 s] console: 8248 mensagens (318 textos distintos), 7255 erros; servidor: 13 linhas novas
+[ 150.4 s] console: 8442 mensagens (329 textos distintos), 7393 erros; servidor: 13 linhas novas
+[ 160.4 s] console: 9040 mensagens (337 textos distintos), 7973 erros; servidor: 14 linhas novas
+[ 164.5 s] ação {"espera":20}
+[ 164.5 s] captura apos-play-loop (pedida aos 164.5 s): captura-12-apos-play-loop.png (não preta=false, cores 5)
+[ 164.5 s] ação {"captura":"apos-play-loop"}
+[ 170.4 s] console: 9672 mensagens (342 textos distintos), 8568 erros; servidor: 15 linhas novas
+[ 176.3 s] ação {"avalia":"Object.values(window.ffLog).filter(v=>v.t>40000 && v.t<70000).map(v=>v.n+\" \"+v.t+\" \"+v.texto.slice(0,700))","valor":["2 40003 Sound Counter is Overflow !! 15 position : (908.00, -14.46, 745.00)\n","2 40153 Sound Counter is Overflow !! 15 position : (883.00, -33.74, 709.00)\n","2 41769 Sound Counter is Overflow !! 15 position : (902.00, 10.93, 726.00)\n","2 41919 Sound Counter is Overflow !! 15 position : (903.00, 10.93, 723.90)\n","1 42119 Sound Counter is Overflow !! 14 position : (883.00, -33.74, 693.00)\n","5 42219 Sound Counter is Overflow !! 13 position : (883.00, -33.74, 693.00)\n","1 42603 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 21592.\n","1 42603 Total: 50.699999 ms (FindLiveObjects: 0.400000 ms CreateObjectMapping: 0.200000 ms MarkObjects: 50.099999 ms  DeleteObjects: 0.000000 ms)\n\n","1 45600 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 21631.\n","2 45600 Total: 47.600000 ms (FindLiveObjects: 0.400000 ms CreateObjectMapping: 0.100000 ms MarkObjects: 47.100000 ms  DeleteObjects: 0.000000 ms)\n\n","1 46303 Sound Counter is Overflow !! 13 position : (882.00, -33.53, 690.00)\n","1 47376 Unloading 136 unused Assets to reduce memory usage. Loaded Objects now: 20869.\n","1 47376 Total: 48.700000 ms (FindLiveObjects: 0.600000 ms CreateObjectMapping: 0.200000 ms MarkObjects: 47.000000 ms  DeleteObjects: 0.900000 ms)\n\n","1 48600 Unloading 489 unused Assets to reduce memory usage. Loaded Objects now: 21858.\n","1 48600 Total: 48.200000 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.200000 ms MarkObjects: 47.400000 ms  DeleteObjects: 0.100000 ms)\n\n","3 50292 [pagina] trava do ponteiro recusada: WrongDocumentError","1 50372 Unloading 135 unused Assets to reduce memory usage. Loaded Objects now: 21010.\n","1 50372 Total: 48.500000 ms (FindLiveObjects: 0.400000 ms CreateObjectMapping: 0.100000 ms MarkObjects: 47.200000 ms  DeleteObjects: 0.800000 ms)\n\n","1 51601 Unloading 489 unused Assets to reduce memory usage. Loaded Objects now: 22006.\n","1 51601 Total: 49.100000 ms (FindLiveObjects: 0.600000 ms CreateObjectMapping: 0.300000 ms MarkObjects: 48.100000 ms  DeleteObjects: 0.100000 ms)\n\n","1 54600 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 22038.\n","2 54600 Total: 48.300000 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.200000 ms MarkObjects: 47.600000 ms  DeleteObjects: 0.000000 ms)\n\n","1 57602 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 22062.\n","1 57602 Total: 49.799999 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.100000 ms MarkObjects: 49.199999 ms  DeleteObjects: 0.000000 ms)\n\n","27 58670 NullReferenceException: Object reference not set to an instance of an object.\n  at UnityEngine.Bindings.ThrowHelper.ThrowNullReferenceException (System.Object obj) [0x00000] in <00000000000000000000000000000000>:0 \n\n","1 60600 Unloading 24 unused Assets to reduce memory usage. Loaded Objects now: 20767.\n","1 60600 Total: 48.000000 ms (FindLiveObjects: 0.400000 ms CreateObjectMapping: 0.300000 ms MarkObjects: 47.300000 ms  DeleteObjects: 0.000000 ms)\n\n","1 63601 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 20798.\n","1 63601 Total: 48.800000 ms (FindLiveObjects: 0.399999 ms CreateObjectMapping: 0.300001 ms MarkObjects: 48.100000 ms  DeleteObjects: 0.000000 ms)\n\n","1 64019 UI Sound Counter is Overflow !! 16\n","1 66602 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 20806.\n","1 66602 Total: 50.399999 ms (FindLiveObjects: 0.399999 ms CreateObjectMapping: 0.300001 ms MarkObjects: 49.699999 ms  DeleteObjects: 0.000000 ms)\n\n","1 69606 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 20829.\n","1 69606 Total: 53.800001 ms (FindLiveObjects: 0.400001 ms CreateObjectMapping: 0.099999 ms MarkObjects: 53.300001 ms  DeleteObjects: 0.000000 ms)\n\n"]}
+[ 180.4 s] console: 10329 mensagens (347 textos distintos), 9163 erros; servidor: 15 linhas novas
+[ 190.4 s] console: 10752 mensagens (351 textos distintos), 9524 erros; servidor: 20 linhas novas
+[ 200.5 s] console: 10755 mensagens (351 textos distintos), 9527 erros; servidor: 20 linhas novas
+[ 204.6 s] captura fim (pedida aos 204.5 s): captura-13-fim.png (não preta=false, cores 5)
+Robô L01 — http://127.0.0.1:23311/?auto=1
+Início 2026-11-19T07:35:29.530Z  duração 204.5 s  GPU padrao (ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version))  janela 1020x638x1
+Espera: console:login aceito  →  alcançado aos 3.8 s  fim: ações + 20 s
+P3: evento=true captura_nao_preta=true erros_novos=sem base passou=sem base
+AVISO: suspeita de outro cliente ou nova tentativa de login do jogo: 1 "Login fail"; 2 REQ_LOGIN no servidor e 1 logins enviados pela página
+
+A página levou 0.8 s para ficar estável depois do evento.
+FPS na janela 4.6–204.5 s (depois que a página ficou estável após o evento (30 quadros seguidos abaixo de 100 ms)): 11853 quadros em 199.9 s, FPS mediano 59.9, médio 59.3, p95 16.8 ms, máx 83.3 ms, travadas (>100 ms) 0 somando 0 s
+FPS na rodada inteira: 12087 quadros em 204.5 s, FPS mediano 59.9, médio 59.1, p95 16.8 ms, máx 216.7 ms, travadas (>100 ms) 3 somando 0.6 s
+Maiores travadas: 216.7 ms aos 3.8 s; 166.7 ms aos 0.3 s; 166.7 ms aos 2.5 s
+
+Servidor (linhas novas: 21): P_CL2LS 15, P_CL2FE 0, entradas 0, pedidos de login 2 (página enviou 1), recusas de login 1
+      13  P_CL2LS_REP_LIVE_CHECK
+       2  P_CL2LS_REQ_LOGIN
+  eventos:
+       2  New login connection! 127.0.0.1
+       1  Login Server: Login success. Welcome ffteste4c1c4b [6]
+       1  Login Server: Loaded 1 character
+       1  Login Server: Login fail. Error code 4
+       1  Login Server: Account [0] disconnected from login server
+
+Capturas:
+  evento pedida aos 4.6 s, pronta aos 4.7 s: captura-01-evento.png  canvas visível 850x638, claros 0.763, cores 100000, não preta=true
+  inicio pedida aos 15.4 s, pronta aos 15.5 s: captura-02-inicio.png  canvas visível 850x638, claros 0.697, cores 53979, não preta=true
+  pulou pedida aos 36.2 s, pronta aos 36.3 s: captura-03-pulou.png  canvas visível 850x638, claros 0.69, cores 53779, não preta=true
+  move-sem-botao pedida aos 38.7 s, pronta aos 38.8 s: captura-04-move-sem-botao.png  canvas visível 850x638, claros 0.69, cores 53914, não preta=true
+  move-direito pedida aos 41.2 s, pronta aos 41.3 s: captura-05-move-direito.png  canvas visível 850x638, claros 0.69, cores 53697, não preta=true
+  pulou pedida aos 65.3 s, pronta aos 65.4 s: captura-06-pulou.png  canvas visível 850x638, claros 0.699, cores 53990, não preta=true
+  marcador pedida aos 118 s, pronta aos 118 s: captura-07-marcador.png  canvas visível 850x638, claros 1, cores 5, não preta=false
+  move-sem-botao pedida aos 120.3 s, pronta aos 120.4 s: captura-08-move-sem-botao.png  canvas visível 850x638, claros 0.005, cores 5, não preta=false
+  move-direito pedida aos 122.7 s, pronta aos 122.8 s: captura-09-move-direito.png  canvas visível 850x638, claros 0.005, cores 5, não preta=false
+  move-esquerdo pedida aos 125 s, pronta aos 125.1 s: captura-10-move-esquerdo.png  canvas visível 850x638, claros 0.005, cores 5, não preta=false
+  agora pedida aos 130.8 s, pronta aos 130.9 s: captura-11-agora.png  canvas visível 850x638, claros 0.005, cores 5, não preta=false
+  apos-play-loop pedida aos 164.5 s, pronta aos 164.5 s: captura-12-apos-play-loop.png  canvas visível 850x638, claros 0.005, cores 5, não preta=false
+  fim pedida aos 204.5 s, pronta aos 204.6 s: captura-13-fim.png  canvas visível 850x638, claros 0.005, cores 5, não preta=false
+
+Console: 9527 erros em 2 grupos, 69 avisos em 4 grupos, 1159 logs em 329 grupos
+window.ffLog (contagem da página): log 1159 em 329 chaves, error 9527 em 2 chaves, warn 4 em 2 chaves
+ERROS (2 grupos):
+    9491  [6.6 s] DrawGUITexture: texture is null
+      36  [58.7 s] NullReferenceException: Object reference not set to an instance of an object.
+          ↳ at UnityEngine.Bindings.ThrowHelper.ThrowNullReferenceException (System.Object obj)
+AVISOS (4 grupos):
+      59  [0.7 s] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://127.0.0.1:23311/Build/webgl-rm.framework.js)
+       6  [0.3 s] WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://127.0.0.1:23311/Build/webgl-rm.framework.js)
+       3  [50.3 s] [pagina] trava do ponteiro recusada: WrongDocumentError
+          ↳ (anônima)@?auto=1:9
+       1  [24.3 s] Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name: collision
+
+Chrome fechado: processos restantes do perfil 0, perfil apagado true

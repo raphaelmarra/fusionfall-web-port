@@ -1,0 +1,3864 @@
+{
+ "meta": {
+  "url": "http://127.0.0.1:23311/?auto=1",
+  "ate": "console:login aceito",
+  "tempo_s": 1750,
+  "depois_s": 20,
+  "gpu": "padrao",
+  "saida": "r2",
+  "servidor_log": "run/infra/openfusion.log",
+  "robo_pid": 35188,
+  "chrome": "Chrome/157.0.8103.79",
+  "chrome_args": [
+   "--headless=new",
+   "--remote-debugging-port=0",
+   "--window-size=1020,638",
+   "--no-first-run",
+   "--no-default-browser-check",
+   "--mute-audio",
+   "--disable-background-timer-throttling",
+   "--disable-renderer-backgrounding",
+   "--disable-backgrounding-occluded-windows",
+   "--disable-extensions",
+   "--disable-sync",
+   "--disable-component-update",
+   "about:blank"
+  ],
+  "webgl_renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
+  "credencial": "fusionfall-teste2.env",
+  "servidor_offset": 143426,
+  "t_navegacao": 1795073729530,
+  "t_evento": 1795073733306,
+  "t_responde": 1795073734105,
+  "fila": [
+   {
+    "arquivo": "p01.json",
+    "acoes": [
+     {
+      "espera": 10,
+      "aos_s": 5.3
+     },
+     {
+      "captura": "inicio",
+      "aos_s": 15.4
+     }
+    ]
+   },
+   {
+    "arquivo": "p02.json",
+    "acoes": [
+     {
+      "aperta": " ",
+      "aos_s": 24.2
+     },
+     {
+      "espera": 12,
+      "aos_s": 24.2
+     },
+     {
+      "captura": "pulou",
+      "aos_s": 36.2
+     },
+     {
+      "move": {
+       "de": [
+        510,
+        320
+       ],
+       "para": [
+        900,
+        320
+       ],
+       "passos": 40
+      },
+      "aos_s": 36.4
+     },
+     {
+      "espera": 1,
+      "aos_s": 37.7
+     },
+     {
+      "captura": "move-sem-botao",
+      "aos_s": 38.7
+     },
+     {
+      "move": {
+       "de": [
+        510,
+        320
+       ],
+       "para": [
+        900,
+        320
+       ],
+       "passos": 40,
+       "botao": "right"
+      },
+      "aos_s": 38.9
+     },
+     {
+      "espera": 1,
+      "aos_s": 40.2
+     },
+     {
+      "captura": "move-direito",
+      "aos_s": 41.2
+     }
+    ]
+   },
+   {
+    "arquivo": "p03.json",
+    "acoes": [
+     {
+      "clique": [
+       510,
+       320
+      ],
+      "aos_s": 47.3
+     },
+     {
+      "aperta": " ",
+      "aos_s": 47.3
+     },
+     {
+      "espera": 3,
+      "aos_s": 47.3
+     },
+     {
+      "aperta": " ",
+      "aos_s": 50.3
+     },
+     {
+      "espera": 15,
+      "aos_s": 50.3
+     },
+     {
+      "captura": "pulou",
+      "aos_s": 65.3
+     }
+    ]
+   },
+   {
+    "arquivo": "p04.json",
+    "acoes": [
+     {
+      "espera": 45,
+      "aos_s": 73
+     },
+     {
+      "captura": "marcador",
+      "aos_s": 118
+     },
+     {
+      "move": {
+       "de": [
+        510,
+        320
+       ],
+       "para": [
+        900,
+        320
+       ],
+       "passos": 40
+      },
+      "aos_s": 118
+     },
+     {
+      "espera": 1,
+      "aos_s": 119.3
+     },
+     {
+      "captura": "move-sem-botao",
+      "aos_s": 120.3
+     },
+     {
+      "move": {
+       "de": [
+        510,
+        320
+       ],
+       "para": [
+        900,
+        320
+       ],
+       "passos": 40,
+       "botao": "right"
+      },
+      "aos_s": 120.4
+     },
+     {
+      "espera": 1,
+      "aos_s": 121.7
+     },
+     {
+      "captura": "move-direito",
+      "aos_s": 122.7
+     },
+     {
+      "move": {
+       "de": [
+        510,
+        320
+       ],
+       "para": [
+        900,
+        320
+       ],
+       "passos": 40,
+       "botao": "left"
+      },
+      "aos_s": 122.8
+     },
+     {
+      "espera": 1,
+      "aos_s": 124
+     },
+     {
+      "captura": "move-esquerdo",
+      "aos_s": 125
+     }
+    ]
+   },
+   {
+    "arquivo": "p05.json",
+    "acoes": [
+     {
+      "avalia": "Object.values(window.ffLog).sort((a,b)=>b.t-a.t).slice(0,12).map(v=>v.tipo+\" \"+v.t+\" \"+v.texto.slice(0,200))",
+      "valor": [
+       "log 129599 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 21619.\n",
+       "log 129599 Total: 49.200001 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.300001 ms MarkObjects: 48.400000 ms  DeleteObjects: 0.000000 ms)\n\n",
+       "log 126597 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 21598.\n",
+       "log 126597 Total: 48.600000 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.300000 ms MarkObjects: 47.800000 ms  DeleteObjects: 0.000000 ms)\n\n",
+       "log 123599 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 21579.\n",
+       "log 123599 Total: 49.000000 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.200000 ms MarkObjects: 48.300000 ms  DeleteObjects: 0.000000 ms)\n\n",
+       "log 120599 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 21560.\n",
+       "log 120599 Total: 48.100000 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.100000 ms MarkObjects: 47.400000 ms  DeleteObjects: 0.100000 ms)\n\n",
+       "log 117604 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 21545.\n",
+       "log 117604 Total: 53.399999 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.100000 ms MarkObjects: 52.799999 ms  DeleteObjects: 0.000000 ms)\n\n",
+       "log 114600 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 21537.\n",
+       "log 114600 Total: 49.200000 ms (FindLiveObjects: 0.399999 ms CreateObjectMapping: 0.200001 ms MarkObjects: 48.600000 ms  DeleteObjects: 0.000000 ms)\n\n"
+      ],
+      "aos_s": 130.8
+     },
+     {
+      "captura": "agora",
+      "aos_s": 130.8
+     }
+    ]
+   },
+   {
+    "arquivo": "p06.json",
+    "acoes": [
+     {
+      "avalia": "Object.values(window.ffLog).filter(v=>v.tipo!==\"log\").sort((a,b)=>b.n-a.n).slice(0,8).map(v=>v.n+\" \"+v.t+\" \"+v.texto.slice(0,300))",
+      "valor": [
+       "7145 6599 DrawGUITexture: texture is null\n",
+       "14 58670 NullReferenceException: Object reference not set to an instance of an object.\n  at UnityEngine.Bindings.ThrowHelper.ThrowNullReferenceException (System.Object obj) [0x00000] in <00000000000000000000000000000000>:0 \n\n",
+       "3 50292 [pagina] trava do ponteiro recusada: WrongDocumentError",
+       "1 24253 Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name: collision\n"
+      ],
+      "aos_s": 138.7
+     },
+     {
+      "avalia": "Object.values(window.ffLog).filter(v=>/pagina/.test(v.texto)).map(v=>v.n+\" \"+v.t+\" \"+v.texto.slice(0,100))",
+      "valor": [
+       "1 409 [pagina] MarkProgress 1",
+       "1 525 [pagina] login automático enviado",
+       "1 2672 [pagina] authDoCallback LoginMode(Clone) (UnityEngine.GameObject)",
+       "1 3774 [pagina] login aceito",
+       "45 6539 [pagina] Play",
+       "3 50292 [pagina] trava do ponteiro recusada: WrongDocumentError"
+      ],
+      "aos_s": 138.7
+     }
+    ]
+   },
+   {
+    "arquivo": "p07.json",
+    "acoes": [
+     {
+      "espera": 20,
+      "aos_s": 144.5
+     },
+     {
+      "captura": "apos-play-loop",
+      "aos_s": 164.5
+     }
+    ]
+   },
+   {
+    "arquivo": "p08.json",
+    "acoes": [
+     {
+      "avalia": "Object.values(window.ffLog).filter(v=>v.t>40000 && v.t<70000).map(v=>v.n+\" \"+v.t+\" \"+v.texto.slice(0,700))",
+      "valor": [
+       "2 40003 Sound Counter is Overflow !! 15 position : (908.00, -14.46, 745.00)\n",
+       "2 40153 Sound Counter is Overflow !! 15 position : (883.00, -33.74, 709.00)\n",
+       "2 41769 Sound Counter is Overflow !! 15 position : (902.00, 10.93, 726.00)\n",
+       "2 41919 Sound Counter is Overflow !! 15 position : (903.00, 10.93, 723.90)\n",
+       "1 42119 Sound Counter is Overflow !! 14 position : (883.00, -33.74, 693.00)\n",
+       "5 42219 Sound Counter is Overflow !! 13 position : (883.00, -33.74, 693.00)\n",
+       "1 42603 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 21592.\n",
+       "1 42603 Total: 50.699999 ms (FindLiveObjects: 0.400000 ms CreateObjectMapping: 0.200000 ms MarkObjects: 50.099999 ms  DeleteObjects: 0.000000 ms)\n\n",
+       "1 45600 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 21631.\n",
+       "2 45600 Total: 47.600000 ms (FindLiveObjects: 0.400000 ms CreateObjectMapping: 0.100000 ms MarkObjects: 47.100000 ms  DeleteObjects: 0.000000 ms)\n\n",
+       "1 46303 Sound Counter is Overflow !! 13 position : (882.00, -33.53, 690.00)\n",
+       "1 47376 Unloading 136 unused Assets to reduce memory usage. Loaded Objects now: 20869.\n",
+       "1 47376 Total: 48.700000 ms (FindLiveObjects: 0.600000 ms CreateObjectMapping: 0.200000 ms MarkObjects: 47.000000 ms  DeleteObjects: 0.900000 ms)\n\n",
+       "1 48600 Unloading 489 unused Assets to reduce memory usage. Loaded Objects now: 21858.\n",
+       "1 48600 Total: 48.200000 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.200000 ms MarkObjects: 47.400000 ms  DeleteObjects: 0.100000 ms)\n\n",
+       "3 50292 [pagina] trava do ponteiro recusada: WrongDocumentError",
+       "1 50372 Unloading 135 unused Assets to reduce memory usage. Loaded Objects now: 21010.\n",
+       "1 50372 Total: 48.500000 ms (FindLiveObjects: 0.400000 ms CreateObjectMapping: 0.100000 ms MarkObjects: 47.200000 ms  DeleteObjects: 0.800000 ms)\n\n",
+       "1 51601 Unloading 489 unused Assets to reduce memory usage. Loaded Objects now: 22006.\n",
+       "1 51601 Total: 49.100000 ms (FindLiveObjects: 0.600000 ms CreateObjectMapping: 0.300000 ms MarkObjects: 48.100000 ms  DeleteObjects: 0.100000 ms)\n\n",
+       "1 54600 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 22038.\n",
+       "2 54600 Total: 48.300000 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.200000 ms MarkObjects: 47.600000 ms  DeleteObjects: 0.000000 ms)\n\n",
+       "1 57602 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 22062.\n",
+       "1 57602 Total: 49.799999 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.100000 ms MarkObjects: 49.199999 ms  DeleteObjects: 0.000000 ms)\n\n",
+       "27 58670 NullReferenceException: Object reference not set to an instance of an object.\n  at UnityEngine.Bindings.ThrowHelper.ThrowNullReferenceException (System.Object obj) [0x00000] in <00000000000000000000000000000000>:0 \n\n",
+       "1 60600 Unloading 24 unused Assets to reduce memory usage. Loaded Objects now: 20767.\n",
+       "1 60600 Total: 48.000000 ms (FindLiveObjects: 0.400000 ms CreateObjectMapping: 0.300000 ms MarkObjects: 47.300000 ms  DeleteObjects: 0.000000 ms)\n\n",
+       "1 63601 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 20798.\n",
+       "1 63601 Total: 48.800000 ms (FindLiveObjects: 0.399999 ms CreateObjectMapping: 0.300001 ms MarkObjects: 48.100000 ms  DeleteObjects: 0.000000 ms)\n\n",
+       "1 64019 UI Sound Counter is Overflow !! 16\n",
+       "1 66602 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 20806.\n",
+       "1 66602 Total: 50.399999 ms (FindLiveObjects: 0.399999 ms CreateObjectMapping: 0.300001 ms MarkObjects: 49.699999 ms  DeleteObjects: 0.000000 ms)\n\n",
+       "1 69606 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 20829.\n",
+       "1 69606 Total: 53.800001 ms (FindLiveObjects: 0.400001 ms CreateObjectMapping: 0.099999 ms MarkObjects: 53.300001 ms  DeleteObjects: 0.000000 ms)\n\n"
+      ],
+      "aos_s": 176.3
+     }
+    ]
+   }
+  ],
+  "t_acoes_fim": 1795073913626,
+  "motivo_fim": "ações + 20 s",
+  "t_fim": 1795073934024,
+  "time_origin": 1795073729532.1,
+  "janela": [
+   1020,
+   638,
+   1
+  ],
+  "servidor_linhas_novas": 21,
+  "servidor_truncado": false,
+  "textos_distintos": 351,
+  "textos_caracteres": 29191,
+  "fechamento": {
+   "processosRestantes": [],
+   "perfilApagado": true
+  },
+  "duracao_s": 204.5,
+  "evento_aos_s": 3.8
+ },
+ "p3": {
+  "evento_alcancado": true,
+  "captura_nao_preta": true,
+  "erros_novos": null,
+  "passou": null,
+  "aviso_conta": [
+   "1 \"Login fail\"",
+   "2 REQ_LOGIN no servidor e 1 logins enviados pela página"
+  ]
+ },
+ "console": {
+  "totais": {
+   "erros": 9527,
+   "avisos": 69,
+   "logs": 1159,
+   "detalhes": 0
+  },
+  "erros": [
+   {
+    "mensagem": "DrawGUITexture: texture is null",
+    "pilha": "",
+    "chaveNorm": "DrawGUITexture: texture is null | ",
+    "n": 9491,
+    "primeiro_s": 6.6,
+    "ultimo_s": 186.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "NullReferenceException: Object reference not set to an instance of an object.",
+    "pilha": "at UnityEngine.Bindings.ThrowHelper.ThrowNullReferenceException (System.Object obj)",
+    "chaveNorm": "NullReferenceException: Object reference not set to an instance of an object. | at UnityEngine.Bindings.ThrowHelper.ThrowNullReferenceException (System.Object obj)",
+    "n": 36,
+    "primeiro_s": 58.7,
+    "ultimo_s": 192.4,
+    "fonte": "console"
+   }
+  ],
+  "avisos": [
+   {
+    "mensagem": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://127.0.0.1:23311/Build/webgl-rm.framework.js)",
+    "pilha": "",
+    "chaveNorm": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://#.#.#.#:#/Build/webgl-rm.framework.js) | ",
+    "n": 59,
+    "primeiro_s": 0.7,
+    "ultimo_s": 23.9,
+    "fonte": "log:other"
+   },
+   {
+    "mensagem": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://127.0.0.1:23311/Build/webgl-rm.framework.js)",
+    "pilha": "",
+    "chaveNorm": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://#.#.#.#:#/Build/webgl-rm.framework.js) | ",
+    "n": 6,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "log:rendering"
+   },
+   {
+    "mensagem": "[pagina] trava do ponteiro recusada: WrongDocumentError",
+    "pilha": "(anônima)@?auto=1:9",
+    "chaveNorm": "[pagina] trava do ponteiro recusada: WrongDocumentError | (anônima)@?auto=#:#",
+    "n": 3,
+    "primeiro_s": 50.3,
+    "ultimo_s": 122.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name: collision",
+    "pilha": "",
+    "chaveNorm": "Detected one or more triangles where the distance between any # vertices is greater than # units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name: collision | ",
+    "n": 1,
+    "primeiro_s": 24.3,
+    "ultimo_s": 24.3,
+    "fonte": "console"
+   }
+  ],
+  "logs": [
+   {
+    "mensagem": "UI Sound Counter is Overflow !! 13",
+    "pilha": "",
+    "chaveNorm": "UI Sound Counter is Overflow !! # | ",
+    "n": 295,
+    "primeiro_s": 36.1,
+    "ultimo_s": 189,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "UI Sound Counter is Overflow !! 14",
+    "pilha": "",
+    "chaveNorm": "UI Sound Counter is Overflow !! # | ",
+    "n": 157,
+    "primeiro_s": 33.6,
+    "ultimo_s": 189.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "UI Sound Counter is Overflow !! 15",
+    "pilha": "",
+    "chaveNorm": "UI Sound Counter is Overflow !! # | ",
+    "n": 71,
+    "primeiro_s": 13,
+    "ultimo_s": 183.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Trying to get length of sound which is not loaded yet.",
+    "pilha": "",
+    "chaveNorm": "Trying to get length of sound which is not loaded yet. | ",
+    "n": 62,
+    "primeiro_s": 4.4,
+    "ultimo_s": 171.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] Play",
+    "pilha": "",
+    "chaveNorm": "[pagina] Play | ",
+    "n": 59,
+    "primeiro_s": 6.5,
+    "ultimo_s": 180.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 Unused Serialized files (Serialized files now loaded: 244)",
+    "pilha": "",
+    "chaveNorm": "Unloading # Unused Serialized files (Serialized files now loaded: #) | ",
+    "n": 48,
+    "primeiro_s": 9.5,
+    "ultimo_s": 180.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 1 Unused Serialized files (Serialized files now loaded: 244)",
+    "pilha": "",
+    "chaveNorm": "Unloading # Unused Serialized files (Serialized files now loaded: #) | ",
+    "n": 18,
+    "primeiro_s": 6.5,
+    "ultimo_s": 189.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadPosition :(547.00, -105.40, 655.00)",
+    "pilha": "",
+    "chaveNorm": "LoadPosition :(#.#, -#.#, #.#) | ",
+    "n": 10,
+    "primeiro_s": 24.3,
+    "ultimo_s": 189.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 13 position : (902.00, 10.93, 726.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, #.#, #.#) | ",
+    "n": 8,
+    "primeiro_s": 32.9,
+    "ultimo_s": 46.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 13 position : (905.00, 10.93, 727.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, #.#, #.#) | ",
+    "n": 8,
+    "primeiro_s": 34.4,
+    "ultimo_s": 46.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 13 position : (883.00, -33.74, 694.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 8,
+    "primeiro_s": 34.6,
+    "ultimo_s": 43.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 13 position : (885.00, -33.74, 692.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 8,
+    "primeiro_s": 35,
+    "ultimo_s": 44.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 13 position : (906.00, 10.93, 719.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, #.#, #.#) | ",
+    "n": 8,
+    "primeiro_s": 35.1,
+    "ultimo_s": 46,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 13 position : (903.00, 10.93, 716.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, #.#, #.#) | ",
+    "n": 7,
+    "primeiro_s": 35.1,
+    "ultimo_s": 45.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 13 position : (884.00, -33.74, 694.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 7,
+    "primeiro_s": 35.2,
+    "ultimo_s": 44.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 13 position : (903.00, 10.93, 723.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, #.#, #.#) | ",
+    "n": 7,
+    "primeiro_s": 39.3,
+    "ultimo_s": 46.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 13 position : (904.00, 10.93, 726.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, #.#, #.#) | ",
+    "n": 6,
+    "primeiro_s": 34.5,
+    "ultimo_s": 45,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 13 position : (904.00, 10.93, 719.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, #.#, #.#) | ",
+    "n": 6,
+    "primeiro_s": 36.5,
+    "ultimo_s": 45.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 13 position : (883.00, -33.74, 709.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 5,
+    "primeiro_s": 34.4,
+    "ultimo_s": 43,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 13 position : (903.00, 10.93, 723.90)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, #.#, #.#) | ",
+    "n": 5,
+    "primeiro_s": 35,
+    "ultimo_s": 46.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 13 position : (908.00, -14.46, 745.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 5,
+    "primeiro_s": 35.3,
+    "ultimo_s": 46.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "UI Sound Counter is Overflow !! 17",
+    "pilha": "",
+    "chaveNorm": "UI Sound Counter is Overflow !! # | ",
+    "n": 5,
+    "primeiro_s": 39.9,
+    "ultimo_s": 163.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 13 position : (883.00, -33.74, 693.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 5,
+    "primeiro_s": 42.3,
+    "ultimo_s": 44.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Setting resolution 1024 768 to Windowed",
+    "pilha": "",
+    "chaveNorm": "Setting resolution # # to Windowed | ",
+    "n": 4,
+    "primeiro_s": 0.4,
+    "ultimo_s": 24.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "After Setting resolution 1024 768 to Windowed False",
+    "pilha": "",
+    "chaveNorm": "After Setting resolution # # to Windowed False | ",
+    "n": 4,
+    "primeiro_s": 0.4,
+    "ultimo_s": 24.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 14 position : (908.00, -14.46, 745.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 4,
+    "primeiro_s": 33.2,
+    "ultimo_s": 45.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 13 position : (909.00, -14.00, 746.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 4,
+    "primeiro_s": 34.8,
+    "ultimo_s": 36.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 2 Unused Serialized files (Serialized files now loaded: 244)",
+    "pilha": "",
+    "chaveNorm": "Unloading # Unused Serialized files (Serialized files now loaded: #) | ",
+    "n": 3,
+    "primeiro_s": 24.6,
+    "ultimo_s": 142,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 15 position : (904.00, 10.93, 719.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, #.#, #.#) | ",
+    "n": 3,
+    "primeiro_s": 33.2,
+    "ultimo_s": 42,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 14 position : (906.00, 10.93, 719.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, #.#, #.#) | ",
+    "n": 3,
+    "primeiro_s": 33.3,
+    "ultimo_s": 39.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 14 position : (883.00, -33.74, 709.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 3,
+    "primeiro_s": 33.3,
+    "ultimo_s": 45.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 15 position : (905.00, 10.93, 727.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, #.#, #.#) | ",
+    "n": 3,
+    "primeiro_s": 40,
+    "ultimo_s": 45.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 22146.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 2,
+    "primeiro_s": 27.7,
+    "ultimo_s": 30.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 15 position : (903.00, 10.93, 716.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, #.#, #.#) | ",
+    "n": 2,
+    "primeiro_s": 32.9,
+    "ultimo_s": 42.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 14 position : (884.00, -33.74, 694.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 2,
+    "primeiro_s": 33.2,
+    "ultimo_s": 34.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 14 position : (904.00, 10.93, 726.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, #.#, #.#) | ",
+    "n": 2,
+    "primeiro_s": 33.4,
+    "ultimo_s": 42.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 14 position : (903.00, 10.93, 716.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, #.#, #.#) | ",
+    "n": 2,
+    "primeiro_s": 34,
+    "ultimo_s": 39.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 15 position : (908.00, -14.46, 745.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 2,
+    "primeiro_s": 40.1,
+    "ultimo_s": 41.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 15 position : (883.00, -33.74, 709.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 2,
+    "primeiro_s": 40.2,
+    "ultimo_s": 41.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 15 position : (902.00, 10.93, 726.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, #.#, #.#) | ",
+    "n": 2,
+    "primeiro_s": 41.8,
+    "ultimo_s": 45.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 15 position : (903.00, 10.93, 723.90)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, #.#, #.#) | ",
+    "n": 2,
+    "primeiro_s": 42,
+    "ultimo_s": 45.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 47.600000 ms (FindLiveObjects: 0.400000 ms CreateObjectMapping: 0.100000 ms MarkObjects: 47.100000 ms  DeleteObjects: 0.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 2,
+    "primeiro_s": 45.7,
+    "ultimo_s": 141.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 48.300000 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.200000 ms MarkObjects: 47.600000 ms  DeleteObjects: 0.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 2,
+    "primeiro_s": 54.7,
+    "ultimo_s": 75.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 48.700000 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.099999 ms MarkObjects: 48.100001 ms  DeleteObjects: 0.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 2,
+    "primeiro_s": 72.7,
+    "ultimo_s": 165.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 49.000000 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.200000 ms MarkObjects: 48.300000 ms  DeleteObjects: 0.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 2,
+    "primeiro_s": 123.7,
+    "ultimo_s": 171.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[UnityCache] 'http://127.0.0.1:23311/Build/webgl-rm.data' successfully downloaded and stored in the browser cache",
+    "pilha": "",
+    "chaveNorm": "[UnityCache] 'http://#.#.#.#:#/Build/webgl-rm.data' successfully downloaded and stored in the browser cache | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[UnityMemory] Configuration Parameters - Can be set up in boot.config",
+    "pilha": "",
+    "chaveNorm": "[UnityMemory] Configuration Parameters - Can be set up in boot.config | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-allocator-temp-initial-block-size-main=262144\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-allocator-temp-initial-block-size-main=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-allocator-temp-initial-block-size-worker=262144\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-allocator-temp-initial-block-size-worker=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-temp-allocator-size-audio-worker=65536\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-temp-allocator-size-audio-worker=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-remapper-allocator-initial-capacity=32768\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-remapper-allocator-initial-capacity=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-temp-allocator-size-background-worker=32768\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-temp-allocator-size-background-worker=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-bucket-allocator-granularity=16\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-bucket-allocator-granularity=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-bucket-allocator-bucket-count=8\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-bucket-allocator-bucket-count=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-bucket-allocator-block-size=4194304\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-bucket-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-bucket-allocator-block-count=1\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-bucket-allocator-block-count=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-main-allocator-block-size=16777216\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-main-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-thread-allocator-block-size=16777216\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-thread-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-gfx-main-allocator-block-size=16777216\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-gfx-main-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-gfx-thread-allocator-block-size=16777216\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-gfx-thread-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-cache-allocator-block-size=4194304\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-cache-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-typetree-allocator-block-size=2097152\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-typetree-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-bucket-allocator-granularity=16\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-bucket-allocator-granularity=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-bucket-allocator-bucket-count=8\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-bucket-allocator-bucket-count=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-bucket-allocator-block-size=4194304\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-bucket-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-bucket-allocator-block-count=1\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-bucket-allocator-block-count=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-allocator-block-size=16777216\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-editor-allocator-block-size=1048576\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-editor-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-temp-allocator-size-main=4194304\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-temp-allocator-size-main=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-job-temp-allocator-block-size=2097152\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-job-temp-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-job-temp-allocator-block-size-background=1048576\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-job-temp-allocator-block-size-background=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-job-temp-allocator-reduction-small-platforms=262144\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-job-temp-allocator-reduction-small-platforms=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Initialized fallback backend.",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Initialized fallback backend. | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Id: 0xdecafbad",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Id: #x# | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Loading player data from data.unity3d",
+    "pilha": "",
+    "chaveNorm": "Loading player data from data.unity#d | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Initialize engine version: 6000.3.28f1 (8f082d2fe476)",
+    "pilha": "",
+    "chaveNorm": "Initialize engine version: #.#.#f# (#f#d#fe#) | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Creating WebGL 2.0 context.",
+    "pilha": "",
+    "chaveNorm": "Creating WebGL #.# context. | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Renderer: WebKit WebGL",
+    "pilha": "",
+    "chaveNorm": "Renderer: WebKit WebGL | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Vendor:   WebKit",
+    "pilha": "",
+    "chaveNorm": "Vendor:   WebKit | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Version:  OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))",
+    "pilha": "",
+    "chaveNorm": "Version:  OpenGL ES #.# (WebGL #.# (OpenGL ES #.# Chromium)) | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "GLES:     3",
+    "pilha": "",
+    "chaveNorm": "GLES:     # | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "EXT_clip_control EXT_color_buffer_float EXT_color_buffer_half_float EXT_conservative_depth EXT_depth_clamp EXT_disjoint_timer_query_webgl2 EXT_float_blend EXT_polygon_offset_clamp EXT_render_snorm EXT_texture_compression_bptc EXT_texture_compression_rgtc EXT_texture_filter_anisotropic EXT_texture_mi",
+    "pilha": "",
+    "chaveNorm": "EXT_clip_control EXT_color_buffer_float EXT_color_buffer_half_float EXT_conservative_depth EXT_depth_clamp EXT_disjoint_timer_query_webgl# EXT_float_blend EXT_polygon_offset_clamp EXT_render_snorm EXT_texture_compression_bptc EXT_texture_compression_rgtc EXT_texture_filter_anisotropic EXT_texture_mi | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "depth GL_EXT_depth_clamp GL_EXT_disjoint_timer_query_webgl2 GL_EXT_float_blend GL_EXT_polygon_offset_clamp GL_EXT_render_snorm GL_EXT_texture_compression_bptc GL_EXT_texture_compression_rgtc GL_EXT_texture_filter_anisotropic GL_EXT_texture_mirror_clamp_to_edge GL_EXT_texture_norm16 GL_KHR_parallel_s",
+    "pilha": "",
+    "chaveNorm": "depth GL_EXT_depth_clamp GL_EXT_disjoint_timer_query_webgl# GL_EXT_float_blend GL_EXT_polygon_offset_clamp GL_EXT_render_snorm GL_EXT_texture_compression_bptc GL_EXT_texture_compression_rgtc GL_EXT_texture_filter_anisotropic GL_EXT_texture_mirror_clamp_to_edge GL_EXT_texture_norm# GL_KHR_parallel_s | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "OPENGL LOG: Creating OpenGL ES 3.0 graphics device ; Context level  <OpenGL ES 3.0> ; Context handle 1",
+    "pilha": "",
+    "chaveNorm": "OPENGL LOG: Creating OpenGL ES #.# graphics device ; Context level  <OpenGL ES #.#> ; Context handle # | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Selected backend.",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Selected backend. | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Name: PhysX",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Name: PhysX | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Id: 0xf2b8ea05",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Id: #x# | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] SDK Version: 4.1.2",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] SDK Version: #.#.# | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Integration Version: 1.0.0",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Integration Version: #.#.# | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Threading Mode: Single-Threaded",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Threading Mode: Single-Threaded | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Input Manager initialize...",
+    "pilha": "",
+    "chaveNorm": "Input Manager initialize... | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "UnloadTime: 0.400000 ms",
+    "pilha": "",
+    "chaveNorm": "UnloadTime: #.# ms | ",
+    "n": 1,
+    "primeiro_s": 0.4,
+    "ultimo_s": 0.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] MarkProgress 1",
+    "pilha": "window.<computed>@?auto=1:12",
+    "chaveNorm": "[pagina] MarkProgress # | window.<computed>@?auto=#:#",
+    "n": 1,
+    "primeiro_s": 0.4,
+    "ultimo_s": 0.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SetTEGid ffteste4c1c4b",
+    "pilha": "",
+    "chaveNorm": "SetTEGid ffteste#c#c#b | ",
+    "n": 1,
+    "primeiro_s": 0.5,
+    "ultimo_s": 0.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SetAuthid [senha]",
+    "pilha": "",
+    "chaveNorm": "SetAuthid [senha] | ",
+    "n": 1,
+    "primeiro_s": 0.5,
+    "ultimo_s": 0.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] login automático enviado",
+    "pilha": "",
+    "chaveNorm": "[pagina] login automático enviado | ",
+    "n": 1,
+    "primeiro_s": 0.5,
+    "ultimo_s": 0.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "local data Local:0",
+    "pilha": "",
+    "chaveNorm": "local data Local:# | ",
+    "n": 1,
+    "primeiro_s": 2.5,
+    "ultimo_s": 2.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SetLocalState",
+    "pilha": "",
+    "chaveNorm": "SetLocalState | ",
+    "n": 1,
+    "primeiro_s": 2.5,
+    "ultimo_s": 2.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SetLocalState: Local:0",
+    "pilha": "",
+    "chaveNorm": "SetLocalState: Local:# | ",
+    "n": 1,
+    "primeiro_s": 2.5,
+    "ultimo_s": 2.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LocalState",
+    "pilha": "",
+    "chaveNorm": "LocalState | ",
+    "n": 1,
+    "primeiro_s": 2.5,
+    "ultimo_s": 2.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Local US",
+    "pilha": "",
+    "chaveNorm": "Local US | ",
+    "n": 1,
+    "primeiro_s": 2.5,
+    "ultimo_s": 2.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Load GameTips Text : US",
+    "pilha": "",
+    "chaveNorm": "Load GameTips Text : US | ",
+    "n": 1,
+    "primeiro_s": 2.6,
+    "ultimo_s": 2.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] authDoCallback LoginMode(Clone) (UnityEngine.GameObject)",
+    "pilha": "window.<computed>@?auto=1:12",
+    "chaveNorm": "[pagina] authDoCallback LoginMode(Clone) (UnityEngine.GameObject) | window.<computed>@?auto=#:#",
+    "n": 1,
+    "primeiro_s": 2.7,
+    "ultimo_s": 2.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "English Skin",
+    "pilha": "",
+    "chaveNorm": "English Skin | ",
+    "n": 1,
+    "primeiro_s": 3.5,
+    "ultimo_s": 3.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[FFWS] abrindo ws://127.0.0.1:23200/",
+    "pilha": "",
+    "chaveNorm": "[FFWS] abrindo ws://#.#.#.#:#/ | ",
+    "n": 1,
+    "primeiro_s": 3.5,
+    "ultimo_s": 3.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "loginid : ffteste4c1c4b",
+    "pilha": "",
+    "chaveNorm": "loginid : ffteste#c#c#b | ",
+    "n": 1,
+    "primeiro_s": 3.5,
+    "ultimo_s": 3.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 5 Unused Serialized files (Serialized files now loaded: 13)",
+    "pilha": "",
+    "chaveNorm": "Unloading # Unused Serialized files (Serialized files now loaded: #) | ",
+    "n": 1,
+    "primeiro_s": 3.5,
+    "ultimo_s": 3.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 379 unused Assets to reduce memory usage. Loaded Objects now: 2512.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 3.5,
+    "ultimo_s": 3.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 17.100001 ms (FindLiveObjects: 0.200001 ms CreateObjectMapping: 0.000000 ms MarkObjects: 16.200000 ms  DeleteObjects: 0.700000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 3.5,
+    "ultimo_s": 3.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_00_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 3.5,
+    "ultimo_s": 3.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_01_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 3.6,
+    "ultimo_s": 3.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_02_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 3.6,
+    "ultimo_s": 3.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_00_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 3.7,
+    "ultimo_s": 3.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_01_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 3.7,
+    "ultimo_s": 3.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_02_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 3.7,
+    "ultimo_s": 3.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] login aceito",
+    "pilha": "",
+    "chaveNorm": "[pagina] login aceito | ",
+    "n": 1,
+    "primeiro_s": 3.8,
+    "ultimo_s": 3.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Us_sP_LS2CL_REP_LOGIN_SUCC:",
+    "pilha": "",
+    "chaveNorm": "Us_sP_LS#CL_REP_LOGIN_SUCC: | ",
+    "n": 1,
+    "primeiro_s": 3.8,
+    "ultimo_s": 3.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_00_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 4,
+    "ultimo_s": 4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_01_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 4,
+    "ultimo_s": 4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_02_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 4.1,
+    "ultimo_s": 4.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 1 Unused Serialized files (Serialized files now loaded: 51)",
+    "pilha": "",
+    "chaveNorm": "Unloading # Unused Serialized files (Serialized files now loaded: #) | ",
+    "n": 1,
+    "primeiro_s": 4.1,
+    "ultimo_s": 4.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 1046 unused Assets to reduce memory usage. Loaded Objects now: 5357.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 4.2,
+    "ultimo_s": 4.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 48.199999 ms (FindLiveObjects: 0.199999 ms CreateObjectMapping: 0.100001 ms MarkObjects: 46.399999 ms  DeleteObjects: 1.500000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 4.2,
+    "ultimo_s": 4.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_13_00.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 4.4,
+    "ultimo_s": 4.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_13_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 4.4,
+    "ultimo_s": 4.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_12_00.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 4.5,
+    "ultimo_s": 4.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_12_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 4.5,
+    "ultimo_s": 4.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_00.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 4.6,
+    "ultimo_s": 4.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 4.6,
+    "ultimo_s": 4.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_13_01.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 4.6,
+    "ultimo_s": 4.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_13_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 4.7,
+    "ultimo_s": 4.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_12_01.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 4.8,
+    "ultimo_s": 4.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_12_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 4.8,
+    "ultimo_s": 4.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_01.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 4.8,
+    "ultimo_s": 4.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 4.9,
+    "ultimo_s": 4.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_11_00.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 4.9,
+    "ultimo_s": 4.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_11_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5,
+    "ultimo_s": 5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_15_00.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5,
+    "ultimo_s": 5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_15_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5,
+    "ultimo_s": 5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_11_01.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5,
+    "ultimo_s": 5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_11_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.1,
+    "ultimo_s": 5.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_15_01.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.1,
+    "ultimo_s": 5.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_15_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.2,
+    "ultimo_s": 5.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_13_02.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.2,
+    "ultimo_s": 5.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_13_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.3,
+    "ultimo_s": 5.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_12_02.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.3,
+    "ultimo_s": 5.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_12_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.4,
+    "ultimo_s": 5.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_02.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.4,
+    "ultimo_s": 5.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.5,
+    "ultimo_s": 5.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_10_00.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.5,
+    "ultimo_s": 5.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_10_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.5,
+    "ultimo_s": 5.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_11_02.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.6,
+    "ultimo_s": 5.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_11_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.6,
+    "ultimo_s": 5.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_15_02.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.6,
+    "ultimo_s": 5.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_15_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.6,
+    "ultimo_s": 5.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_10_01.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.7,
+    "ultimo_s": 5.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_10_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.7,
+    "ultimo_s": 5.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_13_03.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.7,
+    "ultimo_s": 5.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_13_03.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.7,
+    "ultimo_s": 5.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_12_03.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.8,
+    "ultimo_s": 5.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_12_03.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.8,
+    "ultimo_s": 5.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_03.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.9,
+    "ultimo_s": 5.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_03.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.9,
+    "ultimo_s": 5.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_10_02.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 5.9,
+    "ultimo_s": 5.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_10_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.9,
+    "ultimo_s": 5.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_11_03.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 6,
+    "ultimo_s": 6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_11_03.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6,
+    "ultimo_s": 6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_15_03.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 6,
+    "ultimo_s": 6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_15_03.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6,
+    "ultimo_s": 6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_13_04.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 6.1,
+    "ultimo_s": 6.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_13_04.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6.1,
+    "ultimo_s": 6.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_12_04.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 6.1,
+    "ultimo_s": 6.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_12_04.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6.1,
+    "ultimo_s": 6.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_11_04.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 6.2,
+    "ultimo_s": 6.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_11_04.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6.2,
+    "ultimo_s": 6.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_12.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 6.2,
+    "ultimo_s": 6.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_12.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6.2,
+    "ultimo_s": 6.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_15_12.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 6.3,
+    "ultimo_s": 6.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_15_12.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6.3,
+    "ultimo_s": 6.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_14.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 6.4,
+    "ultimo_s": 6.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_14.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6.4,
+    "ultimo_s": 6.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 543 unused Assets to reduce memory usage. Loaded Objects now: 6048.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 6.6,
+    "ultimo_s": 6.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 45.900000 ms (FindLiveObjects: 0.100000 ms CreateObjectMapping: 0.000000 ms MarkObjects: 45.400000 ms  DeleteObjects: 0.400000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 6.6,
+    "ultimo_s": 6.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 6088.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 9.6,
+    "ultimo_s": 9.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 46.199999 ms (FindLiveObjects: 0.100000 ms CreateObjectMapping: 0.099999 ms MarkObjects: 46.000000 ms  DeleteObjects: 0.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 9.6,
+    "ultimo_s": 9.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 6121.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 12.7,
+    "ultimo_s": 12.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 46.800000 ms (FindLiveObjects: 0.100000 ms CreateObjectMapping: 0.100000 ms MarkObjects: 46.600000 ms  DeleteObjects: 0.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 12.7,
+    "ultimo_s": 12.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 6129.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 15.7,
+    "ultimo_s": 15.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 46.300001 ms (FindLiveObjects: 0.100001 ms CreateObjectMapping: 0.100000 ms MarkObjects: 46.100000 ms  DeleteObjects: 0.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 15.7,
+    "ultimo_s": 15.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 6137.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 18.7,
+    "ultimo_s": 18.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 47.900000 ms (FindLiveObjects: 0.299999 ms CreateObjectMapping: 0.000000 ms MarkObjects: 47.600001 ms  DeleteObjects: 0.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 18.7,
+    "ultimo_s": 18.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 6145.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 21.7,
+    "ultimo_s": 21.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 45.899999 ms (FindLiveObjects: 0.200000 ms CreateObjectMapping: 0.000000 ms MarkObjects: 45.699999 ms  DeleteObjects: 0.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 21.7,
+    "ultimo_s": 21.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Audio context resumed after 24.113 seconds.",
+    "pilha": "",
+    "chaveNorm": "Audio context resumed after #.# seconds. | ",
+    "n": 1,
+    "primeiro_s": 24.4,
+    "ultimo_s": 24.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 624 unused Assets to reduce memory usage. Loaded Objects now: 16841.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 24.7,
+    "ultimo_s": 24.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 47.400000 ms (FindLiveObjects: 0.299999 ms CreateObjectMapping: 0.200001 ms MarkObjects: 46.100000 ms  DeleteObjects: 0.800000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 24.7,
+    "ultimo_s": 24.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 17 unused Assets to reduce memory usage. Loaded Objects now: 17097.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 24.9,
+    "ultimo_s": 24.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 46.800000 ms (FindLiveObjects: 0.300000 ms CreateObjectMapping: 0.100000 ms MarkObjects: 46.299999 ms  DeleteObjects: 0.100001 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 24.9,
+    "ultimo_s": 24.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 50.300001 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.100001 ms MarkObjects: 49.600000 ms  DeleteObjects: 0.100000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 27.7,
+    "ultimo_s": 27.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 47.800000 ms (FindLiveObjects: 0.400000 ms CreateObjectMapping: 0.199999 ms MarkObjects: 47.200001 ms  DeleteObjects: 0.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 30.7,
+    "ultimo_s": 30.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 15 position : (885.00, -33.74, 692.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 33.1,
+    "ultimo_s": 33.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 14 position : (905.00, 10.93, 727.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, #.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 33.4,
+    "ultimo_s": 33.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 22193.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 33.7,
+    "ultimo_s": 33.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 52.800000 ms (FindLiveObjects: 0.400000 ms CreateObjectMapping: 0.100000 ms MarkObjects: 52.300000 ms  DeleteObjects: 0.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 33.7,
+    "ultimo_s": 33.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 14 position : (903.00, 10.93, 724.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, #.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 33.8,
+    "ultimo_s": 33.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 14 position : (883.00, -33.74, 694.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 33.8,
+    "ultimo_s": 33.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 14 position : (885.00, -33.74, 692.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 33.9,
+    "ultimo_s": 33.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 14 position : (902.00, 10.93, 726.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, #.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 34,
+    "ultimo_s": 34,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 14 position : (904.00, 10.93, 719.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, #.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 34.3,
+    "ultimo_s": 34.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 22191.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 36.7,
+    "ultimo_s": 36.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 51.000000 ms (FindLiveObjects: 0.400000 ms CreateObjectMapping: 0.200000 ms MarkObjects: 50.400000 ms  DeleteObjects: 0.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 36.7,
+    "ultimo_s": 36.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 13 position : (911.00, -14.00, 741.50)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 39.5,
+    "ultimo_s": 39.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 2 unused Assets to reduce memory usage. Loaded Objects now: 21589.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 39.7,
+    "ultimo_s": 39.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 51.400000 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.199999 ms MarkObjects: 50.600001 ms  DeleteObjects: 0.100000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 39.7,
+    "ultimo_s": 39.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 17 position : (903.00, 10.93, 723.90)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, #.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 39.7,
+    "ultimo_s": 39.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 17 position : (885.00, -33.74, 692.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 39.8,
+    "ultimo_s": 39.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 17 position : (902.00, 10.93, 726.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, #.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 39.8,
+    "ultimo_s": 39.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 17 position : (884.00, -33.74, 694.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 39.8,
+    "ultimo_s": 39.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 17 position : (903.00, 10.93, 716.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, #.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 39.9,
+    "ultimo_s": 39.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 17 position : (906.00, 10.93, 719.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, #.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 39.9,
+    "ultimo_s": 39.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 16 position : (908.00, -14.46, 745.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 40,
+    "ultimo_s": 40,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 15 position : (904.00, 10.93, 726.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, #.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 40,
+    "ultimo_s": 40,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 14 position : (883.00, -33.74, 693.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 42.2,
+    "ultimo_s": 42.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 21592.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 42.7,
+    "ultimo_s": 42.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 50.699999 ms (FindLiveObjects: 0.400000 ms CreateObjectMapping: 0.200000 ms MarkObjects: 50.099999 ms  DeleteObjects: 0.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 42.7,
+    "ultimo_s": 42.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 21631.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 45.7,
+    "ultimo_s": 45.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 13 position : (882.00, -33.53, 690.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 46.4,
+    "ultimo_s": 46.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 136 unused Assets to reduce memory usage. Loaded Objects now: 20869.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 47.4,
+    "ultimo_s": 47.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 48.700000 ms (FindLiveObjects: 0.600000 ms CreateObjectMapping: 0.200000 ms MarkObjects: 47.000000 ms  DeleteObjects: 0.900000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 47.4,
+    "ultimo_s": 47.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 489 unused Assets to reduce memory usage. Loaded Objects now: 21858.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 48.7,
+    "ultimo_s": 48.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 48.200000 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.200000 ms MarkObjects: 47.400000 ms  DeleteObjects: 0.100000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 48.7,
+    "ultimo_s": 48.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 135 unused Assets to reduce memory usage. Loaded Objects now: 21010.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 50.4,
+    "ultimo_s": 50.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 48.500000 ms (FindLiveObjects: 0.400000 ms CreateObjectMapping: 0.100000 ms MarkObjects: 47.200000 ms  DeleteObjects: 0.800000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 50.4,
+    "ultimo_s": 50.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 489 unused Assets to reduce memory usage. Loaded Objects now: 22006.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 51.7,
+    "ultimo_s": 51.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 49.100000 ms (FindLiveObjects: 0.600000 ms CreateObjectMapping: 0.300000 ms MarkObjects: 48.100000 ms  DeleteObjects: 0.100000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 51.7,
+    "ultimo_s": 51.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 22038.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 54.7,
+    "ultimo_s": 54.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 22062.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 57.7,
+    "ultimo_s": 57.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 49.799999 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.100000 ms MarkObjects: 49.199999 ms  DeleteObjects: 0.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 57.7,
+    "ultimo_s": 57.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 24 unused Assets to reduce memory usage. Loaded Objects now: 20767.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 60.7,
+    "ultimo_s": 60.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 48.000000 ms (FindLiveObjects: 0.400000 ms CreateObjectMapping: 0.300000 ms MarkObjects: 47.300000 ms  DeleteObjects: 0.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 60.7,
+    "ultimo_s": 60.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 20798.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 63.7,
+    "ultimo_s": 63.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 48.800000 ms (FindLiveObjects: 0.399999 ms CreateObjectMapping: 0.300001 ms MarkObjects: 48.100000 ms  DeleteObjects: 0.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 63.7,
+    "ultimo_s": 63.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "UI Sound Counter is Overflow !! 16",
+    "pilha": "",
+    "chaveNorm": "UI Sound Counter is Overflow !! # | ",
+    "n": 1,
+    "primeiro_s": 64.1,
+    "ultimo_s": 64.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 20806.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 66.7,
+    "ultimo_s": 66.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 50.399999 ms (FindLiveObjects: 0.399999 ms CreateObjectMapping: 0.300001 ms MarkObjects: 49.699999 ms  DeleteObjects: 0.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 66.7,
+    "ultimo_s": 66.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 20829.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 69.7,
+    "ultimo_s": 69.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 53.800001 ms (FindLiveObjects: 0.400001 ms CreateObjectMapping: 0.099999 ms MarkObjects: 53.300001 ms  DeleteObjects: 0.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 69.7,
+    "ultimo_s": 69.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 20848.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 72.7,
+    "ultimo_s": 72.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 20868.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 75.7,
+    "ultimo_s": 75.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 20887.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 78.7,
+    "ultimo_s": 78.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 47.900000 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.200000 ms MarkObjects: 47.200000 ms  DeleteObjects: 0.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 78.7,
+    "ultimo_s": 78.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 20904.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 81.7,
+    "ultimo_s": 81.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 47.400000 ms (FindLiveObjects: 0.400000 ms CreateObjectMapping: 0.199999 ms MarkObjects: 46.800001 ms  DeleteObjects: 0.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 81.7,
+    "ultimo_s": 81.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 20927.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 84.7,
+    "ultimo_s": 84.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 48.200000 ms (FindLiveObjects: 0.400000 ms CreateObjectMapping: 0.199999 ms MarkObjects: 47.600001 ms  DeleteObjects: 0.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 84.7,
+    "ultimo_s": 84.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 20946.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 87.7,
+    "ultimo_s": 87.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 47.599999 ms (FindLiveObjects: 0.400000 ms CreateObjectMapping: 0.199999 ms MarkObjects: 47.000000 ms  DeleteObjects: 0.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 87.7,
+    "ultimo_s": 87.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 20959.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 90.7,
+    "ultimo_s": 90.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 51.100000 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.100000 ms MarkObjects: 50.500000 ms  DeleteObjects: 0.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 90.7,
+    "ultimo_s": 90.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 20977.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 93.7,
+    "ultimo_s": 93.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 47.600000 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.100000 ms MarkObjects: 47.000000 ms  DeleteObjects: 0.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 93.7,
+    "ultimo_s": 93.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 135 unused Assets to reduce memory usage. Loaded Objects now: 20138.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 94,
+    "ultimo_s": 94,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 50.200000 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.100000 ms MarkObjects: 48.800000 ms  DeleteObjects: 0.800000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 94,
+    "ultimo_s": 94,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 489 unused Assets to reduce memory usage. Loaded Objects now: 21151.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 96.7,
+    "ultimo_s": 96.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 48.200000 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.100000 ms MarkObjects: 47.500000 ms  DeleteObjects: 0.100000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 96.7,
+    "ultimo_s": 96.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 135 unused Assets to reduce memory usage. Loaded Objects now: 20296.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 96.9,
+    "ultimo_s": 96.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 48.100001 ms (FindLiveObjects: 0.400001 ms CreateObjectMapping: 0.099999 ms MarkObjects: 46.900001 ms  DeleteObjects: 0.700000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 96.9,
+    "ultimo_s": 96.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 489 unused Assets to reduce memory usage. Loaded Objects now: 21280.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 99.7,
+    "ultimo_s": 99.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 48.300001 ms (FindLiveObjects: 0.400001 ms CreateObjectMapping: 0.200000 ms MarkObjects: 47.500000 ms  DeleteObjects: 0.200000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 99.7,
+    "ultimo_s": 99.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 135 unused Assets to reduce memory usage. Loaded Objects now: 20425.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 100,
+    "ultimo_s": 100,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 47.900001 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.200001 ms MarkObjects: 46.400000 ms  DeleteObjects: 0.800000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 100,
+    "ultimo_s": 100,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 489 unused Assets to reduce memory usage. Loaded Objects now: 21424.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 102.7,
+    "ultimo_s": 102.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 47.699999 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.100000 ms MarkObjects: 47.000000 ms  DeleteObjects: 0.099999 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 102.7,
+    "ultimo_s": 102.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 21456.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 105.7,
+    "ultimo_s": 105.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 48.300000 ms (FindLiveObjects: 0.400000 ms CreateObjectMapping: 0.200000 ms MarkObjects: 47.700000 ms  DeleteObjects: 0.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 105.7,
+    "ultimo_s": 105.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 21479.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 108.7,
+    "ultimo_s": 108.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 47.799999 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.100000 ms MarkObjects: 47.199999 ms  DeleteObjects: 0.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 108.7,
+    "ultimo_s": 108.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 21510.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 111.7,
+    "ultimo_s": 111.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 48.300000 ms (FindLiveObjects: 0.399999 ms CreateObjectMapping: 0.200001 ms MarkObjects: 47.700000 ms  DeleteObjects: 0.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 111.7,
+    "ultimo_s": 111.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 21537.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 114.7,
+    "ultimo_s": 114.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 49.200000 ms (FindLiveObjects: 0.399999 ms CreateObjectMapping: 0.200001 ms MarkObjects: 48.600000 ms  DeleteObjects: 0.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 114.7,
+    "ultimo_s": 114.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 21545.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 117.7,
+    "ultimo_s": 117.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 53.399999 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.100000 ms MarkObjects: 52.799999 ms  DeleteObjects: 0.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 117.7,
+    "ultimo_s": 117.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 21560.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 120.7,
+    "ultimo_s": 120.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 48.100000 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.100000 ms MarkObjects: 47.400000 ms  DeleteObjects: 0.100000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 120.7,
+    "ultimo_s": 120.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 21579.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 123.7,
+    "ultimo_s": 123.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 21598.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 126.7,
+    "ultimo_s": 126.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 48.600000 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.300000 ms MarkObjects: 47.800000 ms  DeleteObjects: 0.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 126.7,
+    "ultimo_s": 126.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 21619.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 129.7,
+    "ultimo_s": 129.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 49.200001 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.300001 ms MarkObjects: 48.400000 ms  DeleteObjects: 0.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 129.7,
+    "ultimo_s": 129.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 21642.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 132.7,
+    "ultimo_s": 132.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 49.299999 ms (FindLiveObjects: 0.600000 ms CreateObjectMapping: 0.199999 ms MarkObjects: 48.500000 ms  DeleteObjects: 0.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 132.7,
+    "ultimo_s": 132.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 21657.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 135.7,
+    "ultimo_s": 135.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 49.600001 ms (FindLiveObjects: 0.600001 ms CreateObjectMapping: 0.300000 ms MarkObjects: 48.599999 ms  DeleteObjects: 0.100001 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 135.7,
+    "ultimo_s": 135.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 2552 unused Assets to reduce memory usage. Loaded Objects now: 19122.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 138.7,
+    "ultimo_s": 138.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 51.300000 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.200000 ms MarkObjects: 47.800000 ms  DeleteObjects: 2.800000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 138.7,
+    "ultimo_s": 138.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 19140.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 141.7,
+    "ultimo_s": 141.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 137 unused Assets to reduce memory usage. Loaded Objects now: 18868.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 142,
+    "ultimo_s": 142,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 48.500000 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.100001 ms MarkObjects: 47.000000 ms  DeleteObjects: 0.899999 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 142,
+    "ultimo_s": 142,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 489 unused Assets to reduce memory usage. Loaded Objects now: 19885.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 144.7,
+    "ultimo_s": 144.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 47.900000 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.100000 ms MarkObjects: 47.200000 ms  DeleteObjects: 0.100000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 144.7,
+    "ultimo_s": 144.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 136 unused Assets to reduce memory usage. Loaded Objects now: 19009.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 145,
+    "ultimo_s": 145,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 48.300000 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.099999 ms MarkObjects: 46.900001 ms  DeleteObjects: 0.800000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 145,
+    "ultimo_s": 145,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 489 unused Assets to reduce memory usage. Loaded Objects now: 20014.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 147.7,
+    "ultimo_s": 147.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 48.899999 ms (FindLiveObjects: 0.399999 ms CreateObjectMapping: 0.200001 ms MarkObjects: 48.200000 ms  DeleteObjects: 0.099999 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 147.7,
+    "ultimo_s": 147.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 136 unused Assets to reduce memory usage. Loaded Objects now: 19158.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 148.1,
+    "ultimo_s": 148.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 48.600000 ms (FindLiveObjects: 0.399999 ms CreateObjectMapping: 0.100001 ms MarkObjects: 47.200000 ms  DeleteObjects: 0.900000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 148.1,
+    "ultimo_s": 148.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 489 unused Assets to reduce memory usage. Loaded Objects now: 20158.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 150.7,
+    "ultimo_s": 150.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 48.600001 ms (FindLiveObjects: 0.600001 ms CreateObjectMapping: 0.100000 ms MarkObjects: 47.799999 ms  DeleteObjects: 0.100001 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 150.7,
+    "ultimo_s": 150.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 20190.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 153.6,
+    "ultimo_s": 153.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 47.899999 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.100000 ms MarkObjects: 47.299999 ms  DeleteObjects: 0.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 153.6,
+    "ultimo_s": 153.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 20213.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 156.6,
+    "ultimo_s": 156.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 48.800001 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.100001 ms MarkObjects: 48.200000 ms  DeleteObjects: 0.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 156.6,
+    "ultimo_s": 156.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 20244.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 159.7,
+    "ultimo_s": 159.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 56.800000 ms (FindLiveObjects: 0.600000 ms CreateObjectMapping: 0.299999 ms MarkObjects: 55.900001 ms  DeleteObjects: 0.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 159.7,
+    "ultimo_s": 159.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 20271.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 162.6,
+    "ultimo_s": 162.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 48.300001 ms (FindLiveObjects: 0.600001 ms CreateObjectMapping: 0.200000 ms MarkObjects: 47.500000 ms  DeleteObjects: 0.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 162.6,
+    "ultimo_s": 162.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 20281.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 165.6,
+    "ultimo_s": 165.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 20296.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 168.6,
+    "ultimo_s": 168.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 48.200000 ms (FindLiveObjects: 0.400000 ms CreateObjectMapping: 0.300000 ms MarkObjects: 47.500000 ms  DeleteObjects: 0.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 168.6,
+    "ultimo_s": 168.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 20316.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 171.6,
+    "ultimo_s": 171.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 20336.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 174.6,
+    "ultimo_s": 174.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 48.100000 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.199999 ms MarkObjects: 47.400001 ms  DeleteObjects: 0.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 174.6,
+    "ultimo_s": 174.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 20356.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 177.6,
+    "ultimo_s": 177.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 47.699999 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.100000 ms MarkObjects: 47.099999 ms  DeleteObjects: 0.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 177.6,
+    "ultimo_s": 177.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 20379.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 180.6,
+    "ultimo_s": 180.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 48.299999 ms (FindLiveObjects: 0.600000 ms CreateObjectMapping: 0.199999 ms MarkObjects: 47.500000 ms  DeleteObjects: 0.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 180.6,
+    "ultimo_s": 180.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 136 unused Assets to reduce memory usage. Loaded Objects now: 19525.",
+    "pilha": "",
+    "chaveNorm": "Unloading # unused Assets to reduce memory usage. Loaded Objects now: #. | ",
+    "n": 1,
+    "primeiro_s": 190,
+    "ultimo_s": 190,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 48.800000 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.000000 ms MarkObjects: 47.400000 ms  DeleteObjects: 0.900000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 190,
+    "ultimo_s": 190,
+    "fonte": "console"
+   }
+  ],
+  "detalhes": []
+ },
+ "ffLog": {
+  "log": {
+   "chaves": 329,
+   "n": 1159
+  },
+  "error": {
+   "chaves": 2,
+   "n": 9527
+  },
+  "warn": {
+   "chaves": 2,
+   "n": 4
+  }
+ },
+ "servidor": {
+  "pacotes": {
+   "P_CL2LS": {
+    "P_CL2LS_REQ_LOGIN": 2,
+    "P_CL2LS_REP_LIVE_CHECK": 13
+   },
+   "P_CL2FE": {},
+   "outros": {}
+  },
+  "totais": {
+   "P_CL2LS": 15,
+   "P_CL2FE": 0,
+   "outros": 0
+  },
+  "eventos": {
+   "New login connection! 127.0.0.1": 2,
+   "Login Server: Login success. Welcome ffteste4c1c4b [6]": 1,
+   "Login Server: Loaded 1 character": 1,
+   "Login Server: Login fail. Error code 4": 1,
+   "Login Server: Account [0] disconnected from login server": 1
+  },
+  "entradas": 0,
+  "playersFinal": null,
+  "loginFalhas": 1,
+  "pedidosDeLogin": 2,
+  "contaminacao": {
+   "suspeita": true,
+   "motivos": [
+    "1 \"Login fail\"",
+    "2 REQ_LOGIN no servidor e 1 logins enviados pela página"
+   ],
+   "loginsDaPagina": 1
+  }
+ },
+ "fps": {
+  "janela": {
+   "de_s": 4.6,
+   "ate_s": 204.5,
+   "referencia": "depois que a página ficou estável após o evento (30 quadros seguidos abaixo de 100 ms)"
+  },
+  "travada_apos_evento_s": 0.8,
+  "na_janela": {
+   "quadros": 11853,
+   "duracao_s": 199.9,
+   "fps_medio": 59.3,
+   "fps_mediano": 59.9,
+   "quadro_p95_ms": 16.8,
+   "quadro_max_ms": 83.3,
+   "travadas": 0,
+   "tempo_travado_s": 0
+  },
+  "rodada_inteira": {
+   "quadros": 12087,
+   "duracao_s": 204.5,
+   "fps_medio": 59.1,
+   "fps_mediano": 59.9,
+   "quadro_p95_ms": 16.8,
+   "quadro_max_ms": 216.7,
+   "travadas": 3,
+   "tempo_travado_s": 0.6
+  },
+  "maiores_travadas": [
+   {
+    "aos_s": 3.8,
+    "duracao_ms": 216.7
+   },
+   {
+    "aos_s": 0.3,
+    "duracao_ms": 166.7
+   },
+   {
+    "aos_s": 2.5,
+    "duracao_ms": 166.7
+   }
+  ]
+ },
+ "capturas": [
+  {
+   "momento": "evento",
+   "aos_s": 4.6,
+   "pronta_s": 4.7,
+   "arquivo": "captura-01-evento.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.763,
+    "luminancia_media": 58,
+    "cores_distintas": 100000,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "inicio",
+   "aos_s": 15.4,
+   "pronta_s": 15.5,
+   "arquivo": "captura-02-inicio.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.697,
+    "luminancia_media": 90,
+    "cores_distintas": 53979,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "pulou",
+   "aos_s": 36.2,
+   "pronta_s": 36.3,
+   "arquivo": "captura-03-pulou.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.69,
+    "luminancia_media": 89,
+    "cores_distintas": 53779,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "move-sem-botao",
+   "aos_s": 38.7,
+   "pronta_s": 38.8,
+   "arquivo": "captura-04-move-sem-botao.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.69,
+    "luminancia_media": 89,
+    "cores_distintas": 53914,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "move-direito",
+   "aos_s": 41.2,
+   "pronta_s": 41.3,
+   "arquivo": "captura-05-move-direito.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.69,
+    "luminancia_media": 89,
+    "cores_distintas": 53697,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "pulou",
+   "aos_s": 65.3,
+   "pronta_s": 65.4,
+   "arquivo": "captura-06-pulou.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.699,
+    "luminancia_media": 91,
+    "cores_distintas": 53990,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "marcador",
+   "aos_s": 118,
+   "pronta_s": 118,
+   "arquivo": "captura-07-marcador.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 1,
+    "luminancia_media": 26,
+    "cores_distintas": 5,
+    "nao_preta": false
+   }
+  },
+  {
+   "momento": "move-sem-botao",
+   "aos_s": 120.3,
+   "pronta_s": 120.4,
+   "arquivo": "captura-08-move-sem-botao.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.005,
+    "luminancia_media": 0,
+    "cores_distintas": 5,
+    "nao_preta": false
+   }
+  },
+  {
+   "momento": "move-direito",
+   "aos_s": 122.7,
+   "pronta_s": 122.8,
+   "arquivo": "captura-09-move-direito.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.005,
+    "luminancia_media": 0,
+    "cores_distintas": 5,
+    "nao_preta": false
+   }
+  },
+  {
+   "momento": "move-esquerdo",
+   "aos_s": 125,
+   "pronta_s": 125.1,
+   "arquivo": "captura-10-move-esquerdo.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.005,
+    "luminancia_media": 0,
+    "cores_distintas": 5,
+    "nao_preta": false
+   }
+  },
+  {
+   "momento": "agora",
+   "aos_s": 130.8,
+   "pronta_s": 130.9,
+   "arquivo": "captura-11-agora.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.005,
+    "luminancia_media": 0,
+    "cores_distintas": 5,
+    "nao_preta": false
+   }
+  },
+  {
+   "momento": "apos-play-loop",
+   "aos_s": 164.5,
+   "pronta_s": 164.5,
+   "arquivo": "captura-12-apos-play-loop.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.005,
+    "luminancia_media": 0,
+    "cores_distintas": 5,
+    "nao_preta": false
+   }
+  },
+  {
+   "momento": "fim",
+   "aos_s": 204.5,
+   "pronta_s": 204.6,
+   "arquivo": "captura-13-fim.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.005,
+    "luminancia_media": 0,
+    "cores_distintas": 5,
+    "nao_preta": false
+   }
+  }
+ ]
+}

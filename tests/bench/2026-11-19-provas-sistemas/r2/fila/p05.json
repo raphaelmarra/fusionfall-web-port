@@ -1,0 +1,1 @@
+[{"avalia":"Object.values(window.ffLog).sort((a,b)=>b.t-a.t).slice(0,12).map(v=>v.tipo+\" \"+v.t+\" \"+v.texto.slice(0,200))"},{"captura":"agora"}]

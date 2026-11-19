@@ -1,0 +1,1 @@
+[{"avalia":"Object.values(window.ffLog).filter(v=>v.tipo!==\"log\").sort((a,b)=>b.n-a.n).slice(0,8).map(v=>v.n+\" \"+v.t+\" \"+v.texto.slice(0,300))"},{"avalia":"Object.values(window.ffLog).filter(v=>/pagina/.test(v.texto)).map(v=>v.n+\" \"+v.t+\" \"+v.texto.slice(0,100))"}]
