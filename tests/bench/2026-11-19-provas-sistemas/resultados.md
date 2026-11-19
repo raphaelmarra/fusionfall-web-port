@@ -63,3 +63,13 @@ O tutorial não terminou pelo robô. O personagem entrou no mundo depois de `nod
 - **NavMeshSettings (ID 196) removida do build:** sem efeito visto. No build de trabalho (Development Build), que registra as classes que não carregam, as 38 cenas de tile carregaram sem nenhuma mensagem (`2026-11-19-completo/robo-23310` e `2026-11-19-patches/paineis`).
 - **Senha recusada no `robo/cria-conta.mjs`:** o OpenFusion exige `[a-zA-Z0-9!@#$%^&*()_+]{8,32}` (`CNLoginServer.cpp:678`), e o `base64url` gerava «-». O gerador passou a usar hexadecimal com 18 caracteres.
 - **Tela preta no 2º login do tutorial (r2):** `DrawGUITexture: texture is null` desde 6,4 s, repetido 7.145 vezes, e 27 `NullReferenceException` a partir de 58,5 s. O build de lançamento não traz a pilha. Próximo passo: repetir no build de trabalho com o perfil completo novo e uma conta ainda no tutorial.
+
+## Largada da corrida (medido pelo coordenador, 2026-11-19)
+
+- **Cliente:** `NpcIconMode.cs:1732` abre a largada (`StartSECom` → `cnRaceMode.Type.StartEcom` → `REQ_EP_RACE_START`) quando o NPC tem `m_iNpcType == 13` na tabela de NPCs do xdt. São 43 tipos de NPC, e 32 deles estão no `NPCs.json`.
+- **Servidor:** `Racing.cpp:30-34` aceita qualquer NPC que esteja numa instância com `EPData` (instância de corrida).
+- **KND Training Area (instância 15):** o tipo 1030 («SACT Agent») tem tipo 13 e fica em (633297, 164903, −5515). O 1031 não é largada.
+- **Roteiro para a próxima prova:**
+  1. Entrar na KND Training Area pelo NPC de warp.
+  2. Usar `/goto 6332 1649 -55`. O cliente multiplica as coordenadas por 100 (`CnGuiChat.cs:2290`).
+  3. Clicar no SACT Agent e conferir `REQ_EP_RACE_START` no log do servidor.

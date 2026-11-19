@@ -5,6 +5,7 @@
 
 ## 2026-11-19
 
+- **[sucesso]** Largada da corrida localizada: NPC com m_iNpcType 13 (SACT Agent tipo 1030 na KND Training Area, instância 15); roteiro com /goto registrado. Safari exige ligar «automação remota» (decisão do RM); Firefox não está instalado.
 - **[sucesso]** NavMeshSettings removida sem efeito (38 cenas de tile sem mensagem no Development Build); cria-conta.mjs com senha hexadecimal (o OpenFusion recusa «-»). Tela preta do tutorial: DrawGUITexture null desde 6,4 s e 27 NRE a partir de 58,5 s; repetir no build de trabalho.
 - **[marco]** Zona livre com todos os patches (rodada 2026-11-19-064909): TODOS os portões passam pela 1ª vez — hash 74.592 assets com 0 divergências (clipes 2.374/2.374), terreno 38/38, 0 sem asset, 0 dependências fora do original, cena e amostra 0, build ok.
 - **[sucesso]** Patches aplicados (commit 692e856): holograma, Realtime, partículas, rotação e céu, clipes, bool[], riscos, névoa, portão do terreno no migrar.sh, recursos padrão do 2.5 pelo mesmo ID (ADR-0002) e executionOrder -1 no Panel_UserClothes (sentido do desempate a confirmar na captura).
