@@ -23,3 +23,15 @@ Pedido do RM: «eu qro q conecte no internacional».
 1. Aplicar o patch, gerar o build e montar a página `derived/webgl-int` na porta 23312, com `loginInfo.php` = `127.0.0.1:23000`, `ffPortas` = {23000: 23300, 23001: 23301} e sem `autologin`.
 2. **O login é do RM**, com a conta dele no servidor público. O agente não digita senha nem cria conta em serviço de terceiros.
 3. Conferir a porta do shard que o servidor manda depois do login. A suposição é 23001.
+
+## Página no ar (2026-11-19, 10h25)
+
+- `derived/webgl-int` é uma cópia (APFS) do build publicado na 23311 (perfil completo) com três mudanças:
+  - o `framework.js` lê `window.ffPortas`, a mesma regra do patch do jslib;
+  - o `index.html` define `ffPortas = {23000: 23300, 23001: 23301}`, sem o `autologin.js`;
+  - o `loginInfo.php` vale `127.0.0.1:23000`.
+  O `autologin.json` (credencial de teste) foi removido da cópia.
+- Servida em http://127.0.0.1:23312/ (`infra.py subir --so paginas --pagina derived/webgl-int:23312`).
+- O navegador chega à **tela de login original do jogo** (User Name, Password, Log In).
+- Nenhum login de teste foi feito no servidor público: ele pode criar conta automaticamente, e conta em serviço de terceiros é decisão do RM.
+- **Próximo:** o RM entra com a conta dele. Os logs `run/infra/ponte-int-login.log` e `ponte-int-shard.log` mostram a conexão. Se o servidor recusar senha direta, a alternativa é o cookie pela API (`/auth`, depois `/cookie`), com os campos TEGid/authid.
