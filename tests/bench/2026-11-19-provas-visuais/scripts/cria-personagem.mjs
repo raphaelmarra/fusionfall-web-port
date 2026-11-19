@@ -61,7 +61,8 @@ await sessao({
     console.log("CHAR_CREATE_SUCC");
     const s = new Uint8Array(12), dv = new DataView(s.buffer);
     dv.setBigInt64(0, uid, true); dv.setInt8(8, 1);
-    c.envia(T.SAVE_CHAR_TUTOR, s);
+    // --sem-tutorial (2026-11-19, item 6 da fila): o personagem fica no tutorial, sem SAVE_CHAR_TUTOR
+    if (!process.argv.includes("--sem-tutorial")) c.envia(T.SAVE_CHAR_TUTOR, s);
     setTimeout(() => c.fecha("criado"), 1500);   // SAVE_CHAR_TUTOR não tem resposta
   },
 }).then((v) => console.log("sessão 1: " + v));

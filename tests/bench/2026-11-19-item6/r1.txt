@@ -5,3 +5,52 @@
 [   9.1 s] captura evento (pedida aos 8.9 s): captura-01-evento.png (não preta=true, cores 100000)
 [  10.0 s] console: 175 mensagens (163 textos distintos), 0 erros; servidor: 14 linhas novas
 [  20.0 s] console: 214 mensagens (170 textos distintos), 0 erros; servidor: 19 linhas novas
+[  30.1 s] console: 240 mensagens (170 textos distintos), 0 erros; servidor: 19 linhas novas
+[  40.1 s] console: 265 mensagens (170 textos distintos), 0 erros; servidor: 19 linhas novas
+[  50.1 s] console: 290 mensagens (170 textos distintos), 0 erros; servidor: 21 linhas novas
+[  60.1 s] console: 315 mensagens (170 textos distintos), 0 erros; servidor: 21 linhas novas
+[  69.3 s] captura fim (pedida aos 69.1 s): captura-02-fim.png (não preta=true, cores 100000)
+Robô L01 — http://127.0.0.1:23310/?auto=1
+Início 2026-11-19T23:13:39.403Z  duração 69.1 s  GPU padrao (ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version))  janela 1020x638x1
+Espera: console:jogo entrou  →  alcançado aos 8 s  fim: página estável + 60 s
+P3: evento=true captura_nao_preta=true erros_novos=sem base passou=sem base
+
+A página levou 1 s para ficar estável depois do evento.
+FPS na janela 8.9–69.1 s (depois que a página ficou estável após o evento (30 quadros seguidos abaixo de 100 ms)): 3541 quadros em 60.2 s, FPS mediano 59.9, médio 58.8, p95 16.8 ms, máx 1066.6 ms, travadas (>100 ms) 1 somando 1.1 s
+FPS na rodada inteira: 3822 quadros em 69.1 s, FPS mediano 59.9, médio 55.3, p95 16.8 ms, máx 1300 ms, travadas (>100 ms) 5 somando 5.2 s
+Maiores travadas: 1300 ms aos 0.2 s; 1183.2 ms aos 3.6 s; 1066.6 ms aos 10.6 s; 833.3 ms aos 5.9 s; 800 ms aos 7.6 s
+
+Servidor (linhas novas: 23): P_CL2LS 2, P_CL2FE 6, entradas 1, pedidos de login 1 (página enviou 1), recusas de login 0
+       1  P_CL2LS_REQ_LOGIN
+       1  P_CL2LS_REQ_CHAR_SELECT
+       3  P_CL2FE_REP_LIVE_CHECK
+       1  P_CL2FE_REQ_PC_ENTER
+       1  P_CL2FE_REQ_PC_LOADING_COMPLETE
+       1  P_CL2FE_REQ_PC_STOP
+  eventos:
+       2  [INFO] Done.
+       1  [INFO] Saving 1 players to DB...
+       1  New login connection! 127.0.0.1
+       1  Login Server: Login success. Welcome ffteste4c1c4b [6]
+       1  Login Server: Loaded 1 character
+       1  Login Server: Selected character [3]
+       1  Connecting to shard server
+       1  Login Server: Account [6] disconnected from login server
+       1  New shard connection! 127.0.0.1
+       1  (GM) Funny Benoitangel [3] has joined!
+       1  2 players
+       1  [INFO] Saving 2 players to DB...
+
+Capturas:
+  evento pedida aos 8.9 s, pronta aos 9.1 s: captura-01-evento.png  canvas visível 850x638, claros 0.693, cores 100000, não preta=true
+  fim pedida aos 69.1 s, pronta aos 69.3 s: captura-02-fim.png  canvas visível 850x638, claros 0.939, cores 100000, não preta=true
+
+Console: 0 erros em 0 grupos, 173 avisos em 3 grupos, 165 logs em 152 grupos
+window.ffLog (contagem da página): log 165 em 152 chaves, warn 4 em 1 chaves
+ERROS (0 grupos):
+AVISOS (3 grupos):
+     163  [1.6 s] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://127.0.0.1:23310/Build/webgl-trabalho.framework.js)
+       6  [0.3 s] WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://127.0.0.1:23310/Build/webgl-trabalho.framework.js)
+       4  [9.3 s] Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name:
+
+Chrome fechado: processos restantes do perfil 0, perfil apagado true
