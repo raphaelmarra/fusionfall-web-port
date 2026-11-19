@@ -50,3 +50,11 @@
 [ 111.4 s] ação {"espera":8}
 [ 111.5 s] captura intro-b (pedida aos 111.4 s): captura-10-intro-b.png (não preta=true, cores 60117)
 [ 111.5 s] ação {"captura":"intro-b"}
+[ 119.6 s] ação {"espera":8}
+[ 119.7 s] captura intro-c (pedida aos 119.6 s): captura-11-intro-c.png (não preta=true, cores 100000)
+[ 119.7 s] ação {"captura":"intro-c"}
+[ 120.2 s] console: 3536 mensagens (164 textos distintos), 3201 erros; servidor: 74 linhas novas
+[ 127.7 s] ação {"espera":8}
+[ 127.8 s] captura intro-d (pedida aos 127.7 s): captura-12-intro-d.png (não preta=true, cores 24296)
+[ 127.8 s] ação {"captura":"intro-d"}
+[ 130.2 s] console: 3562 mensagens (172 textos distintos), 3202 erros; servidor: 74 linhas novas
