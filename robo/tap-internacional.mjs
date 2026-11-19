@@ -34,26 +34,53 @@ let seq = 0;
 
 const grava = (o) => { const l = JSON.stringify({ t: new Date().toISOString(), ...o }); fs.appendFileSync(SAIDA, l + "\n"); console.log(l); };
 
+// Decifra com a chave atual da conexão; se o tipo não for conhecido, testa as outras candidatas e fixa a que acertar.
+// Candidatas: chave padrão, a chave FE (derivada da versão do cliente, ou achada por busca no 1º pacote do servidor no shard)
+// e a chave E derivada do REP_PC_ENTER_SUCC.
+const reconhecido = (claro) => nomes.has(new DataView(claro.buffer, claro.byteOffset).getUint32(0, true) >>> 0);
+function decifraComTeste(c, dir, corpo) {
+  const atual = dir === "C>S" ? c.chaveCS : c.chaveSC;
+  let claro = decifra(corpo.slice(), atual);
+  if (reconhecido(claro)) return claro;
+  const cand = [CHAVE_PADRAO, ...c.outras];
+  if (dir === "S>C" && c.porta === PORTA_SHARD && !c.feAchada) {
+    if (versaoC != null) cand.push(novaChave(padrao64, versaoC - 1, 0));
+    cand.push(null);   // null = busca por força bruta da versão do cliente (0..4096)
+  }
+  for (const k of cand) {
+    if (k === null) {
+      for (let v = 0; v <= 4096; v++) {
+        const kk = novaChave(padrao64, v, 0);
+        const t = decifra(corpo.slice(), kk);
+        if (reconhecido(t)) { c.feAchada = true; c.versaoAchada = v + 1; c.outras.push(kk); if (dir === "C>S") c.chaveCS = kk; else c.chaveSC = kk; return t; }
+      }
+      continue;
+    }
+    const t = decifra(corpo.slice(), k);
+    if (reconhecido(t)) { if (dir === "C>S") c.chaveCS = k; else c.chaveSC = k; if (k !== CHAVE_PADRAO) c.feAchada = c.feAchada || dir === "S>C"; return t; }
+  }
+  return claro;
+}
+
 function trata(c, dir, corpo) {
-  const chave = dir === "C>S" ? c.chaveCS : c.chaveSC;
-  const claro = decifra(corpo.slice(), chave);
+  const claro = decifraComTeste(c, dir, corpo);
   const { tipo, struct } = abre(claro);
   const nome = nomes.get(tipo >>> 0) || "?0x" + (tipo >>> 0).toString(16);
   const evento = { c: c.id, porta: c.porta, dir, tipo: nome, n: corpo.length };
-  if (!nomes.has(tipo >>> 0)) { c.desconhecidos++; if (c.desconhecidos === 5) evento.aviso = "5 tipos desconhecidos seguidos: chave provavelmente errada"; } else c.desconhecidos = 0;
+  if (!nomes.has(tipo >>> 0)) { c.desconhecidos++; if (c.desconhecidos === 5) evento.aviso = "5 tipos desconhecidos seguidos: nenhuma chave candidata decifrou"; } else c.desconhecidos = 0;
   if (dir === "C>S" && (tipo >>> 0) === TIPO_LOGIN && struct.length > 144) versaoC = new DataView(struct.buffer, struct.byteOffset).getInt32(140, true);   // só a versão
   if (dir === "S>C" && (tipo >>> 0) === TIPO_ENTER_SUCC && struct.length >= 2700) {
     const dv = new DataView(struct.buffer, struct.byteOffset);
-    c.chaveCS = novaChave(dv.getBigUint64(2692, true), dv.getInt32(0, true), dv.getInt32(112, true));
-    if (versaoC != null) c.chaveSC = novaChave(padrao64, versaoC - 1, 0);
-    evento.chaves = "trocadas" + (versaoC == null ? " (sem versão do cliente: S>C continua na chave padrão)" : "");
+    const chaveE = novaChave(dv.getBigUint64(2692, true), dv.getInt32(0, true), dv.getInt32(112, true));
+    c.outras.push(chaveE); c.chaveCS = chaveE;   // o cliente passa a cifrar com a chave E nova
+    evento.chaves = "E do cliente derivada" + (c.versaoAchada ? `; versão do cliente achada: ${c.versaoAchada}` : "");
   }
   grava(evento);
 }
 
 function ponte(escuta, portaAlvo) {
   net.createServer((cli) => {
-    const c = { id: ++seq, porta: portaAlvo, chaveCS: CHAVE_PADRAO, chaveSC: CHAVE_PADRAO, desconhecidos: 0, cs: new Remontador(), sc: new Remontador() };
+    const c = { id: ++seq, porta: portaAlvo, chaveCS: CHAVE_PADRAO, chaveSC: CHAVE_PADRAO, outras: [], feAchada: false, desconhecidos: 0, cs: new Remontador(), sc: new Remontador() };
     const up = net.connect(portaAlvo, ALVO);
     grava({ c: c.id, porta: portaAlvo, evento: "conexão aberta" });
     const fecha = (quem) => { grava({ c: c.id, porta: portaAlvo, evento: "conexão fechada", por: quem }); cli.destroy(); up.destroy(); };
