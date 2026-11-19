@@ -57,3 +57,9 @@ O tutorial não terminou pelo robô. O personagem entrou no mundo depois de `nod
 - Saída de cada sessão: `<rN>.txt`; ações e resultados: `<rN>/fila/*.json` e `*.feito`; log da rodada: `<rN>/relatorio.json`.
 - A senha não está em nenhum arquivo da pasta (busca no texto e nos `bruto.json.gz`: 0).
 - O log do servidor mostra o login da conta nova (o OpenFusion escreve "Welcome <login>"); isso não é editável sem mudar o servidor.
+
+## Medições do coordenador (2026-11-19, manhã)
+
+- **NavMeshSettings (ID 196) removida do build:** sem efeito visto. No build de trabalho (Development Build), que registra as classes que não carregam, as 38 cenas de tile carregaram sem nenhuma mensagem (`2026-11-19-completo/robo-23310` e `2026-11-19-patches/paineis`).
+- **Senha recusada no `robo/cria-conta.mjs`:** o OpenFusion exige `[a-zA-Z0-9!@#$%^&*()_+]{8,32}` (`CNLoginServer.cpp:678`), e o `base64url` gerava «-». O gerador passou a usar hexadecimal com 18 caracteres.
+- **Tela preta no 2º login do tutorial (r2):** `DrawGUITexture: texture is null` desde 6,4 s, repetido 7.145 vezes, e 27 `NullReferenceException` a partir de 58,5 s. O build de lançamento não traz a pilha. Próximo passo: repetir no build de trabalho com o perfil completo novo e uma conta ainda no tutorial.

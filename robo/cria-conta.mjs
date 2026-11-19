@@ -10,7 +10,7 @@ import { TIPO, CHAVE_PADRAO, empacota, Remontador, decifra, abre, pedidoLogin, n
 const iArq = process.argv.indexOf("--arquivo");
 const arqSaida = iArq > 0 ? process.argv[iArq + 1] : null;
 const login = "ffteste" + randomBytes(3).toString("hex");
-const senha = randomBytes(9).toString("base64url");
+const senha = randomBytes(9).toString("hex");   // base64url gerava «-», que o OpenFusion recusa (login recusado, código 4)
 const ws = new WebSocket("ws://127.0.0.1:23200/");
 ws.binaryType = "arraybuffer";
 const rem = new Remontador();
