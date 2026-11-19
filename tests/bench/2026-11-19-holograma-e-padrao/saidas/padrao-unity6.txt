@@ -1,0 +1,85 @@
+objetos em unity default resources: 498
+obj 17	Shader	Hidden/InternalErrorShader
+obj 68	Shader	Hidden/InternalClear
+obj 69	Shader	Hidden/Internal-Colored
+obj 70	Shader	Hidden/Internal-Loading
+obj 10100	Material	Font Material
+obj 10101	Shader	GUI/Text Shader
+obj 10102	Font	LegacyRuntime
+obj 10103	Texture2D	Font Texture	256x256 Alpha8
+malha 10200	pSphere1	vert=439	tri=760	bounds=Center: (0.00, 0.00, 0.00), Extents: (1.00, 1.00, 1.00)
+malha 10202	Cube	vert=24	tri=12	bounds=Center: (0.00, 0.00, 0.00), Extents: (0.50, 0.50, 0.50)
+malha 10203	pCylinder1	vert=124	tri=80	bounds=Center: (0.00, 0.00, 0.00), Extents: (1.00, 1.00, 1.00)
+malha 10204	pPlane1	vert=121	tri=200	bounds=Center: (0.00, 0.00, 0.00), Extents: (0.50, 0.00, 0.50)
+malha 10205	polySurface2	vert=410	tri=670	bounds=Center: (0.00, 0.00, 0.00), Extents: (1.00, 2.00, 1.00)
+malha 10206	Cylinder	vert=88	tri=80	bounds=Center: (0.00, 0.00, 0.00), Extents: (0.50, 1.00, 0.50)
+malha 10207	Sphere	vert=515	tri=768	bounds=Center: (0.00, 0.00, 0.00), Extents: (0.50, 0.50, 0.50)
+malha 10208	Capsule	vert=550	tri=832	bounds=Center: (0.00, 0.00, 0.00), Extents: (0.50, 1.00, 0.50)
+malha 10209	Plane	vert=121	tri=200	bounds=Center: (0.00, 0.00, 0.00), Extents: (5.00, 0.00, 5.00)
+malha 10210	Quad	vert=4	tri=2	bounds=Center: (0.00, 0.00, 0.00), Extents: (0.50, 0.50, 0.00)
+malha 10211	Icosphere	vert=42	tri=80	bounds=Center: (0.00, 0.00, 0.00), Extents: (1.02, 1.07, 1.07)
+malha 10212	icosahedron	vert=12	tri=20	bounds=Center: (0.00, 0.00, 0.00), Extents: (1.12, 1.07, 1.26)
+malha 10213	pyramid	vert=5	tri=6	bounds=Center: (0.00, 0.00, 0.50), Extents: (1.00, 1.00, 0.50)
+obj 11000	GUISkin	GameSkin
+obj 11001	Texture2D	box	12x12 RGBA32
+obj 11002	Texture2D	button active	12x12 RGBA32
+obj 11003	Texture2D	button hover	12x12 RGBA32
+obj 11004	Texture2D	button on hover	12x12 RGBA32
+obj 11005	Texture2D	button on	12x12 RGBA32
+obj 11006	Texture2D	button	12x12 RGBA32
+obj 11007	Texture2D	horizontal scrollbar thumb	12x12 RGBA32
+obj 11008	Texture2D	horizontal scrollbar	18x15 RGBA32
+obj 11009	Texture2D	horizontalslider	8x7 RGBA32
+obj 11010	Texture2D	slider thumb active	8x12 RGBA32
+obj 11011	Texture2D	slider thumb	8x12 RGBA32
+obj 11012	Texture2D	slidert humb hover	8x12 RGBA32
+obj 11013	Texture2D	toggle active	14x14 RGBA32
+obj 11014	Texture2D	toggle hover	14x14 RGBA32
+obj 11015	Texture2D	toggle on hover	14x14 RGBA32
+obj 11016	Texture2D	toggle on	14x14 RGBA32
+obj 11017	Texture2D	toggle on active	14x14 RGBA32
+obj 11018	Texture2D	toggle	14x14 RGBA32
+obj 11019	Texture2D	vertical scrollbar thumb	12x12 RGBA32
+obj 11020	Texture2D	vertical scrollbar	15x18 RGBA32
+obj 11021	Texture2D	verticalslider	7x8 RGBA32
+obj 11022	Texture2D	window on	17x27 RGBA32
+obj 11023	Texture2D	window	17x27 RGBA32
+obj 11024	Texture2D	textfield	12x12 RGBA32
+obj 11025	Texture2D	textfield on	12x12 RGBA32
+obj 11026	Texture2D	textfield hover	12x12 RGBA32
+obj 12001	MonoScript	GUISkin
+skin do jogo: GameSkin id=11000
+estilo box.Normal	11001	box	12x12
+estilo button.Normal	11006	button	12x12
+estilo button.Hover	11003	button hover	12x12
+estilo button.Active	11002	button active	12x12
+estilo button.OnNormal	11005	button on	12x12
+estilo button.OnHover	11004	button on hover	12x12
+estilo button.OnActive	11002	button active	12x12
+estilo toggle.Normal	11018	toggle	14x14
+estilo toggle.Hover	11014	toggle hover	14x14
+estilo toggle.Active	11013	toggle active	14x14
+estilo toggle.OnNormal	11016	toggle on	14x14
+estilo toggle.OnHover	11015	toggle on hover	14x14
+estilo toggle.OnActive	11017	toggle on active	14x14
+estilo window.Normal	11023	window	17x27
+estilo window.OnNormal	11022	window on	17x27
+estilo textField.Normal	11024	textfield	12x12
+estilo textField.Hover	11026	textfield hover	12x12
+estilo textField.Focused	11026	textfield hover	12x12
+estilo textField.OnNormal	11025	textfield on	12x12
+estilo textArea.Normal	11024	textfield	12x12
+estilo textArea.Hover	11026	textfield hover	12x12
+estilo textArea.OnNormal	11025	textfield on	12x12
+estilo horizontalSlider.Normal	11009	horizontalslider	8x7
+estilo horizontalSliderThumb.Normal	11011	slider thumb	8x12
+estilo horizontalSliderThumb.Hover	11012	slidert humb hover	8x12
+estilo horizontalSliderThumb.Active	11010	slider thumb active	8x12
+estilo verticalSlider.Normal	11021	verticalslider	7x8
+estilo verticalSliderThumb.Normal	11011	slider thumb	8x12
+estilo verticalSliderThumb.Hover	11012	slidert humb hover	8x12
+estilo verticalSliderThumb.Active	11010	slider thumb active	8x12
+estilo horizontalScrollbar.Normal	11008	horizontal scrollbar	18x15
+estilo horizontalScrollbarThumb.Normal	11007	horizontal scrollbar thumb	12x12
+estilo verticalScrollbar.Normal	11020	vertical scrollbar	15x18
+estilo verticalScrollbarThumb.Normal	11019	vertical scrollbar thumb	12x12

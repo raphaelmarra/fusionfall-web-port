@@ -1,0 +1,2 @@
+objetos skin 25 nomes 25 refs 537 sem nome 0
+estados no original 34 divergem do Unity 6 []

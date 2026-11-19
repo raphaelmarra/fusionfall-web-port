@@ -1,0 +1,398 @@
+{
+ "cams": [
+  {
+   "arq": "main.unity3d|mainData",
+   "pid": 40,
+   "go": "MainCamera",
+   "tt": {
+    "m_FileID": 0,
+    "m_PathID": 0
+   },
+   "chaves": [
+    "m_TargetTexture"
+   ]
+  },
+  {
+   "arq": "main.unity3d|sharedassets0.assets",
+   "pid": 1363,
+   "go": "Camera",
+   "tt": {
+    "m_FileID": 0,
+    "m_PathID": 571
+   },
+   "chaves": [
+    "m_TargetTexture"
+   ]
+  },
+  {
+   "arq": "main.unity3d|sharedassets0.assets",
+   "pid": 1405,
+   "go": "NanoTuningCamera",
+   "tt": {
+    "m_FileID": 0,
+    "m_PathID": 0
+   },
+   "chaves": [
+    "m_TargetTexture"
+   ]
+  },
+  {
+   "arq": "main.unity3d|sharedassets0.assets",
+   "pid": 1407,
+   "go": "NanoMachineCamera",
+   "tt": {
+    "m_FileID": 0,
+    "m_PathID": 0
+   },
+   "chaves": [
+    "m_TargetTexture"
+   ]
+  },
+  {
+   "arq": "main.unity3d|sharedassets0.assets",
+   "pid": 1413,
+   "go": "Camera",
+   "tt": {
+    "m_FileID": 0,
+    "m_PathID": 0
+   },
+   "chaves": [
+    "m_TargetTexture"
+   ]
+  },
+  {
+   "arq": "main.unity3d|sharedassets0.assets",
+   "pid": 1421,
+   "go": "OwnCamera",
+   "tt": {
+    "m_FileID": 0,
+    "m_PathID": 0
+   },
+   "chaves": [
+    "m_TargetTexture"
+   ]
+  },
+  {
+   "arq": "main.unity3d|sharedassets0.assets",
+   "pid": 1423,
+   "go": "Nano3Camera",
+   "tt": {
+    "m_FileID": 0,
+    "m_PathID": 0
+   },
+   "chaves": [
+    "m_TargetTexture"
+   ]
+  },
+  {
+   "arq": "main.unity3d|sharedassets0.assets",
+   "pid": 1425,
+   "go": "Nano2Camera",
+   "tt": {
+    "m_FileID": 0,
+    "m_PathID": 0
+   },
+   "chaves": [
+    "m_TargetTexture"
+   ]
+  },
+  {
+   "arq": "main.unity3d|sharedassets0.assets",
+   "pid": 1427,
+   "go": "Nano1Camera",
+   "tt": {
+    "m_FileID": 0,
+    "m_PathID": 0
+   },
+   "chaves": [
+    "m_TargetTexture"
+   ]
+  },
+  {
+   "arq": "main.unity3d|sharedassets0.assets",
+   "pid": 1429,
+   "go": "NpcCamera",
+   "tt": {
+    "m_FileID": 0,
+    "m_PathID": 0
+   },
+   "chaves": [
+    "m_TargetTexture"
+   ]
+  },
+  {
+   "arq": "main.unity3d|sharedassets0.assets",
+   "pid": 1431,
+   "go": "TryOn",
+   "tt": {
+    "m_FileID": 0,
+    "m_PathID": 0
+   },
+   "chaves": [
+    "m_TargetTexture"
+   ]
+  },
+  {
+   "arq": "main.unity3d|sharedassets0.assets",
+   "pid": 1456,
+   "go": "NPC_RTCamera",
+   "tt": {
+    "m_FileID": 0,
+    "m_PathID": 0
+   },
+   "chaves": [
+    "m_TargetTexture"
+   ]
+  },
+  {
+   "arq": "main.unity3d|sharedassets0.assets",
+   "pid": 1480,
+   "go": "EnchantNPCCamera",
+   "tt": {
+    "m_FileID": 0,
+    "m_PathID": 0
+   },
+   "chaves": [
+    "m_TargetTexture"
+   ]
+  },
+  {
+   "arq": "main.unity3d|sharedassets0.assets",
+   "pid": 1482,
+   "go": "EnchantNPCCamera2",
+   "tt": {
+    "m_FileID": 0,
+    "m_PathID": 0
+   },
+   "chaves": [
+    "m_TargetTexture"
+   ]
+  },
+  {
+   "arq": "main.unity3d|sharedassets0.assets",
+   "pid": 1492,
+   "go": "combiNPCCamera",
+   "tt": {
+    "m_FileID": 0,
+    "m_PathID": 0
+   },
+   "chaves": [
+    "m_TargetTexture"
+   ]
+  },
+  {
+   "arq": "main.unity3d|sharedassets0.assets",
+   "pid": 1494,
+   "go": "combiNPCCamera2",
+   "tt": {
+    "m_FileID": 0,
+    "m_PathID": 0
+   },
+   "chaves": [
+    "m_TargetTexture"
+   ]
+  },
+  {
+   "arq": "main.unity3d|sharedassets0.assets",
+   "pid": 1497,
+   "go": "rankNPCCamera",
+   "tt": {
+    "m_FileID": 0,
+    "m_PathID": 0
+   },
+   "chaves": [
+    "m_TargetTexture"
+   ]
+  },
+  {
+   "arq": "main.unity3d|sharedassets0.assets",
+   "pid": 1525,
+   "go": "RTCamera",
+   "tt": {
+    "m_FileID": 0,
+    "m_PathID": 0
+   },
+   "chaves": [
+    "m_TargetTexture"
+   ]
+  },
+  {
+   "arq": "main.unity3d|sharedassets0.assets",
+   "pid": 1527,
+   "go": "Camera1",
+   "tt": {
+    "m_FileID": 0,
+    "m_PathID": 0
+   },
+   "chaves": [
+    "m_TargetTexture"
+   ]
+  },
+  {
+   "arq": "main.unity3d|sharedassets0.assets",
+   "pid": 1529,
+   "go": "Camera0",
+   "tt": {
+    "m_FileID": 0,
+    "m_PathID": 0
+   },
+   "chaves": [
+    "m_TargetTexture"
+   ]
+  },
+  {
+   "arq": "main.unity3d|sharedassets0.assets",
+   "pid": 1531,
+   "go": "Camera2",
+   "tt": {
+    "m_FileID": 0,
+    "m_PathID": 0
+   },
+   "chaves": [
+    "m_TargetTexture"
+   ]
+  },
+  {
+   "arq": "main.unity3d|sharedassets0.assets",
+   "pid": 1533,
+   "go": "Camera3",
+   "tt": {
+    "m_FileID": 0,
+    "m_PathID": 0
+   },
+   "chaves": [
+    "m_TargetTexture"
+   ]
+  },
+  {
+   "arq": "main.unity3d|sharedassets0.assets",
+   "pid": 1540,
+   "go": "RTCamera",
+   "tt": {
+    "m_FileID": 0,
+    "m_PathID": 0
+   },
+   "chaves": [
+    "m_TargetTexture"
+   ]
+  },
+  {
+   "arq": "main.unity3d|sharedassets0.assets",
+   "pid": 1557,
+   "go": "p2powncamera",
+   "tt": {
+    "m_FileID": 0,
+    "m_PathID": 0
+   },
+   "chaves": [
+    "m_TargetTexture"
+   ]
+  },
+  {
+   "arq": "main.unity3d|sharedassets0.assets",
+   "pid": 1577,
+   "go": "OtherUser_RTCamera",
+   "tt": {
+    "m_FileID": 0,
+    "m_PathID": 0
+   },
+   "chaves": [
+    "m_TargetTexture"
+   ]
+  },
+  {
+   "arq": "main.unity3d|sharedassets0.assets",
+   "pid": 1581,
+   "go": "Player_RTCamera",
+   "tt": {
+    "m_FileID": 0,
+    "m_PathID": 0
+   },
+   "chaves": [
+    "m_TargetTexture"
+   ]
+  }
+ ],
+ "rts": [
+  {
+   "arq": "main.unity3d|sharedassets0.assets",
+   "pid": 571,
+   "nome": "Dexter_Hologram",
+   "w": 512,
+   "h": 512,
+   "df": 2,
+   "campos": {
+    "m_Name": "Dexter_Hologram",
+    "m_Width": 512,
+    "m_Height": 512,
+    "m_DepthFormat": 2,
+    "m_ColorFormat": 0,
+    "m_IsPowerOfTwo": true,
+    "m_IsCubemap": false,
+    "m_MipMap": false
+   }
+  }
+ ],
+ "materiais_lidos": 9090,
+ "materiais_com_rt": [
+  {
+   "arq": "main.unity3d|sharedassets0.assets",
+   "pid": 899,
+   "nome": "Hologram",
+   "shader": {
+    "m_FileID": 0,
+    "m_PathID": 728
+   },
+   "texs": [
+    [
+     {
+      "name": "_MainTex"
+     },
+     {
+      "m_Texture": {
+       "m_FileID": 0,
+       "m_PathID": 571
+      },
+      "m_Scale": {
+       "x": 0.25,
+       "y": 0.25
+      },
+      "m_Offset": {
+       "x": 0.0,
+       "y": -0.0009480228764005005
+      },
+      "m_Pivot": {
+       "x": 0.0,
+       "y": 0.0
+      },
+      "m_Rotation": 0.0
+     }
+    ],
+    [
+     {
+      "name": "_DecalTex"
+     },
+     {
+      "m_Texture": {
+       "m_FileID": 0,
+       "m_PathID": 368
+      },
+      "m_Scale": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "m_Offset": {
+       "x": 0.0,
+       "y": 0.0
+      },
+      "m_Pivot": {
+       "x": 0.0,
+       "y": 0.0
+      },
+      "m_Rotation": 0.0
+     }
+    ]
+   ]
+  }
+ ]
+}

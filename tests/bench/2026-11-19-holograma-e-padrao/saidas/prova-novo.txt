@@ -1,0 +1,10 @@
+== WebGL: bundle gerado
+Hidden_TerrainEngine_Splatmap_Realtime-AddPass.shader	nome=Hidden/TerrainEngine/Splatmap/Realtime-AddPass	suportado=True	temErro=False	erros[GLES3x]=0
+Hidden_TerrainEngine_Splatmap_Realtime-BlendPass.shader	nome=Hidden/TerrainEngine/Splatmap/Realtime-BlendPass	suportado=True	temErro=False	erros[GLES3x]=0
+Hidden_TerrainEngine_Splatmap_Realtime-FirstPass.shader	nome=Hidden/TerrainEngine/Splatmap/Realtime-FirstPass	suportado=True	temErro=False	erros[GLES3x]=0
+Hidden_TerrainEngine_Splatmap_Realtime-UnfilteredPass.shader	nome=Hidden/TerrainEngine/Splatmap/Realtime-UnfilteredPass	suportado=True	temErro=False	erros[GLES3x]=0
+== StandaloneOSX: bundle gerado
+Hidden_TerrainEngine_Splatmap_Realtime-AddPass.shader	nome=Hidden/TerrainEngine/Splatmap/Realtime-AddPass	suportado=True	temErro=False	erros[Metal]=0
+Hidden_TerrainEngine_Splatmap_Realtime-BlendPass.shader	nome=Hidden/TerrainEngine/Splatmap/Realtime-BlendPass	suportado=True	temErro=False	erros[Metal]=0
+Hidden_TerrainEngine_Splatmap_Realtime-FirstPass.shader	nome=Hidden/TerrainEngine/Splatmap/Realtime-FirstPass	suportado=True	temErro=False	erros[Metal]=0
+Hidden_TerrainEngine_Splatmap_Realtime-UnfilteredPass.shader	nome=Hidden/TerrainEngine/Splatmap/Realtime-UnfilteredPass	suportado=True	temErro=False	erros[Metal]=0

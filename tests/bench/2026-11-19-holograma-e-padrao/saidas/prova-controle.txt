@@ -1,0 +1,13 @@
+== WebGL: bundle gerado
+Hidden_TerrainEngine_Splatmap_Realtime-AddPass.shader	nome=Hidden/TerrainEngine/Splatmap/Realtime-AddPass	suportado=True	temErro=True	erros[GLES3x]=0
+Hidden_TerrainEngine_Splatmap_Realtime-BlendPass.shader	nome=Hidden/TerrainEngine/Splatmap/Realtime-BlendPass	suportado=True	temErro=True	erros[GLES3x]=0
+Hidden_TerrainEngine_Splatmap_Realtime-FirstPass.shader	nome=Hidden/TerrainEngine/Splatmap/Realtime-FirstPass	suportado=True	temErro=False	erros[GLES3x]=0
+Hidden_TerrainEngine_Splatmap_Realtime-UnfilteredPass.shader	nome=Hidden/TerrainEngine/Splatmap/Realtime-UnfilteredPass	suportado=True	temErro=True	erros[GLES3x]=0
+== StandaloneOSX: bundle gerado
+Hidden_TerrainEngine_Splatmap_Realtime-AddPass.shader	nome=Hidden/TerrainEngine/Splatmap/Realtime-AddPass	suportado=True	temErro=True	erros[Metal]=1
+    Error: syntax error: unexpected token '(' (linha 37)
+Hidden_TerrainEngine_Splatmap_Realtime-BlendPass.shader	nome=Hidden/TerrainEngine/Splatmap/Realtime-BlendPass	suportado=True	temErro=True	erros[Metal]=1
+    Error: syntax error: unexpected token '(' (linha 37)
+Hidden_TerrainEngine_Splatmap_Realtime-FirstPass.shader	nome=Hidden/TerrainEngine/Splatmap/Realtime-FirstPass	suportado=True	temErro=True	erros[Metal]=0
+Hidden_TerrainEngine_Splatmap_Realtime-UnfilteredPass.shader	nome=Hidden/TerrainEngine/Splatmap/Realtime-UnfilteredPass	suportado=True	temErro=True	erros[Metal]=1
+    Error: syntax error: unexpected token '(' (linha 37)

@@ -1,0 +1,28 @@
+diff -r gerado-antigo/Hidden_TerrainEngine_Splatmap_Realtime-AddPass.shader gerado-novo/Hidden_TerrainEngine_Splatmap_Realtime-AddPass.shader
+35d34
+< 			float4 _PPLAmbient;
+85c84
+< 				c[0] = _PPLAmbient;
+---
+> 				c[0] = UNITY_LIGHTMODEL_AMBIENT;
+diff -r gerado-antigo/Hidden_TerrainEngine_Splatmap_Realtime-BlendPass.shader gerado-novo/Hidden_TerrainEngine_Splatmap_Realtime-BlendPass.shader
+35d34
+< 			float4 _PPLAmbient;
+85c84
+< 				c[0] = _PPLAmbient;
+---
+> 				c[0] = UNITY_LIGHTMODEL_AMBIENT;
+diff -r gerado-antigo/Hidden_TerrainEngine_Splatmap_Realtime-FirstPass.shader gerado-novo/Hidden_TerrainEngine_Splatmap_Realtime-FirstPass.shader
+34d33
+< 			float4 _PPLAmbient;
+84c83
+< 				c[0] = _PPLAmbient;
+---
+> 				c[0] = UNITY_LIGHTMODEL_AMBIENT;
+diff -r gerado-antigo/Hidden_TerrainEngine_Splatmap_Realtime-UnfilteredPass.shader gerado-novo/Hidden_TerrainEngine_Splatmap_Realtime-UnfilteredPass.shader
+35d34
+< 			float4 _PPLAmbient;
+85c84
+< 				c[0] = _PPLAmbient;
+---
+> 				c[0] = UNITY_LIGHTMODEL_AMBIENT;
