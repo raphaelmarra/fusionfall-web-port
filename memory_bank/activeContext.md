@@ -48,6 +48,8 @@ Plano aprovado pelo RM em 2026-11-16: `docs/PLANO.md`. Portar o cliente original
 
 **Plano de auditoria:** docs/AUDITORIA.md (camadas A–K, auditorias novas C1, D1, E1, F1, G1, H1; decisões R1–R4 do RM).
 
+**Grupo 1 pronto (derived/pendente/grupo1/aplica.py, testado em cópia):** runInBackground, executionOrder 1 do MY STUFF, Thread.Sleep→Dorme, PlayerPrefs com Save, autologin sem laço. Aplicar depois da rodada, junto com derived/pendente/qualidade. Grupo 2 (shaders da água e névoa) com subagente em derived/pendente/shaders.
+
 **Distância (aprovado):** patch pronto em derived/pendente/qualidade/aplica.py; aplicar com o Unity parado depois da rodada, build do player, ler a linha [sistema].
 
 **Névoa: causa provada (tests/bench/2026-11-19-nevoa/cenario.md).** Os bundles das 23312/23314 (06:31) saíram antes do patch de `m_FogStripping` (06:49) e só têm a variante sem névoa. Correção: rodada completa de bundles com o patch. Diagnóstico temporário já removido. Fila do RM: brilho, retângulo rosa, mini mapa (novo). **Rodada completa iniciada às 15:04 (tests/bench/2026-11-19-rodada-150412, saída derived/webgl-completo2, log em run/rodada-completa2/saida.txt; NÃO editar client/ até o FIM).** Depois: publicar na 23312 (trocar Build/ e bundles/, manter ffPortas e sem autologin) e conferir névoa, água, SETTINGS, rosa, mini mapa (shader MiniMapRender: alfa vem do _DecalTex) e brilho.
