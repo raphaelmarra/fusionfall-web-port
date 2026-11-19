@@ -1,0 +1,3 @@
+[{"espera":3},{"captura":"inicio"},
+ {"clique":[650,450]},{"espera":2},{"captura":"dialogo-1"},
+ {"espera":2},{"captura":"dialogo-2"}]

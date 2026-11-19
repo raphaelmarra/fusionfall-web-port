@@ -1,0 +1,267 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Text;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+
+public static class Spike
+{
+    static readonly StringBuilder sb = new StringBuilder();
+    static int falhas;
+    static void L(string s) { sb.AppendLine(s); }
+    static void Ok(bool ok, string s) { if (!ok) falhas++; L((ok ? "PASSOU " : "FALHOU ") + s); }
+    static readonly CultureInfo CI = CultureInfo.InvariantCulture;
+
+    public static void Tudo()
+    {
+        string saida = Environment.GetEnvironmentVariable("SPIKE_OUT") ?? "spike.txt";
+        try
+        {
+            EditorSceneManager.NewScene(NewSceneSetup.EmptyScene);
+            L("Unity " + Application.unityVersion + " | espaço de cor " + PlayerSettings.colorSpace + " | gráficos " + SystemInfo.graphicsDeviceType);
+            A(); B(); C();
+        }
+        catch (Exception e) { falhas++; L("EXCEÇÃO " + e); }
+        L("falhas: " + falhas);
+        File.WriteAllText(saida, sb.ToString());
+    }
+
+    // ---- A: identidade dos shaders internos pelo identificador local
+    static void A()
+    {
+        L("\n== A: shaders internos por identificador ==");
+        string[] nomes = { "Legacy Shaders/Diffuse", "Skybox/6 Sided", "GUI/Text Shader", "Legacy Shaders/Particles/Additive",
+            "Legacy Shaders/Particles/Alpha Blended", "Legacy Shaders/Particles/Additive (Soft)", "Legacy Shaders/Particles/~Additive-Multiply",
+            "Legacy Shaders/Particles/Multiply", "Legacy Shaders/Particles/Multiply (Double)", "Legacy Shaders/Particles/VertexLit Blended",
+            "Legacy Shaders/Particles/Alpha Blended Premultiply", "Legacy Shaders/Particles/Anim Alpha Blended", "Particles/Standard Unlit" };
+        foreach (var n in nomes) { var s = Shader.Find(n); if (s == null) { L("  (não existe) " + n); } }
+        var porId = new SortedDictionary<long, string>();
+        foreach (var s in Resources.FindObjectsOfTypeAll<Shader>())
+            if (AssetDatabase.TryGetGUIDAndLocalFileIdentifier(s, out string guid, out long id) && guid.StartsWith("0000000000000000"))
+                porId[id] = s.name + " (" + AssetDatabase.GetAssetPath(s) + ", guid " + guid + ")";
+        foreach (var kv in porId) if (kv.Key == 7 || kv.Key == 104 || kv.Key == 10101 || (kv.Key >= 195 && kv.Key <= 215)) L("  " + kv.Key + " = " + kv.Value);
+        porId.TryGetValue(7, out string s7); porId.TryGetValue(104, out string s104); porId.TryGetValue(10101, out string s10101); porId.TryGetValue(200, out string s200);
+        Ok(s7 != null && s7.StartsWith("Legacy Shaders/Diffuse ") && s104 != null && s104.StartsWith("Skybox/") && s10101 != null && s10101.StartsWith("GUI/Text Shader"),
+           "A1 calibração 7/104/10101");
+        Ok(s200 != null && s200.Contains("Particles/Additive"), "A2 o 200 é " + (s200 ?? "nulo"));
+    }
+
+    // ---- B: shader novo e render comparado
+    static void B()
+    {
+        L("\n== B: shader Particles/Additive ==");
+        AssetDatabase.ImportAsset("Assets/ShadersOriginais/Particles_Additive.shader", ImportAssetOptions.ForceUpdate);
+        var novo = AssetDatabase.LoadAssetAtPath<Shader>("Assets/ShadersOriginais/Particles_Additive.shader");
+        var msgs = novo != null ? ShaderUtil.GetShaderMessages(novo) : new ShaderMessage[0];
+        foreach (var m in msgs) L("  mensagem: " + m.severity + " " + m.message);
+        Ok(novo != null && !ShaderUtil.ShaderHasError(novo) && novo.isSupported && Shader.Find("Particles/Additive") == novo,
+           "B1 compila, é suportado e Shader.Find devolve o novo (fila " + (novo != null ? novo.renderQueue : -1) + ")");
+        var tint = new Color(1f, 0.7268024682998657f, 0.9539177417755127f, 1f);
+        var branca = Textura(new Color32(255, 255, 255, 255));
+        var cinza = Textura(new Color32(128, 128, 128, 128));
+        var meio = new Color32(128, 128, 128, 128);
+        var embutido = Shader.Find("Legacy Shaders/Particles/Additive");
+        var difuso = Shader.Find("Legacy Shaders/Diffuse");
+        void Caso(string nome, Shader sh, Texture2D tex, Color32 vc, Color32 esperado)
+        {
+            var c = Render(sh, tex, tint, vc);
+            bool ok = Math.Abs(c.r - esperado.r) <= 2 && Math.Abs(c.g - esperado.g) <= 2 && Math.Abs(c.b - esperado.b) <= 2;
+            Ok(ok, $"B2 {nome}: pixel {c.r},{c.g},{c.b} esperado {esperado.r},{esperado.g},{esperado.b}");
+        }
+        Caso("novo, textura branca", novo, branca, meio, new Color32(255, 185, 243, 255));
+        Caso("novo, textura 0,5", novo, cinza, meio, new Color32(64, 46, 61, 255));
+        Caso("novo, cor de vértice 0", novo, branca, new Color32(0, 0, 0, 0), new Color32(0, 0, 0, 255));
+        Caso("embutido Legacy Particles/Additive, textura branca", embutido, branca, meio, new Color32(255, 185, 243, 255));
+        Caso("embutido Legacy Particles/Additive, textura 0,5", embutido, cinza, meio, new Color32(64, 46, 61, 255));
+        var d = Render(difuso, branca, tint, meio);
+        L($"  referência: troca atual Legacy Shaders/Diffuse, textura branca: pixel {d.r},{d.g},{d.b}");
+    }
+
+    static Texture2D Textura(Color32 c)
+    {
+        var t = new Texture2D(4, 4, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point };
+        t.SetPixels32(Enumerable.Repeat(c, 16).ToArray()); t.Apply(); return t;
+    }
+
+    static Color32 Render(Shader sh, Texture tex, Color tint, Color32 vc)
+    {
+        var rt = new RenderTexture(64, 64, 24, RenderTextureFormat.ARGB32);
+        var cam = new GameObject("cam").AddComponent<Camera>();
+        cam.orthographic = true; cam.orthographicSize = 1f; cam.transform.position = new Vector3(0, 0, -5);
+        cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = Color.black; cam.targetTexture = rt;
+        var go = new GameObject("quad");
+        var m = new Mesh { vertices = new[] { new Vector3(-2, -2, 0), new Vector3(-2, 2, 0), new Vector3(2, -2, 0), new Vector3(2, 2, 0) },
+            uv = new[] { new Vector2(0, 0), new Vector2(0, 1), new Vector2(1, 0), new Vector2(1, 1) }, triangles = new[] { 0, 1, 2, 2, 1, 3 },
+            colors32 = Enumerable.Repeat(vc, 4).ToArray() };
+        go.AddComponent<MeshFilter>().sharedMesh = m;
+        var mat = new Material(sh);
+        if (mat.HasProperty("_TintColor")) mat.SetColor("_TintColor", tint);
+        mat.mainTexture = tex; mat.mainTextureScale = new Vector2(1, -1);
+        go.AddComponent<MeshRenderer>().sharedMaterial = mat;
+        cam.Render();
+        RenderTexture.active = rt;
+        var leitura = new Texture2D(64, 64, TextureFormat.RGBA32, false);
+        leitura.ReadPixels(new Rect(0, 0, 64, 64), 0, 0); leitura.Apply();
+        RenderTexture.active = null;
+        var c = leitura.GetPixel(32, 32);
+        UnityEngine.Object.DestroyImmediate(go); UnityEngine.Object.DestroyImmediate(cam.gameObject);
+        return c;
+    }
+
+    // ---- C: repasse das curvas, lidas do arquivo original (casos.txt)
+    class Caso { public long id; public string nome; public float L, tam; public AnimationCurve W, H, R; public Rect[] T; }
+
+    static AnimationCurve Curva(string linha)
+    {
+        var c = new AnimationCurve();
+        string corpo = linha.Length > 2 ? linha.Substring(2) : "";
+        foreach (var k in corpo.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries))
+        {
+            var v = k.Split(',').Select(x => float.Parse(x, CI)).ToArray();
+            c.AddKey(new Keyframe(v[0], v[1], v[2], v[3]));
+        }
+        return c;
+    }
+
+    static List<Caso> Casos()
+    {
+        var r = new List<Caso>();
+        var linhas = File.ReadAllLines(Environment.GetEnvironmentVariable("SPIKE_CASOS"));
+        for (int i = 0; i + 4 < linhas.Length; i += 5)
+        {
+            var cab = linhas[i].Split(' ');
+            float Campo(string p) => float.Parse(cab.First(x => x.StartsWith(p)).Substring(p.Length), CI);
+            var tl = linhas[i + 4].Length > 2 ? linhas[i + 4].Substring(2) : "";
+            r.Add(new Caso { id = long.Parse(cab[1]), nome = cab[2], L = Campo("L="), tam = Campo("tam="), W = Curva(linhas[i + 1]), H = Curva(linhas[i + 2]), R = Curva(linhas[i + 3]),
+                T = tl.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries).Select(q => { var v = q.Split(',').Select(x => float.Parse(x, CI)).ToArray(); return new Rect(v[0], v[1], v[2], v[3]); }).ToArray() });
+        }
+        return r;
+    }
+
+    // Mesmo sistema que o conversor monta (S5Tile.SistemaDe + Emissor), com os componentes de compatibilidade.
+    static GameObject Sistema(Caso k, Material mat)
+    {
+        var go = new GameObject(k.nome);
+        var ps = go.AddComponent<ParticleSystem>();
+        ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        var m = ps.main; m.startSpeed = 0f; m.playOnAwake = false; m.loop = true; m.simulationSpace = ParticleSystemSimulationSpace.World;
+        m.startLifetime = 3f; m.startSize = 0.1f; m.maxParticles = 160;
+        var em = ps.emission; em.enabled = false;
+        var sh = ps.shape; sh.enabled = false;
+        go.GetComponent<ParticleSystemRenderer>().sharedMaterial = mat;
+        var e = go.AddComponent<ParticleEmitter>(); e.minEnergy = e.maxEnergy = 3f; e.emit = false;
+        var pec = go.AddComponent<ParticleEmitterController>(); pec.lifeTime = k.L; pec.initialSize = k.tam; pec.textureKeys = k.T; pec.emit = true;
+        var r = go.AddComponent<ParticleRenderer>();
+        r.widthCurve = k.W; r.heightCurve = k.H; r.rotationCurve = k.R;
+        return go;
+    }
+
+    static ParticleSystem.Particle[] buf = new ParticleSystem.Particle[8];
+
+    // Uma partícula; avança em passos de 1 % da vida e mede tamanho e ângulo nas idades pedidas.
+    static List<(float idade, Vector3 tam, float ang)> Mede(GameObject go, Caso k, float[] idades)
+    {
+        var ps = go.GetComponent<ParticleSystem>();
+        ps.Simulate(0f, true, true, false);
+        go.GetComponent<ParticleEmitter>().Emit(go.transform.position, Vector3.zero, go.GetComponent<ParticleEmitterController>().initialSize, k.L, Color.white);
+        var r = new List<(float, Vector3, float)>();
+        float t = 0f, passo = k.L / 100f;
+        foreach (var a in idades)
+        {
+            while (t < a * k.L - 1e-6f) { ps.Simulate(passo, true, false, false); t += passo; }
+            int n = ps.GetParticles(buf);
+            if (n == 0) { r.Add((a, new Vector3(float.NaN, float.NaN, float.NaN), float.NaN)); continue; }
+            r.Add((a, buf[0].GetCurrentSize3D(ps), buf[0].rotation));
+        }
+        return r;
+    }
+
+    static bool Perto(float a, float b, float rel, float abs) => Math.Abs(a - b) <= Math.Max(abs, rel * Math.Abs(b));
+
+    static void C()
+    {
+        L("\n== C: curvas do FusionFall no ParticleSystem ==");
+        var mat = new Material(Shader.Find("Particles/Additive"));
+        mat.mainTexture = new Texture2D(64, 64, TextureFormat.RGBA32, false);
+        var idades = new[] { 0.25f, 0.5f, 0.75f };
+        foreach (var k in Casos())
+        {
+            var go = Sistema(k, mat);
+            var ps = go.GetComponent<ParticleSystem>();
+            var sz = ps.sizeOverLifetime; var rot = ps.rotationOverLifetime;
+            L($"\n-- caso {k.id} {k.nome}: vida {k.L}, chaves L{k.W.length} A{k.H.length} R{k.R.length}, sizeOverLifetime {sz.enabled}/{sz.separateAxes} modo {sz.x.mode}, rotationOverLifetime {rot.enabled} modo {rot.z.mode}, scalingMode {ps.main.scalingMode}");
+            if (k.W.length > 0) Ok(sz.enabled && sz.separateAxes, "C1 tamanho ligado com eixos separados");
+            if (k.R.length > 1 && k.R.keys.Any(q => q.value != k.R.keys[0].value)) Ok(rot.enabled, "C1 rotação ligada");
+            var med = Mede(go, k, idades);
+            foreach (var (a, tam, ang) in med)
+            {
+                float ew = k.W.length > 0 ? k.W.Evaluate(a) * k.tam : k.tam;
+                float eh = k.W.length > 0 ? (k.H.length > 0 ? k.H : k.W).Evaluate(a) * k.tam : k.tam;
+                Ok(Perto(tam.x, ew, 0.01f, 1e-3f) && Perto(tam.y, eh, 0.01f, 1e-3f), $"C2 idade {a}: tamanho {tam.x:0.####} × {tam.y:0.####}, esperado {ew:0.####} × {eh:0.####}");
+                if (k.R.length > 0)
+                {
+                    float ea = k.R.Evaluate(a);
+                    float dif = Mathf.Abs(Mathf.DeltaAngle(ang, ea));
+                    Ok(dif <= 2f, $"C4 idade {a}: ângulo {ang:0.##}°, esperado {ea:0.##}° (diferença {dif:0.##}°)");
+                }
+            }
+            if (k.W.length > 0)
+            {
+                go.GetComponent<ParticleEmitterController>().ConformToScale(2f);
+                var m2 = Mede(go, k, new[] { 0.5f });
+                float ew = k.W.Evaluate(0.5f) * 2f;
+                Ok(Perto(m2[0].tam.x, ew, 0.01f, 1e-3f), $"C3 ConformToScale(2): largura {m2[0].tam.x:0.####}, esperado {ew:0.####}");
+            }
+            if (k.T.Length > 0)
+            {
+                go.GetComponent<ParticleEmitterController>().SetupUVTiles();
+                var ts = ps.textureSheetAnimation;
+                Ok(ts.enabled && ts.mode == ParticleSystemAnimationMode.Sprites && ts.spriteCount == k.T.Length, $"C5 quadros: modo {ts.mode}, {ts.spriteCount} sprites de {k.T.Length}, ciclos {ts.cycleCount}");
+                int erradas = 0;
+                for (int i = 0; i < ts.spriteCount; i++)
+                {
+                    var esp = ParticleRenderer.RetanguloEmPixels(k.T[i], 64, 64); var got = ts.GetSprite(i).rect;
+                    if (esp != got) erradas++;
+                    if (i < 3 || i == ts.spriteCount - 1) L($"  quadro {i}: uv {k.T[i]} -> px {got}");
+                }
+                Ok(erradas == 0, "C5 retângulo de cada quadro lido de volta igual ao calculado");
+            }
+            UnityEngine.Object.DestroyImmediate(go);
+        }
+        C6(mat);
+    }
+
+    // Tamanho renderizado com localScale 2 contra 1 (o EffectEmitterController copia a escala do pai e chama ConformToScale).
+    static void C6(Material mat)
+    {
+        L("\n== C6: escala do objeto no tamanho renderizado ==");
+        var branca = Textura(new Color32(255, 255, 255, 255));
+        var m = new Material(Shader.Find("Particles/Additive")); m.mainTexture = branca; m.SetColor("_TintColor", new Color(0.5f, 0.5f, 0.5f, 0.5f));
+        int Largura(float escala)
+        {
+            var k = new Caso { nome = "escala", L = 1f, tam = 1f, W = new AnimationCurve(), H = new AnimationCurve(), R = new AnimationCurve(), T = new Rect[0] };
+            var go = Sistema(k, m); go.transform.localScale = Vector3.one * escala;
+            var ps = go.GetComponent<ParticleSystem>();
+            ps.Simulate(0f, true, true, false);
+            go.GetComponent<ParticleEmitter>().Emit(Vector3.zero, Vector3.zero, 1f, 1f, Color.white);
+            ps.Simulate(0.1f, true, false, false);
+            var rt = new RenderTexture(100, 100, 24, RenderTextureFormat.ARGB32);
+            var cam = new GameObject("cam").AddComponent<Camera>();
+            cam.orthographic = true; cam.orthographicSize = 2.5f; cam.transform.position = new Vector3(0, 0, -5);
+            cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = Color.black; cam.targetTexture = rt;
+            cam.Render();
+            RenderTexture.active = rt;
+            var t = new Texture2D(100, 100, TextureFormat.RGBA32, false); t.ReadPixels(new Rect(0, 0, 100, 100), 0, 0); t.Apply(); RenderTexture.active = null;
+            int n = 0; for (int x = 0; x < 100; x++) if (t.GetPixel(x, 50).r > 0.1f) n++;
+            L($"  localScale {escala}: scalingMode {ps.main.scalingMode}, {ps.particleCount} partícula(s), {n} px de largura (1 unidade = 20 px)");
+            UnityEngine.Object.DestroyImmediate(go); UnityEngine.Object.DestroyImmediate(cam.gameObject);
+            return n;
+        }
+        int a = Largura(1f), b = Largura(2f);
+        L($"  medição C6: razão {(a > 0 ? (float)b / a : float.NaN):0.##} (1 = a escala do objeto não muda o tamanho; 2 = muda)");
+    }
+}

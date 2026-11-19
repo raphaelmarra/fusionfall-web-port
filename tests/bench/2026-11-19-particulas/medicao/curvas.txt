@@ -1,0 +1,30 @@
+CustomAssetBundle-fa9dbcf4604f64024b06ff1d5e375918 renderers 675
+  stretch 0 545
+  stretch 4 62
+  stretch 5 68
+  uv 1x1 c1 568
+  uv 1x1 c600 27
+  uv 1x4 c1 1
+  uv 2x2 c1 2
+  uv 4x1 c1 1
+  uv 4x1 c600 1
+  uv 4x2 c1 25
+  uv 4x2 c600 5
+  uv 4x4 c1 37
+  uv 4x4 c600 4
+  uv 4x6 c600 1
+  uv 5x2 c1 1
+  uv 5x5 c1 1
+  uv 6x4 c1 1
+  (False, False, False) 25
+  (False, False, True) 52
+  (True, False, False) 359
+  (True, False, True) 157
+  (True, True, False) 75
+  (True, True, True) 7
+[14154, [{"time": 0.0, "value": 1.5, "inSlope": 0.0, "outSlope": -1.5}, {"time": 1.0, "value": 0.0, "inSlope": -1.5, "outSlope": 0.0}], [], [{"time": 0.0, "value": 0.0, "inSlope": 0.0, "outSlope": 687.5493774414062}, {"time": 1.0, "value": 687.5493774414062, "inSlope": 687.5493774414062, "outSlope": 0.0}], 2, 2, 10.0]
+[14161, [{"time": 0.0, "value": 0.0, "inSlope": 0.0, "outSlope": 1.0}, {"time": 1.0, "value": 1.0, "inSlope": 1.0, "outSlope": 0.0}], [{"time": 0.0, "value": 0.0, "inSlope": 0.0, "outSlope": 300.0}, {"time": 1.0, "value": 300.0, "inSlope": 300.0, "outSlope": 0.0}], [], 2, 2, 10.0]
+[14165, [], [], [{"time": 0.0, "value": 0.0, "inSlope": 0.0, "outSlope": 2062.648193359375}, {"time": 1.0, "value": 2062.648193359375, "inSlope": 2062.648193359375, "outSlope": 0.0}], 2, 2, 10.0]
+[14169, [{"time": 0.0, "value": 0.10000000149011612, "inSlope": 0.0, "outSlope": 0.0}, {"time": 1.0, "value": 0.10000000149011612, "inSlope": 0.0, "outSlope": 0.0}], [{"time": 0.0, "value": 0.30000001192092896, "inSlope": 0.0, "outSlope": 4.699999809265137}, {"time": 1.0, "value": 5.0, "inSlope": 4.699999809265137, "outSlope": 0.0}], [], 2, 2, 10.0]
+[14174, [{"time": 0.0, "value": 1.0, "inSlope": 0.0, "outSlope": 4.0}, {"time": 1.0, "value": 5.0, "inSlope": 4.0, "outSlope": 0.0}], [], [], 2, 2, 10.0]
+[14178, [{"time": 0.0, "value": 0.0, "inSlope": 0.0, "outSlope": 2.0}, {"time": 1.0, "value": 2.0, "inSlope": 2.0, "outSlope": 0.0}], [], [], 2, 2, 10.0]

@@ -1,0 +1,6 @@
+evs=0.05 682
+minE=3 maxE=3 minEm=50 maxEm=50 682
+pec: initVelocity≠0 182
+força outra 134
+força y<0 58
+demanda PEC > maxParticles 11

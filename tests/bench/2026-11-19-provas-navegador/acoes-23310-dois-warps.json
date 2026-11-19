@@ -1,0 +1,3 @@
+[{"espera":3},
+ {"aperta":"Enter"},{"espera":1},{"texto":"/warp 13 2"},{"espera":0.5},{"clique":[307,625]},{"espera":14},{"captura":"em-13-02"},
+ {"texto":"/warp 11 1"},{"espera":0.5},{"captura":"texto-2"},{"clique":[307,625]},{"espera":3},{"captura":"depois-send-2"}]

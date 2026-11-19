@@ -1,0 +1,80 @@
+[     0 s] navegando para http://127.0.0.1:23311/?auto=1 (Chrome Chrome/157.0.8103.79, ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)); espera servidor:P_CL2FE_REQ_PC_LOADING_COMPLETE até 240 s
+[   8.0 s] evento alcançado: servidor:P_CL2FE_REQ_PC_LOADING_COMPLETE; esperando a página ficar estável
+[   8.5 s] página estável 0.5 s depois do evento; medindo 2 s
+[   8.7 s] captura evento (pedida aos 8.5 s): captura-01-evento.png (não preta=true, cores 85896)
+[   8.7 s] ação {"clique":[510,319]}
+[  10.0 s] console: 192 mensagens (170 textos distintos), 0 erros; servidor: 16 linhas novas
+[  11.7 s] ação {"espera":3}
+[  11.9 s] ação {"tecla":" ","ms":120}
+[  12.1 s] ação {"espera":0.25}
+[  12.3 s] captura pulo-1 (pedida aos 12.1 s): captura-02-pulo-1.png (não preta=true, cores 95227)
+[  12.3 s] ação {"captura":"pulo-1"}
+[  14.3 s] ação {"espera":2}
+[  15.1 s] ação {"tecla":"w","ms":800}
+[  15.2 s] ação {"tecla":" ","ms":120}
+[  15.5 s] ação {"espera":0.3}
+[  15.7 s] captura pulo-andando (pedida aos 15.5 s): captura-03-pulo-andando.png (não preta=true, cores 94324)
+[  15.7 s] ação {"captura":"pulo-andando"}
+[  17.7 s] ação {"espera":2}
+[  18.9 s] ação {"tecla":"w","ms":1200}
+[    19 s] captura andando (pedida aos 18.9 s): captura-04-andando.png (não preta=true, cores 83174)
+[  19.0 s] ação {"captura":"andando"}
+[  20.0 s] ação {"espera":1}
+[  20.0 s] ação {"aperta":"Enter"}
+[  20.0 s] console: 197 mensagens (170 textos distintos), 0 erros; servidor: 34 linhas novas
+[  21.0 s] ação {"espera":1}
+[  21.1 s] ação {"clique":[860,257]}
+[  23.1 s] ação {"espera":2}
+[  23.2 s] captura settings (pedida aos 23.1 s): captura-05-settings.png (não preta=true, cores 14985)
+[  23.2 s] ação {"captura":"settings"}
+[  25.6 s] captura fim (pedida aos 25.5 s): captura-06-fim.png (não preta=true, cores 14953)
+Robô L01 — http://127.0.0.1:23311/?auto=1
+Início 2026-11-19T06:55:20.060Z  duração 25.5 s  GPU padrao (ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version))  janela 1020x638x1
+Espera: servidor:P_CL2FE_REQ_PC_LOADING_COMPLETE  →  alcançado aos 8 s  fim: ações + 2 s
+P3: evento=true captura_nao_preta=true erros_novos=sem base passou=sem base
+
+A página levou 0.5 s para ficar estável depois do evento.
+FPS na janela 8.5–25.5 s (depois que a página ficou estável após o evento (30 quadros seguidos abaixo de 100 ms)): 1021 quadros em 17 s, FPS mediano 59.9, médio 60, p95 16.7 ms, máx 16.8 ms, travadas (>100 ms) 0 somando 0 s
+FPS na rodada inteira: 1481 quadros em 25.5 s, FPS mediano 59.9, médio 58, p95 16.8 ms, máx 216.7 ms, travadas (>100 ms) 4 somando 0.7 s
+Maiores travadas: 216.7 ms aos 3.7 s; 183.4 ms aos 6.6 s; 166.7 ms aos 2.4 s; 150 ms aos 0.2 s
+
+Servidor (linhas novas: 35): P_CL2LS 2, P_CL2FE 22, entradas 1, pedidos de login 1 (página enviou 1), recusas de login 0
+       1  P_CL2LS_REQ_LOGIN
+       1  P_CL2LS_REQ_CHAR_SELECT
+       8  P_CL2FE_REQ_PC_JUMP
+       7  P_CL2FE_REQ_PC_MOVE
+       4  P_CL2FE_REQ_PC_STOP
+       1  P_CL2FE_REQ_PC_ENTER
+       1  P_CL2FE_REQ_PC_LOADING_COMPLETE
+       1  P_CL2FE_REQ_PC_SPECIAL_STATE_SWITCH
+  eventos:
+       1  New login connection! 127.0.0.1
+       1  Login Server: Login success. Welcome ffteste44809d [4]
+       1  Login Server: Loaded 1 character
+       1  Login Server: Selected character [1]
+       1  Connecting to shard server
+       1  Login Server: Account [4] disconnected from login server
+       1  New shard connection! 127.0.0.1
+       1  (GM) Testeqok Webzrbn [1] has joined!
+       1  1 players
+
+Capturas:
+  evento pedida aos 8.5 s, pronta aos 8.7 s: captura-01-evento.png  canvas visível 850x638, claros 0.971, cores 85896, não preta=true
+  pulo-1 pedida aos 12.1 s, pronta aos 12.3 s: captura-02-pulo-1.png  canvas visível 850x638, claros 0.966, cores 95227, não preta=true
+  pulo-andando pedida aos 15.5 s, pronta aos 15.7 s: captura-03-pulo-andando.png  canvas visível 850x638, claros 0.966, cores 94324, não preta=true
+  andando pedida aos 18.9 s, pronta aos 19 s: captura-04-andando.png  canvas visível 850x638, claros 0.988, cores 83174, não preta=true
+  settings pedida aos 23.1 s, pronta aos 23.2 s: captura-05-settings.png  canvas visível 850x638, claros 1, cores 14985, não preta=true
+  fim pedida aos 25.5 s, pronta aos 25.6 s: captura-06-fim.png  canvas visível 850x638, claros 1, cores 14953, não preta=true
+
+Console: 552 erros em 1 grupos, 31 avisos em 4 grupos, 168 logs em 150 grupos
+window.ffLog (contagem da página): log 168 em 150 chaves, warn 4 em 2 chaves, error 552 em 1 chaves
+ERROS (1 grupos):
+     552  [21.1 s] IndexOutOfRangeException: Index was outside the bounds of the array.
+AVISOS (4 grupos):
+      21  [0.7 s] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://127.0.0.1:23311/Build/webgl-rm.framework.js)
+       6  [0.3 s] WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://127.0.0.1:23311/Build/webgl-rm.framework.js)
+       3  [7.3 s] Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name:
+       1  [8.7 s] [pagina] trava do ponteiro recusada: WrongDocumentError
+          ↳ (anônima)@?auto=1:9
+
+Chrome fechado: processos restantes do perfil 0, perfil apagado true

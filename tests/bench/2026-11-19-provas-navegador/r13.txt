@@ -1,0 +1,148 @@
+[     0 s] navegando para http://127.0.0.1:23311/?auto=1 (Chrome Chrome/157.0.8103.79, ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)); espera servidor:P_CL2FE_REQ_PC_LOADING_COMPLETE até 240 s
+[   8.0 s] evento alcançado: servidor:P_CL2FE_REQ_PC_LOADING_COMPLETE; esperando a página ficar estável
+[   8.5 s] página estável 0.5 s depois do evento; medindo 1 s
+[   8.7 s] captura evento (pedida aos 8.5 s): captura-01-evento.png (não preta=true, cores 94204)
+[   8.8 s] ação {"clique":[510,319]}
+[  10.0 s] console: 193 mensagens (170 textos distintos), 0 erros; servidor: 16 linhas novas
+[  10.8 s] ação {"espera":2}
+[  10.8 s] ação {"aperta":"Enter"}
+[  11.8 s] ação {"espera":1}
+[  12.4 s] ação {"texto":"/goto 6304 1883 -50"}
+[  12.9 s] ação {"espera":0.5}
+[  12.9 s] ação {"clique":[307,625]}
+[  20.1 s] console: 204 mensagens (173 textos distintos), 0 erros; servidor: 31 linhas novas
+[  20.9 s] ação {"espera":8}
+[  20.9 s] ação {"clique":[912,137]}
+[  22.4 s] ação {"espera":1.5}
+[  22.6 s] captura chegou (pedida aos 22.4 s): captura-02-chegou.png (não preta=true, cores 98336)
+[  22.6 s] ação {"captura":"chegou"}
+[  22.9 s] ação {"tecla":"q","ms":350}
+[  23.3 s] ação {"espera":0.4}
+[  23.5 s] captura q1 (pedida aos 23.3 s): captura-03-q1.png (não preta=true, cores 72865)
+[  23.5 s] ação {"captura":"q1"}
+[  23.6 s] ação {"tecla":"z","ms":100}
+[  24.8 s] ação {"espera":1.2}
+[    25 s] captura q1-z (pedida aos 24.8 s): captura-04-q1-z.png (não preta=true, cores 71685)
+[  25.0 s] ação {"captura":"q1-z"}
+[  25.4 s] ação {"tecla":"q","ms":350}
+[  25.8 s] ação {"espera":0.4}
+[  25.9 s] captura q2 (pedida aos 25.8 s): captura-05-q2.png (não preta=true, cores 83939)
+[  25.9 s] ação {"captura":"q2"}
+[  26.1 s] ação {"tecla":"z","ms":100}
+[  27.3 s] ação {"espera":1.2}
+[  27.4 s] captura q2-z (pedida aos 27.3 s): captura-06-q2-z.png (não preta=true, cores 82729)
+[  27.4 s] ação {"captura":"q2-z"}
+[  27.8 s] ação {"tecla":"q","ms":350}
+[  28.2 s] ação {"espera":0.4}
+[  28.3 s] captura q3 (pedida aos 28.2 s): captura-07-q3.png (não preta=true, cores 100000)
+[  28.3 s] ação {"captura":"q3"}
+[  28.4 s] ação {"tecla":"z","ms":100}
+[  29.6 s] ação {"espera":1.2}
+[  29.8 s] captura q3-z (pedida aos 29.6 s): captura-08-q3-z.png (não preta=true, cores 100000)
+[  29.8 s] ação {"captura":"q3-z"}
+[  30.1 s] console: 208 mensagens (173 textos distintos), 0 erros; servidor: 31 linhas novas
+[  30.2 s] ação {"tecla":"q","ms":350}
+[  30.6 s] ação {"espera":0.4}
+[  30.7 s] captura q4 (pedida aos 30.6 s): captura-09-q4.png (não preta=true, cores 100000)
+[  30.7 s] ação {"captura":"q4"}
+[  30.8 s] ação {"tecla":"z","ms":100}
+[  32.0 s] ação {"espera":1.2}
+[  32.2 s] captura q4-z (pedida aos 32 s): captura-10-q4-z.png (não preta=true, cores 100000)
+[  32.2 s] ação {"captura":"q4-z"}
+[  32.6 s] ação {"tecla":"q","ms":350}
+[  33.0 s] ação {"espera":0.4}
+[  33.1 s] captura q5 (pedida aos 33 s): captura-11-q5.png (não preta=true, cores 83367)
+[  33.1 s] ação {"captura":"q5"}
+[  33.2 s] ação {"tecla":"z","ms":100}
+[  34.4 s] ação {"espera":1.2}
+[  34.5 s] captura q5-z (pedida aos 34.4 s): captura-12-q5-z.png (não preta=true, cores 57465)
+[  34.6 s] ação {"captura":"q5-z"}
+[  34.9 s] ação {"tecla":"q","ms":350}
+[  35.3 s] ação {"espera":0.4}
+[  35.4 s] captura q6 (pedida aos 35.3 s): captura-13-q6.png (não preta=true, cores 58463)
+[  35.5 s] ação {"captura":"q6"}
+[  35.6 s] ação {"tecla":"z","ms":100}
+[  36.8 s] ação {"espera":1.2}
+[  36.9 s] captura q6-z (pedida aos 36.8 s): captura-14-q6-z.png (não preta=true, cores 56964)
+[  36.9 s] ação {"captura":"q6-z"}
+[  37.3 s] ação {"tecla":"q","ms":350}
+[  37.7 s] ação {"espera":0.4}
+[  37.8 s] captura q7 (pedida aos 37.7 s): captura-15-q7.png (não preta=true, cores 56905)
+[  37.8 s] ação {"captura":"q7"}
+[  37.9 s] ação {"tecla":"z","ms":100}
+[  39.1 s] ação {"espera":1.2}
+[  39.2 s] captura q7-z (pedida aos 39.1 s): captura-16-q7-z.png (não preta=true, cores 60136)
+[  39.2 s] ação {"captura":"q7-z"}
+[  39.6 s] ação {"tecla":"q","ms":350}
+[  40.0 s] ação {"espera":0.4}
+[  40.1 s] console: 210 mensagens (174 textos distintos), 0 erros; servidor: 31 linhas novas
+[  40.1 s] captura q8 (pedida aos 40 s): captura-17-q8.png (não preta=true, cores 59141)
+[  40.1 s] ação {"captura":"q8"}
+[  40.2 s] ação {"tecla":"z","ms":100}
+[  41.4 s] ação {"espera":1.2}
+[  41.5 s] captura q8-z (pedida aos 41.4 s): captura-18-q8-z.png (não preta=true, cores 57415)
+[  41.6 s] ação {"captura":"q8-z"}
+[  42.7 s] captura fim (pedida aos 42.6 s): captura-19-fim.png (não preta=true, cores 57442)
+Robô L01 — http://127.0.0.1:23311/?auto=1
+Início 2026-11-19T07:08:48.067Z  duração 42.6 s  GPU padrao (ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version))  janela 1020x638x1
+Espera: servidor:P_CL2FE_REQ_PC_LOADING_COMPLETE  →  alcançado aos 8 s  fim: ações + 1 s
+P3: evento=true captura_nao_preta=true erros_novos=sem base passou=sem base
+
+A página levou 0.5 s para ficar estável depois do evento.
+FPS na janela 8.5–42.6 s (depois que a página ficou estável após o evento (30 quadros seguidos abaixo de 100 ms)): 2041 quadros em 34 s, FPS mediano 59.9, médio 59.9, p95 16.7 ms, máx 50 ms, travadas (>100 ms) 0 somando 0 s
+FPS na rodada inteira: 2496 quadros em 42.6 s, FPS mediano 59.9, médio 58.6, p95 16.7 ms, máx 216.6 ms, travadas (>100 ms) 4 somando 0.8 s
+Maiores travadas: 216.6 ms aos 3.9 s; 200 ms aos 6.6 s; 183.3 ms aos 0.3 s; 166.7 ms aos 2.5 s
+
+Servidor (linhas novas: 31): P_CL2LS 2, P_CL2FE 10, entradas 1, pedidos de login 1 (página enviou 1), recusas de login 0
+       1  P_CL2LS_REQ_LOGIN
+       1  P_CL2LS_REQ_CHAR_SELECT
+       3  P_CL2FE_REQ_PC_STOP
+       3  P_CL2FE_REQ_PC_JUMP
+       2  P_CL2FE_REQ_PC_LOADING_COMPLETE
+       1  P_CL2FE_REQ_PC_ENTER
+       1  P_CL2FE_REQ_PC_GOTO
+  eventos:
+       1  New login connection! 127.0.0.1
+       1  Login Server: Login success. Welcome ffteste44809d [4]
+       1  Login Server: Loaded 1 character
+       1  Login Server: Selected character [1]
+       1  Connecting to shard server
+       1  Login Server: Account [4] disconnected from login server
+       1  New shard connection! 127.0.0.1
+       1  (GM) Testeqok Webzrbn [1] has joined!
+       1  1 players
+       1  [INFO] Saving 1 players to DB...
+       1  [INFO] Done.
+
+Capturas:
+  evento pedida aos 8.5 s, pronta aos 8.7 s: captura-01-evento.png  canvas visível 850x638, claros 0.97, cores 94204, não preta=true
+  chegou pedida aos 22.4 s, pronta aos 22.6 s: captura-02-chegou.png  canvas visível 850x638, claros 0.948, cores 98336, não preta=true
+  q1 pedida aos 23.3 s, pronta aos 23.5 s: captura-03-q1.png  canvas visível 850x638, claros 0.986, cores 72865, não preta=true
+  q1-z pedida aos 24.8 s, pronta aos 25 s: captura-04-q1-z.png  canvas visível 850x638, claros 0.988, cores 71685, não preta=true
+  q2 pedida aos 25.8 s, pronta aos 25.9 s: captura-05-q2.png  canvas visível 850x638, claros 0.989, cores 83939, não preta=true
+  q2-z pedida aos 27.3 s, pronta aos 27.4 s: captura-06-q2-z.png  canvas visível 850x638, claros 0.989, cores 82729, não preta=true
+  q3 pedida aos 28.2 s, pronta aos 28.3 s: captura-07-q3.png  canvas visível 850x638, claros 0.99, cores 100000, não preta=true
+  q3-z pedida aos 29.6 s, pronta aos 29.8 s: captura-08-q3-z.png  canvas visível 850x638, claros 0.99, cores 100000, não preta=true
+  q4 pedida aos 30.6 s, pronta aos 30.7 s: captura-09-q4.png  canvas visível 850x638, claros 0.992, cores 100000, não preta=true
+  q4-z pedida aos 32 s, pronta aos 32.2 s: captura-10-q4-z.png  canvas visível 850x638, claros 0.992, cores 100000, não preta=true
+  q5 pedida aos 33 s, pronta aos 33.1 s: captura-11-q5.png  canvas visível 850x638, claros 0.992, cores 83367, não preta=true
+  q5-z pedida aos 34.4 s, pronta aos 34.5 s: captura-12-q5-z.png  canvas visível 850x638, claros 0.686, cores 57465, não preta=true
+  q6 pedida aos 35.3 s, pronta aos 35.4 s: captura-13-q6.png  canvas visível 850x638, claros 0.686, cores 58463, não preta=true
+  q6-z pedida aos 36.8 s, pronta aos 36.9 s: captura-14-q6-z.png  canvas visível 850x638, claros 0.686, cores 56964, não preta=true
+  q7 pedida aos 37.7 s, pronta aos 37.8 s: captura-15-q7.png  canvas visível 850x638, claros 0.686, cores 56905, não preta=true
+  q7-z pedida aos 39.1 s, pronta aos 39.2 s: captura-16-q7-z.png  canvas visível 850x638, claros 0.686, cores 60136, não preta=true
+  q8 pedida aos 40 s, pronta aos 40.1 s: captura-17-q8.png  canvas visível 850x638, claros 0.686, cores 59141, não preta=true
+  q8-z pedida aos 41.4 s, pronta aos 41.5 s: captura-18-q8-z.png  canvas visível 850x638, claros 0.686, cores 57415, não preta=true
+  fim pedida aos 42.6 s, pronta aos 42.7 s: captura-19-fim.png  canvas visível 850x638, claros 0.686, cores 57442, não preta=true
+
+Console: 0 erros em 0 grupos, 33 avisos em 4 grupos, 177 logs em 154 grupos
+window.ffLog (contagem da página): log 177 em 154 chaves, warn 6 em 2 chaves
+ERROS (0 grupos):
+AVISOS (4 grupos):
+      21  [0.7 s] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://127.0.0.1:23311/Build/webgl-rm.framework.js)
+       6  [0.3 s] WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://127.0.0.1:23311/Build/webgl-rm.framework.js)
+       4  [6.7 s] Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name:
+       2  [8.7 s] [pagina] trava do ponteiro recusada: WrongDocumentError
+          ↳ (anônima)@?auto=1:9
+
+Chrome fechado: processos restantes do perfil 0, perfil apagado true

@@ -1,0 +1,11 @@
+[{"avalia":"window.__roboAudio.map(c=>c.state)"},
+ {"espera":2},{"captura":"parado"},{"tecla":" ","ms":120},{"espera":0.25},{"captura":"pulo"},
+ {"espera":2},{"avalia":"window.__roboAudio.map(c=>c.state)"},
+ {"aperta":"Enter"},{"espera":1},{"texto":"/summon 59 1"},{"espera":0.5},{"clique":[307,625]},{"espera":1},{"clique":[912,137]},{"espera":3},{"captura":"summon"},
+ {"tecla":"z","ms":100},{"espera":0.4},{"captura":"golpe-z1"},
+ {"clique":[510,450]},{"espera":0.4},{"captura":"golpe-clique1"},
+ {"tecla":"z","ms":100},{"espera":0.4},{"captura":"golpe-z2"},
+ {"tecla":"1","ms":100},{"espera":2},{"captura":"nano-chamado"},
+ {"tecla":"x","ms":100},{"espera":0.5},{"captura":"nano-poder1"},{"espera":1},{"captura":"nano-poder2"},
+ {"espera":4},{"captura":"combate-4s"},
+ {"avalia":"window.__roboAudio.map(c=>c.state)"}]

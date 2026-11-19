@@ -1,0 +1,27 @@
+Unity 6000.3.28f1; espaço de cor Gamma; API Metal
+  C1 normal_blendOneOne_zwriteOff: pixels acesos 3229/4096, dif. máx. θ=0 0, dif. com θ=30 (discrimina) 97
+  C1 normal_blendOneOne_zwriteOff_cullOff: pixels acesos 3230/4096, dif. máx. θ=0 0, dif. com θ=30 (discrimina) 122
+  C1 normal_blendOneOne_zwriteOff_cullOff_vertexColorAD: pixels acesos 3230/4096, dif. máx. θ=0 0, dif. com θ=30 (discrimina) 174
+  C1 normal_blendSrcalphaInvsrcalpha: pixels acesos 3229/4096, dif. máx. θ=0 0, dif. com θ=30 (discrimina) 83
+  C1 normal_blendSrcalphaInvsrcalphaTest_cullOff: pixels acesos 3230/4096, dif. máx. θ=0 0, dif. com θ=30 (discrimina) 79
+  C1 normal_blendSrcalphaInvsrcalphaTest_zwriteOff: pixels acesos 3229/4096, dif. máx. θ=0 0, dif. com θ=30 (discrimina) 97
+  C1 normal_blendSrcalphaInvsrcalpha_zwriteOff: pixels acesos 3229/4096, dif. máx. θ=0 0, dif. com θ=30 (discrimina) 83
+  C1 normal_blendSrcalphaOne: pixels acesos 3229/4096, dif. máx. θ=0 0, dif. com θ=30 (discrimina) 83
+  C1 normal_blendSrcalphaOne_zwriteOff_cullOff: pixels acesos 3230/4096, dif. máx. θ=0 0, dif. com θ=30 (discrimina) 125
+  C1 normal_glow_blendSrcalphaInvsrcalpha: pixels acesos 3230/4096, dif. máx. θ=0 0, dif. com θ=30 (discrimina) 80
+PASSOU C1 controle (θ=0 igual ao shader atual, com luz): 10 shaders
+  C2 θ=0 pivô=(0.5;0.5) offset=(0;0): erro máx. 0.500 texel; sentido contrário 0.5; ordem contrária 0.5; pixel (0,0) = (2,2), pixel (63,63) = (254,254)
+  C2 θ=320 pivô=(0.5;0.5) offset=(0;0): erro máx. 0.500 texel; sentido contrário 126.5; ordem contrária 0.5; pixel (0,0) = (206,112), pixel (63,63) = (49,143)
+  C2 θ=30 pivô=(0;0) offset=(0.1;0.2): erro máx. 0.494 texel; sentido contrário 128.0; ordem contrária 29.5; pixel (0,0) = (253,59), pixel (63,63) = (89,148)
+PASSOU C2 estático (UV lido do pixel = fórmula): tolerância 2 texels de 256
+  C3 ligações: Renderer material._MainTex_Rot
+  C3 θ no bloco = 90.0000 (esperado 90.0000 pela Hermite); pivô do material (0.25;0.75); bloco tem pivô: False; erro do pixel 0.500 texel
+PASSOU C3 curva (θ animado no bloco, pivô intacto, pixel = fórmula): 
+  C4 ligações: Renderer material._FatFactor; contadores: curvas de material=1; curva por índice de material colapsada: material._FatFactor=9
+  C4 _FatFactor no bloco do renderer = 0.0037688 (esperado 0.0037687); bloco por material 0 vazio True, 1 vazio True; materiais 2
+  C4b height e shape juntos: _FatFactor = 0.0018844 (shape sozinho 0.0037687; metade 0.0018844) — informativo, mesma mistura de camada nos dois motores é hipótese
+  C4 com o índice 3 diferente: curvas de material=1; curva por índice de material colapsada: material._FatFactor=8; curva por índice de material diferente (perda): [3]._FatFactor=1
+PASSOU C4 _FatFactor (10 curvas → 1 ligação; valor na sequência do ActorSkinCombiner): 
+  C5 _MainTex.rotation → material._MainTex_Rot; [3]._FatFactor → material._FatFactor; _FatFactor → material._FatFactor; _MainTex.offset.y → material._MainTex_ST.w; _Color.r → material._Color.r; [x]._A → null; _MainTex.qualquer → null
+PASSOU C5 PropriedadeDeMaterial: 
+VEREDITO: PASSOU (todos os critérios)

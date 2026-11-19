@@ -1,0 +1,21 @@
+animador: cor animada 682
+animador: damping =1 682
+animador: força 192
+emissor: elipsoide não nulo 682
+emissor: emitterVelocityScale 682
+emissor: worldspace 682
+emit=False 682
+material shader FALTA 5
+material shader conhecido 677
+maxParticles < totalParticleCount 11
+pec: genType 0 550
+pec: genType 1 11
+pec: genType 10 3
+pec: genType 11 20
+pec: genType 2 47
+pec: genType 5 44
+pec: genType 8 7
+pec: randomTime≠0 282
+renderizador: maxParticleSize=10 682
+total 682
+faltam [('externo', 5)]

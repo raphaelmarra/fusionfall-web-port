@@ -1,0 +1,13 @@
+[     0 s] navegando para http://127.0.0.1:23310/?auto=1 (Chrome Chrome/157.0.8103.79, ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)); espera servidor:P_CL2FE_REQ_PC_LOADING_COMPLETE até 240 s
+[   9.0 s] evento alcançado: servidor:P_CL2FE_REQ_PC_LOADING_COMPLETE; esperando a página ficar estável
+[   9.5 s] página estável 0.5 s depois do evento; medindo 2 s
+[   9.7 s] captura evento (pedida aos 9.5 s): captura-01-evento.png (não preta=true, cores 100000)
+[   9.8 s] ação {"clique":[510,319]}
+[  10.0 s] console: 187 mensagens (171 textos distintos), 0 erros; servidor: 16 linhas novas
+[  12.8 s] ação {"espera":3}
+[  12.8 s] ação {"aperta":"Enter"}
+[  13.8 s] ação {"espera":1}
+[  14.1 s] ação {"texto":"/warp 13 2"}
+[  14.6 s] ação {"espera":0.5}
+[  14.6 s] ação {"clique":[307,625]}
+[  20.0 s] console: 215 mensagens (179 textos distintos), 6 erros; servidor: 34 linhas novas

@@ -1,0 +1,21 @@
+('m_HeightCurve', 'linear') 84
+('m_HeightCurve', 'pre', 2, 'post', 2) 682
+('m_HeightCurve', 't0=0 t1=1') 84
+('m_RotationCurve', 'linear') 218
+('m_RotationCurve', 'pre', 2, 'post', 2) 682
+('m_RotationCurve', 't0=0 t1=1') 218
+('m_RotationCurve', 'v0=-114.592') 1
+('m_RotationCurve', 'v0=-2578.31') 1
+('m_RotationCurve', 'v0=0') 207
+('m_RotationCurve', 'v0=10313.2') 1
+('m_RotationCurve', 'v0=171.887') 1
+('m_RotationCurve', 'v0=2005.35') 1
+('m_RotationCurve', 'v0=2578.31') 1
+('m_RotationCurve', 'v0=2864.79') 2
+('m_RotationCurve', 'v0=5.72958') 2
+('m_RotationCurve', 'v0=5156.62') 1
+('m_WidthCurve', 'linear') 604
+('m_WidthCurve', 'pre', 2, 'post', 2) 682
+('m_WidthCurve', 't0=0 t1=1') 604
+('Effects', 15279, 'm_WidthCurve') [(0.0, 0.0), (0.1, 1.0), (0.2, 0.8), (0.3, 1.2), (0.4, 1.0), (0.5, 1.4), (0.6, 1.2), (0.7, 1.6), (0.8, 1.4), (0.9, 2.0), (1.0, 2.5)]
+('Effects', 15610, 'm_WidthCurve') [(0.0, 0.0), (0.1, 0.5), (0.2, 0.0), (0.3, 0.5), (0.4, 0.0), (0.5, 0.5), (0.6, 0.0), (0.7, 0.5), (0.8, 0.0), (1.0, 0.5)]

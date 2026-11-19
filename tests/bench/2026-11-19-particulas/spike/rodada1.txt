@@ -1,0 +1,105 @@
+Unity 6000.3.28f1 | espaço de cor Gamma | gráficos Metal
+
+== A: shaders internos por identificador ==
+  7 = Legacy Shaders/Diffuse (Resources/unity_builtin_extra, guid 0000000000000000f000000000000000)
+  104 = Skybox/6 Sided (Resources/unity_builtin_extra, guid 0000000000000000f000000000000000)
+  200 = Legacy Shaders/Particles/Additive (Resources/unity_builtin_extra, guid 0000000000000000f000000000000000)
+  201 = Legacy Shaders/Particles/~Additive-Multiply (Resources/unity_builtin_extra, guid 0000000000000000f000000000000000)
+  202 = Legacy Shaders/Particles/Additive (Soft) (Resources/unity_builtin_extra, guid 0000000000000000f000000000000000)
+  203 = Legacy Shaders/Particles/Alpha Blended (Resources/unity_builtin_extra, guid 0000000000000000f000000000000000)
+  205 = Legacy Shaders/Particles/Multiply (Resources/unity_builtin_extra, guid 0000000000000000f000000000000000)
+  206 = Legacy Shaders/Particles/Multiply (Double) (Resources/unity_builtin_extra, guid 0000000000000000f000000000000000)
+  207 = Legacy Shaders/Particles/Alpha Blended Premultiply (Resources/unity_builtin_extra, guid 0000000000000000f000000000000000)
+  208 = Legacy Shaders/Particles/VertexLit Blended (Resources/unity_builtin_extra, guid 0000000000000000f000000000000000)
+  209 = Legacy Shaders/Particles/Anim Alpha Blended (Resources/unity_builtin_extra, guid 0000000000000000f000000000000000)
+  211 = Particles/Standard Unlit (Resources/unity_builtin_extra, guid 0000000000000000f000000000000000)
+  10101 = GUI/Text Shader (Library/unity default resources, guid 0000000000000000e000000000000000)
+PASSOU A1 calibração 7/104/10101
+PASSOU A2 o 200 é Legacy Shaders/Particles/Additive (Resources/unity_builtin_extra, guid 0000000000000000f000000000000000)
+
+== B: shader Particles/Additive ==
+PASSOU B1 compila, é suportado e Shader.Find devolve o novo (fila 3000)
+PASSOU B2 novo, textura branca: pixel 255,187,245 esperado 255,185,243
+PASSOU B2 novo, textura 0,5: pixel 65,47,62 esperado 64,46,61
+PASSOU B2 novo, cor de vértice 0: pixel 0,0,0 esperado 0,0,0
+PASSOU B2 embutido Legacy Particles/Additive, textura branca: pixel 255,186,244 esperado 255,185,243
+PASSOU B2 embutido Legacy Particles/Additive, textura 0,5: pixel 65,47,62 esperado 64,46,61
+  referência: troca atual Legacy Shaders/Diffuse, textura branca: pixel 120,133,151
+
+== C: curvas do FusionFall no ParticleSystem ==
+
+-- caso 14154 PS[547]: vida 1, chaves L2 A0 R2, sizeOverLifetime True/True modo Curve, rotationOverLifetime True modo Constant, scalingMode Local
+PASSOU C1 tamanho ligado com eixos separados
+PASSOU C1 rotação ligada
+PASSOU C2 idade 0.25: tamanho 1.125 × 1.125, esperado 1.125 × 1.125
+PASSOU C4 idade 0.25: ângulo 171.89°, esperado 171.89° (diferença 0°)
+PASSOU C2 idade 0.5: tamanho 0.75 × 0.75, esperado 0.75 × 0.75
+PASSOU C4 idade 0.5: ângulo 343.77°, esperado 343.77° (diferença 0°)
+PASSOU C2 idade 0.75: tamanho 0.375 × 0.375, esperado 0.375 × 0.375
+PASSOU C4 idade 0.75: ângulo 515.66°, esperado 515.66° (diferença 0°)
+PASSOU C3 ConformToScale(2): largura 1.5, esperado 1.5
+
+-- caso 14169 PS[153]: vida 3, chaves L2 A2 R0, sizeOverLifetime True/True modo Curve, rotationOverLifetime False modo Constant, scalingMode Local
+PASSOU C1 tamanho ligado com eixos separados
+PASSOU C2 idade 0.25: tamanho 0.1 × 1.475, esperado 0.1 × 1.475
+PASSOU C2 idade 0.5: tamanho 0.1 × 2.65, esperado 0.1 × 2.65
+FALHOU C2 idade 0.75: tamanho 0.1 × 3.872, esperado 0.1 × 3.825
+PASSOU C3 ConformToScale(2): largura 0.2, esperado 0.2
+
+-- caso 14161 PS[532]: vida 2, chaves L2 A2 R0, sizeOverLifetime True/True modo Curve, rotationOverLifetime False modo Constant, scalingMode Local
+PASSOU C1 tamanho ligado com eixos separados
+PASSOU C2 idade 0.25: tamanho 0.25 × 75, esperado 0.25 × 75
+PASSOU C2 idade 0.5: tamanho 0.5 × 150, esperado 0.5 × 150
+PASSOU C2 idade 0.75: tamanho 0.75 × 225, esperado 0.75 × 225
+PASSOU C3 ConformToScale(2): largura 1, esperado 1
+
+-- caso 15279 PS[119]: vida 0.5, chaves L11 A0 R0, sizeOverLifetime True/True modo Curve, rotationOverLifetime False modo Constant, scalingMode Local
+PASSOU C1 tamanho ligado com eixos separados
+PASSOU C2 idade 0.25: tamanho 1 × 1, esperado 1 × 1
+PASSOU C2 idade 0.5: tamanho 1.4 × 1.4, esperado 1.4 × 1.4
+PASSOU C2 idade 0.75: tamanho 1.5 × 1.5, esperado 1.5 × 1.5
+PASSOU C3 ConformToScale(2): largura 2.8, esperado 2.8
+
+-- caso 14423 PS[652]: vida 0.3, chaves L2 A0 R2, sizeOverLifetime True/True modo Curve, rotationOverLifetime True modo Constant, scalingMode Local
+PASSOU C1 tamanho ligado com eixos separados
+PASSOU C2 idade 0.25: tamanho 0.575 × 0.575, esperado 0.575 × 0.575
+PASSOU C4 idade 0.25: ângulo 2005.35°, esperado 2005.35° (diferença 0°)
+PASSOU C2 idade 0.5: tamanho 1.05 × 1.05, esperado 1.05 × 1.05
+PASSOU C4 idade 0.5: ângulo 2005.35°, esperado 2005.35° (diferença 0°)
+PASSOU C2 idade 0.75: tamanho 1.525 × 1.525, esperado 1.525 × 1.525
+PASSOU C4 idade 0.75: ângulo 2005.35°, esperado 2005.35° (diferença 0°)
+PASSOU C3 ConformToScale(2): largura 2.1, esperado 2.1
+
+-- caso 14224 PS[513]: vida 1, chaves L3 A0 R3, sizeOverLifetime True/True modo Curve, rotationOverLifetime True modo Curve, scalingMode Local
+PASSOU C1 tamanho ligado com eixos separados
+PASSOU C1 rotação ligada
+PASSOU C2 idade 0.25: tamanho 0.1 × 0.1, esperado 0.1 × 0.1
+PASSOU C4 idade 0.25: ângulo 5156.62°, esperado 5156.62° (diferença 0°)
+PASSOU C2 idade 0.5: tamanho 0.2 × 0.2, esperado 0.2 × 0.2
+PASSOU C4 idade 0.5: ângulo 10313.24°, esperado 10313.24° (diferença 0°)
+PASSOU C2 idade 0.75: tamanho 0.5 × 0.5, esperado 0.5 × 0.5
+PASSOU C4 idade 0.75: ângulo 5156.62°, esperado 5156.62° (diferença 0°)
+PASSOU C3 ConformToScale(2): largura 0.4, esperado 0.4
+
+-- caso 14752 PS[579]: vida 2, chaves L3 A3 R3, sizeOverLifetime True/True modo Curve, rotationOverLifetime True modo Curve, scalingMode Local
+PASSOU C1 tamanho ligado com eixos separados
+PASSOU C1 rotação ligada
+PASSOU C2 idade 0.25: tamanho 5 × 2.5, esperado 5 × 2.5
+PASSOU C4 idade 0.25: ângulo 95.49°, esperado 95.49° (diferença 0°)
+PASSOU C2 idade 0.5: tamanho 4.2857 × 2.1429, esperado 4.2857 × 2.1429
+PASSOU C4 idade 0.5: ângulo 49.11°, esperado 49.11° (diferença 0°)
+PASSOU C2 idade 0.75: tamanho 2.1429 × 1.0714, esperado 2.1429 × 1.0714
+PASSOU C4 idade 0.75: ângulo -32.74°, esperado -32.74° (diferença 0°)
+FALHOU C3 ConformToScale(2): largura 9.0962, esperado 8.5714
+PASSOU C5 quadros: modo Sprites, 20 sprites de 20, ciclos 1
+  quadro 0: uv (x:0.00, y:2.00, width:0.00, height:0.00) -> px (x:0.00, y:63.00, width:1.00, height:1.00)
+  quadro 1: uv (x:0.00, y:1.95, width:0.05, height:0.05) -> px (x:0.00, y:61.00, width:3.00, height:3.00)
+  quadro 2: uv (x:0.00, y:1.90, width:0.10, height:0.10) -> px (x:0.00, y:58.00, width:6.00, height:6.00)
+  quadro 19: uv (x:0.00, y:1.05, width:0.95, height:0.95) -> px (x:0.00, y:3.00, width:61.00, height:61.00)
+PASSOU C5 retângulo de cada quadro lido de volta igual ao calculado
+
+== C6: escala do objeto no tamanho renderizado ==
+  localScale 1: scalingMode Local, 1 partícula(s), 20 px de largura (1 unidade = 20 px)
+  localScale 2: scalingMode Local, 1 partícula(s), 40 px de largura (1 unidade = 20 px)
+  medição C6: razão 2 (1 = a escala do objeto não muda o tamanho; 2 = muda)
+falhas: 2

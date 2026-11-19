@@ -1,0 +1,9 @@
+[{"espera":2},
+ {"aperta":"Enter"},{"espera":1},{"texto":"/itemN 0 2 1"},{"espera":0.5},{"clique":[307,625]},{"espera":1},{"clique":[912,137]},{"espera":2},
+ {"tecla":"i","ms":100},{"espera":2},{"captura":"inventario-tecla-i"},{"tecla":"i","ms":100},{"espera":1},
+ {"aperta":"Enter"},{"espera":1},{"clique":[860,161]},{"espera":2},{"captura":"my-stuff"},{"clique":[912,137]},{"espera":1},{"captura":"depois-my-stuff"},
+ {"aperta":"Enter"},{"espera":1},{"texto":"/goto 6304 1883 -50"},{"espera":0.5},{"clique":[307,625]},{"espera":1},{"clique":[912,137]},{"espera":8},
+ {"captura":"npc-0"},
+ {"tecla":"a","ms":600},{"espera":1},{"captura":"npc-a1"},
+ {"tecla":"a","ms":600},{"espera":1},{"captura":"npc-a2"},
+ {"tecla":"a","ms":600},{"espera":1},{"captura":"npc-a3"}]

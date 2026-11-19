@@ -1,0 +1,8 @@
+[{"espera":3},
+ {"aperta":"Enter"},{"espera":1},{"texto":"/warp 11 1"},{"espera":0.5},{"clique":[307,625]},{"espera":2},{"clique":[912,137]},{"espera":1},{"captura":"fechou-menu"},{"espera":13},
+ {"captura":"pousou"},
+ {"tecla":"a","ms":700},{"espera":1},{"captura":"vira-a1"},
+ {"tecla":"a","ms":700},{"espera":1},{"captura":"vira-a2"},
+ {"tecla":"w","ms":1500},{"espera":1},{"captura":"anda-w"},
+ {"tecla":"a","ms":700},{"espera":1},{"captura":"vira-a3"},
+ {"tecla":"w","ms":1500},{"espera":1},{"captura":"anda-w2"}]

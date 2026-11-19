@@ -1,0 +1,63 @@
+Robô L01 — http://127.0.0.1:23311/?auto=1
+Início 2026-11-19T07:11:44.545Z  duração 26.1 s  GPU padrao (ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version))  janela 1020x638x1
+Espera: servidor:P_CL2FE_REQ_PC_LOADING_COMPLETE  →  alcançado aos 8 s  fim: ações + 1 s
+P3: evento=true captura_nao_preta=true erros_novos=sem base passou=sem base
+
+A página levou 0.5 s para ficar estável depois do evento.
+FPS na janela 8.5–26.1 s (depois que a página ficou estável após o evento (30 quadros seguidos abaixo de 100 ms)): 1051 quadros em 17.5 s, FPS mediano 59.9, médio 60, p95 16.7 ms, máx 16.8 ms, travadas (>100 ms) 0 somando 0 s
+FPS na rodada inteira: 1507 quadros em 26 s, FPS mediano 59.9, médio 57.9, p95 16.8 ms, máx 233.4 ms, travadas (>100 ms) 4 somando 0.8 s
+Maiores travadas: 233.4 ms aos 3.8 s; 200 ms aos 6.6 s; 166.6 ms aos 0.3 s; 166.6 ms aos 2.5 s
+
+Servidor (linhas novas: 27): P_CL2LS 2, P_CL2FE 10, entradas 1, pedidos de login 1 (página enviou 1), recusas de login 0
+       1  P_CL2LS_REQ_LOGIN
+       1  P_CL2LS_REQ_CHAR_SELECT
+       4  P_CL2FE_REQ_PC_ATTACK_NPC
+       1  P_CL2FE_REQ_PC_ENTER
+       1  P_CL2FE_REQ_PC_LOADING_COMPLETE
+       1  P_CL2FE_REQ_PC_STOP
+       1  P_CL2FE_REQ_NANO_ACTIVE
+       1  P_CL2FE_REQ_NPC_SUMMON
+       1  P_CL2FE_REQ_PC_COMBAT_BEGIN
+  eventos:
+       1  New login connection! 127.0.0.1
+       1  Login Server: Login success. Welcome ffteste44809d [4]
+       1  Login Server: Loaded 1 character
+       1  Login Server: Selected character [1]
+       1  Connecting to shard server
+       1  Login Server: Account [4] disconnected from login server
+       1  New shard connection! 127.0.0.1
+       1  (GM) Testeqok Webzrbn [1] has joined!
+       1  1 players
+       1  (GM) Testeqok Webzrbn [1] requested to summon nano slot: 0
+       1  [INFO] Saving 1 players to DB...
+       1  [INFO] Done.
+       1  [INFO] Queueing killed summoned mob for removal
+
+Capturas:
+  evento pedida aos 8.5 s, pronta aos 8.7 s: captura-01-evento.png  canvas visível 850x638, claros 0.971, cores 100000, não preta=true
+  summon pedida aos 18.3 s, pronta aos 18.4 s: captura-02-summon.png  canvas visível 850x638, claros 0.932, cores 100000, não preta=true
+  nano-x-0 pedida aos 18.5 s, pronta aos 18.7 s: captura-03-nano-x-0.png  canvas visível 850x638, claros 0.926, cores 100000, não preta=true
+  nano-x-1 pedida aos 19 s, pronta aos 19.1 s: captura-04-nano-x-1.png  canvas visível 850x638, claros 0.927, cores 100000, não preta=true
+  nano-x-2 pedida aos 19.6 s, pronta aos 19.8 s: captura-05-nano-x-2.png  canvas visível 850x638, claros 0.97, cores 100000, não preta=true
+  z1-a pedida aos 19.9 s, pronta aos 20 s: captura-06-z1-a.png  canvas visível 850x638, claros 0.971, cores 100000, não preta=true
+  z1-b pedida aos 20 s, pronta aos 20.2 s: captura-07-z1-b.png  canvas visível 850x638, claros 0.973, cores 100000, não preta=true
+  z2-a pedida aos 20.9 s, pronta aos 21 s: captura-08-z2-a.png  canvas visível 850x638, claros 0.929, cores 100000, não preta=true
+  z2-b pedida aos 21 s, pronta aos 21.2 s: captura-09-z2-b.png  canvas visível 850x638, claros 0.927, cores 100000, não preta=true
+  z3-a pedida aos 21.9 s, pronta aos 22 s: captura-10-z3-a.png  canvas visível 850x638, claros 0.966, cores 100000, não preta=true
+  z3-b pedida aos 22 s, pronta aos 22.1 s: captura-11-z3-b.png  canvas visível 850x638, claros 0.963, cores 100000, não preta=true
+  fim-combate pedida aos 24.8 s, pronta aos 24.9 s: captura-12-fim-combate.png  canvas visível 850x638, claros 0.961, cores 100000, não preta=true
+  fim pedida aos 26.1 s, pronta aos 26.2 s: captura-13-fim.png  canvas visível 850x638, claros 0.965, cores 100000, não preta=true
+
+Console: 6 erros em 4 grupos, 33 avisos em 4 grupos, 175 logs em 150 grupos
+window.ffLog (contagem da página): log 175 em 150 chaves, warn 6 em 2 chaves, error 6 em 4 chaves
+ERROS (4 grupos):
+       3  [16.6 s] Failed to load sound/QueenSpider_TQ_Wound_2.wav - URL Asset bundle has not been loaded WAS: invalid.resourceFile
+       1  [14.8 s] Failed to load Mob/mob_queenSpider.kfm - URL Asset bundle has not been loaded WAS: invalid.resourceFile
+       1  [14.8 s] Failed to load asset Mob/mob_queenSpider.kfm
+       1  [20.1 s] Failed to load sound/QueenSpider_TQ_Wound_1.wav - URL Asset bundle has not been loaded WAS: invalid.resourceFile
+AVISOS (4 grupos):
+      21  [0.7 s] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://127.0.0.1:23311/Build/webgl-rm.framework.js)
+       6  [0.3 s] WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://127.0.0.1:23311/Build/webgl-rm.framework.js)
+       4  [6.7 s] Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name:
+       2  [8.7 s] [pagina] trava do ponteiro recusada: WrongDocumentError
+          ↳ (anônima)@?auto=1:9

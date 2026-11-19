@@ -1,0 +1,8 @@
+[{"espera":3},
+ {"tecla":" ","ms":120},{"espera":0.25},{"captura":"pulo-1"},
+ {"espera":2},
+ {"tecla":"w","ms":800},{"tecla":" ","ms":120},{"espera":0.3},{"captura":"pulo-andando"},
+ {"espera":2},
+ {"tecla":"w","ms":1200},{"captura":"andando"},
+ {"espera":1},
+ {"aperta":"Enter"},{"espera":1},{"clique":[860,257]},{"espera":2},{"captura":"settings"}]

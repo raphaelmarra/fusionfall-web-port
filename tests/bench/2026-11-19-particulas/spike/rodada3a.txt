@@ -1,0 +1,26 @@
+
+-- 14154 PS[547]: compat True, controlador True (vida 1, tamanho 1)
+PASSOU E1 curvas do compat iguais às do original, chave a chave (L2 A0 R2)
+PASSOU E2 sizeOverLifetime por eixo no sistema convertido
+FALHOU E3 partícula viva
+
+-- 14169 PS[153]: compat True, controlador True (vida 3, tamanho 1)
+PASSOU E1 curvas do compat iguais às do original, chave a chave (L2 A2 R0)
+PASSOU E2 sizeOverLifetime por eixo no sistema convertido
+FALHOU E3 partícula viva
+
+-- 14224 PS[513]: compat True, controlador True (vida 1, tamanho 1)
+PASSOU E1 curvas do compat iguais às do original, chave a chave (L3 A0 R3)
+PASSOU E2 sizeOverLifetime por eixo no sistema convertido
+FALHOU E3 partícula viva
+
+-- 14752 PS[579]: compat True, controlador True (vida 2, tamanho 1)
+PASSOU E1 curvas do compat iguais às do original, chave a chave (L3 A3 R3)
+PASSOU E2 sizeOverLifetime por eixo no sistema convertido
+FALHOU E3 partícula viva
+
+-- SwordTrailMaterial (sharedassets0, pathID 879)
+PASSOU E6 shader Particles/Additive de Assets/ShadersOriginais/Particles_Additive.shader
+PASSOU E7 _TintColor RGBA(1.000, 0.727, 0.954, 1.000) igual ao salvo no original; _MainTex swordtail escala (1.00, -1.00)
+contadores: partícula: curva de largura 4; partícula: curva de rotação 3; partículas: renderizador 4; partículas: animador 4; partículas: emissor 4; partícula: curva de altura 2
+falhas: 4

@@ -1,0 +1,64 @@
+Robô L01 — http://127.0.0.1:23311/?auto=1
+Início 2026-11-19T07:15:50.326Z  duração 44.1 s  GPU padrao (ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version))  janela 1020x638x1
+Espera: servidor:P_CL2FE_REQ_PC_LOADING_COMPLETE  →  alcançado aos 8 s  fim: ações + 1 s
+P3: evento=true captura_nao_preta=true erros_novos=sem base passou=sem base
+
+A página levou 0.5 s para ficar estável depois do evento.
+FPS na janela 8.5–44.1 s (depois que a página ficou estável após o evento (30 quadros seguidos abaixo de 100 ms)): 2132 quadros em 35.6 s, FPS mediano 59.9, médio 59.9, p95 16.8 ms, máx 50 ms, travadas (>100 ms) 0 somando 0 s
+FPS na rodada inteira: 2586 quadros em 44.1 s, FPS mediano 59.9, médio 58.6, p95 16.8 ms, máx 233.4 ms, travadas (>100 ms) 4 somando 0.8 s
+Maiores travadas: 233.4 ms aos 3.9 s; 200.1 ms aos 6.6 s; 183.4 ms aos 0.3 s; 166.6 ms aos 2.5 s
+
+Servidor (linhas novas: 90): P_CL2LS 2, P_CL2FE 66, entradas 1, pedidos de login 1 (página enviou 1), recusas de login 0
+       1  P_CL2LS_REQ_LOGIN
+       1  P_CL2LS_REQ_CHAR_SELECT
+      51  P_CL2FE_REQ_PC_JUMP
+       4  P_CL2FE_REQ_PC_ATTACK_NPC
+       3  P_CL2FE_REQ_PC_STOP
+       2  P_CL2FE_REQ_PC_LOADING_COMPLETE
+       1  P_CL2FE_REQ_PC_ENTER
+       1  P_CL2FE_REQ_PC_GOTO
+       1  P_CL2FE_REQ_NANO_ACTIVE
+       1  P_CL2FE_REQ_NPC_SUMMON
+       1  P_CL2FE_REQ_PC_COMBAT_BEGIN
+       1  P_CL2FE_REQ_NANO_SKILL_USE
+  eventos:
+       1  New login connection! 127.0.0.1
+       1  Login Server: Login success. Welcome ffteste44809d [4]
+       1  Login Server: Loaded 1 character
+       1  Login Server: Selected character [1]
+       1  Connecting to shard server
+       1  Login Server: Account [4] disconnected from login server
+       1  New shard connection! 127.0.0.1
+       1  (GM) Testeqok Webzrbn [1] has joined!
+       1  1 players
+       1  [INFO] Saving 1 players to DB...
+       1  [INFO] Done.
+       1  (GM) Testeqok Webzrbn [1] requested to summon nano slot: 0
+       1  (GM) Testeqok Webzrbn [1] requested to summon nano skill
+       1  [INFO] Queueing killed summoned mob for removal
+
+Capturas:
+  evento pedida aos 8.5 s, pronta aos 8.7 s: captura-01-evento.png  canvas visível 850x638, claros 0.971, cores 100000, não preta=true
+  pousou pedida aos 28.1 s, pronta aos 28.3 s: captura-02-pousou.png  canvas visível 850x638, claros 0.984, cores 94726, não preta=true
+  summon pedida aos 36.3 s, pronta aos 36.5 s: captura-03-summon.png  canvas visível 850x638, claros 0.943, cores 100000, não preta=true
+  nano-x-0 pedida aos 36.6 s, pronta aos 36.8 s: captura-04-nano-x-0.png  canvas visível 850x638, claros 0.959, cores 100000, não preta=true
+  nano-x-1 pedida aos 36.8 s, pronta aos 36.9 s: captura-05-nano-x-1.png  canvas visível 850x638, claros 0.962, cores 100000, não preta=true
+  nano-x-2 pedida aos 37.2 s, pronta aos 37.4 s: captura-06-nano-x-2.png  canvas visível 850x638, claros 0.941, cores 100000, não preta=true
+  z1-a pedida aos 37.5 s, pronta aos 37.6 s: captura-07-z1-a.png  canvas visível 850x638, claros 0.949, cores 100000, não preta=true
+  z1-b pedida aos 37.7 s, pronta aos 37.8 s: captura-08-z1-b.png  canvas visível 850x638, claros 0.948, cores 100000, não preta=true
+  z2-a pedida aos 38.5 s, pronta aos 38.7 s: captura-09-z2-a.png  canvas visível 850x638, claros 0.942, cores 100000, não preta=true
+  z2-b pedida aos 38.7 s, pronta aos 38.8 s: captura-10-z2-b.png  canvas visível 850x638, claros 0.947, cores 100000, não preta=true
+  z3-a pedida aos 39.5 s, pronta aos 39.7 s: captura-11-z3-a.png  canvas visível 850x638, claros 0.947, cores 100000, não preta=true
+  z3-b pedida aos 39.7 s, pronta aos 39.9 s: captura-12-z3-b.png  canvas visível 850x638, claros 0.949, cores 100000, não preta=true
+  fim-combate pedida aos 42.5 s, pronta aos 42.6 s: captura-13-fim-combate.png  canvas visível 850x638, claros 0.992, cores 100000, não preta=true
+  fim pedida aos 44.1 s, pronta aos 44.3 s: captura-14-fim.png  canvas visível 850x638, claros 0.993, cores 100000, não preta=true
+
+Console: 0 erros em 0 grupos, 37 avisos em 4 grupos, 194 logs em 153 grupos
+window.ffLog (contagem da página): log 194 em 153 chaves, warn 10 em 2 chaves
+ERROS (0 grupos):
+AVISOS (4 grupos):
+      21  [0.7 s] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://127.0.0.1:23311/Build/webgl-rm.framework.js)
+       7  [6.7 s] Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name:
+       6  [0.3 s] WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://127.0.0.1:23311/Build/webgl-rm.framework.js)
+       3  [8.7 s] [pagina] trava do ponteiro recusada: WrongDocumentError
+          ↳ (anônima)@?auto=1:9

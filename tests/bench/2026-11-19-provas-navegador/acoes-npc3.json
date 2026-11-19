@@ -1,0 +1,6 @@
+[{"espera":2},
+ {"tecla":"a","ms":600},{"espera":0.5},{"captura":"a1"},
+ {"tecla":"a","ms":600},{"espera":0.5},{"captura":"a2"},
+ {"tecla":"a","ms":600},{"espera":0.5},{"captura":"a3"},
+ {"tecla":"a","ms":600},{"espera":0.5},{"captura":"a4"},
+ {"tecla":"a","ms":600},{"espera":0.5},{"captura":"a5"}]

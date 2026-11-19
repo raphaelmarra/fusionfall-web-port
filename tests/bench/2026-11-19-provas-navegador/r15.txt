@@ -1,0 +1,107 @@
+[     0 s] navegando para http://127.0.0.1:23311/?auto=1 (Chrome Chrome/157.0.8103.79, ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)); espera servidor:P_CL2FE_REQ_PC_LOADING_COMPLETE até 240 s
+[   8.0 s] evento alcançado: servidor:P_CL2FE_REQ_PC_LOADING_COMPLETE; esperando a página ficar estável
+[   8.5 s] página estável 0.5 s depois do evento; medindo 2 s
+[   8.7 s] captura evento (pedida aos 8.5 s): captura-01-evento.png (não preta=true, cores 100000)
+[   8.8 s] ação {"clique":[510,319]}
+[  10.0 s] console: 195 mensagens (170 textos distintos), 0 erros; servidor: 17 linhas novas
+[  10.8 s] ação {"espera":2}
+[  10.8 s] ação {"aperta":"Enter"}
+[  11.8 s] ação {"espera":1}
+[  12.4 s] ação {"texto":"/goto 6304 1883 -50"}
+[  12.9 s] ação {"espera":0.5}
+[  12.9 s] ação {"clique":[307,625]}
+[  20.0 s] console: 205 mensagens (174 textos distintos), 0 erros; servidor: 29 linhas novas
+[  20.9 s] ação {"espera":8}
+[  20.9 s] ação {"clique":[912,137]}
+[  22.5 s] ação {"espera":1.5}
+[  22.8 s] ação {"tecla":"q","ms":350}
+[  23.2 s] ação {"espera":0.4}
+[  23.3 s] ação {"tecla":"z","ms":100}
+[  24.5 s] ação {"espera":1.2}
+[  24.9 s] ação {"tecla":"q","ms":350}
+[  25.3 s] ação {"espera":0.4}
+[  25.4 s] ação {"tecla":"z","ms":100}
+[  26.6 s] ação {"espera":1.2}
+[  26.9 s] ação {"tecla":"q","ms":350}
+[  27.3 s] ação {"espera":0.4}
+[  27.4 s] ação {"tecla":"z","ms":100}
+[  28.6 s] ação {"espera":1.2}
+[  29.0 s] ação {"tecla":"q","ms":350}
+[  29.4 s] ação {"espera":0.4}
+[  29.5 s] ação {"tecla":"z","ms":100}
+[  30.1 s] console: 208 mensagens (174 textos distintos), 0 erros; servidor: 31 linhas novas
+[  30.7 s] ação {"espera":1.2}
+[  31.0 s] ação {"tecla":"q","ms":350}
+[  31.4 s] ação {"espera":0.4}
+[  31.5 s] ação {"tecla":"z","ms":100}
+[  33.0 s] ação {"espera":1.5}
+[  33.2 s] captura dialogo (pedida aos 33 s): captura-02-dialogo.png (não preta=true, cores 58683)
+[  33.2 s] ação {"captura":"dialogo"}
+[  33.2 s] ação {"clique":[720,318]}
+[  35.2 s] ação {"espera":2}
+[  35.3 s] captura missao (pedida aos 35.2 s): captura-03-missao.png (não preta=true, cores 34597)
+[  35.3 s] ação {"captura":"missao"}
+[  35.3 s] ação {"clique":[458,550]}
+[  38.3 s] ação {"espera":3}
+[  38.4 s] captura aceitou (pedida aos 38.3 s): captura-04-aceitou.png (não preta=true, cores 62641)
+[  38.4 s] ação {"captura":"aceitou"}
+[  40.1 s] console: 216 mensagens (178 textos distintos), 0 erros; servidor: 35 linhas novas
+[  41.4 s] ação {"espera":3}
+[  41.6 s] captura aceitou-6s (pedida aos 41.4 s): captura-05-aceitou-6s.png (não preta=true, cores 60258)
+[  41.6 s] ação {"captura":"aceitou-6s"}
+[  43.7 s] captura fim (pedida aos 43.6 s): captura-06-fim.png (não preta=true, cores 58361)
+Robô L01 — http://127.0.0.1:23311/?auto=1
+Início 2026-11-19T07:10:43.804Z  duração 43.6 s  GPU padrao (ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version))  janela 1020x638x1
+Espera: servidor:P_CL2FE_REQ_PC_LOADING_COMPLETE  →  alcançado aos 8 s  fim: ações + 2 s
+P3: evento=true captura_nao_preta=true erros_novos=sem base passou=sem base
+
+A página levou 0.5 s para ficar estável depois do evento.
+FPS na janela 8.5–43.6 s (depois que a página ficou estável após o evento (30 quadros seguidos abaixo de 100 ms)): 2102 quadros em 35.1 s, FPS mediano 59.9, médio 59.9, p95 16.7 ms, máx 50 ms, travadas (>100 ms) 0 somando 0 s
+FPS na rodada inteira: 2555 quadros em 43.6 s, FPS mediano 59.9, médio 58.6, p95 16.7 ms, máx 233.3 ms, travadas (>100 ms) 4 somando 0.8 s
+Maiores travadas: 233.3 ms aos 3.8 s; 216.6 ms aos 6.6 s; 183.2 ms aos 0.3 s; 166.6 ms aos 2.5 s
+
+Servidor (linhas novas: 35): P_CL2LS 3, P_CL2FE 12, entradas 1, pedidos de login 1 (página enviou 1), recusas de login 0
+       1  P_CL2LS_REQ_LOGIN
+       1  P_CL2LS_REP_LIVE_CHECK
+       1  P_CL2LS_REQ_CHAR_SELECT
+       3  P_CL2FE_REQ_PC_STOP
+       2  P_CL2FE_REQ_PC_LOADING_COMPLETE
+       2  P_CL2FE_REQ_PC_JUMP
+       1  P_CL2FE_REQ_PC_ENTER
+       1  P_CL2FE_REQ_PC_GOTO
+       1  P_CL2FE_REQ_PC_SPECIAL_STATE_SWITCH
+       1  P_CL2FE_REQ_PC_TASK_START
+       1  P_CL2FE_REQ_PC_SET_CURRENT_MISSION_ID
+  eventos:
+       1  New login connection! 127.0.0.1
+       1  Login Server: Login success. Welcome ffteste44809d [4]
+       1  Login Server: Loaded 1 character
+       1  Login Server: Selected character [1]
+       1  Connecting to shard server
+       1  Login Server: Account [4] disconnected from login server
+       1  New shard connection! 127.0.0.1
+       1  (GM) Testeqok Webzrbn [1] has joined!
+       1  1 players
+       1  [INFO] Saving 1 players to DB...
+       1  [INFO] Done.
+       1  Mission requested task: 449
+
+Capturas:
+  evento pedida aos 8.5 s, pronta aos 8.7 s: captura-01-evento.png  canvas visível 850x638, claros 0.971, cores 100000, não preta=true
+  dialogo pedida aos 33 s, pronta aos 33.2 s: captura-02-dialogo.png  canvas visível 850x638, claros 0.686, cores 58683, não preta=true
+  missao pedida aos 35.2 s, pronta aos 35.3 s: captura-03-missao.png  canvas visível 850x638, claros 0.66, cores 34597, não preta=true
+  aceitou pedida aos 38.3 s, pronta aos 38.4 s: captura-04-aceitou.png  canvas visível 850x638, claros 0.69, cores 62641, não preta=true
+  aceitou-6s pedida aos 41.4 s, pronta aos 41.6 s: captura-05-aceitou-6s.png  canvas visível 850x638, claros 0.69, cores 60258, não preta=true
+  fim pedida aos 43.6 s, pronta aos 43.7 s: captura-06-fim.png  canvas visível 850x638, claros 0.69, cores 58361, não preta=true
+
+Console: 0 erros em 0 grupos, 33 avisos em 4 grupos, 183 logs em 158 grupos
+window.ffLog (contagem da página): log 183 em 158 chaves, warn 6 em 2 chaves
+ERROS (0 grupos):
+AVISOS (4 grupos):
+      21  [0.7 s] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://127.0.0.1:23311/Build/webgl-rm.framework.js)
+       6  [0.3 s] WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://127.0.0.1:23311/Build/webgl-rm.framework.js)
+       4  [6.7 s] Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name:
+       2  [8.8 s] [pagina] trava do ponteiro recusada: WrongDocumentError
+          ↳ (anônima)@?auto=1:9
+
+Chrome fechado: processos restantes do perfil 0, perfil apagado true

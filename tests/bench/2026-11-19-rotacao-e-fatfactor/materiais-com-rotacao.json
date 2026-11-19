@@ -1,0 +1,184 @@
+{
+ "materiais_com_rotacao": [
+  {
+   "mat": "fusion_leekanker-sub-link_b.dds",
+   "sh": "Skin_FusionEffect_blendSrcalphaInvsrcalpha",
+   "prop": "_MainTex",
+   "rot": 3.9599995613098145,
+   "piv": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "esc": {
+    "x": 1.0,
+    "y": 1.0
+   },
+   "off": {
+    "x": 0.0,
+    "y": 0.0
+   }
+  },
+  {
+   "mat": "a_f_corruptak1",
+   "sh": "normal_blendOneOne_zwriteOff_cullOff",
+   "prop": "_MainTex",
+   "rot": 360.0,
+   "piv": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "esc": {
+    "x": 1.0,
+    "y": 1.0
+   },
+   "off": {
+    "x": 0.0,
+    "y": 0.0
+   }
+  },
+  {
+   "mat": "f_princess_megatak-19_1 - default-f_princess_megatak01.dds",
+   "sh": "normal_blendSrcalphaOne_zwriteOff_cullOff",
+   "prop": "_MainTex",
+   "rot": -7.276008129119873,
+   "piv": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "esc": {
+    "x": 1.0,
+    "y": 1.0
+   },
+   "off": {
+    "x": 0.0,
+    "y": 0.0
+   }
+  },
+  {
+   "mat": "fluid_03",
+   "sh": "normal_blendOneOne_zwriteOff_cullOff",
+   "prop": "_MainTex",
+   "rot": 319.9999694824219,
+   "piv": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "esc": {
+    "x": 1.0,
+    "y": 1.0
+   },
+   "off": {
+    "x": 0.0,
+    "y": 0.0
+   }
+  },
+  {
+   "mat": "f_princess_megatak-19_2 - default-f_princess_megatak01.dds",
+   "sh": "normal_blendSrcalphaOne_zwriteOff_cullOff",
+   "prop": "_MainTex",
+   "rot": -7.276008129119873,
+   "piv": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "esc": {
+    "x": 1.0,
+    "y": 1.0
+   },
+   "off": {
+    "x": 0.0,
+    "y": 0.0
+   }
+  },
+  {
+   "mat": "Skybox",
+   "sh": "arquivo_ausente:unity default resources",
+   "prop": "_UpTex",
+   "rot": 180.0,
+   "piv": {
+    "x": 0.0,
+    "y": 0.0
+   },
+   "esc": {
+    "x": 1.0,
+    "y": 1.0
+   },
+   "off": {
+    "x": 0.0,
+    "y": 0.0
+   }
+  },
+  {
+   "mat": "Skybox_FreeZone",
+   "sh": "arquivo_ausente:unity default resources",
+   "prop": "_UpTex",
+   "rot": 270.0,
+   "piv": {
+    "x": 0.0,
+    "y": 0.0
+   },
+   "esc": {
+    "x": 1.0,
+    "y": 1.0
+   },
+   "off": {
+    "x": 0.0,
+    "y": 0.0
+   }
+  },
+  {
+   "mat": "fusion_mandark-sub-link_b.dds",
+   "sh": "Skin_FusionEffect_blendSrcalphaInvsrcalpha",
+   "prop": "_MainTex",
+   "rot": 3.9599995613098145,
+   "piv": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "esc": {
+    "x": 1.0,
+    "y": 1.0
+   },
+   "off": {
+    "x": 0.0,
+    "y": 0.0
+   }
+  },
+  {
+   "mat": "fusion_grandpamax-sub-link_b.dds",
+   "sh": "Skin_FusionEffect_blendSrcalphaInvsrcalpha",
+   "prop": "_MainTex",
+   "rot": 98.99999237060547,
+   "piv": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "esc": {
+    "x": 1.0,
+    "y": 1.0
+   },
+   "off": {
+    "x": 0.0,
+    "y": 0.0
+   }
+  },
+  {
+   "mat": "fusion_samuraijack-sub-link_b.dds",
+   "sh": "Skin_FusionEffect_blendSrcalphaInvsrcalpha",
+   "prop": "_MainTex",
+   "rot": 98.99999237060547,
+   "piv": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "esc": {
+    "x": 1.0,
+    "y": 1.0
+   },
+   "off": {
+    "x": 0.0,
+    "y": 0.0
+   }
+  }
+ ]
+}

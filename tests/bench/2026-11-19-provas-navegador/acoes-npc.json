@@ -1,0 +1,6 @@
+[{"espera":2},
+ {"aperta":"Enter"},{"espera":1},{"texto":"/goto 6304 1883 -50"},{"espera":0.5},{"clique":[307,625]},{"espera":1},{"clique":[912,137]},{"espera":10},
+ {"captura":"npc-0"},
+ {"tecla":"a","ms":600},{"espera":1},{"captura":"npc-a1"},
+ {"tecla":"a","ms":600},{"espera":1},{"captura":"npc-a2"},
+ {"tecla":"a","ms":600},{"espera":1},{"captura":"npc-a3"}]

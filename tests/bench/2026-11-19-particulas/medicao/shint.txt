@@ -1,0 +1,4 @@
+104 2 [('Tutorial.resourceFile', 2)] ['Skybox', 'Skybox_FreeZone']
+200 1 [('sharedassets0.assets', 1)] ['SwordTrailMaterial']
+10101 24 [('sharedassets0.assets', 24)] ['font material', 'font material', 'font material', 'font material', 'font material', 'font material', 'font material', 'font material']
+SWORD props [('sharedassets0.assets', 'SwordTrailMaterial', ['_Color', '_SpecColor', '_Emission', '_ReflectColor', '_TintColor', '_EmisColor', '_AmbColor'])]

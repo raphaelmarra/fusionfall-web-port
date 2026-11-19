@@ -1,0 +1,97 @@
+// Rodada 3: o conversor com o patch aplicado lê o arquivo original e o resultado é lido de volta.
+using System;
+using System.IO;
+using System.Linq;
+using System.Text;
+using OpenFusion.Unity25;
+using UnityEditor;
+using UnityEngine;
+using Dict = System.Collections.Generic.Dictionary<string, object>;
+
+public static class SpikeE2E
+{
+    static readonly StringBuilder sb = new StringBuilder();
+    static int falhas;
+    static void L(string s) => sb.AppendLine(s);
+    static void Ok(bool ok, string s) { if (!ok) falhas++; L((ok ? "PASSOU " : "FALHOU ") + s); }
+    static string Raiz => Path.GetFullPath(Path.Combine(Application.dataPath, "../.."));
+
+    public static void Roda()
+    {
+        try { Faz(); } catch (Exception e) { falhas++; L("EXCEÇÃO " + e); }
+        L("falhas: " + falhas);
+        File.WriteAllText(Environment.GetEnvironmentVariable("SPIKE_OUT"), sb.ToString());
+    }
+
+    static AnimationCurve Original(Dict d, string campo)
+    {
+        var c = new AnimationCurve();
+        foreach (Dict q in ((object[])((Dict)d[campo])["m_Curve"]).Cast<Dict>())
+            c.AddKey(new Keyframe(Convert.ToSingle(q["time"]), Convert.ToSingle(q["value"]), Convert.ToSingle(q["inSlope"]), Convert.ToSingle(q["outSlope"])));
+        return c;
+    }
+
+    static bool Iguais(AnimationCurve a, AnimationCurve b) =>
+        a.length == b.length && Enumerable.Range(0, a.length).All(i => a[i].time == b[i].time && a[i].value == b[i].value && a[i].inTangent == b[i].inTangent && a[i].outTangent == b[i].outTangent);
+
+    static void Faz()
+    {
+        string tsv = Path.Combine(Raiz, "derived/beta-20100104/indice-bundles.tsv");
+        S5.Mundo.LimpaCaches();
+        var loja = new S5.Loja(tsv);
+        var mundo = new S5.Mundo(loja) { LigarScripts = true };
+        string interno = File.ReadAllLines(tsv).Select(l => l.Split('\t')).First(p => p.Length == 2 && p[1] == "Effects.resourceFile")[0];
+        var sf = loja.Arquivo(interno);
+        var buf = new ParticleSystem.Particle[4];
+        foreach (long pid in new long[] { 14154, 14169, 14224, 14752 })
+        {
+            var oinfo = loja.Objetos(sf).First(o => o.PathId == pid);
+            Dict d = loja.Le(sf, oinfo);
+            var go = mundo.ObjetoDoConteiner(sf, d["m_GameObject"], typeof(GameObject)) as GameObject;
+            mundo.ResolvePendentes();
+            var r = go.GetComponent<ParticleRenderer>(); var ps = go.GetComponent<ParticleSystem>(); var pec = go.GetComponent<ParticleEmitterController>();
+            L($"\n-- {pid} {go.name}: compat {(r != null)}, controlador {(pec != null)} (vida {pec?.lifeTime}, tamanho {pec?.initialSize})");
+            AnimationCurve W = Original(d, "m_WidthCurve"), H = Original(d, "m_HeightCurve"), R = Original(d, "m_RotationCurve");
+            Ok(Iguais(r.widthCurve, W) && Iguais(r.heightCurve, H) && Iguais(r.rotationCurve, R),
+               $"E1 curvas do compat iguais às do original, chave a chave (L{W.length} A{H.length} R{R.length})");
+            Ok(W.length == 0 || (ps.sizeOverLifetime.enabled && ps.sizeOverLifetime.separateAxes), "E2 sizeOverLifetime por eixo no sistema convertido");
+            // em execução o OnEnable repassa de novo com a vida do controlador; aqui, o mesmo chamado explícito
+            // o conversor pendura o prefab embaixo de um objeto desativado: tira para a raiz e ativa (como o spike de 2026-11-17)
+            var topo = go.transform; while (topo.parent != null && topo.parent.name != "Prefabs (originais desativados)") topo = topo.parent;
+            topo.SetParent(null, false); foreach (Transform t in topo.GetComponentsInChildren<Transform>(true)) t.gameObject.SetActive(true);
+            L($"  ativo na hierarquia: {go.activeInHierarchy}"); r.Repassa();
+            ps.Simulate(0f, true, true, false);
+            go.GetComponent<ParticleEmitter>().Emit(go.transform.position, Vector3.zero, pec.initialSize, pec.lifeTime, Color.white);
+            float passo = pec.lifeTime / 100f; for (int i = 0; i < 50; i++) ps.Simulate(passo, true, false, false);
+            int n = ps.GetParticles(buf);
+            if (n == 0) { Ok(false, "E3 partícula viva"); continue; }
+            float idade = 1f - buf[0].remainingLifetime / buf[0].startLifetime;
+            var tam = buf[0].GetCurrentSize3D(ps);
+            float ew = W.length > 0 ? W.Evaluate(idade) : pec.initialSize, eh = W.length > 0 ? (H.length > 0 ? H : W).Evaluate(idade) : pec.initialSize;
+            Ok(Math.Abs(tam.x - ew) <= 0.01f * Math.Max(1e-3f, ew) + 1e-4f && Math.Abs(tam.y - eh) <= 0.01f * Math.Max(1e-3f, eh) + 1e-4f,
+               $"E3 idade {idade:0.###}: tamanho {tam.x:0.####} × {tam.y:0.####}, original {ew:0.####} × {eh:0.####}");
+            if (R.length > 0)
+            {
+                float dif = Mathf.Abs(Mathf.DeltaAngle(buf[0].rotation, R.Evaluate(idade)));
+                Ok(dif <= 2f, $"E4 idade {idade:0.###}: ângulo {buf[0].rotation:0.##}°, original {R.Evaluate(idade):0.##}°");
+            }
+            if (pec.textureKeys != null && pec.textureKeys.Length > 0)
+            {
+                pec.SetupUVTiles();
+                var ts = ps.textureSheetAnimation;
+                Ok(ts.mode == ParticleSystemAnimationMode.Sprites && ts.spriteCount == pec.textureKeys.Length,
+                   $"E5 SetupUVTiles no sistema convertido: modo {ts.mode}, {ts.spriteCount} quadros, textura {(go.GetComponent<ParticleSystemRenderer>().sharedMaterial?.mainTexture?.name)}");
+            }
+        }
+
+        L("\n-- SwordTrailMaterial (sharedassets0, pathID 879)");
+        var sa = loja.Arquivo("sharedassets0.assets");
+        var mat = mundo.ObjetoDoConteiner(sa, new Dict { ["m_FileID"] = 0, ["m_PathID"] = 879L }, typeof(Material)) as Material;
+        var tint = mat != null && mat.HasProperty("_TintColor") ? mat.GetColor("_TintColor") : Color.clear;
+        Ok(mat != null && mat.shader.name == "Particles/Additive" && AssetDatabase.GetAssetPath(mat.shader).EndsWith("ShadersOriginais/Particles_Additive.shader"),
+           $"E6 shader {(mat ? mat.shader.name : "nulo")} de {(mat ? AssetDatabase.GetAssetPath(mat.shader) : "")}");
+        Ok(Mathf.Approximately(tint.r, 1f) && Mathf.Abs(tint.g - 0.7268025f) < 1e-5f && Mathf.Abs(tint.b - 0.9539177f) < 1e-5f && Mathf.Approximately(tint.a, 1f),
+           $"E7 _TintColor {tint} igual ao salvo no original; _MainTex {(mat ? mat.mainTexture?.name : "")} escala {(mat ? mat.mainTextureScale.ToString() : "")}");
+        L("contadores: " + string.Join("; ", mundo.Contadores.Where(kv => kv.Key.Contains("partícula") || kv.Key.Contains("material")).Select(kv => kv.Key + " " + kv.Value)));
+    }
+}

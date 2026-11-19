@@ -1,0 +1,42 @@
+Assets/Editor/Fase1/ConversorDeBundles.cs(265,25): error CS0103: The name 'ConverteMundo' does not exist in the current context
+Assets/Editor/Fase1/ConversorDeBundles.cs(272,75): error CS0246: The type or namespace name 'ConteinerDeTile' could not be found (are you missing a using directive or an assembly reference?)
+Assets/Editor/Fase1/ConversorDeBundles.cs(61,15): error CS0103: The name 'ConverteMundo' does not exist in the current context
+Assets/Editor/Fase1/ConversorDeBundles.cs(83,13): error CS0103: The name 'ConverteMundo' does not exist in the current context
+Assets/Editor/Fase1/Spike4a.cs(115,60): error CS0246: The type or namespace name 'CachingManifest' could not be found (are you missing a using directive or an assembly reference?)
+Assets/Editor/Fase1/Spike4a.cs(115,81): error CS0246: The type or namespace name 'CachingManifest' could not be found (are you missing a using directive or an assembly reference?)
+Assets/Editor/Fase1/Spike4a.cs(163,46): error CS0246: The type or namespace name 'Spike4aTeste' could not be found (are you missing a using directive or an assembly reference?)
+Assets/Editor/Fase1/Spike4a.cs(99,67): error CS0246: The type or namespace name 'ConteinerDeTile' could not be found (are you missing a using directive or an assembly reference?)
+Assets/Editor/Fase1/TestesFase1.cs(38,27): error CS0246: The type or namespace name 'csSocketManager' could not be found (are you missing a using directive or an assembly reference?)
+Assets/Editor/Fase3/AuditoriaConservacao.cs(53,21): error CS0103: The name 'ConverteMundo' does not exist in the current context
+Assets/Editor/Fase3/AuditoriaConservacao.cs(82,67): error CS0428: Cannot convert method group 'Count' to non-delegate type 'object'. Did you intend to invoke the method?
+Assets/Editor/Fase3/SpikeParticulas.cs(88,45): error CS0246: The type or namespace name 'ParticleEmitter' could not be found (are you missing a using directive or an assembly reference?)
+Assets/Editor/Migracao/AuditoriaCena.cs(213,22): error CS0246: The type or namespace name 'ParticleEmitter' could not be found (are you missing a using directive or an assembly reference?)
+Assets/Editor/Migracao/AuditoriaCena.cs(213,46): error CS0246: The type or namespace name 'ParticleAnimator' could not be found (are you missing a using directive or an assembly reference?)
+Assets/Editor/Migracao/AuditoriaCena.cs(213,71): error CS0246: The type or namespace name 'ParticleRenderer' could not be found (are you missing a using directive or an assembly reference?)
+Assets/Editor/Migracao/AuditoriaCena.cs(71,33): error CS0103: The name 'ConverteMundo' does not exist in the current context
+Assets/Editor/Migracao/Migracao.cs(40,9): error CS0103: The name 'ConverteMundo' does not exist in the current context
+Assets/Editor/Migracao/Migracao.cs(77,17): error CS0103: The name 'ConverteMundo' does not exist in the current context
+Assets/Editor/Migracao/Migracao.cs(77,45): error CS0103: The name 'ConverteMundo' does not exist in the current context
+Assets/Editor/Migracao/Migracao.cs(83,21): error CS0103: The name 'ConverteMundo' does not exist in the current context
+Assets/Editor/S5/S5Tile.cs(482,38): error CS0246: The type or namespace name 'ParticleEmitter' could not be found (are you missing a using directive or an assembly reference?)
+Assets/Editor/S5/S5Tile.cs(533,38): error CS0246: The type or namespace name 'ParticleAnimator' could not be found (are you missing a using directive or an assembly reference?)
+Assets/Editor/S5/S5Tile.cs(576,38): error CS0246: The type or namespace name 'ParticleRenderer' could not be found (are you missing a using directive or an assembly reference?)
+Assets/Editor/S5/S5Tile.cs(633,21): error CS0103: The name 'Compat25' does not exist in the current context
+Assets/Editor/S5/S5Tile.cs(634,55): error CS0103: The name 'Compat25' does not exist in the current context
+Assets/Editor/S5/S5Tile.cs(662,116): error CS0619: 'GUITexture.texture' is obsolete: 'GUITexture has been removed. Use UI.Image instead.'
+Assets/Editor/S5/S5Tile.cs(662,184): error CS0619: 'GUITexture.color' is obsolete: 'GUITexture has been removed. Use UI.Image instead.'
+Assets/Editor/S5/S5Tile.cs(662,252): error CS0029: Cannot implicitly convert type 'UnityEngine.GUITexture' to 'UnityEngine.Component'
+Assets/Editor/S5/S5Tile.cs(662,41): error CS0311: The type 'UnityEngine.GUITexture' cannot be used as type parameter 'T' in the generic type or method 'GameObject.AddComponent<T>()'. There is no implicit reference conversion from 'UnityEngine.GUITexture' to 'UnityEngine.Component'.
+Assets/Editor/S5/S5Tile.cs(662,54): error CS0619: 'GUITexture' is obsolete: 'GUITexture has been removed. Use UI.Image instead.'
+Assets/Editor/S5/S5Tile.cs(663,110): error CS0619: 'GUIText.text' is obsolete: 'GUIText has been removed. Use UI.Text instead.'
+Assets/Editor/S5/S5Tile.cs(663,119): error CS0029: Cannot implicitly convert type 'string' to 'bool'
+Assets/Editor/S5/S5Tile.cs(663,177): error CS0619: 'GUIText.font' is obsolete: 'GUIText has been removed. Use UI.Text instead.'
+Assets/Editor/S5/S5Tile.cs(663,243): error CS0029: Cannot implicitly convert type 'UnityEngine.GUIText' to 'UnityEngine.Component'
+Assets/Editor/S5/S5Tile.cs(663,41): error CS0311: The type 'UnityEngine.GUIText' cannot be used as type parameter 'T' in the generic type or method 'GameObject.AddComponent<T>()'. There is no implicit reference conversion from 'UnityEngine.GUIText' to 'UnityEngine.Component'.
+Assets/Editor/S5/S5Tile.cs(663,54): error CS0619: 'GUIText' is obsolete: 'GUIText has been removed. Use UI.Text instead.'
+Assets/Editor/S6/S6Converte.cs(130,50): error CS0246: The type or namespace name 'S6Login' could not be found (are you missing a using directive or an assembly reference?)
+Assets/Editor/S6/S6Converte.cs(156,54): error CS0246: The type or namespace name 'S6CorDaZona' could not be found (are you missing a using directive or an assembly reference?)
+Assets/Editor/S6/S6Converte.cs(165,41): error CS0246: The type or namespace name 'S6Voo' could not be found (are you missing a using directive or an assembly reference?)
+Assets/Editor/S6/S6Converte.cs(52,52): error CS0246: The type or namespace name 'ConteinerDeTile' could not be found (are you missing a using directive or an assembly reference?)
+Assets/Editor/S6/S6Converte.cs(91,49): error CS0246: The type or namespace name 'S6CorDaZona' could not be found (are you missing a using directive or an assembly reference?)
+Assets/Editor/S6/S6Converte.cs(98,60): error CS0246: The type or namespace name 'F1Mundo' could not be found (are you missing a using directive or an assembly reference?)
