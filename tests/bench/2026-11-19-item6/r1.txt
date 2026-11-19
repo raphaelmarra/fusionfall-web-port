@@ -1,0 +1,6 @@
+[     0 s] navegando para http://127.0.0.1:23310/?auto=1 (Chrome Chrome/157.0.8103.79, ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)); espera console:jogo entrou até 400 s
+[robô] autologin.json respondido com a credencial de fusionfall-teste2.env
+[   8.0 s] evento alcançado: console:jogo entrou; esperando a página ficar estável
+[   8.9 s] página estável 1.0 s depois do evento; medindo 60 s
+[   9.1 s] captura evento (pedida aos 8.9 s): captura-01-evento.png (não preta=true, cores 100000)
+[  10.0 s] console: 175 mensagens (163 textos distintos), 0 erros; servidor: 14 linhas novas

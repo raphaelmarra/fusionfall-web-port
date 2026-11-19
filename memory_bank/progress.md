@@ -5,6 +5,7 @@
 
 ## 2026-11-19
 
+- **[marco]** Item 6 (tutorial) em teste com a conta teste2 (tests/bench/2026-11-19-item6).
 - **[sucesso]** Item 5 provado: opção Near mantida depois de recarregar a página. Item 34: a mancha é o destaque de passagem do mouse.
 - **[sucesso]** Item 2 provado (2 LIVE_CHECK em 95 s sem foco). **[fracasso]** Item 3, 1ª tentativa (executionOrder 1): MY STUFF ainda coberto; 2ª tentativa no MontaInicio (7109d35) espera o próximo lote. Item 5 em teste.
 - **[marco]** Robô interativo dos itens 2, 3 e 5 em andamento (tests/bench/2026-11-19-itens-2-3-5).
