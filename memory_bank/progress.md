@@ -5,6 +5,7 @@
 
 ## 2026-11-19
 
+- **[marco]** Rodada da zona livre 202329 iniciada (MontaInicio com o Panel_UserClothes por último).
 - **[sucesso]** Itens 6 e 35 provados: com um Play só, 0 NRE na entrada do tutorial e captura não preta.
 - **[marco]** Item 6, 2ª tentativa em teste (r4).
 - **[fracasso]** Item 6, 1ª tentativa: 15 Play antes da parada. As 12 NRE vêm do cnDexterShipEventScene (item 35 novo). 2ª tentativa (um Play, repete a cada 60 s) em teste.
