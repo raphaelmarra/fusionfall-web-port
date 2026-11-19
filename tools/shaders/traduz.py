@@ -116,6 +116,128 @@ def limpa_funcao_fixa(t, avisos):
     return t
 
 
+# ---------------------------------------------------------------- névoa por escopo
+def blocos(texto):
+    """Pares (abre, fecha) de todo bloco {} do texto (pula textos entre aspas e comentários //)."""
+    pares, pilha, i, n = [], [], 0, len(texto)
+    while i < n:
+        ch = texto[i]
+        if ch == '"':
+            i = texto.index('"', i + 1)
+        elif texto.startswith("//", i):
+            i = texto.find("\n", i)
+            if i < 0:
+                break
+            continue
+        elif ch == "{":
+            pilha.append(i)
+        elif ch == "}":
+            pares.append((pilha.pop(), i))
+        i += 1
+    return pares
+
+
+def nevoa_do_passe(t, ini_passe, fim_passe, pares=None):
+    """Névoa que vale para o passe em t[ini_passe:fim_passe] (estado do ShaderLab herdado de Shader, Category, SubShader).
+
+    Devolve None (Fog { Mode Off }), "cena" (cor da névoa da cena) ou a cor do Fog { Color ... } mais interno.
+    No Unity 2.5 a névoa da função fixa valia também para passes com programa ARB (OPTION ARB_fog_exp2); no Unity 6 o
+    comando Fog só vale para função fixa, então a cor tem de ir para o programa (UNITY_APPLY_FOG_COLOR).
+    """
+    pares = pares if pares is not None else blocos(t)
+    cadeia = [(a, b) for a, b in pares if a <= ini_passe and fim_passe <= b] + [(ini_passe, fim_passe)]
+    modo, cor, dono_modo, dono_cor = "cena", None, -1, -1
+    for m in re.finditer(r"\bFog\s*\{([^}]*)\}", t):
+        if t.rfind("\n", 0, m.start()) < t.rfind("//", 0, m.start()):
+            continue   # comentado
+        donos = [a for a, b in pares if a < m.start() < b]
+        dono = max(donos) if donos else -1
+        if not any(a == dono for a, _ in cadeia) and not (ini_passe < m.start() < fim_passe):
+            continue
+        dono = max(dono, ini_passe) if ini_passe < m.start() < fim_passe else dono
+        corpo = m.group(1)
+        mm = re.search(r"Mode\s+(\w+)", corpo, re.I)
+        if mm and dono >= dono_modo:
+            modo, dono_modo = ("off" if mm.group(1).lower() == "off" else "cena"), dono
+        mc = re.search(r"Color\s*(\([^)]*\)|\[\w+\])", corpo, re.I)
+        if mc and dono >= dono_cor:
+            cor, dono_cor = mc.group(1), dono
+    if modo == "off":
+        return None
+    return cor or "cena"
+
+
+# ---------------------------------------------------------------- ATI_fragment_shader (placas Radeon 9000 do 2.5)
+def traduz_atifs(cab, codigo, uniformes, avisos):
+    """Traduz um !!ATIfs1.0 para HLSL. Registradores rN; SampleMap rN lê a unidade de textura N (ordem dos SetTexture
+    do cabeçalho). Modificadores de fonte: .bias (x − 0,5), .2x (× 2), .bx2 (2x − 1), .a (réplica do alfa).
+    LERP d, a, b, c = a·b + (1 − a)·c. Cobre as instruções do ffWater; outra instrução levanta erro."""
+    _, locais, texturas = le_cabecalho(cab)
+    consts = {}
+    for m in re.finditer(r"CONSTANT\s+c(\d+)\s*=\s*program\.local\[(\d+)\]", codigo):
+        d = locais[int(m.group(2))].strip("[]")
+        uniformes[d] = "float4"
+        consts["c" + m.group(1)] = d
+    regs, linhas = set(), []
+
+    def fonte_(s):
+        s = s.strip()
+        m = re.fullmatch(r"(-?)([rct]\d+|color0)((?:\.\w+)*)", s)
+        assert m, "fonte ATIfs sem tradução: " + s
+        neg, base, mods = m.group(1), m.group(2), m.group(3).split(".")[1:]
+        if base.startswith("r"):
+            regs.add(base); e = base
+        elif base.startswith("c"):
+            e = consts[base]
+        elif base == "color0":
+            e = "i.col"
+        else:
+            e = "float4(i." + base + ".xyz, 1)"
+        for md in mods:
+            if md == "bias":
+                e = f"({e} - 0.5)"
+            elif md == "2x":
+                e = f"({e} * 2)"
+            elif md == "bx2":
+                e = f"({e} * 2 - 1)"
+            elif md == "a":
+                e = f"({e}).aaaa"
+            elif md in ("str", "rgb"):
+                pass
+            else:
+                raise ValueError("modificador ATIfs sem tradução: " + md)
+        return f"(-{e})" if neg else e
+
+    for linha in codigo.split("\n"):
+        l = linha.split("#")[0].strip().rstrip(";").strip()
+        if not l or l.startswith(("!!", "Start", "End", "CONSTANT")):
+            continue
+        op, _, resto = l.partition(" ")
+        partes = [p.strip() for p in resto.split(",")]
+        dm = re.fullmatch(r"(r\d+)(?:\.(rgb|a))?", partes[0])
+        assert dm, "destino ATIfs sem tradução: " + partes[0]
+        d, mask = dm.group(1), dm.group(2)
+        regs.add(d)
+        a = [fonte_(p) for p in partes[1:]]
+        if op == "SampleMap":
+            unid = int(d[1:])
+            amostra = texturas[unid][0]
+            uniformes.setdefault(amostra, "sampler2D")
+            e = f"tex2D({amostra}, ({a[0]}).xy)"
+        elif op == "PassTexCoord":
+            e = a[0]
+        else:
+            e = {"MOV": "{0}", "ADD": "({0} + {1})", "SUB": "({0} - {1})", "MUL": "({0} * {1})",
+                 "MAD": "({0} * {1} + {2})", "LERP": "lerp({2}, {1}, {0})",
+                 "DOT3": "dot(({0}).rgb, ({1}).rgb).xxxx", "DOT4": "dot({0}, {1}).xxxx"}.get(op)
+            assert e, "instrução ATIfs sem tradução: " + op
+            e = e.format(*a)
+        linhas.append(f"{d}.{mask} = ({e}).{mask};" if mask else f"{d} = {e};")
+    linhas.append("col = r0;")
+    avisos.append("fragmento ATIfs (Radeon 9000) traduzido para HLSL")
+    return [f"float4 {r} = 0;" for r in sorted(regs)] + linhas
+
+
 # ---------------------------------------------------------------- subprogramas
 def subprogramas(prog):
     """Lista de (cabeçalho, código ARB) dos subprogramas "opengl" de um bloco Program."""
@@ -137,7 +259,7 @@ def le_cabecalho(cab):
         binds[m.group(2)] = m.group(1)
     for m in re.finditer(r"Local\s+(\d+)\s*,\s*(\[[^\]]+\]|\([^)]*\))", cab):
         locais[int(m.group(1))] = m.group(2)
-    for m in re.finditer(r"SetTexture\s*\[(\w+)\]\s*\{(\w*)\}", cab):
+    for m in re.finditer(r"SetTexture\s*\[(\w+)\]\s*\{\s*(\w*)\s*\}", cab):
         texturas.append((m.group(1), m.group(2) or "2D"))
     return binds, locais, texturas
 
@@ -398,12 +520,26 @@ def combina(estagios, tem_cor_vertice, uniformes):
 
 
 # ---------------------------------------------------------------- passe programável
-def traduz_passe(corpo_passe, avisos):
-    """Troca o bloco Program e os SetTexture do passe por um CGPROGRAM."""
+def traduz_passe(corpo_passe, avisos, nevoa_cor="cena"):
+    """Troca o bloco Program e os SetTexture do passe por um CGPROGRAM.
+
+    nevoa_cor: None (sem névoa), "cena" (cor da névoa da cena) ou a cor do Fog { Color ... } do escopo."""
     mp = re.search(r'Program\s+"[^"]*"\s*\{', corpo_passe)
     fim_p = bloco(corpo_passe, mp.end() - 1)
     prog = corpo_passe[mp.start():fim_p + 1]
     resto = corpo_passe[:mp.start()] + corpo_passe[fim_p + 1:]
+    # 2º bloco Program com fragmento ATIfs (ffWater, subshader "Radeon 9000"): sai do texto antes da busca de
+    # SetTexture (os SetTexture dentro dele são o cabeçalho do ATIfs, não estágios de função fixa).
+    atifs, palavras = None, []
+    m2 = re.search(r'Program\s+"[^"]*"\s*\{', resto)
+    if m2:
+        f2 = bloco(resto, m2.end() - 1)
+        prog2 = resto[m2.start():f2 + 1]
+        q = prog2.find('"!!ATIfs')
+        assert q >= 0, "2º bloco Program sem ATIfs"
+        atifs = (prog2[:q], prog2[q + 1:prog2.index('"', q + 1)])
+        palavras = re.findall(r'"(\w+)"', re.search(r"Keywords\s*\{([^}]*)\}", prog2[:q]).group(1))
+        resto = resto[:m2.start()] + resto[f2 + 1:]
     resto = re.sub(r"//[^\n]*", "", resto)   # regras comentadas não entram como estágios
     subs = subprogramas(prog)
     vps = [s for s in subs if "!!ARBvp" in s[1]]
@@ -423,7 +559,10 @@ def traduz_passe(corpo_passe, avisos):
         estagios.append((m.group(1), resto[m.end():f], m.start(), f + 1))
     for _, _, a, b in reversed(estagios):
         resto = resto[:a] + resto[b:]
-    if fps:
+    if atifs:
+        corpo_f = traduz_atifs(atifs[0], atifs[1], uniformes, avisos)
+        temps_f, cfrag = set(), []
+    elif fps:
         bf, lf, tf = le_cabecalho(fps[0][0])
         tfrag = Tradutor(bf, lf, tf, uniformes, avisos)
         corpo_f = tfrag.programa(fps[0][1], False)
@@ -435,7 +574,23 @@ def traduz_passe(corpo_passe, avisos):
     alpha = re.search(r"AlphaTest\s+(Greater|GEqual)\s+([\d.]+|\[\w+\])", resto)
     if alpha:
         resto = resto.replace(alpha.group(0), "")
-    nevoa = not re.search(r"Fog\s*\{\s*Mode\s+Off\s*\}", resto, re.I)
+    nevoa = nevoa_cor is not None
+    if nevoa_cor in (None, "cena"):
+        aplica_nevoa = "UNITY_APPLY_FOG(i.fogCoord, col);"
+    elif nevoa_cor == "[_AddFog]":
+        # _AddFog era um uniforme interno do 2.5; o Unity 6 não o define. Mantida a cor da cena (comportamento anterior).
+        aplica_nevoa = "UNITY_APPLY_FOG(i.fogCoord, col);"
+        avisos.append("Fog { Color [_AddFog] } sem equivalente no Unity 6: cor da névoa da cena")
+    elif nevoa_cor.startswith("("):
+        aplica_nevoa = f"UNITY_APPLY_FOG_COLOR(i.fogCoord, col, fixed4{nevoa_cor.replace(' ', '')});   // Fog {{ Color {nevoa_cor} }} do 2.5"
+        avisos.append(f"névoa com a cor do original {nevoa_cor}")
+    else:
+        uniformes.setdefault(nevoa_cor.strip("[]"), "float4")
+        aplica_nevoa = f"UNITY_APPLY_FOG_COLOR(i.fogCoord, col, {nevoa_cor.strip('[]')});"
+        avisos.append(f"névoa com a cor do original {nevoa_cor}")
+    pragmas_extra = "".join(f"\n\t\t#pragma multi_compile __ {p}" for p in palavras)
+    if palavras:
+        avisos.append("palavras do 2.5 declaradas: " + ", ".join(palavras))
     n_t = max([n for n in tv.saidas if isinstance(n, int)] + [-1]) + 1
     n_t = max(n_t, len(estagios))
     # variáveis que o Unity 6 já define (mesmo significado no 2.5); redeclarar dá erro de compilação
@@ -462,7 +617,7 @@ def traduz_passe(corpo_passe, avisos):
 		CGPROGRAM
 		#pragma vertex vert
 		#pragma fragment frag
-		{"#pragma multi_compile_fog" if nevoa else ""}
+		{"#pragma multi_compile_fog" if nevoa else ""}{pragmas_extra}
 		#include "UnityCG.cginc"
 {decl}
 		struct entrada {{ float4 vertex : POSITION; float3 normal : NORMAL; float4 texcoord : TEXCOORD0; float4 texcoord1 : TEXCOORD1; float4 color : COLOR; float4 tangent : TANGENT; }};
@@ -483,7 +638,7 @@ def traduz_passe(corpo_passe, avisos):
 				float4 c[{max(len(cfrag), 1)}];
 {cf}
 				{chr(10).join(chr(9)*4 + l for l in corpo_f).strip()}
-{clip}				{"UNITY_APPLY_FOG(i.fogCoord, col);" if nevoa else ""}
+{clip}				{aplica_nevoa if nevoa else ""}
 				return col;
 		}}
 		ENDCG
@@ -512,16 +667,20 @@ def traduz(nome_arquivo, sufixo=""):
         avisos.append("rotação de _MainTex declarada sem efeito (o programa do 2.5 só lia _MainTex_ST)")
     if "!!ARB" in t:
         saida, pos = "", 0
+        pares = blocos(t)
         for m in re.finditer(r"\bPass\s*\{", t):
             if m.start() < pos:
                 continue
             f = bloco(t, m.end() - 1)
             corpo = t[m.end():f]
             if re.search(r'Program\s+"[^"]*"\s*\{', corpo):
-                corpo = traduz_passe(corpo, avisos)
+                corpo = traduz_passe(corpo, avisos, nevoa_do_passe(t, m.end() - 1, f, pares))
             saida += t[pos:m.end()] + corpo + "}"
             pos = f + 1
         t = saida + t[pos:]
+    # Mistura do pixel-lit do 2.5 sem equivalente; o atualizador do Unity comenta a linha na importação (mesmo texto).
+    t = t.replace("Blend AppSrcAdd AppDstAdd",
+                  "/* Upgrade NOTE: commented out, possibly part of old style per-pixel lighting: Blend AppSrcAdd AppDstAdd */")
     if sufixo:
         t = re.sub(r'^Shader\s+"([^"]+)"', lambda m: f'Shader "{m.group(1)}{sufixo}"', t, count=1)
     # O Unity 2.5 fornecia _ObjectSpaceCameraPos (câmera no espaço do objeto); o Unity 6 tirou o nome, e o atualizador

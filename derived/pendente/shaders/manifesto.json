@@ -1,0 +1,50 @@
+[
+ {
+  "nome": "Hidden_TerrainEngine_Splatmap_Lightmap-AddPass.shader",
+  "fonte": "saida/Hidden_TerrainEngine_Splatmap_Lightmap-AddPass.shader",
+  "sha_antes": "a4e151abce542b4e4c003b0d0b278e453310b06990f472d9c6ed9acfce45d042",
+  "sha_depois": "9a1a4b6693c6ca4b7b44f5e0de52b0554a357b6a2518e05b653ede27273f4753"
+ },
+ {
+  "nome": "Hidden_TerrainEngine_Splatmap_Realtime-AddPass.shader",
+  "fonte": "saida/Hidden_TerrainEngine_Splatmap_Realtime-AddPass.shader",
+  "sha_antes": "ed08f95e7c088e8d3c5218f26339d9b449c8d4b48428c1b8eab8b51a1494cfbc",
+  "sha_depois": "23c21767bbeba554769c7e63cfc3ae1424e91c28764d823ff4ff929a13b635c6"
+ },
+ {
+  "nome": "Hidden_TerrainEngine_Splatmap_Realtime-BlendPass.shader",
+  "fonte": "saida/Hidden_TerrainEngine_Splatmap_Realtime-BlendPass.shader",
+  "sha_antes": "9af674728bfd2ad0f585ea9d3e63ea6132526b70528fe5b0447aa4306981a397",
+  "sha_depois": "dc5655f0d7856f5c57d1afeab85b4d0b16c18487547a6ba29a78c609fc142137"
+ },
+ {
+  "nome": "Hidden_TerrainEngine_Splatmap_Realtime-FirstPass.shader",
+  "fonte": "saida/Hidden_TerrainEngine_Splatmap_Realtime-FirstPass.shader",
+  "sha_antes": "3e1d0bd294dd5cce08f180f5c8795d67d357db324d1cb5cf9398fe0a271b9740",
+  "sha_depois": "a5d9571345f4d15c98e3026eebd352f65a27ab881f0b08ed1eaf0c52b06d7b5b"
+ },
+ {
+  "nome": "Hidden_TerrainEngine_Splatmap_Realtime-UnfilteredPass.shader",
+  "fonte": "saida/Hidden_TerrainEngine_Splatmap_Realtime-UnfilteredPass.shader",
+  "sha_antes": "abce404131fa63aa37cc8b957a63b0b947883a4cae5c4186718a4e099813e7f3",
+  "sha_depois": "d3a29d8a3130c17d4af7315e1611c357e63a825be9add00c63f7f46fee8d9635"
+ },
+ {
+  "nome": "Hidden_TerrainEngine_Splatmap_Vertexlit-AddPass.shader",
+  "fonte": "saida/Hidden_TerrainEngine_Splatmap_Vertexlit-AddPass.shader",
+  "sha_antes": "790b661a22ab95ffb23ddc2f682c3e03150e44459116789c8921ff1ef8e70b2a",
+  "sha_depois": "7f2597046b57903261f3fb644bb1c4c22b874bd509271307694e15578608b45d"
+ },
+ {
+  "nome": "ffWater.shader",
+  "fonte": "saida/ffWater.shader",
+  "sha_antes": "92ed47446b625b4cb5ef0bee7ae03c4ae33ca901f8e568107c2e9c30cac0c8dd",
+  "sha_depois": "9a3856689ce7112c65339fb6ee960f2c695338b56ed7566025178c307aa3320a"
+ },
+ {
+  "nome": "shadow.shader",
+  "fonte": "manual/shadow.shader",
+  "sha_antes": "a2bb8ebecf30e39f1d6b37b80759e1aae2212041cb4d88834e946223e828cd68",
+  "sha_depois": "71329600cf863b08894b9ddeda2c0fdef3746e32d20225926e5de830ddb59d07"
+ }
+]
