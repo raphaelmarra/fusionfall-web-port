@@ -1,3 +1,4 @@
+# DESCARTADO: supõe a água em y = 0, e isso é falso (a malha ffWater fica em y −53,5 no 13_02). Ver agua-malha.py.
 # Onde o terreno fica abaixo do plano de água (y = 0) em cada tile original.
 # Lê o TerrainData do tile (alturas × escala) e a posição do Terrain; imprime a fração de
 # pontos abaixo de 0 e o ponto mais fundo, em coordenadas do jogo (unidade × 100).

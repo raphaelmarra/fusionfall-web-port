@@ -322,3 +322,15 @@
 [ 575.8 s] ação {"espera":0.5}
 [ 575.9 s] ação {"clique":[307,625]}
 [ 580.3 s] console: 10463 mensagens (212 textos distintos), 2 erros; servidor: 421 linhas novas
+[ 584.9 s] ação {"espera":9}
+[ 584.9 s] ação {"clique":[912,137]}
+[ 586.4 s] ação {"espera":1.5}
+[ 586.5 s] captura perto-iz (pedida aos 586.4 s): captura-41-perto-iz.png (não preta=true, cores 100000)
+[ 586.5 s] ação {"captura":"perto-iz"}
+[ 590.4 s] console: 10466 mensagens (212 textos distintos), 2 erros; servidor: 423 linhas novas
+[ 594.7 s] ação {"tecla":"e","ms":350}
+[ 595.1 s] ação {"espera":0.4}
+[ 595.3 s] ação {"tecla":"z","ms":100}
+[ 597.3 s] ação {"espera":2}
+[ 597.4 s] captura iz-z (pedida aos 597.3 s): captura-42-iz-z.png (não preta=true, cores 100000)
+[ 597.4 s] ação {"captura":"iz-z"}

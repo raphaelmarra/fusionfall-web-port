@@ -1,3 +1,4 @@
+# Rascunho anterior ao agua-malha.py; sem as dependências externas não resolve os materiais.
 # Procura água nos tiles originais: GameObjects com renderer cujo material tem nome de água
 # (ffwater/ffpoison/water) ou cujo nome tem "water". Imprime tile, nome, posição de mundo.
 import UnityPy, sys, re

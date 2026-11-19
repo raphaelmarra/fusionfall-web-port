@@ -1,3 +1,4 @@
+# Rascunho anterior ao agua-malha.py.
 # Água nos tiles originais da zona livre: carrega o tile e os resourceFiles juntos e resolve
 # o shader de cada material dos renderers. Conta renderers por shader com "water" no nome.
 import UnityPy, sys, re, collections
