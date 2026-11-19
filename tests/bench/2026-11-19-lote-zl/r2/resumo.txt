@@ -1,0 +1,48 @@
+Robô L01 — http://127.0.0.1:23310/?auto=1
+Início 2026-11-19T21:07:25.296Z  duração 309 s  GPU padrao (ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version))  janela 1020x638x1
+Espera: console:conexão ao shard aberta  →  alcançado aos 107.6 s  fim: ações + 5 s
+P3: evento=true captura_nao_preta=true erros_novos=sem base passou=sem base
+
+A página levou 2.1 s para ficar estável depois do evento.
+FPS na janela 109.6–309 s (depois que a página ficou estável após o evento (30 quadros seguidos abaixo de 100 ms)): sem quadros
+FPS na rodada inteira: 1161 quadros em 47 s, FPS mediano 30, médio 24.7, p95 33.4 ms, máx 1600 ms, travadas (>100 ms) 11 somando 8.4 s
+Maiores travadas: 1600 ms aos 3.4 s; 1399.9 ms aos 10.5 s; 1283.3 ms aos 0.2 s; 1233.3 ms aos 6.4 s; 899.9 ms aos 8.2 s; 416.7 ms aos 25.8 s; 366.6 ms aos 3 s; 316.6 ms aos 18.2 s; 316.6 ms aos 33.5 s; 283.3 ms aos 40.9 s
+
+Servidor (linhas novas: 19): P_CL2LS 2, P_CL2FE 2, entradas 1, pedidos de login 1 (página enviou 1), recusas de login 0
+       1  P_CL2LS_REQ_LOGIN
+       1  P_CL2LS_REQ_CHAR_SELECT
+       1  P_CL2FE_REQ_PC_ENTER
+       1  P_CL2FE_REQ_PC_LOADING_COMPLETE
+  eventos:
+       1  New login connection! 127.0.0.1
+       1  Login Server: Login success. Welcome fftesteb02563 [7]
+       1  Login Server: Loaded 1 character
+       1  Login Server: Selected character [4]
+       1  Connecting to shard server
+       1  Login Server: Account [7] disconnected from login server
+       1  New shard connection! 127.0.0.1
+       1  (GM) Prova Visualfbba [4] has joined!
+       1  1 players
+       1  [INFO] Saving 1 players to DB...
+       1  [INFO] Done.
+       1  (GM) Prova Visualfbba [4] has left!
+       1  0 players
+
+Capturas:
+  evento pedida aos 109.6 s, pronta aos 109.8 s: captura-01-evento.png  canvas visível 850x638, claros 0.693, cores 100000, não preta=true
+  inicio pedida aos 109.9 s, pronta aos 214.6 s: captura-02-inicio.png  canvas visível 850x638, claros 0.908, cores 84631, não preta=true
+  settings pedida aos 219.2 s, pronta aos 219.4 s: captura-03-settings.png  canvas visível 850x638, claros 0.265, cores 24703, não preta=true
+  agua-a pedida aos 297.6 s, pronta aos 297.8 s: captura-04-agua-a.png  canvas visível 850x638, claros 0.256, cores 23299, não preta=true
+  agua-b pedida aos 299.8 s, pronta aos 300 s: captura-05-agua-b.png  canvas visível 850x638, claros 0.256, cores 23475, não preta=true
+  agua-c pedida aos 303.5 s, pronta aos 303.6 s: captura-06-agua-c.png  canvas visível 850x638, claros 0.256, cores 23203, não preta=true
+  fim pedida aos 309 s, pronta aos 309.2 s: captura-07-fim.png  canvas visível 850x638, claros 0.256, cores 23287, não preta=true
+
+Console: 0 erros em 0 grupos, 25 avisos em 4 grupos, 163 logs em 153 grupos
+window.ffLog (contagem da página): log 163 em 153 chaves, warn 3 em 2 chaves
+ERROS (0 grupos):
+AVISOS (4 grupos):
+      16  [1.6 s] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://127.0.0.1:23310/Build/webgl-trabalho.framework.js)
+       6  [0.3 s] WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://127.0.0.1:23310/Build/webgl-trabalho.framework.js)
+       2  [109.9 s] [pagina] trava do ponteiro recusada: WrongDocumentError
+          ↳ (anônima)@?auto=1:10
+       1  [109.5 s] Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name: collision

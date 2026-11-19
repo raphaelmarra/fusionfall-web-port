@@ -1,0 +1,44 @@
+Robô L01 — http://127.0.0.1:23310/?auto=1
+Início 2026-11-19T20:23:24.219Z  duração 650.9 s  GPU padrao (ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version))  janela undefined
+Espera: servidor:P_CL2FE_REQ_PC_LOADING_COMPLETE  →  NÃO alcançado (tempo-limite 600 s)  fim: tempo-limite
+P3: evento=false captura_nao_preta=false erros_novos=sem base passou=sem base
+
+FPS na janela 645.9–650.9 s (últimos segundos (evento não alcançado)): sem quadros
+FPS na rodada inteira: sem quadros
+Maiores travadas: nenhuma
+
+Servidor (linhas novas: 37): P_CL2LS 2, P_CL2FE 12, entradas 1, pedidos de login 1 (página enviou 1), recusas de login 0
+       1  P_CL2LS_REQ_LOGIN
+       1  P_CL2LS_REQ_CHAR_SELECT
+      11  P_CL2FE_REP_LIVE_CHECK
+       1  P_CL2FE_REQ_PC_ENTER
+  eventos:
+       6  [INFO] Saving 1 players to DB...
+       6  [INFO] Done.
+       1  New login connection! 127.0.0.1
+       1  Login Server: Login success. Welcome ffteste44809d [4]
+       1  Login Server: Loaded 1 character
+       1  Login Server: Selected character [1]
+       1  Connecting to shard server
+       1  Login Server: Account [4] disconnected from login server
+       1  New shard connection! 127.0.0.1
+       1  (GM) Testeqok Webzrbn [1] has joined!
+       1  1 players
+       1  (GM) Testeqok Webzrbn [1] has left!
+       1  0 players
+
+Capturas:
+  fim pedida aos 650.9 s: FALHOU (Page.captureScreenshot: sem resposta em 30000 ms)
+
+Console: 147 erros em 7 grupos, 974 avisos em 2 grupos, 302 logs em 296 grupos
+ERROS (7 grupos):
+      21  [23.2 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23310/bundles/pastmusic.resourcefile)
+      21  [24 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23310/bundles/nano.resourcefile)
+      21  [24.7 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23310/bundles/world_shared_part1.resourcefile)
+      21  [25.4 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23310/bundles/world_shared_part2.resourcefile)
+      21  [26.1 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23310/bundles/world_shared_part3.resourcefile)
+      21  [26.8 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23310/bundles/world_shared_part4.resourcefile)
+      21  [27.5 s] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:23310/bundles/world_shared_part5.resourcefile)
+AVISOS (2 grupos):
+     968  [2.8 s] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://127.0.0.1:23310/Build/webgl-trabalho.framework.js)
+       6  [1.5 s] WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://127.0.0.1:23310/Build/webgl-trabalho.framework.js)

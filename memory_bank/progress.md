@@ -5,6 +5,7 @@
 
 ## 2026-11-19
 
+- **[fracasso]** Lote na zona livre: com 18 núcleos o login levou 107 s (antes 7 s) e o cliente parou de responder ao servidor (Network Close local por tempo limite). A/B com 1 núcleo em andamento. `[sistema]` mostrou memória 251 MB (heap do wasm); 2ª tentativa do item 1 (navigator.deviceMemory) escrita, não compilada.
 - **[marco]** Robô do lote na zona livre (23310) em andamento; resultado pendente.
 - **[sucesso]** Fase incremental provada: `scripts/migrar.sh zona-livre shaders,build` em 32 s (antes, rodada inteira de 45 min a 3,5 h); 0 dependências fora do original. D1 na zona livre: névoa compilada em 178/178 shaders dos bundles. Robô do lote (tests/bench/2026-11-19-lote-zl) rodando.
 - **[fracasso parcial]** 1ª fase incremental: BuildAssetBundles em 6 s, mas o portão acusou 183 dependências porque a lista de permitidas só existia na conversão. Correção em curso: gravar a lista em disco e calculá-la sem converter; a 1ª refatoração deixou `internos` fora de escopo (corrigir ao fim da 2ª rodada).

@@ -219,20 +219,26 @@ public static class Compat25
     // Núcleos: navigator.hardwareConcurrency. Memórias: o valor do Unity, sem mudança. Uma linha [sistema] no console.
     public static int ProcessorCount { get { Registra(); return nucleos; } }
     public static int GraphicsMemorySize { get { Registra(); return SystemInfo.graphicsMemorySize; } }
-    public static int SystemMemorySize { get { Registra(); return SystemInfo.systemMemorySize; } }
+    public static int SystemMemorySize { get { Registra(); return memoria; } }
     static bool registrado;
     static int nucleos;
+    static int memoria;
 #if UNITY_WEBGL && !UNITY_EDITOR
     [DllImport("__Internal")] static extern int FFSistema_Nucleos();
+    [DllImport("__Internal")] static extern int FFSistema_MemoriaMB();
 #else
     static int FFSistema_Nucleos() => SystemInfo.processorCount;
+    static int FFSistema_MemoriaMB() => SystemInfo.systemMemorySize;
 #endif
     static void Registra()
     {
         if (registrado) return;
         registrado = true;
         nucleos = Math.Max(SystemInfo.processorCount, FFSistema_Nucleos());
-        Debug.Log($"[sistema] nucleos unity={SystemInfo.processorCount} entregue={nucleos} memoriaVideo={SystemInfo.graphicsMemorySize} memoria={SystemInfo.systemMemorySize} gpu={SystemInfo.graphicsDeviceName}");
+        // Memória: no WebGL o Unity informa o heap do wasm (medido: 251 MB). navigator.deviceMemory dá a memória da
+        // máquina (com teto do navegador, 8 GB no Chrome); fica o maior dos dois (2026-11-19, tests/bench/2026-11-19-lote-zl).
+        memoria = Math.Max(SystemInfo.systemMemorySize, FFSistema_MemoriaMB());
+        Debug.Log($"[sistema] nucleos unity={SystemInfo.processorCount} entregue={nucleos} memoriaVideo={SystemInfo.graphicsMemorySize} memoria unity={SystemInfo.systemMemorySize} entregue={memoria} gpu={SystemInfo.graphicsDeviceName}");
     }
     // Thread.Sleep do Unity 2.5: prendia a thread principal pelo tempo pedido.
     // No WebGL, Thread.Sleep volta na hora (spike 4a); esta espera ocupada prende como o original.
