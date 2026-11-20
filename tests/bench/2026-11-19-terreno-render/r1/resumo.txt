@@ -1,0 +1,68 @@
+Robô L01 — http://127.0.0.1:23310/?auto=1
+Início 2026-11-20T00:07:03.861Z  duração 425.7 s  GPU padrao (ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version))  janela 1020x638x1
+Espera: console:conexão ao shard aberta  →  alcançado aos 7.7 s  fim: ações + 5 s
+P3: evento=true captura_nao_preta=true erros_novos=sem base passou=sem base
+AVISO: suspeita de outro cliente ou nova tentativa de login do jogo: 4 entradas no shard; 4 REQ_LOGIN no servidor e 1 logins enviados pela página
+
+A página levou 1.1 s para ficar estável depois do evento.
+FPS na janela 8.8–425.7 s (depois que a página ficou estável após o evento (30 quadros seguidos abaixo de 100 ms)): 22736 quadros em 416.8 s, FPS mediano 59.9, médio 54.5, p95 33.3 ms, máx 950 ms, travadas (>100 ms) 5 somando 2 s
+FPS na rodada inteira: 23012 quadros em 425.7 s, FPS mediano 59.9, médio 54.1, p95 33.3 ms, máx 1299.9 ms, travadas (>100 ms) 11 somando 6.3 s
+Maiores travadas: 1299.9 ms aos 0.3 s; 1233.3 ms aos 3.6 s; 966.7 ms aos 6.7 s; 950 ms aos 412.3 s; 566.7 ms aos 411.7 s; 499.9 ms aos 7.8 s; 216.6 ms aos 11 s; 183.3 ms aos 153.7 s; 133.3 ms aos 12.2 s; 116.7 ms aos 6 s
+
+Servidor (linhas novas: 776): P_CL2LS 9, P_CL2FE 687, entradas 4, pedidos de login 4 (página enviou 1), recusas de login 0
+       4  P_CL2LS_REQ_LOGIN
+       4  P_CL2LS_REQ_CHAR_SELECT
+       1  P_CL2LS_REP_LIVE_CHECK
+     503  P_CL2FE_REQ_PC_MOVE
+     129  P_CL2FE_REQ_PC_JUMP
+      26  P_CL2FE_REQ_PC_STOP
+      11  P_CL2FE_REP_LIVE_CHECK
+       7  P_CL2FE_REQ_PC_LOADING_COMPLETE
+       4  P_CL2FE_REQ_PC_ENTER
+       3  P_CL2FE_REQ_PC_GOTO
+       3  P_CL2FE_REQ_PC_EMAIL_UPDATE_CHECK
+       1  P_CL2FE_GM_REQ_PC_SPECIAL_STATE_SWITCH
+  eventos:
+       7  [INFO] Done.
+       4  New login connection! 127.0.0.1
+       4  Login Server: Loaded 1 character
+       4  Connecting to shard server
+       4  New shard connection! 127.0.0.1
+       4  [INFO] Saving 2 players to DB...
+       3  1 players
+       3  [INFO] Saving 1 players to DB...
+       3  Login Server: Login success. Welcome ffteste4c1c4b [6]
+       3  Login Server: Selected character [3]
+       3  Login Server: Account [6] disconnected from login server
+       3  (GM) Funny Benoitangel [3] has joined!
+       3  2 players
+       2  (GM) Funny Benoitangel [3] has left!
+       1  Login Server: Login success. Welcome fftesteb02563 [7]
+       1  Login Server: Selected character [4]
+       1  Login Server: Account [7] disconnected from login server
+       1  (GM) Prova Visualfbba [4] has joined!
+
+Capturas:
+  evento pedida aos 8.8 s, pronta aos 9 s: captura-01-evento.png  canvas visível 850x638, claros 0.693, cores 100000, não preta=true
+  chegada pedida aos 12 s, pronta aos 12.2 s: captura-02-chegada.png  canvas visível 850x638, claros 0.975, cores 100000, não preta=true
+  rua pedida aos 43.2 s, pronta aos 43.4 s: captura-03-rua.png  canvas visível 850x638, claros 0.993, cores 100000, não preta=true
+  olha-baixo pedida aos 94.4 s, pronta aos 94.7 s: captura-04-olha-baixo.png  canvas visível 850x638, claros 0.993, cores 40944, não preta=true
+  olha-girado pedida aos 96.5 s, pronta aos 96.8 s: captura-05-olha-girado.png  canvas visível 850x638, claros 0.993, cores 37934, não preta=true
+  olha-girado2 pedida aos 98.6 s, pronta aos 99 s: captura-06-olha-girado2.png  canvas visível 850x638, claros 0.992, cores 29669, não preta=true
+  calcada-padrao pedida aos 279.3 s, pronta aos 279.5 s: captura-07-calcada-padrao.png  canvas visível 850x638, claros 0.993, cores 100000, não preta=true
+  A-normal pedida aos 370.7 s, pronta aos 370.9 s: captura-08-A-normal.png  canvas visível 850x638, claros 0.992, cores 100000, não preta=true
+  A-sem-addpass pedida aos 371.9 s, pronta aos 372 s: captura-09-A-sem-addpass.png  canvas visível 850x638, claros 0.495, cores 100000, não preta=true
+  A-addpass-magenta pedida aos 373.1 s, pronta aos 373.3 s: captura-10-A-addpass-magenta.png  canvas visível 850x638, claros 0.992, cores 100000, não preta=true
+  A-normal2 pedida aos 374.3 s, pronta aos 374.5 s: captura-11-A-normal2.png  canvas visível 850x638, claros 0.991, cores 100000, não preta=true
+  A-aniso16 pedida aos 402.9 s, pronta aos 403 s: captura-12-A-aniso16.png  canvas visível 850x638, claros 0.991, cores 100000, não preta=true
+  A-aniso1 pedida aos 404.1 s, pronta aos 404.2 s: captura-13-A-aniso1.png  canvas visível 850x638, claros 0.992, cores 100000, não preta=true
+
+Console: 0 erros em 0 grupos, 65 avisos em 4 grupos, 247 logs em 191 grupos
+window.ffLog (contagem da página): log 247 em 191 chaves, warn 10 em 2 chaves
+ERROS (0 grupos):
+AVISOS (4 grupos):
+      49  [1.6 s] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://127.0.0.1:23310/Build/webgl-trabalho.framework.js)
+       6  [0.3 s] WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://127.0.0.1:23310/Build/webgl-trabalho.framework.js)
+       6  [22.9 s] [pagina] trava do ponteiro recusada: WrongDocumentError
+          ↳ (anônima)@?auto=1:10
+       4  [9.9 s] Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name:

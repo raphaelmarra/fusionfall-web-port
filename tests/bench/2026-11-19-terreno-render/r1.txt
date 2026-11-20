@@ -107,3 +107,86 @@
 [ 374.5 s] captura A-normal2 (pedida aos 374.3 s): captura-11-A-normal2.png (não preta=true, cores 100000)
 [ 374.5 s] ação {"captura":"A-normal2"}
 [ 380.1 s] console: 312 mensagens (212 textos distintos), 0 erros; servidor: 719 linhas novas
+[ 390.1 s] console: 312 mensagens (212 textos distintos), 0 erros; servidor: 719 linhas novas
+[ 400.2 s] console: 312 mensagens (212 textos distintos), 0 erros; servidor: 721 linhas novas
+[ 401.9 s] ação {"avalia":"// Censo de 2 imagens: desenhos de terreno (programa com _Control e _Splat0) agrupados por FBO, viewport, programa,\n// textura de controle e blend; candidatos a basemap = desenhos sem _Control que usam o buffer de índices do terreno.\n(async () => {\n  const F = window.__ff; const gl = F.gl; const regs = []; const erros = [];\n  const reg = (f, a) => {\n    const p = gl.getParameter(gl.CURRENT_PROGRAM); if (!p) return; const i = F.info(p);\n    const r = { prog: F.id(p), fb: F.id(gl.getParameter(gl.DRAW_FRAMEBUFFER_BINDING)), vp: Array.from(gl.getParameter(gl.VIEWPORT)).join('x'), eb: F.id(gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING)), n: F.contagem(f, a), terreno: i.terreno };\n    if (i.terreno) {\n      r.blend = gl.isEnabled(gl.BLEND) ? gl.getParameter(gl.BLEND_SRC_RGB) + '/' + gl.getParameter(gl.BLEND_DST_RGB) : 'off';\n      r.zw = gl.getParameter(gl.DEPTH_WRITEMASK); r.zt = gl.isEnabled(gl.DEPTH_TEST) ? gl.getParameter(gl.DEPTH_FUNC) : 'off';\n      r.tex = {}; for (const s of ['_Control', '_Splat0', '_Splat1', '_Splat2', '_Splat3', '_LightMap']) if (i.loc[s]) r.tex[s] = F.id(F.tex2d(gl.getUniform(p, i.loc[s])));\n      r.st = []; for (const s of ['_Splat0_ST', '_Splat1_ST', '_Splat2_ST', '_Splat3_ST']) r.st.push(i.loc[s] ? Array.from(gl.getUniform(p, i.loc[s])).map((x) => +x.toFixed(2)).join(',') : '-');\n    }\n    regs.push(r);\n  };\n  const O = {};\n  for (const f of F.DRAWS) { O[f] = gl[f]; gl[f] = function (...a) { try { reg(f, a); } catch (e) { erros.push(String(e)); } return O[f].apply(this, a); }; }\n  let quadros = 0;\n  await new Promise((ok) => { const g = () => { if (++quadros >= 3) ok(); else requestAnimationFrame(g); }; requestAnimationFrame(g); });\n  for (const f of F.DRAWS) delete gl[f];\n  const grupos = {}; const ebT = new Set(); const progsT = {};\n  for (const r of regs) if (r.terreno) {\n    ebT.add(r.eb);\n    const k = [r.fb, r.vp, r.prog, r.tex._Control, r.blend].join(' ');\n    const g = grupos[k] || (grupos[k] = { fb: r.fb, vp: r.vp, prog: r.prog, control: r.tex._Control, blend: r.blend, zw: r.zw, zt: r.zt, desenhos: 0, indices: 0, splats: {}, st: {}, lm: {}, eb: {} });\n    g.desenhos++; g.indices += r.n;\n    const sp = [r.tex._Splat0, r.tex._Splat1, r.tex._Splat2, r.tex._Splat3].join(','); g.splats[sp] = (g.splats[sp] || 0) + 1;\n    const st = r.st.join(' | '); g.st[st] = (g.st[st] || 0) + 1; g.lm[r.tex._LightMap] = (g.lm[r.tex._LightMap] || 0) + 1; g.eb[r.eb] = (g.eb[r.eb] || 0) + 1;\n  }\n  for (const r of regs) if (r.terreno && !progsT[r.prog]) { const p = F.objs.get(r.prog); progsT[r.prog] = F.info(p).nomes.join(','); }\n  const base = {};\n  for (const r of regs) if (!r.terreno && ebT.has(r.eb)) { const p = F.objs.get(r.prog); const k = r.fb + ' ' + r.vp + ' prog' + r.prog + ' ' + F.info(p).assinatura.slice(0, 160); base[k] = (base[k] || 0) + 1; }\n  const porFb = {}; for (const r of regs) { const k = r.fb + ' ' + r.vp; porFb[k] = (porFb[k] || 0) + 1; }\n  window.__ffCenso = { regs, grupos };\n  return { quadros: quadros - 1, desenhos: regs.length, terreno: regs.filter((r) => r.terreno).length, porFb, grupos: Object.values(grupos), programasTerreno: progsT, basemapCandidatos: base, erros: erros.slice(0, 5) };\n})()","valor":{"quadros":2,"desenhos":2475,"terreno":543,"porFb":{"2 0x0x1024x768":2229,"193 0x0x256x192":8,"190 0x0x256x192":7,"0 0x0x1024x768":177,"255 0x0x50x60":3,"258 0x0x50x60":48,"0 7x708x50x60":3},"grupos":[{"fb":2,"vp":"0x0x1024x768","prog":1,"control":4,"blend":"off","zw":true,"zt":515,"desenhos":39,"indices":59472,"splats":{"5,6,7,8":39},"st":{"128,128,0,0 | 128,128,0,0 | 64,64,0,0 | 256,256,0,0":39},"lm":{"9":39},"eb":{"11":24,"405":3,"406":9,"407":3}},{"fb":2,"vp":"0x0x1024x768","prog":1,"control":388,"blend":"off","zw":true,"zt":515,"desenhos":90,"indices":137664,"splats":{"5,22,6,389":90},"st":{"128,128,0,0 | 32,32,0,0 | 128,128,0,0 | 32,32,0,0":90},"lm":{"390":90},"eb":{"408":66,"671":24}},{"fb":2,"vp":"0x0x1024x768","prog":1,"control":391,"blend":"off","zw":true,"zt":515,"desenhos":9,"indices":13680,"splats":{"5,7,6,8":9},"st":{"128,128,0,0 | 64,64,0,0 | 128,128,0,0 | 256,256,0,0":9},"lm":{"392":9},"eb":{"409":3,"672":3,"673":3}},{"fb":2,"vp":"0x0x1024x768","prog":17,"control":18,"blend":"1/1","zw":false,"zt":515,"desenhos":39,"indices":59472,"splats":{"19,20,21,22":39},"st":{"128,128,0,0 | 32,32,0,0 | 25.6,25.6,0,0 | 32,32,0,0":39},"lm":{"9":39},"eb":{"11":24,"405":3,"406":9,"407":3}},{"fb":2,"vp":"0x0x1024x768","prog":17,"control":393,"blend":"1/1","zw":false,"zt":515,"desenhos":90,"indices":137664,"splats":{"394,395,396,28":90},"st":{"64,64,0,0 | 25.6,25.6,0,0 | 64,64,0,0 | 128,128,0,0":90},"lm":{"390":90},"eb":{"408":66,"671":24}},{"fb":2,"vp":"0x0x1024x768","prog":17,"control":397,"blend":"1/1","zw":false,"zt":515,"desenhos":9,"indices":13680,"splats":{"21,27,398,399":9},"st":{"32,32,0,0 | 25.6,25.6,0,0 | 64,64,0,0 | 25.6,25.6,0,0":9},"lm":{"392":9},"eb":{"409":3,"672":3,"673":3}},{"fb":2,"vp":"0x0x1024x768","prog":17,"control":26,"blend":"1/1","zw":false,"zt":515,"desenhos":39,"indices":59472,"splats":{"27,28,28,28":39},"st":{"64,64,0,0 | 128,128,0,0 | 128,128,0,0 | 128,128,0,0":39},"lm":{"9":39},"eb":{"11":24,"405":3,"406":9,"407":3}},{"fb":2,"vp":"0x0x1024x768","prog":17,"control":400,"blend":"1/1","zw":false,"zt":515,"desenhos":90,"indices":137664,"splats":{"33,31,32,401":90},"st":{"128,128,0,0 | 128,128,0,0 | 128,128,0,0 | 256,256,0,0":90},"lm":{"390":90},"eb":{"408":66,"671":24}},{"fb":2,"vp":"0x0x1024x768","prog":17,"control":402,"blend":"1/1","zw":false,"zt":515,"desenhos":9,"indices":13680,"splats":{"33,31,32,32":9},"st":{"128,128,0,0 | 128,128,0,0 | 128,128,0,0 | 64,64,0,0":9},"lm":{"392":9},"eb":{"409":3,"672":3,"673":3}},{"fb":2,"vp":"0x0x1024x768","prog":17,"control":34,"blend":"1/1","zw":false,"zt":515,"desenhos":39,"indices":59472,"splats":{"33,31,32,35":39},"st":{"128,128,0,0 | 128,128,0,0 | 128,128,0,0 | 256,256,0,0":39},"lm":{"9":39},"eb":{"11":24,"405":3,"406":9,"407":3}},{"fb":2,"vp":"0x0x1024x768","prog":17,"control":403,"blend":"1/1","zw":false,"zt":515,"desenhos":90,"indices":137664,"splats":{"404,35,35,35":90},"st":{"256,256,0,0 | 256,256,0,0 | 256,256,0,0 | 256,256,0,0":90},"lm":{"390":90},"eb":{"408":66,"671":24}}],"programasTerreno":{"1":"hlslcc_mtx4x4unity_ObjectToWorld[0],hlslcc_mtx4x4unity_MatrixVP[0],unity_FogParams,_Splat0_ST,_Splat1_ST,_Splat2_ST,_Splat3_ST,unity_FogColor,_Control,_Splat0,_Splat1,_LightMap,_Splat3,_Splat2","17":"hlslcc_mtx4x4unity_ObjectToWorld[0],hlslcc_mtx4x4unity_MatrixVP[0],unity_FogParams,_Splat0_ST,_Splat1_ST,_Splat2_ST,_Splat3_ST,_Control,_Splat0,_Splat1,_LightMap,_Splat3,_Splat2"},"basemapCandidatos":{"2 0x0x1024x768 prog40 _FrontTex|_FrontTex_Pivot|_FrontTex_Rot|_FrontTex_ST|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]":3,"2 0x0x1024x768 prog41 _BackTex|_BackTex_Pivot|_BackTex_Rot|_BackTex_ST|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]":3,"2 0x0x1024x768 prog42 _LeftTex|_LeftTex_Pivot|_LeftTex_Rot|_LeftTex_ST|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]":3,"2 0x0x1024x768 prog43 _RightTex|_RightTex_Pivot|_RightTex_Rot|_RightTex_ST|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]":3,"2 0x0x1024x768 prog44 _Tint|_UpTex|_UpTex_Pivot|_UpTex_Rot|_UpTex_ST|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]":3,"2 0x0x1024x768 prog45 _DownTex|_DownTex_Pivot|_DownTex_Rot|_DownTex_ST|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]":3},"erros":[]}}
+[ 401.9 s] ação {"avalia":"(// Põe (ou tira) filtro anisotrópico nas texturas de camada (_Splat0..3) vistas no último censo. Só teste: VALOR 16 liga, 1 volta.\n((VALOR) => {\n  const F = window.__ff; const gl = F.gl; const ext = gl.getExtension('EXT_texture_filter_anisotropic'); if (!ext) return 'sem extensão';\n  const ids = new Set(); for (const r of window.__ffCenso.regs) if (r.terreno) for (const s of ['_Splat0', '_Splat1', '_Splat2', '_Splat3']) if (r.tex[s]) ids.add(r.tex[s]);\n  const at = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE0); const t0 = gl.getParameter(gl.TEXTURE_BINDING_2D);\n  for (const i of ids) { gl.bindTexture(gl.TEXTURE_2D, F.objs.get(i)); gl.texParameterf(gl.TEXTURE_2D, ext.TEXTURE_MAX_ANISOTROPY_EXT, VALOR); }\n  gl.bindTexture(gl.TEXTURE_2D, t0); gl.activeTexture(at);\n  return 'aniso ' + VALOR + ' em ' + ids.size + ' texturas';\n}))(16)","valor":"aniso 16 em 22 texturas"}
+[ 402.9 s] ação {"espera":1}
+[   403 s] captura A-aniso16 (pedida aos 402.9 s): captura-12-A-aniso16.png (não preta=true, cores 100000)
+[ 403.1 s] ação {"captura":"A-aniso16"}
+[ 403.1 s] ação {"avalia":"(// Põe (ou tira) filtro anisotrópico nas texturas de camada (_Splat0..3) vistas no último censo. Só teste: VALOR 16 liga, 1 volta.\n((VALOR) => {\n  const F = window.__ff; const gl = F.gl; const ext = gl.getExtension('EXT_texture_filter_anisotropic'); if (!ext) return 'sem extensão';\n  const ids = new Set(); for (const r of window.__ffCenso.regs) if (r.terreno) for (const s of ['_Splat0', '_Splat1', '_Splat2', '_Splat3']) if (r.tex[s]) ids.add(r.tex[s]);\n  const at = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE0); const t0 = gl.getParameter(gl.TEXTURE_BINDING_2D);\n  for (const i of ids) { gl.bindTexture(gl.TEXTURE_2D, F.objs.get(i)); gl.texParameterf(gl.TEXTURE_2D, ext.TEXTURE_MAX_ANISOTROPY_EXT, VALOR); }\n  gl.bindTexture(gl.TEXTURE_2D, t0); gl.activeTexture(at);\n  return 'aniso ' + VALOR + ' em ' + ids.size + ' texturas';\n}))(1)","valor":"aniso 1 em 22 texturas"}
+[ 404.1 s] ação {"espera":1}
+[ 404.2 s] captura A-aniso1 (pedida aos 404.1 s): captura-13-A-aniso1.png (não preta=true, cores 100000)
+[ 404.2 s] ação {"captura":"A-aniso1"}
+[ 410.2 s] console: 312 mensagens (212 textos distintos), 0 erros; servidor: 734 linhas novas
+[ 420.2 s] console: 312 mensagens (212 textos distintos), 0 erros; servidor: 758 linhas novas
+Robô L01 — http://127.0.0.1:23310/?auto=1
+Início 2026-11-20T00:07:03.861Z  duração 425.7 s  GPU padrao (ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version))  janela 1020x638x1
+Espera: console:conexão ao shard aberta  →  alcançado aos 7.7 s  fim: ações + 5 s
+P3: evento=true captura_nao_preta=true erros_novos=sem base passou=sem base
+AVISO: suspeita de outro cliente ou nova tentativa de login do jogo: 4 entradas no shard; 4 REQ_LOGIN no servidor e 1 logins enviados pela página
+
+A página levou 1.1 s para ficar estável depois do evento.
+FPS na janela 8.8–425.7 s (depois que a página ficou estável após o evento (30 quadros seguidos abaixo de 100 ms)): 22736 quadros em 416.8 s, FPS mediano 59.9, médio 54.5, p95 33.3 ms, máx 950 ms, travadas (>100 ms) 5 somando 2 s
+FPS na rodada inteira: 23012 quadros em 425.7 s, FPS mediano 59.9, médio 54.1, p95 33.3 ms, máx 1299.9 ms, travadas (>100 ms) 11 somando 6.3 s
+Maiores travadas: 1299.9 ms aos 0.3 s; 1233.3 ms aos 3.6 s; 966.7 ms aos 6.7 s; 950 ms aos 412.3 s; 566.7 ms aos 411.7 s; 499.9 ms aos 7.8 s; 216.6 ms aos 11 s; 183.3 ms aos 153.7 s; 133.3 ms aos 12.2 s; 116.7 ms aos 6 s
+
+Servidor (linhas novas: 776): P_CL2LS 9, P_CL2FE 687, entradas 4, pedidos de login 4 (página enviou 1), recusas de login 0
+       4  P_CL2LS_REQ_LOGIN
+       4  P_CL2LS_REQ_CHAR_SELECT
+       1  P_CL2LS_REP_LIVE_CHECK
+     503  P_CL2FE_REQ_PC_MOVE
+     129  P_CL2FE_REQ_PC_JUMP
+      26  P_CL2FE_REQ_PC_STOP
+      11  P_CL2FE_REP_LIVE_CHECK
+       7  P_CL2FE_REQ_PC_LOADING_COMPLETE
+       4  P_CL2FE_REQ_PC_ENTER
+       3  P_CL2FE_REQ_PC_GOTO
+       3  P_CL2FE_REQ_PC_EMAIL_UPDATE_CHECK
+       1  P_CL2FE_GM_REQ_PC_SPECIAL_STATE_SWITCH
+  eventos:
+       7  [INFO] Done.
+       4  New login connection! 127.0.0.1
+       4  Login Server: Loaded 1 character
+       4  Connecting to shard server
+       4  New shard connection! 127.0.0.1
+       4  [INFO] Saving 2 players to DB...
+       3  1 players
+       3  [INFO] Saving 1 players to DB...
+       3  Login Server: Login success. Welcome ffteste4c1c4b [6]
+       3  Login Server: Selected character [3]
+       3  Login Server: Account [6] disconnected from login server
+       3  (GM) Funny Benoitangel [3] has joined!
+       3  2 players
+       2  (GM) Funny Benoitangel [3] has left!
+       1  Login Server: Login success. Welcome fftesteb02563 [7]
+       1  Login Server: Selected character [4]
+       1  Login Server: Account [7] disconnected from login server
+       1  (GM) Prova Visualfbba [4] has joined!
+
+Capturas:
+  evento pedida aos 8.8 s, pronta aos 9 s: captura-01-evento.png  canvas visível 850x638, claros 0.693, cores 100000, não preta=true
+  chegada pedida aos 12 s, pronta aos 12.2 s: captura-02-chegada.png  canvas visível 850x638, claros 0.975, cores 100000, não preta=true
+  rua pedida aos 43.2 s, pronta aos 43.4 s: captura-03-rua.png  canvas visível 850x638, claros 0.993, cores 100000, não preta=true
+  olha-baixo pedida aos 94.4 s, pronta aos 94.7 s: captura-04-olha-baixo.png  canvas visível 850x638, claros 0.993, cores 40944, não preta=true
+  olha-girado pedida aos 96.5 s, pronta aos 96.8 s: captura-05-olha-girado.png  canvas visível 850x638, claros 0.993, cores 37934, não preta=true
+  olha-girado2 pedida aos 98.6 s, pronta aos 99 s: captura-06-olha-girado2.png  canvas visível 850x638, claros 0.992, cores 29669, não preta=true
+  calcada-padrao pedida aos 279.3 s, pronta aos 279.5 s: captura-07-calcada-padrao.png  canvas visível 850x638, claros 0.993, cores 100000, não preta=true
+  A-normal pedida aos 370.7 s, pronta aos 370.9 s: captura-08-A-normal.png  canvas visível 850x638, claros 0.992, cores 100000, não preta=true
+  A-sem-addpass pedida aos 371.9 s, pronta aos 372 s: captura-09-A-sem-addpass.png  canvas visível 850x638, claros 0.495, cores 100000, não preta=true
+  A-addpass-magenta pedida aos 373.1 s, pronta aos 373.3 s: captura-10-A-addpass-magenta.png  canvas visível 850x638, claros 0.992, cores 100000, não preta=true
+  A-normal2 pedida aos 374.3 s, pronta aos 374.5 s: captura-11-A-normal2.png  canvas visível 850x638, claros 0.991, cores 100000, não preta=true
+  A-aniso16 pedida aos 402.9 s, pronta aos 403 s: captura-12-A-aniso16.png  canvas visível 850x638, claros 0.991, cores 100000, não preta=true
+  A-aniso1 pedida aos 404.1 s, pronta aos 404.2 s: captura-13-A-aniso1.png  canvas visível 850x638, claros 0.992, cores 100000, não preta=true
+
+Console: 0 erros em 0 grupos, 65 avisos em 4 grupos, 247 logs em 191 grupos
+window.ffLog (contagem da página): log 247 em 191 chaves, warn 10 em 2 chaves
+ERROS (0 grupos):
+AVISOS (4 grupos):
+      49  [1.6 s] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://127.0.0.1:23310/Build/webgl-trabalho.framework.js)
+       6  [0.3 s] WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://127.0.0.1:23310/Build/webgl-trabalho.framework.js)
+       6  [22.9 s] [pagina] trava do ponteiro recusada: WrongDocumentError
+          ↳ (anônima)@?auto=1:10
+       4  [9.9 s] Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name:
+
+Chrome fechado: processos restantes do perfil 0, perfil apagado true

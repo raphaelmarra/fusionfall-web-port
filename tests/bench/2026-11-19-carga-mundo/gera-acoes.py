@@ -84,3 +84,22 @@ grava("acoes-C.json", rodada_c())
 # D: só para ler a posição salva pelo servidor (LoadPosition) e o conjunto carregado parado.
 grava("acoes-D.json", [{"clique": [600, 250]}, {"espera": 1}, {"avalia": INSTALA}] + sonda("D-000")
       + [{"espera": 5}] + sonda("D-005") + [{"espera": 15}] + sonda("D-020"))
+
+
+# E: warp para o centro do tile 11_01 (área aberta, Genius Grove), sonda parado 15 s, anda 20 s com w
+# (sonda a cada 5 s) e fica parado 60 s. Roteiro do warp: tests/bench/2026-11-19-provas-navegador/resultados.md.
+def rodada_e(prefixo="E"):
+    acoes = [{"espera": 3}, {"avalia": INSTALA},
+             {"aperta": "Enter"}, {"espera": 1}, {"texto": "/warp 11 1"}, {"espera": 0.5}, {"clique": [307, 625]},
+             {"espera": 2}, {"clique": [912, 137]}, {"espera": 13}] + sonda(prefixo + "-pouso-000")
+    acoes += [{"espera": 5}] + sonda(prefixo + "-pouso-005") + [{"espera": 10}] + sonda(prefixo + "-pouso-015")
+    for i in range(4):
+        acoes += [{"tecla": "w", "ms": 5000}] + sonda(f"{prefixo}-anda-{5 * (i + 1):03d}")
+    t = 0
+    for m in [5, 10, 20, 30, 45, 60]:
+        acoes += [{"espera": m - t}] + sonda(f"{prefixo}-parado-{m:03d}")
+        t = m
+    return acoes
+
+
+grava("acoes-E.json", rodada_e())

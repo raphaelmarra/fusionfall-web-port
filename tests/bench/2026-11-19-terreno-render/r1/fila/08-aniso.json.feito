@@ -1,0 +1,336 @@
+[
+ {
+  "avalia": "// Censo de 2 imagens: desenhos de terreno (programa com _Control e _Splat0) agrupados por FBO, viewport, programa,\n// textura de controle e blend; candidatos a basemap = desenhos sem _Control que usam o buffer de índices do terreno.\n(async () => {\n  const F = window.__ff; const gl = F.gl; const regs = []; const erros = [];\n  const reg = (f, a) => {\n    const p = gl.getParameter(gl.CURRENT_PROGRAM); if (!p) return; const i = F.info(p);\n    const r = { prog: F.id(p), fb: F.id(gl.getParameter(gl.DRAW_FRAMEBUFFER_BINDING)), vp: Array.from(gl.getParameter(gl.VIEWPORT)).join('x'), eb: F.id(gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING)), n: F.contagem(f, a), terreno: i.terreno };\n    if (i.terreno) {\n      r.blend = gl.isEnabled(gl.BLEND) ? gl.getParameter(gl.BLEND_SRC_RGB) + '/' + gl.getParameter(gl.BLEND_DST_RGB) : 'off';\n      r.zw = gl.getParameter(gl.DEPTH_WRITEMASK); r.zt = gl.isEnabled(gl.DEPTH_TEST) ? gl.getParameter(gl.DEPTH_FUNC) : 'off';\n      r.tex = {}; for (const s of ['_Control', '_Splat0', '_Splat1', '_Splat2', '_Splat3', '_LightMap']) if (i.loc[s]) r.tex[s] = F.id(F.tex2d(gl.getUniform(p, i.loc[s])));\n      r.st = []; for (const s of ['_Splat0_ST', '_Splat1_ST', '_Splat2_ST', '_Splat3_ST']) r.st.push(i.loc[s] ? Array.from(gl.getUniform(p, i.loc[s])).map((x) => +x.toFixed(2)).join(',') : '-');\n    }\n    regs.push(r);\n  };\n  const O = {};\n  for (const f of F.DRAWS) { O[f] = gl[f]; gl[f] = function (...a) { try { reg(f, a); } catch (e) { erros.push(String(e)); } return O[f].apply(this, a); }; }\n  let quadros = 0;\n  await new Promise((ok) => { const g = () => { if (++quadros >= 3) ok(); else requestAnimationFrame(g); }; requestAnimationFrame(g); });\n  for (const f of F.DRAWS) delete gl[f];\n  const grupos = {}; const ebT = new Set(); const progsT = {};\n  for (const r of regs) if (r.terreno) {\n    ebT.add(r.eb);\n    const k = [r.fb, r.vp, r.prog, r.tex._Control, r.blend].join(' ');\n    const g = grupos[k] || (grupos[k] = { fb: r.fb, vp: r.vp, prog: r.prog, control: r.tex._Control, blend: r.blend, zw: r.zw, zt: r.zt, desenhos: 0, indices: 0, splats: {}, st: {}, lm: {}, eb: {} });\n    g.desenhos++; g.indices += r.n;\n    const sp = [r.tex._Splat0, r.tex._Splat1, r.tex._Splat2, r.tex._Splat3].join(','); g.splats[sp] = (g.splats[sp] || 0) + 1;\n    const st = r.st.join(' | '); g.st[st] = (g.st[st] || 0) + 1; g.lm[r.tex._LightMap] = (g.lm[r.tex._LightMap] || 0) + 1; g.eb[r.eb] = (g.eb[r.eb] || 0) + 1;\n  }\n  for (const r of regs) if (r.terreno && !progsT[r.prog]) { const p = F.objs.get(r.prog); progsT[r.prog] = F.info(p).nomes.join(','); }\n  const base = {};\n  for (const r of regs) if (!r.terreno && ebT.has(r.eb)) { const p = F.objs.get(r.prog); const k = r.fb + ' ' + r.vp + ' prog' + r.prog + ' ' + F.info(p).assinatura.slice(0, 160); base[k] = (base[k] || 0) + 1; }\n  const porFb = {}; for (const r of regs) { const k = r.fb + ' ' + r.vp; porFb[k] = (porFb[k] || 0) + 1; }\n  window.__ffCenso = { regs, grupos };\n  return { quadros: quadros - 1, desenhos: regs.length, terreno: regs.filter((r) => r.terreno).length, porFb, grupos: Object.values(grupos), programasTerreno: progsT, basemapCandidatos: base, erros: erros.slice(0, 5) };\n})()",
+  "valor": {
+   "quadros": 2,
+   "desenhos": 2475,
+   "terreno": 543,
+   "porFb": {
+    "2 0x0x1024x768": 2229,
+    "193 0x0x256x192": 8,
+    "190 0x0x256x192": 7,
+    "0 0x0x1024x768": 177,
+    "255 0x0x50x60": 3,
+    "258 0x0x50x60": 48,
+    "0 7x708x50x60": 3
+   },
+   "grupos": [
+    {
+     "fb": 2,
+     "vp": "0x0x1024x768",
+     "prog": 1,
+     "control": 4,
+     "blend": "off",
+     "zw": true,
+     "zt": 515,
+     "desenhos": 39,
+     "indices": 59472,
+     "splats": {
+      "5,6,7,8": 39
+     },
+     "st": {
+      "128,128,0,0 | 128,128,0,0 | 64,64,0,0 | 256,256,0,0": 39
+     },
+     "lm": {
+      "9": 39
+     },
+     "eb": {
+      "11": 24,
+      "405": 3,
+      "406": 9,
+      "407": 3
+     }
+    },
+    {
+     "fb": 2,
+     "vp": "0x0x1024x768",
+     "prog": 1,
+     "control": 388,
+     "blend": "off",
+     "zw": true,
+     "zt": 515,
+     "desenhos": 90,
+     "indices": 137664,
+     "splats": {
+      "5,22,6,389": 90
+     },
+     "st": {
+      "128,128,0,0 | 32,32,0,0 | 128,128,0,0 | 32,32,0,0": 90
+     },
+     "lm": {
+      "390": 90
+     },
+     "eb": {
+      "408": 66,
+      "671": 24
+     }
+    },
+    {
+     "fb": 2,
+     "vp": "0x0x1024x768",
+     "prog": 1,
+     "control": 391,
+     "blend": "off",
+     "zw": true,
+     "zt": 515,
+     "desenhos": 9,
+     "indices": 13680,
+     "splats": {
+      "5,7,6,8": 9
+     },
+     "st": {
+      "128,128,0,0 | 64,64,0,0 | 128,128,0,0 | 256,256,0,0": 9
+     },
+     "lm": {
+      "392": 9
+     },
+     "eb": {
+      "409": 3,
+      "672": 3,
+      "673": 3
+     }
+    },
+    {
+     "fb": 2,
+     "vp": "0x0x1024x768",
+     "prog": 17,
+     "control": 18,
+     "blend": "1/1",
+     "zw": false,
+     "zt": 515,
+     "desenhos": 39,
+     "indices": 59472,
+     "splats": {
+      "19,20,21,22": 39
+     },
+     "st": {
+      "128,128,0,0 | 32,32,0,0 | 25.6,25.6,0,0 | 32,32,0,0": 39
+     },
+     "lm": {
+      "9": 39
+     },
+     "eb": {
+      "11": 24,
+      "405": 3,
+      "406": 9,
+      "407": 3
+     }
+    },
+    {
+     "fb": 2,
+     "vp": "0x0x1024x768",
+     "prog": 17,
+     "control": 393,
+     "blend": "1/1",
+     "zw": false,
+     "zt": 515,
+     "desenhos": 90,
+     "indices": 137664,
+     "splats": {
+      "394,395,396,28": 90
+     },
+     "st": {
+      "64,64,0,0 | 25.6,25.6,0,0 | 64,64,0,0 | 128,128,0,0": 90
+     },
+     "lm": {
+      "390": 90
+     },
+     "eb": {
+      "408": 66,
+      "671": 24
+     }
+    },
+    {
+     "fb": 2,
+     "vp": "0x0x1024x768",
+     "prog": 17,
+     "control": 397,
+     "blend": "1/1",
+     "zw": false,
+     "zt": 515,
+     "desenhos": 9,
+     "indices": 13680,
+     "splats": {
+      "21,27,398,399": 9
+     },
+     "st": {
+      "32,32,0,0 | 25.6,25.6,0,0 | 64,64,0,0 | 25.6,25.6,0,0": 9
+     },
+     "lm": {
+      "392": 9
+     },
+     "eb": {
+      "409": 3,
+      "672": 3,
+      "673": 3
+     }
+    },
+    {
+     "fb": 2,
+     "vp": "0x0x1024x768",
+     "prog": 17,
+     "control": 26,
+     "blend": "1/1",
+     "zw": false,
+     "zt": 515,
+     "desenhos": 39,
+     "indices": 59472,
+     "splats": {
+      "27,28,28,28": 39
+     },
+     "st": {
+      "64,64,0,0 | 128,128,0,0 | 128,128,0,0 | 128,128,0,0": 39
+     },
+     "lm": {
+      "9": 39
+     },
+     "eb": {
+      "11": 24,
+      "405": 3,
+      "406": 9,
+      "407": 3
+     }
+    },
+    {
+     "fb": 2,
+     "vp": "0x0x1024x768",
+     "prog": 17,
+     "control": 400,
+     "blend": "1/1",
+     "zw": false,
+     "zt": 515,
+     "desenhos": 90,
+     "indices": 137664,
+     "splats": {
+      "33,31,32,401": 90
+     },
+     "st": {
+      "128,128,0,0 | 128,128,0,0 | 128,128,0,0 | 256,256,0,0": 90
+     },
+     "lm": {
+      "390": 90
+     },
+     "eb": {
+      "408": 66,
+      "671": 24
+     }
+    },
+    {
+     "fb": 2,
+     "vp": "0x0x1024x768",
+     "prog": 17,
+     "control": 402,
+     "blend": "1/1",
+     "zw": false,
+     "zt": 515,
+     "desenhos": 9,
+     "indices": 13680,
+     "splats": {
+      "33,31,32,32": 9
+     },
+     "st": {
+      "128,128,0,0 | 128,128,0,0 | 128,128,0,0 | 64,64,0,0": 9
+     },
+     "lm": {
+      "392": 9
+     },
+     "eb": {
+      "409": 3,
+      "672": 3,
+      "673": 3
+     }
+    },
+    {
+     "fb": 2,
+     "vp": "0x0x1024x768",
+     "prog": 17,
+     "control": 34,
+     "blend": "1/1",
+     "zw": false,
+     "zt": 515,
+     "desenhos": 39,
+     "indices": 59472,
+     "splats": {
+      "33,31,32,35": 39
+     },
+     "st": {
+      "128,128,0,0 | 128,128,0,0 | 128,128,0,0 | 256,256,0,0": 39
+     },
+     "lm": {
+      "9": 39
+     },
+     "eb": {
+      "11": 24,
+      "405": 3,
+      "406": 9,
+      "407": 3
+     }
+    },
+    {
+     "fb": 2,
+     "vp": "0x0x1024x768",
+     "prog": 17,
+     "control": 403,
+     "blend": "1/1",
+     "zw": false,
+     "zt": 515,
+     "desenhos": 90,
+     "indices": 137664,
+     "splats": {
+      "404,35,35,35": 90
+     },
+     "st": {
+      "256,256,0,0 | 256,256,0,0 | 256,256,0,0 | 256,256,0,0": 90
+     },
+     "lm": {
+      "390": 90
+     },
+     "eb": {
+      "408": 66,
+      "671": 24
+     }
+    }
+   ],
+   "programasTerreno": {
+    "1": "hlslcc_mtx4x4unity_ObjectToWorld[0],hlslcc_mtx4x4unity_MatrixVP[0],unity_FogParams,_Splat0_ST,_Splat1_ST,_Splat2_ST,_Splat3_ST,unity_FogColor,_Control,_Splat0,_Splat1,_LightMap,_Splat3,_Splat2",
+    "17": "hlslcc_mtx4x4unity_ObjectToWorld[0],hlslcc_mtx4x4unity_MatrixVP[0],unity_FogParams,_Splat0_ST,_Splat1_ST,_Splat2_ST,_Splat3_ST,_Control,_Splat0,_Splat1,_LightMap,_Splat3,_Splat2"
+   },
+   "basemapCandidatos": {
+    "2 0x0x1024x768 prog40 _FrontTex|_FrontTex_Pivot|_FrontTex_Rot|_FrontTex_ST|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]": 3,
+    "2 0x0x1024x768 prog41 _BackTex|_BackTex_Pivot|_BackTex_Rot|_BackTex_ST|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]": 3,
+    "2 0x0x1024x768 prog42 _LeftTex|_LeftTex_Pivot|_LeftTex_Rot|_LeftTex_ST|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]": 3,
+    "2 0x0x1024x768 prog43 _RightTex|_RightTex_Pivot|_RightTex_Rot|_RightTex_ST|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]": 3,
+    "2 0x0x1024x768 prog44 _Tint|_UpTex|_UpTex_Pivot|_UpTex_Rot|_UpTex_ST|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]": 3,
+    "2 0x0x1024x768 prog45 _DownTex|_DownTex_Pivot|_DownTex_Rot|_DownTex_ST|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]": 3
+   },
+   "erros": []
+  },
+  "aos_s": 401.6
+ },
+ {
+  "avalia": "(// Põe (ou tira) filtro anisotrópico nas texturas de camada (_Splat0..3) vistas no último censo. Só teste: VALOR 16 liga, 1 volta.\n((VALOR) => {\n  const F = window.__ff; const gl = F.gl; const ext = gl.getExtension('EXT_texture_filter_anisotropic'); if (!ext) return 'sem extensão';\n  const ids = new Set(); for (const r of window.__ffCenso.regs) if (r.terreno) for (const s of ['_Splat0', '_Splat1', '_Splat2', '_Splat3']) if (r.tex[s]) ids.add(r.tex[s]);\n  const at = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE0); const t0 = gl.getParameter(gl.TEXTURE_BINDING_2D);\n  for (const i of ids) { gl.bindTexture(gl.TEXTURE_2D, F.objs.get(i)); gl.texParameterf(gl.TEXTURE_2D, ext.TEXTURE_MAX_ANISOTROPY_EXT, VALOR); }\n  gl.bindTexture(gl.TEXTURE_2D, t0); gl.activeTexture(at);\n  return 'aniso ' + VALOR + ' em ' + ids.size + ' texturas';\n}))(16)",
+  "valor": "aniso 16 em 22 texturas",
+  "aos_s": 401.9
+ },
+ {
+  "espera": 1,
+  "aos_s": 401.9
+ },
+ {
+  "captura": "A-aniso16",
+  "aos_s": 402.9
+ },
+ {
+  "avalia": "(// Põe (ou tira) filtro anisotrópico nas texturas de camada (_Splat0..3) vistas no último censo. Só teste: VALOR 16 liga, 1 volta.\n((VALOR) => {\n  const F = window.__ff; const gl = F.gl; const ext = gl.getExtension('EXT_texture_filter_anisotropic'); if (!ext) return 'sem extensão';\n  const ids = new Set(); for (const r of window.__ffCenso.regs) if (r.terreno) for (const s of ['_Splat0', '_Splat1', '_Splat2', '_Splat3']) if (r.tex[s]) ids.add(r.tex[s]);\n  const at = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE0); const t0 = gl.getParameter(gl.TEXTURE_BINDING_2D);\n  for (const i of ids) { gl.bindTexture(gl.TEXTURE_2D, F.objs.get(i)); gl.texParameterf(gl.TEXTURE_2D, ext.TEXTURE_MAX_ANISOTROPY_EXT, VALOR); }\n  gl.bindTexture(gl.TEXTURE_2D, t0); gl.activeTexture(at);\n  return 'aniso ' + VALOR + ' em ' + ids.size + ' texturas';\n}))(1)",
+  "valor": "aniso 1 em 22 texturas",
+  "aos_s": 403.1
+ },
+ {
+  "espera": 1,
+  "aos_s": 403.1
+ },
+ {
+  "captura": "A-aniso1",
+  "aos_s": 404.1
+ }
+]
