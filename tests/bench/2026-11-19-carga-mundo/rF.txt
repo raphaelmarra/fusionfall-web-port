@@ -1,0 +1,17 @@
+[     0 s] navegando para http://127.0.0.1:23310/?auto=1 (Chrome Chrome/157.0.8103.79, ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)); espera console:conexão ao shard aberta até 400 s
+[robô] autologin.json respondido com a credencial de fusionfall-teste2.env
+[   7.0 s] evento alcançado: console:conexão ao shard aberta; esperando a página ficar estável
+[   7.9 s] página estável 1.1 s depois do evento; medindo 3 s
+[   8.1 s] captura evento (pedida aos 7.9 s): captura-01-evento.png (não preta=true, cores 100000)
+[   8.1 s] ação {"clique":[510,319]}
+[  10.0 s] console: 176 mensagens (166 textos distintos), 0 erros; servidor: 16 linhas novas
+[  11.1 s] ação {"espera":3}
+[  11.1 s] ação {"avalia":"(()=>{if(!window.__dc){const c={d:0,v:0,f:0};window.__dc=c;for(const P of [WebGL2RenderingContext.prototype,WebGLRenderingContext.prototype]){for(const m of ['drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced','drawRangeElements']){const o=P[m];if(!o)continue;const iv=m==='drawRangeElements'?3:1;P[m]=function(...a){c.d++;c.v+=(a[iv]|0);return o.apply(this,a)}}}const t=()=>{c.f++;requestAnimationFrame(t)};requestAnimationFrame(t)}return JSON.stringify(window.__dc)})()","valor":"{\"d\":0,\"v\":0,\"f\":0}"}
+[  11.1 s] ação {"aperta":"Enter"}
+[  12.1 s] ação {"espera":1}
+[  12.5 s] ação {"texto":"/warp 13 2"}
+[  13.0 s] ação {"espera":0.5}
+[  13.1 s] ação {"clique":[307,625]}
+[  15.1 s] ação {"espera":2}
+[  15.1 s] ação {"clique":[912,137]}
+[  20.0 s] console: 203 mensagens (177 textos distintos), 0 erros; servidor: 40 linhas novas

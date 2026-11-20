@@ -19,7 +19,7 @@ INSTALA = ("(()=>{if(!window.__dc){const c={d:0,v:0,f:0};window.__dc=c;"
            "const t=()=>{c.f++;requestAnimationFrame(t)};requestAnimationFrame(t)}"
            "return JSON.stringify(window.__dc)})()")
 
-SONDA = ("(()=>{const n=" + json.dumps(["Map_" + t for t in TILES]) + ";"
+SONDA = ("(()=>{const n=" + json.dumps(["Map_" + t for t in TILES] + ["Map_" + t + "/Map_" + t for t in TILES]) + ";"
          "for(const x of n){try{window.ffUnity.SendMessage(x,'__sonda')}catch(e){}}"
          "const c=window.__dc||{};return JSON.stringify({t:performance.now()|0,d:c.d,v:c.v,f:c.f})})()")
 
@@ -88,9 +88,9 @@ grava("acoes-D.json", [{"clique": [600, 250]}, {"espera": 1}, {"avalia": INSTALA
 
 # E: warp para o centro do tile 11_01 (área aberta, Genius Grove), sonda parado 15 s, anda 20 s com w
 # (sonda a cada 5 s) e fica parado 60 s. Roteiro do warp: tests/bench/2026-11-19-provas-navegador/resultados.md.
-def rodada_e(prefixo="E"):
+def rodada_e(prefixo="E", destino="11 1"):
     acoes = [{"espera": 3}, {"avalia": INSTALA},
-             {"aperta": "Enter"}, {"espera": 1}, {"texto": "/warp 11 1"}, {"espera": 0.5}, {"clique": [307, 625]},
+             {"aperta": "Enter"}, {"espera": 1}, {"texto": "/warp " + destino}, {"espera": 0.5}, {"clique": [307, 625]},
              {"espera": 2}, {"clique": [912, 137]}, {"espera": 13}] + sonda(prefixo + "-pouso-000")
     acoes += [{"espera": 5}] + sonda(prefixo + "-pouso-005") + [{"espera": 10}] + sonda(prefixo + "-pouso-015")
     for i in range(4):
@@ -103,3 +103,7 @@ def rodada_e(prefixo="E"):
 
 
 grava("acoes-E.json", rodada_e())
+
+
+# F: igual à E, com warp para o centro do 13_02 (Sector V, sem monstros).
+grava("acoes-F.json", rodada_e("F", "13 2"))

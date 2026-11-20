@@ -50,6 +50,8 @@ Plano aprovado pelo RM em 2026-11-16: `docs/PLANO.md`. Portar o cliente original
 
 **Plano de auditoria:** docs/AUDITORIA.md (camadas A–K, auditorias novas C1, D1, E1, F1, G1, H1; decisões R1–R4 do RM).
 
+**TUDO PAUSADO pelo RM (~21h10).** Parados: loop da FILA, 3 investigações (terreno, carga do mundo, censo do motor; parciais em tests/bench/2026-11-19-terreno-render, -carga-mundo, -censo-motor) e a rodada completa 205300 (só a fase tiles avançou). Infra local e do internacional seguem no ar. Retomar só quando o RM pedir: reler este arquivo, depois rodar o completo e publicar na 23312.
+
 **Modo simples (RM, 21h):** só o defeito que o RM vê; prova por captura; mensagens curtas.
 
 **PAUSA pedida pelo RM (21h):** quando as 3 investigações (terreno, carga do mundo, censo do motor) terminarem, relatar e parar o loop da FILA até o RM pedir para retomar.

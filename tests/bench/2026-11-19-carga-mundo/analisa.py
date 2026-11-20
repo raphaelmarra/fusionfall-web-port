@@ -24,9 +24,11 @@ print(f"LoadWWW: {len(www)} linhas; primeira {min(www) if www else '-'} s; últi
 print("== sondas (tiles com cena carregada) ==")
 grupos = {}
 for t, s in eventos:
-    m = re.match(r"SendMessage: object (Map_\d\d_\d\d) (not found|does not have receiver)", s)
+    m = re.match(r"SendMessage: object (Map_\d\d_\d\d)(/Map_\d\d_\d\d)? (not found|does not have receiver)", s)
     if m:
-        grupos.setdefault(t, {})[m.group(1)] = m.group(2) != "not found"
+        # com caminho (Map_x/Map_x): conteúdo do tile; sem caminho: só o invólucro do conversor
+        chave = m.group(1) + ("" if m.group(2) else "*")
+        grupos.setdefault(t, {})[chave] = m.group(3) != "not found"
 # junta grupos a menos de 0,3 s
 ordem = sorted(grupos)
 sondas = []
@@ -40,8 +42,14 @@ valores = [(a["aos_s"], json.loads(a["valor"])) for a in rel["meta"].get("acoes"
            if "valor" in a and a["valor"].startswith("{\"t\"")]
 ant = None
 for i, (t, mapa) in enumerate(sondas):
-    carregados = sorted(k[4:] for k, v in mapa.items() if v)
-    linha = f"{t:7.1f} s  {len(carregados):2d} tiles: {' '.join(carregados)}"
+    com_caminho = any(not k.endswith("*") for k in mapa)
+    if com_caminho:
+        carregados = sorted(k[4:] for k, v in mapa.items() if v and not k.endswith("*"))
+        vazios = sorted(k[4:-1] for k, v in mapa.items() if v and k.endswith("*") and not mapa.get(k[:-1]))
+    else:
+        carregados = sorted(k[4:-1] for k, v in mapa.items() if v)
+        vazios = []
+    linha = f"{t:7.1f} s  {len(carregados):2d} tiles: {' '.join(carregados)}" + (f"  [invólucro vazio: {' '.join(vazios)}]" if vazios else "")
     if i < len(valores):
         _, v = valores[i]
         if ant is not None and v["f"] > ant["f"]:

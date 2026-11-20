@@ -1,0 +1,374 @@
+[
+ {
+  "espera": 3,
+  "aos_s": 7.7
+ },
+ {
+  "avalia": "// Utilitários persistentes na página (ids estáveis e amostragem de textura). Idempotente.\n(() => {\n  const c = document.querySelector('#unity-canvas') || document.querySelector('canvas');\n  const gl = c.getContext('webgl2');\n  if (window.__ff) return 'base já instalada';\n  const m = new WeakMap(); let n = 1; const objs = new Map();\n  const id = (o) => { if (!o) return 0; let v = m.get(o); if (!v) { v = n++; m.set(o, v); objs.set(v, o); } return v; };\n  const pinfo = new Map();\n  const NOMES = ['_Control', '_Splat0', '_Splat1', '_Splat2', '_Splat3', '_LightMap', '_MainTex', '_Splat0_ST', '_Splat1_ST', '_Splat2_ST', '_Splat3_ST', '_MainTex_ST', '_BaseMap'];\n  const info = (p) => {\n    let i = pinfo.get(p); if (i) return i;\n    const k = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); const nomes = [];\n    for (let j = 0; j < k; j++) nomes.push(gl.getActiveUniform(p, j).name);\n    const loc = {}; for (const u of NOMES) { const l = gl.getUniformLocation(p, u); if (l) loc[u] = l; }\n    i = { nomes, loc, terreno: !!loc._Control && !!loc._Splat0, assinatura: nomes.slice().sort().join('|').slice(0, 240) };\n    pinfo.set(p, i); return i;\n  };\n  const tex2d = (unit) => { const prev = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE0 + unit); const t = gl.getParameter(gl.TEXTURE_BINDING_2D); gl.activeTexture(prev); return t; };\n  // amostragem: desenha a textura num FBO próprio 64x64 e lê os pixels; salva e restaura o estado tocado.\n  const vs = '#version 300 es\\nout vec2 uv; void main(){ vec2 p = vec2(float((gl_VertexID<<1)&2), float(gl_VertexID&2)); uv = p; gl_Position = vec4(p*2.0-1.0,0.0,1.0); }';\n  const fs = '#version 300 es\\nprecision highp float; uniform sampler2D t; uniform float lod; in vec2 uv; out vec4 o; void main(){ o = textureLod(t, uv, lod); }';\n  const sh = (tp, src) => { const s = gl.createShader(tp); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };\n  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);\n  const uT = gl.getUniformLocation(pr, 't'), uL = gl.getUniformLocation(pr, 'lod');\n  const N = 64; const vao = gl.createVertexArray(); const fbo = gl.createFramebuffer();\n  const salvaUnidade0 = () => { const at = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE0); const r = { at, t: gl.getParameter(gl.TEXTURE_BINDING_2D), s: gl.getParameter(gl.SAMPLER_BINDING) }; return r; };\n  const restauraUnidade0 = (r) => { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, r.t); gl.bindSampler(0, r.s); gl.activeTexture(r.at); };\n  let rt = null;\n  const amostra = (tex, lod = 0) => {\n    const u0 = salvaUnidade0();\n    const s = { fbD: gl.getParameter(gl.DRAW_FRAMEBUFFER_BINDING), fbR: gl.getParameter(gl.READ_FRAMEBUFFER_BINDING), vp: gl.getParameter(gl.VIEWPORT), prog: gl.getParameter(gl.CURRENT_PROGRAM), vao: gl.getParameter(gl.VERTEX_ARRAY_BINDING), cm: gl.getParameter(gl.COLOR_WRITEMASK), pbo: gl.getParameter(gl.PIXEL_PACK_BUFFER_BINDING) };\n    const en = {}; for (const k of ['BLEND', 'DEPTH_TEST', 'SCISSOR_TEST', 'CULL_FACE', 'STENCIL_TEST', 'RASTERIZER_DISCARD', 'POLYGON_OFFSET_FILL', 'SAMPLE_ALPHA_TO_COVERAGE']) { en[k] = gl.isEnabled(gl[k]); gl.disable(gl[k]); }\n    try {\n      gl.activeTexture(gl.TEXTURE0);\n      if (!rt) { rt = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, rt); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, N, N); gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, rt, 0); }\n      gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.viewport(0, 0, N, N); gl.colorMask(true, true, true, true);\n      gl.useProgram(pr); gl.bindVertexArray(vao); gl.bindTexture(gl.TEXTURE_2D, tex); gl.bindSampler(0, null);\n      gl.uniform1i(uT, 0); gl.uniform1f(uL, lod); gl.drawArrays(gl.TRIANGLES, 0, 3);\n      gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);\n      const px = new Uint8Array(N * N * 4); gl.readPixels(0, 0, N, N, gl.RGBA, gl.UNSIGNED_BYTE, px);\n      const soma = [0, 0, 0, 0], q = [0, 0, 0, 0];\n      for (let i = 0; i < px.length; i += 4) for (let k = 0; k < 4; k++) { soma[k] += px[i + k]; q[k] += px[i + k] * px[i + k]; }\n      const M = N * N; const media = soma.map((x) => +(x / M).toFixed(1)); const desvio = q.map((x, k) => +Math.sqrt(Math.max(0, x / M - (soma[k] / M) ** 2)).toFixed(1));\n      return { media, desvio };\n    } finally {\n      gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, s.fbD); gl.bindFramebuffer(gl.READ_FRAMEBUFFER, s.fbR); gl.viewport(s.vp[0], s.vp[1], s.vp[2], s.vp[3]);\n      gl.useProgram(s.prog); gl.bindVertexArray(s.vao); gl.colorMask(s.cm[0], s.cm[1], s.cm[2], s.cm[3]); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, s.pbo);\n      for (const k in en) if (en[k]) gl.enable(gl[k]);\n      restauraUnidade0(u0);\n    }\n  };\n  const DRAWS = ['drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced', 'drawRangeElements'];\n  const contagem = (f, a) => f === 'drawArrays' || f === 'drawArraysInstanced' ? a[2] : f === 'drawRangeElements' ? a[3] : a[1];\n  window.__ff = { gl, id, objs, info, tex2d, amostra, DRAWS, contagem, ganchos: null };\n  return 'base instalada';\n})()",
+  "valor": "base instalada",
+  "aos_s": 10.7
+ },
+ {
+  "aperta": "Enter",
+  "aos_s": 10.7
+ },
+ {
+  "espera": 1,
+  "aos_s": 10.7
+ },
+ {
+  "texto": "/invulnerable",
+  "aos_s": 11.7
+ },
+ {
+  "espera": 0.5,
+  "aos_s": 12.2
+ },
+ {
+  "clique": [
+   307,
+   625
+  ],
+  "aos_s": 12.7
+ },
+ {
+  "espera": 2,
+  "aos_s": 12.7
+ },
+ {
+  "aperta": "Enter",
+  "aos_s": 14.7
+ },
+ {
+  "espera": 1,
+  "aos_s": 14.7
+ },
+ {
+  "texto": "/goto 6865 1241",
+  "aos_s": 15.7
+ },
+ {
+  "espera": 0.5,
+  "aos_s": 16.2
+ },
+ {
+  "clique": [
+   307,
+   625
+  ],
+  "aos_s": 16.7
+ },
+ {
+  "espera": 12,
+  "aos_s": 16.7
+ },
+ {
+  "clique": [
+   912,
+   137
+  ],
+  "aos_s": 28.7
+ },
+ {
+  "espera": 1,
+  "aos_s": 28.7
+ },
+ {
+  "tecla": "w",
+  "ms": 400,
+  "aos_s": 29.7
+ },
+ {
+  "espera": 2,
+  "aos_s": 30.1
+ },
+ {
+  "captura": "B-normal",
+  "aos_s": 32.1
+ },
+ {
+  "avalia": "// Censo de 2 imagens: desenhos de terreno (programa com _Control e _Splat0) agrupados por FBO, viewport, programa,\n// textura de controle e blend; candidatos a basemap = desenhos sem _Control que usam o buffer de índices do terreno.\n(async () => {\n  const F = window.__ff; const gl = F.gl; const regs = []; const erros = [];\n  const reg = (f, a) => {\n    const p = gl.getParameter(gl.CURRENT_PROGRAM); if (!p) return; const i = F.info(p);\n    const r = { prog: F.id(p), fb: F.id(gl.getParameter(gl.DRAW_FRAMEBUFFER_BINDING)), vp: Array.from(gl.getParameter(gl.VIEWPORT)).join('x'), eb: F.id(gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING)), n: F.contagem(f, a), terreno: i.terreno };\n    if (i.terreno) {\n      r.blend = gl.isEnabled(gl.BLEND) ? gl.getParameter(gl.BLEND_SRC_RGB) + '/' + gl.getParameter(gl.BLEND_DST_RGB) : 'off';\n      r.zw = gl.getParameter(gl.DEPTH_WRITEMASK); r.zt = gl.isEnabled(gl.DEPTH_TEST) ? gl.getParameter(gl.DEPTH_FUNC) : 'off';\n      r.tex = {}; for (const s of ['_Control', '_Splat0', '_Splat1', '_Splat2', '_Splat3', '_LightMap']) if (i.loc[s]) r.tex[s] = F.id(F.tex2d(gl.getUniform(p, i.loc[s])));\n      r.st = []; for (const s of ['_Splat0_ST', '_Splat1_ST', '_Splat2_ST', '_Splat3_ST']) r.st.push(i.loc[s] ? Array.from(gl.getUniform(p, i.loc[s])).map((x) => +x.toFixed(2)).join(',') : '-');\n    }\n    regs.push(r);\n  };\n  const O = {};\n  for (const f of F.DRAWS) { O[f] = gl[f]; gl[f] = function (...a) { try { reg(f, a); } catch (e) { erros.push(String(e)); } return O[f].apply(this, a); }; }\n  let quadros = 0;\n  await new Promise((ok) => { const g = () => { if (++quadros >= 3) ok(); else requestAnimationFrame(g); }; requestAnimationFrame(g); });\n  for (const f of F.DRAWS) delete gl[f];\n  const grupos = {}; const ebT = new Set(); const progsT = {};\n  for (const r of regs) if (r.terreno) {\n    ebT.add(r.eb);\n    const k = [r.fb, r.vp, r.prog, r.tex._Control, r.blend].join(' ');\n    const g = grupos[k] || (grupos[k] = { fb: r.fb, vp: r.vp, prog: r.prog, control: r.tex._Control, blend: r.blend, zw: r.zw, zt: r.zt, desenhos: 0, indices: 0, splats: {}, st: {}, lm: {}, eb: {} });\n    g.desenhos++; g.indices += r.n;\n    const sp = [r.tex._Splat0, r.tex._Splat1, r.tex._Splat2, r.tex._Splat3].join(','); g.splats[sp] = (g.splats[sp] || 0) + 1;\n    const st = r.st.join(' | '); g.st[st] = (g.st[st] || 0) + 1; g.lm[r.tex._LightMap] = (g.lm[r.tex._LightMap] || 0) + 1; g.eb[r.eb] = (g.eb[r.eb] || 0) + 1;\n  }\n  for (const r of regs) if (r.terreno && !progsT[r.prog]) { const p = F.objs.get(r.prog); progsT[r.prog] = F.info(p).nomes.join(','); }\n  const base = {};\n  for (const r of regs) if (!r.terreno && ebT.has(r.eb)) { const p = F.objs.get(r.prog); const k = r.fb + ' ' + r.vp + ' prog' + r.prog + ' ' + F.info(p).assinatura.slice(0, 160); base[k] = (base[k] || 0) + 1; }\n  const porFb = {}; for (const r of regs) { const k = r.fb + ' ' + r.vp; porFb[k] = (porFb[k] || 0) + 1; }\n  window.__ffCenso = { regs, grupos };\n  return { quadros: quadros - 1, desenhos: regs.length, terreno: regs.filter((r) => r.terreno).length, porFb, grupos: Object.values(grupos), programasTerreno: progsT, basemapCandidatos: base, erros: erros.slice(0, 5) };\n})()",
+  "valor": {
+   "quadros": 2,
+   "desenhos": 822,
+   "terreno": 156,
+   "porFb": {
+    "2 0x0x1024x768": 582,
+    "145 0x0x256x192": 8,
+    "148 0x0x256x192": 7,
+    "0 0x0x1024x768": 171,
+    "215 0x0x50x60": 3,
+    "218 0x0x50x60": 48,
+    "0 7x708x50x60": 3
+   },
+   "grupos": [
+    {
+     "fb": 2,
+     "vp": "0x0x1024x768",
+     "prog": 1,
+     "control": 4,
+     "blend": "off",
+     "zw": true,
+     "zt": 515,
+     "desenhos": 33,
+     "indices": 50328,
+     "splats": {
+      "5,6,7,8": 33
+     },
+     "st": {
+      "128,128,0,0 | 128,128,0,0 | 64,64,0,0 | 256,256,0,0": 33
+     },
+     "lm": {
+      "9": 33
+     },
+     "eb": {
+      "3": 3,
+      "10": 3,
+      "11": 3,
+      "12": 21,
+      "13": 3
+     }
+    },
+    {
+     "fb": 2,
+     "vp": "0x0x1024x768",
+     "prog": 14,
+     "control": 16,
+     "blend": "off",
+     "zw": true,
+     "zt": 515,
+     "desenhos": 6,
+     "indices": 9216,
+     "splats": {
+      "5,17,6,18": 6
+     },
+     "st": {
+      "128,128,0,0 | 32,32,0,0 | 128,128,0,0 | 32,32,0,0": 6
+     },
+     "lm": {
+      "19": 6
+     },
+     "eb": {
+      "15": 6
+     }
+    },
+    {
+     "fb": 2,
+     "vp": "0x0x1024x768",
+     "prog": 20,
+     "control": 21,
+     "blend": "1/1",
+     "zw": false,
+     "zt": 515,
+     "desenhos": 33,
+     "indices": 50328,
+     "splats": {
+      "22,23,24,17": 33
+     },
+     "st": {
+      "128,128,0,0 | 32,32,0,0 | 25.6,25.6,0,0 | 32,32,0,0": 33
+     },
+     "lm": {
+      "9": 33
+     },
+     "eb": {
+      "3": 3,
+      "10": 3,
+      "11": 3,
+      "12": 21,
+      "13": 3
+     }
+    },
+    {
+     "fb": 2,
+     "vp": "0x0x1024x768",
+     "prog": 25,
+     "control": 26,
+     "blend": "1/1",
+     "zw": false,
+     "zt": 515,
+     "desenhos": 6,
+     "indices": 9216,
+     "splats": {
+      "27,28,29,30": 6
+     },
+     "st": {
+      "64,64,0,0 | 25.6,25.6,0,0 | 64,64,0,0 | 128,128,0,0": 6
+     },
+     "lm": {
+      "19": 6
+     },
+     "eb": {
+      "15": 6
+     }
+    },
+    {
+     "fb": 2,
+     "vp": "0x0x1024x768",
+     "prog": 20,
+     "control": 31,
+     "blend": "1/1",
+     "zw": false,
+     "zt": 515,
+     "desenhos": 33,
+     "indices": 50328,
+     "splats": {
+      "32,30,30,30": 33
+     },
+     "st": {
+      "64,64,0,0 | 128,128,0,0 | 128,128,0,0 | 128,128,0,0": 33
+     },
+     "lm": {
+      "9": 33
+     },
+     "eb": {
+      "3": 3,
+      "10": 3,
+      "11": 3,
+      "12": 21,
+      "13": 3
+     }
+    },
+    {
+     "fb": 2,
+     "vp": "0x0x1024x768",
+     "prog": 25,
+     "control": 33,
+     "blend": "1/1",
+     "zw": false,
+     "zt": 515,
+     "desenhos": 6,
+     "indices": 9216,
+     "splats": {
+      "34,35,36,37": 6
+     },
+     "st": {
+      "128,128,0,0 | 128,128,0,0 | 128,128,0,0 | 256,256,0,0": 6
+     },
+     "lm": {
+      "19": 6
+     },
+     "eb": {
+      "15": 6
+     }
+    },
+    {
+     "fb": 2,
+     "vp": "0x0x1024x768",
+     "prog": 20,
+     "control": 38,
+     "blend": "1/1",
+     "zw": false,
+     "zt": 515,
+     "desenhos": 33,
+     "indices": 50328,
+     "splats": {
+      "34,35,36,39": 33
+     },
+     "st": {
+      "128,128,0,0 | 128,128,0,0 | 128,128,0,0 | 256,256,0,0": 33
+     },
+     "lm": {
+      "9": 33
+     },
+     "eb": {
+      "3": 3,
+      "10": 3,
+      "11": 3,
+      "12": 21,
+      "13": 3
+     }
+    },
+    {
+     "fb": 2,
+     "vp": "0x0x1024x768",
+     "prog": 25,
+     "control": 40,
+     "blend": "1/1",
+     "zw": false,
+     "zt": 515,
+     "desenhos": 6,
+     "indices": 9216,
+     "splats": {
+      "41,39,39,39": 6
+     },
+     "st": {
+      "256,256,0,0 | 256,256,0,0 | 256,256,0,0 | 256,256,0,0": 6
+     },
+     "lm": {
+      "19": 6
+     },
+     "eb": {
+      "15": 6
+     }
+    }
+   ],
+   "programasTerreno": {
+    "1": "hlslcc_mtx4x4unity_ObjectToWorld[0],hlslcc_mtx4x4unity_MatrixVP[0],_Splat0_ST,_Splat1_ST,_Splat2_ST,_Splat3_ST,_Control,_Splat0,_Splat1,_LightMap,_Splat3,_Splat2",
+    "14": "hlslcc_mtx4x4unity_ObjectToWorld[0],hlslcc_mtx4x4unity_MatrixVP[0],_Splat0_ST,_Splat1_ST,_Splat2_ST,_Splat3_ST,_Control,_Splat0,_Splat1,_LightMap,_Splat3,_Splat2",
+    "20": "hlslcc_mtx4x4unity_ObjectToWorld[0],hlslcc_mtx4x4unity_MatrixVP[0],_Splat0_ST,_Splat1_ST,_Splat2_ST,_Splat3_ST,_Control,_Splat0,_Splat1,_LightMap,_Splat3,_Splat2",
+    "25": "hlslcc_mtx4x4unity_ObjectToWorld[0],hlslcc_mtx4x4unity_MatrixVP[0],_Splat0_ST,_Splat1_ST,_Splat2_ST,_Splat3_ST,_Control,_Splat0,_Splat1,_LightMap,_Splat3,_Splat2"
+   },
+   "basemapCandidatos": {
+    "2 0x0x1024x768 prog42 _Exposure|_FrontTex|_FrontTex_HDR|_Rotation|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]": 3,
+    "2 0x0x1024x768 prog43 _BackTex|_BackTex_HDR|_Exposure|_Rotation|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]": 3,
+    "2 0x0x1024x768 prog44 _Exposure|_LeftTex|_LeftTex_HDR|_Rotation|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]": 3,
+    "2 0x0x1024x768 prog45 _Exposure|_RightTex|_RightTex_HDR|_Rotation|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]": 3,
+    "2 0x0x1024x768 prog46 _Exposure|_Rotation|_Tint|_UpTex|_UpTex_HDR|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]": 3,
+    "2 0x0x1024x768 prog47 _DownTex|_DownTex_HDR|_Exposure|_Rotation|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]": 3
+   },
+   "erros": []
+  },
+  "aos_s": 32.3
+ },
+ {
+  "avalia": "(// Gancho persistente nos desenhos de terreno com blend (AddPass). MODO: pula | magenta | semprof | pulaprimeiro | nada.\n// window.__ffTira() remove. Opcional: window.__ffSoControle = <id da textura de controle> limita ao grupo.\n((MODO) => {\n  const F = window.__ff; const gl = F.gl;\n  if (window.__ffTira) window.__ffTira();\n  let mag = window.__ffMagenta;\n  if (!mag) { const u = salva(); mag = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, mag); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([255, 0, 255, 255])); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST); restaura(u); window.__ffMagenta = mag; }\n  function salva() { const at = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE0); const t = gl.getParameter(gl.TEXTURE_BINDING_2D); gl.activeTexture(at); return { at, t }; }\n  function restaura(u) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, u.t); gl.activeTexture(u.at); }\n  const O = {}; const cont = { alvo: 0, outros: 0 };\n  for (const f of F.DRAWS) {\n    O[f] = gl[f];\n    gl[f] = function (...a) {\n      const p = gl.getParameter(gl.CURRENT_PROGRAM); const i = p && F.info(p);\n      if (!i || !i.terreno) return O[f].apply(this, a);\n      const blend = gl.isEnabled(gl.BLEND);\n      const ctl = F.id(F.tex2d(gl.getUniform(p, i.loc._Control)));\n      const ehAdd = blend && (window.__ffSoControle == null || window.__ffSoControle === ctl);\n      if (MODO === 'pulaprimeiro') { if (!blend) { cont.alvo++; return; } cont.outros++; return O[f].apply(this, a); }\n      if (!ehAdd) { cont.outros++; return O[f].apply(this, a); }\n      cont.alvo++;\n      if (MODO === 'pula') return;\n      if (MODO === 'semprof') { const dt = gl.isEnabled(gl.DEPTH_TEST); gl.disable(gl.DEPTH_TEST); const r = O[f].apply(this, a); if (dt) gl.enable(gl.DEPTH_TEST); return r; }\n      if (MODO === 'magenta') {\n        const at = gl.getParameter(gl.ACTIVE_TEXTURE); const antes = [];\n        for (const s of ['_Splat0', '_Splat1', '_Splat2', '_Splat3']) if (i.loc[s]) { const un = gl.getUniform(p, i.loc[s]); gl.activeTexture(gl.TEXTURE0 + un); antes.push([un, gl.getParameter(gl.TEXTURE_BINDING_2D)]); gl.bindTexture(gl.TEXTURE_2D, mag); }\n        const r = O[f].apply(this, a);\n        for (const [un, t] of antes) { gl.activeTexture(gl.TEXTURE0 + un); gl.bindTexture(gl.TEXTURE_2D, t); }\n        gl.activeTexture(at); return r;\n      }\n      return O[f].apply(this, a);\n    };\n  }\n  window.__ffCont = cont;\n  window.__ffTira = () => { for (const f of F.DRAWS) delete gl[f]; window.__ffTira = null; return cont; };\n  return 'gancho ' + MODO;\n}))(\"pula\")",
+  "valor": "gancho pula",
+  "aos_s": 32.4
+ },
+ {
+  "espera": 1,
+  "aos_s": 32.4
+ },
+ {
+  "captura": "B-sem-addpass",
+  "aos_s": 33.4
+ },
+ {
+  "avalia": "window.__ffTira()",
+  "valor": {
+   "alvo": 2730,
+   "outros": 910
+  },
+  "aos_s": 33.6
+ },
+ {
+  "avalia": "(// Gancho persistente nos desenhos de terreno com blend (AddPass). MODO: pula | magenta | semprof | pulaprimeiro | nada.\n// window.__ffTira() remove. Opcional: window.__ffSoControle = <id da textura de controle> limita ao grupo.\n((MODO) => {\n  const F = window.__ff; const gl = F.gl;\n  if (window.__ffTira) window.__ffTira();\n  let mag = window.__ffMagenta;\n  if (!mag) { const u = salva(); mag = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, mag); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([255, 0, 255, 255])); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST); restaura(u); window.__ffMagenta = mag; }\n  function salva() { const at = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE0); const t = gl.getParameter(gl.TEXTURE_BINDING_2D); gl.activeTexture(at); return { at, t }; }\n  function restaura(u) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, u.t); gl.activeTexture(u.at); }\n  const O = {}; const cont = { alvo: 0, outros: 0 };\n  for (const f of F.DRAWS) {\n    O[f] = gl[f];\n    gl[f] = function (...a) {\n      const p = gl.getParameter(gl.CURRENT_PROGRAM); const i = p && F.info(p);\n      if (!i || !i.terreno) return O[f].apply(this, a);\n      const blend = gl.isEnabled(gl.BLEND);\n      const ctl = F.id(F.tex2d(gl.getUniform(p, i.loc._Control)));\n      const ehAdd = blend && (window.__ffSoControle == null || window.__ffSoControle === ctl);\n      if (MODO === 'pulaprimeiro') { if (!blend) { cont.alvo++; return; } cont.outros++; return O[f].apply(this, a); }\n      if (!ehAdd) { cont.outros++; return O[f].apply(this, a); }\n      cont.alvo++;\n      if (MODO === 'pula') return;\n      if (MODO === 'semprof') { const dt = gl.isEnabled(gl.DEPTH_TEST); gl.disable(gl.DEPTH_TEST); const r = O[f].apply(this, a); if (dt) gl.enable(gl.DEPTH_TEST); return r; }\n      if (MODO === 'magenta') {\n        const at = gl.getParameter(gl.ACTIVE_TEXTURE); const antes = [];\n        for (const s of ['_Splat0', '_Splat1', '_Splat2', '_Splat3']) if (i.loc[s]) { const un = gl.getUniform(p, i.loc[s]); gl.activeTexture(gl.TEXTURE0 + un); antes.push([un, gl.getParameter(gl.TEXTURE_BINDING_2D)]); gl.bindTexture(gl.TEXTURE_2D, mag); }\n        const r = O[f].apply(this, a);\n        for (const [un, t] of antes) { gl.activeTexture(gl.TEXTURE0 + un); gl.bindTexture(gl.TEXTURE_2D, t); }\n        gl.activeTexture(at); return r;\n      }\n      return O[f].apply(this, a);\n    };\n  }\n  window.__ffCont = cont;\n  window.__ffTira = () => { for (const f of F.DRAWS) delete gl[f]; window.__ffTira = null; return cont; };\n  return 'gancho ' + MODO;\n}))(\"magenta\")",
+  "valor": "gancho magenta",
+  "aos_s": 33.6
+ },
+ {
+  "espera": 1,
+  "aos_s": 33.6
+ },
+ {
+  "captura": "B-addpass-magenta",
+  "aos_s": 34.6
+ },
+ {
+  "avalia": "window.__ffTira()",
+  "valor": {
+   "alvo": 2535,
+   "outros": 845
+  },
+  "aos_s": 34.7
+ },
+ {
+  "espera": 1,
+  "aos_s": 34.7
+ },
+ {
+  "captura": "B-normal2",
+  "aos_s": 35.7
+ }
+]

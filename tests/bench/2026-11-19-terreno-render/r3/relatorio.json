@@ -1,0 +1,2253 @@
+{
+ "meta": {
+  "url": "http://127.0.0.1:23310/?auto=1",
+  "ate": "console:conexão ao shard aberta",
+  "tempo_s": 600,
+  "depois_s": 3,
+  "gpu": "padrao",
+  "saida": "r3",
+  "servidor_log": "run/infra/openfusion.log",
+  "robo_pid": 95206,
+  "chrome": "Chrome/157.0.8103.79",
+  "chrome_args": [
+   "--headless=new",
+   "--remote-debugging-port=0",
+   "--window-size=1020,638",
+   "--no-first-run",
+   "--no-default-browser-check",
+   "--mute-audio",
+   "--disable-background-timer-throttling",
+   "--disable-renderer-backgrounding",
+   "--disable-backgrounding-occluded-windows",
+   "--disable-extensions",
+   "--disable-sync",
+   "--disable-component-update",
+   "about:blank"
+  ],
+  "webgl_renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
+  "credencial": "fusionfall-teste3.env",
+  "servidor_offset": 410606,
+  "t_navegacao": 1795133787700,
+  "t_evento": 1795133794625,
+  "t_responde": 1795133795729,
+  "fila": [
+   {
+    "arquivo": "01.json",
+    "acoes": [
+     {
+      "espera": 3,
+      "aos_s": 8.2
+     },
+     {
+      "avalia": "// Utilitários persistentes na página (ids estáveis e amostragem de textura). Idempotente.\n(() => {\n  const c = document.querySelector('#unity-canvas') || document.querySelector('canvas');\n  const gl = c.getContext('webgl2');\n  if (window.__ff) return 'base já instalada';\n  const m = new WeakMap(); let n = 1; const objs = new Map();\n  const id = (o) => { if (!o) return 0; let v = m.get(o); if (!v) { v = n++; m.set(o, v); objs.set(v, o); } return v; };\n  const pinfo = new Map();\n  const NOMES = ['_Control', '_Splat0', '_Splat1', '_Splat2', '_Splat3', '_LightMap', '_MainTex', '_Splat0_ST', '_Splat1_ST', '_Splat2_ST', '_Splat3_ST', '_MainTex_ST', '_BaseMap'];\n  const info = (p) => {\n    let i = pinfo.get(p); if (i) return i;\n    const k = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); const nomes = [];\n    for (let j = 0; j < k; j++) nomes.push(gl.getActiveUniform(p, j).name);\n    const loc = {}; for (const u of NOMES) { const l = gl.getUniformLocation(p, u); if (l) loc[u] = l; }\n    i = { nomes, loc, terreno: !!loc._Control && !!loc._Splat0, assinatura: nomes.slice().sort().join('|').slice(0, 240) };\n    pinfo.set(p, i); return i;\n  };\n  const tex2d = (unit) => { const prev = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE0 + unit); const t = gl.getParameter(gl.TEXTURE_BINDING_2D); gl.activeTexture(prev); return t; };\n  // amostragem: desenha a textura num FBO próprio 64x64 e lê os pixels; salva e restaura o estado tocado.\n  const vs = '#version 300 es\\nout vec2 uv; void main(){ vec2 p = vec2(float((gl_VertexID<<1)&2), float(gl_VertexID&2)); uv = p; gl_Position = vec4(p*2.0-1.0,0.0,1.0); }';\n  const fs = '#version 300 es\\nprecision highp float; uniform sampler2D t; uniform float lod; in vec2 uv; out vec4 o; void main(){ o = textureLod(t, uv, lod); }';\n  const sh = (tp, src) => { const s = gl.createShader(tp); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };\n  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);\n  const uT = gl.getUniformLocation(pr, 't'), uL = gl.getUniformLocation(pr, 'lod');\n  const N = 64; const vao = gl.createVertexArray(); const fbo = gl.createFramebuffer();\n  const salvaUnidade0 = () => { const at = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE0); const r = { at, t: gl.getParameter(gl.TEXTURE_BINDING_2D), s: gl.getParameter(gl.SAMPLER_BINDING) }; return r; };\n  const restauraUnidade0 = (r) => { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, r.t); gl.bindSampler(0, r.s); gl.activeTexture(r.at); };\n  let rt = null;\n  const amostra = (tex, lod = 0) => {\n    const u0 = salvaUnidade0();\n    const s = { fbD: gl.getParameter(gl.DRAW_FRAMEBUFFER_BINDING), fbR: gl.getParameter(gl.READ_FRAMEBUFFER_BINDING), vp: gl.getParameter(gl.VIEWPORT), prog: gl.getParameter(gl.CURRENT_PROGRAM), vao: gl.getParameter(gl.VERTEX_ARRAY_BINDING), cm: gl.getParameter(gl.COLOR_WRITEMASK), pbo: gl.getParameter(gl.PIXEL_PACK_BUFFER_BINDING) };\n    const en = {}; for (const k of ['BLEND', 'DEPTH_TEST', 'SCISSOR_TEST', 'CULL_FACE', 'STENCIL_TEST', 'RASTERIZER_DISCARD', 'POLYGON_OFFSET_FILL', 'SAMPLE_ALPHA_TO_COVERAGE']) { en[k] = gl.isEnabled(gl[k]); gl.disable(gl[k]); }\n    try {\n      gl.activeTexture(gl.TEXTURE0);\n      if (!rt) { rt = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, rt); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, N, N); gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, rt, 0); }\n      gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.viewport(0, 0, N, N); gl.colorMask(true, true, true, true);\n      gl.useProgram(pr); gl.bindVertexArray(vao); gl.bindTexture(gl.TEXTURE_2D, tex); gl.bindSampler(0, null);\n      gl.uniform1i(uT, 0); gl.uniform1f(uL, lod); gl.drawArrays(gl.TRIANGLES, 0, 3);\n      gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);\n      const px = new Uint8Array(N * N * 4); gl.readPixels(0, 0, N, N, gl.RGBA, gl.UNSIGNED_BYTE, px);\n      const soma = [0, 0, 0, 0], q = [0, 0, 0, 0];\n      for (let i = 0; i < px.length; i += 4) for (let k = 0; k < 4; k++) { soma[k] += px[i + k]; q[k] += px[i + k] * px[i + k]; }\n      const M = N * N; const media = soma.map((x) => +(x / M).toFixed(1)); const desvio = q.map((x, k) => +Math.sqrt(Math.max(0, x / M - (soma[k] / M) ** 2)).toFixed(1));\n      return { media, desvio };\n    } finally {\n      gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, s.fbD); gl.bindFramebuffer(gl.READ_FRAMEBUFFER, s.fbR); gl.viewport(s.vp[0], s.vp[1], s.vp[2], s.vp[3]);\n      gl.useProgram(s.prog); gl.bindVertexArray(s.vao); gl.colorMask(s.cm[0], s.cm[1], s.cm[2], s.cm[3]); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, s.pbo);\n      for (const k in en) if (en[k]) gl.enable(gl[k]);\n      restauraUnidade0(u0);\n    }\n  };\n  const DRAWS = ['drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced', 'drawRangeElements'];\n  const contagem = (f, a) => f === 'drawArrays' || f === 'drawArraysInstanced' ? a[2] : f === 'drawRangeElements' ? a[3] : a[1];\n  window.__ff = { gl, id, objs, info, tex2d, amostra, DRAWS, contagem, ganchos: null };\n  return 'base instalada';\n})()",
+      "valor": "base instalada",
+      "aos_s": 11.2
+     },
+     {
+      "aperta": "Enter",
+      "aos_s": 11.2
+     },
+     {
+      "espera": 1,
+      "aos_s": 11.2
+     },
+     {
+      "texto": "/invulnerable",
+      "aos_s": 12.2
+     },
+     {
+      "espera": 0.5,
+      "aos_s": 13
+     },
+     {
+      "clique": [
+       307,
+       625
+      ],
+      "aos_s": 13.5
+     },
+     {
+      "espera": 2,
+      "aos_s": 13.5
+     },
+     {
+      "aperta": "Enter",
+      "aos_s": 15.5
+     },
+     {
+      "espera": 1,
+      "aos_s": 15.6
+     },
+     {
+      "texto": "/goto 6865 1241",
+      "aos_s": 16.6
+     },
+     {
+      "espera": 0.5,
+      "aos_s": 17.5
+     },
+     {
+      "clique": [
+       307,
+       625
+      ],
+      "aos_s": 18
+     },
+     {
+      "espera": 12,
+      "aos_s": 18.1
+     },
+     {
+      "clique": [
+       912,
+       137
+      ],
+      "aos_s": 30.1
+     },
+     {
+      "espera": 1,
+      "aos_s": 30.1
+     },
+     {
+      "tecla": "w",
+      "ms": 400,
+      "aos_s": 31.1
+     },
+     {
+      "espera": 2,
+      "aos_s": 31.5
+     },
+     {
+      "avalia": "// Censo de 2 imagens: desenhos de terreno (programa com _Control e _Splat0) agrupados por FBO, viewport, programa,\n// textura de controle e blend; candidatos a basemap = desenhos sem _Control que usam o buffer de índices do terreno.\n(async () => {\n  const F = window.__ff; const gl = F.gl; const regs = []; const erros = [];\n  const reg = (f, a) => {\n    const p = gl.getParameter(gl.CURRENT_PROGRAM); if (!p) return; const i = F.info(p);\n    const r = { prog: F.id(p), fb: F.id(gl.getParameter(gl.DRAW_FRAMEBUFFER_BINDING)), vp: Array.from(gl.getParameter(gl.VIEWPORT)).join('x'), eb: F.id(gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING)), n: F.contagem(f, a), terreno: i.terreno };\n    if (i.terreno) {\n      r.blend = gl.isEnabled(gl.BLEND) ? gl.getParameter(gl.BLEND_SRC_RGB) + '/' + gl.getParameter(gl.BLEND_DST_RGB) : 'off';\n      r.zw = gl.getParameter(gl.DEPTH_WRITEMASK); r.zt = gl.isEnabled(gl.DEPTH_TEST) ? gl.getParameter(gl.DEPTH_FUNC) : 'off';\n      r.tex = {}; for (const s of ['_Control', '_Splat0', '_Splat1', '_Splat2', '_Splat3', '_LightMap']) if (i.loc[s]) r.tex[s] = F.id(F.tex2d(gl.getUniform(p, i.loc[s])));\n      r.st = []; for (const s of ['_Splat0_ST', '_Splat1_ST', '_Splat2_ST', '_Splat3_ST']) r.st.push(i.loc[s] ? Array.from(gl.getUniform(p, i.loc[s])).map((x) => +x.toFixed(2)).join(',') : '-');\n    }\n    regs.push(r);\n  };\n  const O = {};\n  for (const f of F.DRAWS) { O[f] = gl[f]; gl[f] = function (...a) { try { reg(f, a); } catch (e) { erros.push(String(e)); } return O[f].apply(this, a); }; }\n  let quadros = 0;\n  await new Promise((ok) => { const g = () => { if (++quadros >= 3) ok(); else requestAnimationFrame(g); }; requestAnimationFrame(g); });\n  for (const f of F.DRAWS) delete gl[f];\n  const grupos = {}; const ebT = new Set(); const progsT = {};\n  for (const r of regs) if (r.terreno) {\n    ebT.add(r.eb);\n    const k = [r.fb, r.vp, r.prog, r.tex._Control, r.blend].join(' ');\n    const g = grupos[k] || (grupos[k] = { fb: r.fb, vp: r.vp, prog: r.prog, control: r.tex._Control, blend: r.blend, zw: r.zw, zt: r.zt, desenhos: 0, indices: 0, splats: {}, st: {}, lm: {}, eb: {} });\n    g.desenhos++; g.indices += r.n;\n    const sp = [r.tex._Splat0, r.tex._Splat1, r.tex._Splat2, r.tex._Splat3].join(','); g.splats[sp] = (g.splats[sp] || 0) + 1;\n    const st = r.st.join(' | '); g.st[st] = (g.st[st] || 0) + 1; g.lm[r.tex._LightMap] = (g.lm[r.tex._LightMap] || 0) + 1; g.eb[r.eb] = (g.eb[r.eb] || 0) + 1;\n  }\n  for (const r of regs) if (r.terreno && !progsT[r.prog]) { const p = F.objs.get(r.prog); progsT[r.prog] = F.info(p).nomes.join(','); }\n  const base = {};\n  for (const r of regs) if (!r.terreno && ebT.has(r.eb)) { const p = F.objs.get(r.prog); const k = r.fb + ' ' + r.vp + ' prog' + r.prog + ' ' + F.info(p).assinatura.slice(0, 160); base[k] = (base[k] || 0) + 1; }\n  const porFb = {}; for (const r of regs) { const k = r.fb + ' ' + r.vp; porFb[k] = (porFb[k] || 0) + 1; }\n  window.__ffCenso = { regs, grupos };\n  return { quadros: quadros - 1, desenhos: regs.length, terreno: regs.filter((r) => r.terreno).length, porFb, grupos: Object.values(grupos), programasTerreno: progsT, basemapCandidatos: base, erros: erros.slice(0, 5) };\n})()",
+      "valor": {
+       "quadros": 2,
+       "desenhos": 2489,
+       "terreno": 600,
+       "porFb": {
+        "2 0x0x1024x768": 2246,
+        "322 0x0x256x192": 8,
+        "325 0x0x256x192": 7,
+        "0 0x0x1024x768": 174,
+        "392 0x0x50x60": 3,
+        "395 0x0x50x60": 48,
+        "0 7x708x50x60": 3
+       },
+       "grupos": [
+        {
+         "fb": 2,
+         "vp": "0x0x1024x768",
+         "prog": 1,
+         "control": 4,
+         "blend": "off",
+         "zw": true,
+         "zt": 515,
+         "desenhos": 33,
+         "indices": 50328,
+         "splats": {
+          "5,6,7,8": 33
+         },
+         "st": {
+          "128,128,0,0 | 128,128,0,0 | 64,64,0,0 | 256,256,0,0": 33
+         },
+         "lm": {
+          "9": 33
+         },
+         "eb": {
+          "3": 3,
+          "10": 3,
+          "11": 3,
+          "12": 21,
+          "13": 3
+         }
+        },
+        {
+         "fb": 2,
+         "vp": "0x0x1024x768",
+         "prog": 1,
+         "control": 15,
+         "blend": "off",
+         "zw": true,
+         "zt": 515,
+         "desenhos": 117,
+         "indices": 179352,
+         "splats": {
+          "5,16,6,17": 117
+         },
+         "st": {
+          "128,128,0,0 | 32,32,0,0 | 128,128,0,0 | 32,32,0,0": 117
+         },
+         "lm": {
+          "18": 117
+         },
+         "eb": {
+          "14": 102,
+          "19": 15
+         }
+        },
+        {
+         "fb": 2,
+         "vp": "0x0x1024x768",
+         "prog": 20,
+         "control": 21,
+         "blend": "1/1",
+         "zw": false,
+         "zt": 515,
+         "desenhos": 33,
+         "indices": 50328,
+         "splats": {
+          "22,23,24,16": 33
+         },
+         "st": {
+          "128,128,0,0 | 32,32,0,0 | 25.6,25.6,0,0 | 32,32,0,0": 33
+         },
+         "lm": {
+          "9": 33
+         },
+         "eb": {
+          "3": 3,
+          "10": 3,
+          "11": 3,
+          "12": 21,
+          "13": 3
+         }
+        },
+        {
+         "fb": 2,
+         "vp": "0x0x1024x768",
+         "prog": 20,
+         "control": 25,
+         "blend": "1/1",
+         "zw": false,
+         "zt": 515,
+         "desenhos": 117,
+         "indices": 179352,
+         "splats": {
+          "26,27,28,29": 117
+         },
+         "st": {
+          "64,64,0,0 | 25.6,25.6,0,0 | 64,64,0,0 | 128,128,0,0": 117
+         },
+         "lm": {
+          "18": 117
+         },
+         "eb": {
+          "14": 102,
+          "19": 15
+         }
+        },
+        {
+         "fb": 2,
+         "vp": "0x0x1024x768",
+         "prog": 20,
+         "control": 30,
+         "blend": "1/1",
+         "zw": false,
+         "zt": 515,
+         "desenhos": 33,
+         "indices": 50328,
+         "splats": {
+          "31,29,29,29": 33
+         },
+         "st": {
+          "64,64,0,0 | 128,128,0,0 | 128,128,0,0 | 128,128,0,0": 33
+         },
+         "lm": {
+          "9": 33
+         },
+         "eb": {
+          "3": 3,
+          "10": 3,
+          "11": 3,
+          "12": 21,
+          "13": 3
+         }
+        },
+        {
+         "fb": 2,
+         "vp": "0x0x1024x768",
+         "prog": 20,
+         "control": 32,
+         "blend": "1/1",
+         "zw": false,
+         "zt": 515,
+         "desenhos": 117,
+         "indices": 179352,
+         "splats": {
+          "33,34,35,36": 117
+         },
+         "st": {
+          "128,128,0,0 | 128,128,0,0 | 128,128,0,0 | 256,256,0,0": 117
+         },
+         "lm": {
+          "18": 117
+         },
+         "eb": {
+          "14": 102,
+          "19": 15
+         }
+        },
+        {
+         "fb": 2,
+         "vp": "0x0x1024x768",
+         "prog": 20,
+         "control": 37,
+         "blend": "1/1",
+         "zw": false,
+         "zt": 515,
+         "desenhos": 33,
+         "indices": 50328,
+         "splats": {
+          "33,34,35,38": 33
+         },
+         "st": {
+          "128,128,0,0 | 128,128,0,0 | 128,128,0,0 | 256,256,0,0": 33
+         },
+         "lm": {
+          "9": 33
+         },
+         "eb": {
+          "3": 3,
+          "10": 3,
+          "11": 3,
+          "12": 21,
+          "13": 3
+         }
+        },
+        {
+         "fb": 2,
+         "vp": "0x0x1024x768",
+         "prog": 20,
+         "control": 39,
+         "blend": "1/1",
+         "zw": false,
+         "zt": 515,
+         "desenhos": 117,
+         "indices": 179352,
+         "splats": {
+          "40,38,38,38": 117
+         },
+         "st": {
+          "256,256,0,0 | 256,256,0,0 | 256,256,0,0 | 256,256,0,0": 117
+         },
+         "lm": {
+          "18": 117
+         },
+         "eb": {
+          "14": 102,
+          "19": 15
+         }
+        }
+       ],
+       "programasTerreno": {
+        "1": "hlslcc_mtx4x4unity_ObjectToWorld[0],hlslcc_mtx4x4unity_MatrixVP[0],unity_FogParams,_Splat0_ST,_Splat1_ST,_Splat2_ST,_Splat3_ST,unity_FogColor,_Control,_Splat0,_Splat1,_LightMap,_Splat3,_Splat2",
+        "20": "hlslcc_mtx4x4unity_ObjectToWorld[0],hlslcc_mtx4x4unity_MatrixVP[0],unity_FogParams,_Splat0_ST,_Splat1_ST,_Splat2_ST,_Splat3_ST,_Control,_Splat0,_Splat1,_LightMap,_Splat3,_Splat2"
+       },
+       "basemapCandidatos": {
+        "2 0x0x1024x768 prog41 _FrontTex|_FrontTex_Pivot|_FrontTex_Rot|_FrontTex_ST|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]": 3,
+        "2 0x0x1024x768 prog42 _BackTex|_BackTex_Pivot|_BackTex_Rot|_BackTex_ST|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]": 3,
+        "2 0x0x1024x768 prog43 _LeftTex|_LeftTex_Pivot|_LeftTex_Rot|_LeftTex_ST|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]": 3,
+        "2 0x0x1024x768 prog44 _RightTex|_RightTex_Pivot|_RightTex_Rot|_RightTex_ST|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]": 3,
+        "2 0x0x1024x768 prog45 _Tint|_UpTex|_UpTex_Pivot|_UpTex_Rot|_UpTex_ST|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]": 3,
+        "2 0x0x1024x768 prog46 _DownTex|_DownTex_Pivot|_DownTex_Rot|_DownTex_ST|_Tint|hlslcc_mtx4x4unity_MatrixVP[0]|hlslcc_mtx4x4unity_ObjectToWorld[0]": 3
+       },
+       "erros": []
+      },
+      "aos_s": 33.5
+     },
+     {
+      "captura": "C-bilinear",
+      "aos_s": 33.8
+     },
+     {
+      "avalia": "(// Troca o filtro de texturas de controle escolhidas pela média (a do alfa original) para ponto, ou volta ao bilinear.\n// ARG: {\"media\":[r,g,b,a], \"tol\":1.5, \"modo\":\"ponto\"|\"volta\"}. Só teste.\n((ARG) => {\n  const F = window.__ff; const gl = F.gl; const ids = new Set();\n  for (const r of window.__ffCenso.regs) if (r.terreno && r.tex._Control) ids.add(r.tex._Control);\n  const escolhidas = [];\n  for (const i of ids) { const m = F.amostra(F.objs.get(i), 0).media; if (m.every((x, k) => Math.abs(x - ARG.media[k]) <= ARG.tol)) escolhidas.push([i, m]); }\n  const at = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE0); const t0 = gl.getParameter(gl.TEXTURE_BINDING_2D);\n  for (const [i] of escolhidas) {\n    gl.bindTexture(gl.TEXTURE_2D, F.objs.get(i));\n    if (ARG.modo === 'ponto') { gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST_MIPMAP_NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST); }\n    else { gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); }\n  }\n  gl.bindTexture(gl.TEXTURE_2D, t0); gl.activeTexture(at);\n  return { modo: ARG.modo, controles: ids.size, escolhidas };\n}))({\"media\": [13.6, 7, 2, 0], \"tol\": 1.5, \"modo\": \"ponto\"})",
+      "valor": {
+       "modo": "ponto",
+       "controles": 8,
+       "escolhidas": [
+        [
+         37,
+         [
+          13.6,
+          7,
+          2,
+          0
+         ]
+        ]
+       ]
+      },
+      "aos_s": 34
+     },
+     {
+      "espera": 1,
+      "aos_s": 34
+     },
+     {
+      "captura": "C-ponto",
+      "aos_s": 35
+     },
+     {
+      "avalia": "(// Troca o filtro de texturas de controle escolhidas pela média (a do alfa original) para ponto, ou volta ao bilinear.\n// ARG: {\"media\":[r,g,b,a], \"tol\":1.5, \"modo\":\"ponto\"|\"volta\"}. Só teste.\n((ARG) => {\n  const F = window.__ff; const gl = F.gl; const ids = new Set();\n  for (const r of window.__ffCenso.regs) if (r.terreno && r.tex._Control) ids.add(r.tex._Control);\n  const escolhidas = [];\n  for (const i of ids) { const m = F.amostra(F.objs.get(i), 0).media; if (m.every((x, k) => Math.abs(x - ARG.media[k]) <= ARG.tol)) escolhidas.push([i, m]); }\n  const at = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE0); const t0 = gl.getParameter(gl.TEXTURE_BINDING_2D);\n  for (const [i] of escolhidas) {\n    gl.bindTexture(gl.TEXTURE_2D, F.objs.get(i));\n    if (ARG.modo === 'ponto') { gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST_MIPMAP_NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST); }\n    else { gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); }\n  }\n  gl.bindTexture(gl.TEXTURE_2D, t0); gl.activeTexture(at);\n  return { modo: ARG.modo, controles: ids.size, escolhidas };\n}))({\"media\": [13.6, 7, 2, 0], \"tol\": 1.5, \"modo\": \"volta\"})",
+      "valor": {
+       "modo": "volta",
+       "controles": 8,
+       "escolhidas": [
+        [
+         37,
+         [
+          13.3,
+          7.2,
+          2,
+          0
+         ]
+        ]
+       ]
+      },
+      "aos_s": 35.2
+     },
+     {
+      "espera": 1,
+      "aos_s": 35.2
+     },
+     {
+      "captura": "C-bilinear2",
+      "aos_s": 36.2
+     },
+     {
+      "move": {
+       "de": [
+        510,
+        250
+       ],
+       "para": [
+        510,
+        330
+       ],
+       "botao": "right",
+       "passos": 10,
+       "ms": 20
+      },
+      "aos_s": 36.4
+     },
+     {
+      "espera": 1,
+      "aos_s": 36.7
+     },
+     {
+      "captura": "D-bilinear",
+      "aos_s": 37.7
+     },
+     {
+      "avalia": "(// Troca o filtro de texturas de controle escolhidas pela média (a do alfa original) para ponto, ou volta ao bilinear.\n// ARG: {\"media\":[r,g,b,a], \"tol\":1.5, \"modo\":\"ponto\"|\"volta\"}. Só teste.\n((ARG) => {\n  const F = window.__ff; const gl = F.gl; const ids = new Set();\n  for (const r of window.__ffCenso.regs) if (r.terreno && r.tex._Control) ids.add(r.tex._Control);\n  const escolhidas = [];\n  for (const i of ids) { const m = F.amostra(F.objs.get(i), 0).media; if (m.every((x, k) => Math.abs(x - ARG.media[k]) <= ARG.tol)) escolhidas.push([i, m]); }\n  const at = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE0); const t0 = gl.getParameter(gl.TEXTURE_BINDING_2D);\n  for (const [i] of escolhidas) {\n    gl.bindTexture(gl.TEXTURE_2D, F.objs.get(i));\n    if (ARG.modo === 'ponto') { gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST_MIPMAP_NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST); }\n    else { gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); }\n  }\n  gl.bindTexture(gl.TEXTURE_2D, t0); gl.activeTexture(at);\n  return { modo: ARG.modo, controles: ids.size, escolhidas };\n}))({\"media\": [13.6, 7, 2, 0], \"tol\": 1.5, \"modo\": \"ponto\"})",
+      "valor": {
+       "modo": "ponto",
+       "controles": 8,
+       "escolhidas": [
+        [
+         37,
+         [
+          13.6,
+          7,
+          2,
+          0
+         ]
+        ]
+       ]
+      },
+      "aos_s": 37.9
+     },
+     {
+      "espera": 1,
+      "aos_s": 37.9
+     },
+     {
+      "captura": "D-ponto",
+      "aos_s": 38.9
+     },
+     {
+      "avalia": "(// Troca o filtro de texturas de controle escolhidas pela média (a do alfa original) para ponto, ou volta ao bilinear.\n// ARG: {\"media\":[r,g,b,a], \"tol\":1.5, \"modo\":\"ponto\"|\"volta\"}. Só teste.\n((ARG) => {\n  const F = window.__ff; const gl = F.gl; const ids = new Set();\n  for (const r of window.__ffCenso.regs) if (r.terreno && r.tex._Control) ids.add(r.tex._Control);\n  const escolhidas = [];\n  for (const i of ids) { const m = F.amostra(F.objs.get(i), 0).media; if (m.every((x, k) => Math.abs(x - ARG.media[k]) <= ARG.tol)) escolhidas.push([i, m]); }\n  const at = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE0); const t0 = gl.getParameter(gl.TEXTURE_BINDING_2D);\n  for (const [i] of escolhidas) {\n    gl.bindTexture(gl.TEXTURE_2D, F.objs.get(i));\n    if (ARG.modo === 'ponto') { gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST_MIPMAP_NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST); }\n    else { gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); }\n  }\n  gl.bindTexture(gl.TEXTURE_2D, t0); gl.activeTexture(at);\n  return { modo: ARG.modo, controles: ids.size, escolhidas };\n}))({\"media\": [13.6, 7, 2, 0], \"tol\": 1.5, \"modo\": \"volta\"})",
+      "valor": {
+       "modo": "volta",
+       "controles": 8,
+       "escolhidas": [
+        [
+         37,
+         [
+          13.3,
+          7.2,
+          2,
+          0
+         ]
+        ]
+       ]
+      },
+      "aos_s": 39.1
+     }
+    ]
+   }
+  ],
+  "t_acoes_fim": 1795133826807,
+  "motivo_fim": "ações + 3 s",
+  "t_fim": 1795133830302,
+  "time_origin": 1795133787701.6,
+  "janela": [
+   1020,
+   638,
+   1
+  ],
+  "servidor_linhas_novas": 79,
+  "servidor_truncado": false,
+  "textos_distintos": 177,
+  "textos_caracteres": 14111,
+  "fechamento": {
+   "processosRestantes": [],
+   "perfilApagado": true
+  },
+  "duracao_s": 42.6,
+  "evento_aos_s": 6.9
+ },
+ "p3": {
+  "evento_alcancado": true,
+  "captura_nao_preta": true,
+  "erros_novos": null,
+  "passou": null,
+  "aviso_conta": null
+ },
+ "console": {
+  "totais": {
+   "erros": 0,
+   "avisos": 33,
+   "logs": 175,
+   "detalhes": 0
+  },
+  "erros": [],
+  "avisos": [
+   {
+    "mensagem": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://127.0.0.1:23310/Build/webgl-trabalho.framework.js)",
+    "pilha": "",
+    "chaveNorm": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://#.#.#.#:#/Build/webgl-trabalho.framework.js) | ",
+    "n": 21,
+    "primeiro_s": 1.6,
+    "ultimo_s": 11.1,
+    "fonte": "log:other"
+   },
+   {
+    "mensagem": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://127.0.0.1:23310/Build/webgl-trabalho.framework.js)",
+    "pilha": "",
+    "chaveNorm": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://#.#.#.#:#/Build/webgl-trabalho.framework.js) | ",
+    "n": 6,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "log:rendering"
+   },
+   {
+    "mensagem": "Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name:",
+    "pilha": "",
+    "chaveNorm": "Detected one or more triangles where the distance between any # vertices is greater than # units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name: | ",
+    "n": 3,
+    "primeiro_s": 8.8,
+    "ultimo_s": 9.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] trava do ponteiro recusada: WrongDocumentError",
+    "pilha": "(anônima)@?auto=1:10",
+    "chaveNorm": "[pagina] trava do ponteiro recusada: WrongDocumentError | (anônima)@?auto=#:#",
+    "n": 3,
+    "primeiro_s": 11.2,
+    "ultimo_s": 36.4,
+    "fonte": "console"
+   }
+  ],
+  "logs": [
+   {
+    "mensagem": "Trying to get length of sound which is not loaded yet.",
+    "pilha": "",
+    "chaveNorm": "Trying to get length of sound which is not loaded yet. | ",
+    "n": 14,
+    "primeiro_s": 7.5,
+    "ultimo_s": 34.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Setting resolution 1024 768 to Windowed",
+    "pilha": "",
+    "chaveNorm": "Setting resolution # # to Windowed | ",
+    "n": 3,
+    "primeiro_s": 1.5,
+    "ultimo_s": 3.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "After Setting resolution 1024 768 to Windowed False",
+    "pilha": "",
+    "chaveNorm": "After Setting resolution # # to Windowed False | ",
+    "n": 3,
+    "primeiro_s": 1.5,
+    "ultimo_s": 3.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 1 Unused Serialized files (Serialized files now loaded: 52)",
+    "pilha": "",
+    "chaveNorm": "Unloading # Unused Serialized files (Serialized files now loaded: #) | ",
+    "n": 2,
+    "primeiro_s": 7,
+    "ultimo_s": 7.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadPosition :(6865.00, 100.00, 1241.00)",
+    "pilha": "",
+    "chaveNorm": "LoadPosition :(#.#, #.#, #.#) | ",
+    "n": 2,
+    "primeiro_s": 18.1,
+    "ultimo_s": 18.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[UnityCache] 'http://127.0.0.1:23310/Build/webgl-trabalho.data' successfully downloaded and stored in the browser cache",
+    "pilha": "",
+    "chaveNorm": "[UnityCache] 'http://#.#.#.#:#/Build/webgl-trabalho.data' successfully downloaded and stored in the browser cache | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[UnityMemory] Configuration Parameters - Can be set up in boot.config",
+    "pilha": "",
+    "chaveNorm": "[UnityMemory] Configuration Parameters - Can be set up in boot.config | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-allocator-temp-initial-block-size-main=262144\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-allocator-temp-initial-block-size-main=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-allocator-temp-initial-block-size-worker=262144\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-allocator-temp-initial-block-size-worker=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-temp-allocator-size-audio-worker=65536\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-temp-allocator-size-audio-worker=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-remapper-allocator-initial-capacity=32768\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-remapper-allocator-initial-capacity=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-temp-allocator-size-background-worker=32768\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-temp-allocator-size-background-worker=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-bucket-allocator-granularity=16\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-bucket-allocator-granularity=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-bucket-allocator-bucket-count=8\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-bucket-allocator-bucket-count=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-bucket-allocator-block-size=4194304\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-bucket-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-bucket-allocator-block-count=1\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-bucket-allocator-block-count=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-main-allocator-block-size=16777216\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-main-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-thread-allocator-block-size=16777216\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-thread-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-gfx-main-allocator-block-size=16777216\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-gfx-main-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-gfx-thread-allocator-block-size=16777216\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-gfx-thread-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-cache-allocator-block-size=4194304\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-cache-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-typetree-allocator-block-size=2097152\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-typetree-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-bucket-allocator-granularity=16\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-bucket-allocator-granularity=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-bucket-allocator-bucket-count=8\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-bucket-allocator-bucket-count=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-bucket-allocator-block-size=4194304\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-bucket-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-bucket-allocator-block-count=1\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-bucket-allocator-block-count=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-allocator-block-size=16777216\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-editor-allocator-block-size=1048576\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-editor-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-temp-allocator-size-main=4194304\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-temp-allocator-size-main=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-job-temp-allocator-block-size=2097152\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-job-temp-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-job-temp-allocator-block-size-background=1048576\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-job-temp-allocator-block-size-background=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-job-temp-allocator-reduction-small-platforms=262144\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-job-temp-allocator-reduction-small-platforms=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Found NO interfaces on host .",
+    "pilha": "",
+    "chaveNorm": "Found NO interfaces on host . | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Initialized fallback backend.",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Initialized fallback backend. | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Id: 0xdecafbad",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Id: #x# | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Loading player data from data.unity3d",
+    "pilha": "",
+    "chaveNorm": "Loading player data from data.unity#d | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Initialize engine version: 6000.3.28f1 (8f082d2fe476)",
+    "pilha": "",
+    "chaveNorm": "Initialize engine version: #.#.#f# (#f#d#fe#) | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Creating WebGL 2.0 context.",
+    "pilha": "",
+    "chaveNorm": "Creating WebGL #.# context. | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Renderer: WebKit WebGL",
+    "pilha": "",
+    "chaveNorm": "Renderer: WebKit WebGL | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Vendor:   WebKit",
+    "pilha": "",
+    "chaveNorm": "Vendor:   WebKit | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Version:  OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))",
+    "pilha": "",
+    "chaveNorm": "Version:  OpenGL ES #.# (WebGL #.# (OpenGL ES #.# Chromium)) | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "GLES:     3",
+    "pilha": "",
+    "chaveNorm": "GLES:     # | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "EXT_clip_control EXT_color_buffer_float EXT_color_buffer_half_float EXT_conservative_depth EXT_depth_clamp EXT_disjoint_timer_query_webgl2 EXT_float_blend EXT_polygon_offset_clamp EXT_render_snorm EXT_texture_compression_bptc EXT_texture_compression_rgtc EXT_texture_filter_anisotropic EXT_texture_mi",
+    "pilha": "",
+    "chaveNorm": "EXT_clip_control EXT_color_buffer_float EXT_color_buffer_half_float EXT_conservative_depth EXT_depth_clamp EXT_disjoint_timer_query_webgl# EXT_float_blend EXT_polygon_offset_clamp EXT_render_snorm EXT_texture_compression_bptc EXT_texture_compression_rgtc EXT_texture_filter_anisotropic EXT_texture_mi | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "depth GL_EXT_depth_clamp GL_EXT_disjoint_timer_query_webgl2 GL_EXT_float_blend GL_EXT_polygon_offset_clamp GL_EXT_render_snorm GL_EXT_texture_compression_bptc GL_EXT_texture_compression_rgtc GL_EXT_texture_filter_anisotropic GL_EXT_texture_mirror_clamp_to_edge GL_EXT_texture_norm16 GL_KHR_parallel_s",
+    "pilha": "",
+    "chaveNorm": "depth GL_EXT_depth_clamp GL_EXT_disjoint_timer_query_webgl# GL_EXT_float_blend GL_EXT_polygon_offset_clamp GL_EXT_render_snorm GL_EXT_texture_compression_bptc GL_EXT_texture_compression_rgtc GL_EXT_texture_filter_anisotropic GL_EXT_texture_mirror_clamp_to_edge GL_EXT_texture_norm# GL_KHR_parallel_s | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "OPENGL LOG: Creating OpenGL ES 3.0 graphics device ; Context level  <OpenGL ES 3.0> ; Context handle 1",
+    "pilha": "",
+    "chaveNorm": "OPENGL LOG: Creating OpenGL ES #.# graphics device ; Context level  <OpenGL ES #.#> ; Context handle # | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Selected backend.",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Selected backend. | ",
+    "n": 1,
+    "primeiro_s": 0.4,
+    "ultimo_s": 0.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Name: PhysX",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Name: PhysX | ",
+    "n": 1,
+    "primeiro_s": 0.4,
+    "ultimo_s": 0.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Id: 0xf2b8ea05",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Id: #x# | ",
+    "n": 1,
+    "primeiro_s": 0.4,
+    "ultimo_s": 0.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] SDK Version: 4.1.2",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] SDK Version: #.#.# | ",
+    "n": 1,
+    "primeiro_s": 0.4,
+    "ultimo_s": 0.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Integration Version: 1.0.0",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Integration Version: #.#.# | ",
+    "n": 1,
+    "primeiro_s": 0.4,
+    "ultimo_s": 0.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Threading Mode: Single-Threaded",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Threading Mode: Single-Threaded | ",
+    "n": 1,
+    "primeiro_s": 0.4,
+    "ultimo_s": 0.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Input Manager initialize...",
+    "pilha": "",
+    "chaveNorm": "Input Manager initialize... | ",
+    "n": 1,
+    "primeiro_s": 0.4,
+    "ultimo_s": 0.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "UnloadTime: 0.500000 ms",
+    "pilha": "",
+    "chaveNorm": "UnloadTime: #.# ms | ",
+    "n": 1,
+    "primeiro_s": 0.5,
+    "ultimo_s": 0.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] MarkProgress 1",
+    "pilha": "window.<computed>@?auto=1:14",
+    "chaveNorm": "[pagina] MarkProgress # | window.<computed>@?auto=#:#",
+    "n": 1,
+    "primeiro_s": 0.5,
+    "ultimo_s": 0.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[sistema] nucleos unity=1 entregue=18 memoriaVideo=512 memoria unity=251 entregue=32768 gpu=ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
+    "pilha": "",
+    "chaveNorm": "[sistema] nucleos unity=# entregue=# memoriaVideo=# memoria unity=# entregue=# gpu=ANGLE (Apple, ANGLE Metal Renderer: Apple M# Pro, Unspecified Version) | ",
+    "n": 1,
+    "primeiro_s": 1.5,
+    "ultimo_s": 1.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SetTEGid fftesteb02563",
+    "pilha": "",
+    "chaveNorm": "SetTEGid fftesteb# | ",
+    "n": 1,
+    "primeiro_s": 1.6,
+    "ultimo_s": 1.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SetAuthid [senha]",
+    "pilha": "",
+    "chaveNorm": "SetAuthid [senha] | ",
+    "n": 1,
+    "primeiro_s": 1.6,
+    "ultimo_s": 1.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] login automático enviado",
+    "pilha": "",
+    "chaveNorm": "[pagina] login automático enviado | ",
+    "n": 1,
+    "primeiro_s": 1.6,
+    "ultimo_s": 1.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "local data Local:0",
+    "pilha": "",
+    "chaveNorm": "local data Local:# | ",
+    "n": 1,
+    "primeiro_s": 4.6,
+    "ultimo_s": 4.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SetLocalState",
+    "pilha": "",
+    "chaveNorm": "SetLocalState | ",
+    "n": 1,
+    "primeiro_s": 4.6,
+    "ultimo_s": 4.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SetLocalState: Local:0",
+    "pilha": "",
+    "chaveNorm": "SetLocalState: Local:# | ",
+    "n": 1,
+    "primeiro_s": 4.6,
+    "ultimo_s": 4.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LocalState",
+    "pilha": "",
+    "chaveNorm": "LocalState | ",
+    "n": 1,
+    "primeiro_s": 4.6,
+    "ultimo_s": 4.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Local US",
+    "pilha": "",
+    "chaveNorm": "Local US | ",
+    "n": 1,
+    "primeiro_s": 4.6,
+    "ultimo_s": 4.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Load GameTips Text : US",
+    "pilha": "",
+    "chaveNorm": "Load GameTips Text : US | ",
+    "n": 1,
+    "primeiro_s": 4.7,
+    "ultimo_s": 4.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] authDoCallback LoginMode(Clone) (UnityEngine.GameObject)",
+    "pilha": "window.<computed>@?auto=1:14",
+    "chaveNorm": "[pagina] authDoCallback LoginMode(Clone) (UnityEngine.GameObject) | window.<computed>@?auto=#:#",
+    "n": 1,
+    "primeiro_s": 4.8,
+    "ultimo_s": 4.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "English Skin",
+    "pilha": "",
+    "chaveNorm": "English Skin | ",
+    "n": 1,
+    "primeiro_s": 5.6,
+    "ultimo_s": 5.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[FFWS] abrindo ws://127.0.0.1:23200/",
+    "pilha": "",
+    "chaveNorm": "[FFWS] abrindo ws://#.#.#.#:#/ | ",
+    "n": 1,
+    "primeiro_s": 5.7,
+    "ultimo_s": 5.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "loginid : fftesteb02563",
+    "pilha": "",
+    "chaveNorm": "loginid : fftesteb# | ",
+    "n": 1,
+    "primeiro_s": 5.7,
+    "ultimo_s": 5.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 5 Unused Serialized files (Serialized files now loaded: 14)",
+    "pilha": "",
+    "chaveNorm": "Unloading # Unused Serialized files (Serialized files now loaded: #) | ",
+    "n": 1,
+    "primeiro_s": 5.7,
+    "ultimo_s": 5.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 379 unused Assets / (37.7 MB). Loaded Objects now: 2550.",
+    "pilha": "Memory consumption went from 397.3 MB to 359.6 MB.",
+    "chaveNorm": "Unloading # unused Assets / (#.# MB). Loaded Objects now: #. | Memory consumption went from #.# MB to #.# MB.",
+    "n": 1,
+    "primeiro_s": 5.7,
+    "ultimo_s": 5.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 18.500000 ms (FindLiveObjects: 0.300000 ms CreateObjectMapping: 0.000000 ms MarkObjects: 16.800000 ms  DeleteObjects: 1.400000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 5.7,
+    "ultimo_s": 5.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_00_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.7,
+    "ultimo_s": 5.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_01_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.8,
+    "ultimo_s": 5.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_02_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.8,
+    "ultimo_s": 5.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_00_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.9,
+    "ultimo_s": 5.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_01_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.9,
+    "ultimo_s": 5.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_02_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.9,
+    "ultimo_s": 5.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] login aceito",
+    "pilha": "",
+    "chaveNorm": "[pagina] login aceito | ",
+    "n": 1,
+    "primeiro_s": 5.9,
+    "ultimo_s": 5.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Us_sP_LS2CL_REP_LOGIN_SUCC:",
+    "pilha": "",
+    "chaveNorm": "Us_sP_LS#CL_REP_LOGIN_SUCC: | ",
+    "n": 1,
+    "primeiro_s": 5.9,
+    "ultimo_s": 5.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] Play",
+    "pilha": "",
+    "chaveNorm": "[pagina] Play | ",
+    "n": 1,
+    "primeiro_s": 6.8,
+    "ultimo_s": 6.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_00_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6.8,
+    "ultimo_s": 6.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_01_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6.8,
+    "ultimo_s": 6.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_02_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6.9,
+    "ultimo_s": 6.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] conexão ao shard aberta",
+    "pilha": "",
+    "chaveNorm": "[pagina] conexão ao shard aberta | ",
+    "n": 1,
+    "primeiro_s": 6.9,
+    "ultimo_s": 6.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[FFWS] abrindo ws://127.0.0.1:23201/",
+    "pilha": "",
+    "chaveNorm": "[FFWS] abrindo ws://#.#.#.#:#/ | ",
+    "n": 1,
+    "primeiro_s": 6.9,
+    "ultimo_s": 6.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 1012 unused Assets / (8.0 MB). Loaded Objects now: 4941.",
+    "pilha": "Memory consumption went from 456.1 MB to 448.1 MB.",
+    "chaveNorm": "Unloading # unused Assets / (#.# MB). Loaded Objects now: #. | Memory consumption went from #.# MB to #.# MB.",
+    "n": 1,
+    "primeiro_s": 7,
+    "ultimo_s": 7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 49.100000 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.100000 ms MarkObjects: 46.300000 ms  DeleteObjects: 2.200000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 7,
+    "ultimo_s": 7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] jogo entrou: Play parado",
+    "pilha": "",
+    "chaveNorm": "[pagina] jogo entrou: Play parado | ",
+    "n": 1,
+    "primeiro_s": 7.4,
+    "ultimo_s": 7.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadPosition :(6862.69, -52.71, 1240.33)",
+    "pilha": "",
+    "chaveNorm": "LoadPosition :(#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 7.4,
+    "ultimo_s": 7.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 66 unused Assets / (50.7 MB). Loaded Objects now: 6025.",
+    "pilha": "Memory consumption went from 459.8 MB to 409.1 MB.",
+    "chaveNorm": "Unloading # unused Assets / (#.# MB). Loaded Objects now: #. | Memory consumption went from #.# MB to #.# MB.",
+    "n": 1,
+    "primeiro_s": 7.5,
+    "ultimo_s": 7.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 53.800000 ms (FindLiveObjects: 0.400000 ms CreateObjectMapping: 0.000000 ms MarkObjects: 53.200000 ms  DeleteObjects: 0.200000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 7.5,
+    "ultimo_s": 7.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_13_02.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 7.8,
+    "ultimo_s": 7.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_13_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 7.8,
+    "ultimo_s": 7.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_12_02.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 7.9,
+    "ultimo_s": 7.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_12_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 8,
+    "ultimo_s": 8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_13_01.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 8,
+    "ultimo_s": 8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_13_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 8.1,
+    "ultimo_s": 8.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_13_03.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 8.2,
+    "ultimo_s": 8.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_13_03.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 8.2,
+    "ultimo_s": 8.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_12_01.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 8.2,
+    "ultimo_s": 8.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_12_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 8.3,
+    "ultimo_s": 8.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_02.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 8.3,
+    "ultimo_s": 8.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 8.4,
+    "ultimo_s": 8.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_12_03.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 8.4,
+    "ultimo_s": 8.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_12_03.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 8.5,
+    "ultimo_s": 8.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_01.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 8.5,
+    "ultimo_s": 8.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 8.6,
+    "ultimo_s": 8.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_03.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 8.6,
+    "ultimo_s": 8.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_03.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 8.6,
+    "ultimo_s": 8.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_11_02.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 8.7,
+    "ultimo_s": 8.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_11_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 8.7,
+    "ultimo_s": 8.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_13_00.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 8.8,
+    "ultimo_s": 8.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_13_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 8.8,
+    "ultimo_s": 8.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_11_01.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 8.9,
+    "ultimo_s": 8.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_11_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 8.9,
+    "ultimo_s": 8.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_12_00.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 9,
+    "ultimo_s": 9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_12_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 9,
+    "ultimo_s": 9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_11_03.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 9,
+    "ultimo_s": 9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_11_03.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 9.1,
+    "ultimo_s": 9.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_00.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 9.1,
+    "ultimo_s": 9.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 9.1,
+    "ultimo_s": 9.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_13_04.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 9.1,
+    "ultimo_s": 9.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_13_04.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 9.2,
+    "ultimo_s": 9.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_15_02.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 9.2,
+    "ultimo_s": 9.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_15_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 9.2,
+    "ultimo_s": 9.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_12_04.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 9.2,
+    "ultimo_s": 9.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_12_04.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 9.3,
+    "ultimo_s": 9.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_15_01.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 9.3,
+    "ultimo_s": 9.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_15_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 9.4,
+    "ultimo_s": 9.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_15_03.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 9.4,
+    "ultimo_s": 9.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_15_03.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 9.4,
+    "ultimo_s": 9.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_11_00.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 9.5,
+    "ultimo_s": 9.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_11_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 9.5,
+    "ultimo_s": 9.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_11_04.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 9.5,
+    "ultimo_s": 9.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_11_04.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 9.5,
+    "ultimo_s": 9.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_15_00.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 9.6,
+    "ultimo_s": 9.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_15_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 9.6,
+    "ultimo_s": 9.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_10_02.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 9.6,
+    "ultimo_s": 9.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_10_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 9.6,
+    "ultimo_s": 9.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_10_01.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 9.7,
+    "ultimo_s": 9.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_10_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 9.7,
+    "ultimo_s": 9.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_10_00.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 9.7,
+    "ultimo_s": 9.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_10_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 9.7,
+    "ultimo_s": 9.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_12.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 9.8,
+    "ultimo_s": 9.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_12.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 9.8,
+    "ultimo_s": 9.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_15_12.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 9.8,
+    "ultimo_s": 9.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 3 Unused Serialized files (Serialized files now loaded: 231)",
+    "pilha": "",
+    "chaveNorm": "Unloading # Unused Serialized files (Serialized files now loaded: #) | ",
+    "n": 1,
+    "primeiro_s": 9.9,
+    "ultimo_s": 9.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 803 unused Assets / (26.7 MB). Loaded Objects now: 47230.",
+    "pilha": "Memory consumption went from 0.82 GB to 0.79 GB.",
+    "chaveNorm": "Unloading # unused Assets / (#.# MB). Loaded Objects now: #. | Memory consumption went from #.# GB to #.# GB.",
+    "n": 1,
+    "primeiro_s": 9.9,
+    "ultimo_s": 9.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 58.600000 ms (FindLiveObjects: 2.100000 ms CreateObjectMapping: 0.300000 ms MarkObjects: 54.400000 ms  DeleteObjects: 1.800000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 9.9,
+    "ultimo_s": 9.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_15_12.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 10.2,
+    "ultimo_s": 10.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_14.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 10.3,
+    "ultimo_s": 10.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_14.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 10.4,
+    "ultimo_s": 10.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Audio context resumed after 11.278 seconds.",
+    "pilha": "",
+    "chaveNorm": "Audio context resumed after #.# seconds. | ",
+    "n": 1,
+    "primeiro_s": 11.6,
+    "ultimo_s": 11.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 2 Unused Serialized files (Serialized files now loaded: 245)",
+    "pilha": "",
+    "chaveNorm": "Unloading # Unused Serialized files (Serialized files now loaded: #) | ",
+    "n": 1,
+    "primeiro_s": 18.1,
+    "ultimo_s": 18.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 417 unused Assets / (1.2 MB). Loaded Objects now: 62144.",
+    "pilha": "Memory consumption went from 0.90 GB to 0.90 GB.",
+    "chaveNorm": "Unloading # unused Assets / (#.# MB). Loaded Objects now: #. | Memory consumption went from #.# GB to #.# GB.",
+    "n": 1,
+    "primeiro_s": 18.2,
+    "ultimo_s": 18.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 76.300000 ms (FindLiveObjects: 3.500000 ms CreateObjectMapping: 2.100000 ms MarkObjects: 69.200000 ms  DeleteObjects: 1.500000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 18.2,
+    "ultimo_s": 18.2,
+    "fonte": "console"
+   }
+  ],
+  "detalhes": []
+ },
+ "ffLog": {
+  "log": {
+   "chaves": 156,
+   "n": 175
+  },
+  "warn": {
+   "chaves": 2,
+   "n": 6
+  }
+ },
+ "servidor": {
+  "pacotes": {
+   "P_CL2LS": {
+    "P_CL2LS_REQ_LOGIN": 1,
+    "P_CL2LS_REQ_CHAR_SELECT": 1
+   },
+   "P_CL2FE": {
+    "P_CL2FE_REQ_PC_ENTER": 1,
+    "P_CL2FE_REQ_PC_LOADING_COMPLETE": 2,
+    "P_CL2FE_REQ_PC_STOP": 3,
+    "P_CL2FE_GM_REQ_PC_SPECIAL_STATE_SWITCH": 1,
+    "P_CL2FE_REQ_PC_GOTO": 1,
+    "P_CL2FE_REQ_PC_JUMP": 50
+   },
+   "outros": {}
+  },
+  "totais": {
+   "P_CL2LS": 2,
+   "P_CL2FE": 58,
+   "outros": 0
+  },
+  "eventos": {
+   "New login connection! 127.0.0.1": 1,
+   "Login Server: Login success. Welcome fftesteb02563 [7]": 1,
+   "Login Server: Loaded 1 character": 1,
+   "Login Server: Selected character [4]": 1,
+   "Connecting to shard server": 1,
+   "Login Server: Account [7] disconnected from login server": 1,
+   "New shard connection! 127.0.0.1": 1,
+   "(GM) Prova Visualfbba [4] has joined!": 1,
+   "1 players": 1,
+   "[INFO] Saving 1 players to DB...": 1,
+   "[INFO] Done.": 1
+  },
+  "entradas": 1,
+  "playersFinal": 1,
+  "loginFalhas": 0,
+  "pedidosDeLogin": 1,
+  "contaminacao": {
+   "suspeita": false,
+   "motivos": [],
+   "loginsDaPagina": 1
+  }
+ },
+ "fps": {
+  "janela": {
+   "de_s": 8,
+   "ate_s": 42.6,
+   "referencia": "depois que a página ficou estável após o evento (30 quadros seguidos abaixo de 100 ms)"
+  },
+  "travada_apos_evento_s": 1.1,
+  "na_janela": {
+   "quadros": 1933,
+   "duracao_s": 34.5,
+   "fps_medio": 56,
+   "fps_mediano": 59.9,
+   "quadro_p95_ms": 33.3,
+   "quadro_max_ms": 200,
+   "travadas": 2,
+   "tempo_travado_s": 0.3
+  },
+  "rodada_inteira": {
+   "quadros": 2176,
+   "duracao_s": 42.6,
+   "fps_medio": 51.1,
+   "fps_mediano": 59.9,
+   "quadro_p95_ms": 33.3,
+   "quadro_max_ms": 1299.9,
+   "travadas": 6,
+   "tempo_travado_s": 4.1
+  },
+  "maiores_travadas": [
+   {
+    "aos_s": 0.2,
+    "duracao_ms": 1299.9
+   },
+   {
+    "aos_s": 3.6,
+    "duracao_ms": 1200
+   },
+   {
+    "aos_s": 5.9,
+    "duracao_ms": 850
+   },
+   {
+    "aos_s": 7,
+    "duracao_ms": 483.3
+   },
+   {
+    "aos_s": 10,
+    "duracao_ms": 200
+   },
+   {
+    "aos_s": 33.7,
+    "duracao_ms": 116.6
+   }
+  ]
+ },
+ "capturas": [
+  {
+   "momento": "evento",
+   "aos_s": 8,
+   "pronta_s": 8.2,
+   "arquivo": "captura-01-evento.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.693,
+    "luminancia_media": 68,
+    "cores_distintas": 100000,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "C-bilinear",
+   "aos_s": 33.8,
+   "pronta_s": 34,
+   "arquivo": "captura-02-C-bilinear.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.991,
+    "luminancia_media": 89,
+    "cores_distintas": 100000,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "C-ponto",
+   "aos_s": 35,
+   "pronta_s": 35.2,
+   "arquivo": "captura-03-C-ponto.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.992,
+    "luminancia_media": 85,
+    "cores_distintas": 100000,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "C-bilinear2",
+   "aos_s": 36.2,
+   "pronta_s": 36.4,
+   "arquivo": "captura-04-C-bilinear2.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.992,
+    "luminancia_media": 85,
+    "cores_distintas": 100000,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "D-bilinear",
+   "aos_s": 37.7,
+   "pronta_s": 37.9,
+   "arquivo": "captura-05-D-bilinear.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.993,
+    "luminancia_media": 72,
+    "cores_distintas": 87064,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "D-ponto",
+   "aos_s": 38.9,
+   "pronta_s": 39.1,
+   "arquivo": "captura-06-D-ponto.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.993,
+    "luminancia_media": 72,
+    "cores_distintas": 86956,
+    "nao_preta": true
+   }
+  }
+ ]
+}

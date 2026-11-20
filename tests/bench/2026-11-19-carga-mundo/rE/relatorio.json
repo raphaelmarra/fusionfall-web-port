@@ -1,0 +1,2893 @@
+{
+ "meta": {
+  "url": "http://127.0.0.1:23310/?auto=1",
+  "ate": "console:conexão ao shard aberta",
+  "tempo_s": 400,
+  "depois_s": 3,
+  "gpu": "padrao",
+  "saida": "rE",
+  "servidor_log": "run/infra/openfusion.log",
+  "robo_pid": 87888,
+  "chrome": "Chrome/157.0.8103.79",
+  "chrome_args": [
+   "--headless=new",
+   "--remote-debugging-port=0",
+   "--window-size=1020,638",
+   "--no-first-run",
+   "--no-default-browser-check",
+   "--mute-audio",
+   "--disable-background-timer-throttling",
+   "--disable-renderer-backgrounding",
+   "--disable-backgrounding-occluded-windows",
+   "--disable-extensions",
+   "--disable-sync",
+   "--disable-component-update",
+   "about:blank"
+  ],
+  "webgl_renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
+  "credencial": "fusionfall-teste2.env",
+  "servidor_offset": 402360,
+  "t_navegacao": 1795133624783,
+  "t_evento": 1795133631871,
+  "t_responde": 1795133633051,
+  "acoes": [
+   {
+    "clique": [
+     510,
+     319
+    ],
+    "aos_s": 8.5
+   },
+   {
+    "espera": 3,
+    "aos_s": 8.5
+   },
+   {
+    "avalia": "(()=>{if(!window.__dc){const c={d:0,v:0,f:0};window.__dc=c;for(const P of [WebGL2RenderingContext.prototype,WebGLRenderingContext.prototype]){for(const m of ['drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced','drawRangeElements']){const o=P[m];if(!o)continue;const iv=m==='drawRangeElements'?3:1;P[m]=function(...a){c.d++;c.v+=(a[iv]|0);return o.apply(this,a)}}}const t=()=>{c.f++;requestAnimationFrame(t)};requestAnimationFrame(t)}return JSON.stringify(window.__dc)})()",
+    "valor": "{\"d\":0,\"v\":0,\"f\":0}",
+    "aos_s": 11.5
+   },
+   {
+    "aperta": "Enter",
+    "aos_s": 12.3
+   },
+   {
+    "espera": 1,
+    "aos_s": 12.4
+   },
+   {
+    "texto": "/warp 11 1",
+    "aos_s": 13.4
+   },
+   {
+    "espera": 0.5,
+    "aos_s": 14
+   },
+   {
+    "clique": [
+     307,
+     625
+    ],
+    "aos_s": 14.5
+   },
+   {
+    "espera": 2,
+    "aos_s": 14.5
+   },
+   {
+    "clique": [
+     912,
+     137
+    ],
+    "aos_s": 16.5
+   },
+   {
+    "espera": 13,
+    "aos_s": 16.6
+   },
+   {
+    "avalia": "(()=>{const n=[\"Map_00_00\", \"Map_00_01\", \"Map_00_02\", \"Map_01_00\", \"Map_01_01\", \"Map_01_02\", \"Map_02_00\", \"Map_02_01\", \"Map_02_02\", \"Map_10_00\", \"Map_10_01\", \"Map_10_02\", \"Map_11_00\", \"Map_11_01\", \"Map_11_02\", \"Map_11_03\", \"Map_11_04\", \"Map_12_00\", \"Map_12_01\", \"Map_12_02\", \"Map_12_03\", \"Map_12_04\", \"Map_13_00\", \"Map_13_01\", \"Map_13_02\", \"Map_13_03\", \"Map_13_04\", \"Map_14_00\", \"Map_14_01\", \"Map_14_02\", \"Map_14_03\", \"Map_14_12\", \"Map_14_14\", \"Map_15_00\", \"Map_15_01\", \"Map_15_02\", \"Map_15_03\", \"Map_15_12\"];for(const x of n){try{window.ffUnity.SendMessage(x,'__sonda')}catch(e){}}const c=window.__dc||{};return JSON.stringify({t:performance.now()|0,d:c.d,v:c.v,f:c.f})})()",
+    "valor": "{\"t\":29565,\"d\":308593,\"v\":195521907,\"f\":1017}",
+    "aos_s": 29.6
+   },
+   {
+    "captura": "E-pouso-000",
+    "aos_s": 29.6
+   },
+   {
+    "espera": 5,
+    "aos_s": 29.7
+   },
+   {
+    "avalia": "(()=>{const n=[\"Map_00_00\", \"Map_00_01\", \"Map_00_02\", \"Map_01_00\", \"Map_01_01\", \"Map_01_02\", \"Map_02_00\", \"Map_02_01\", \"Map_02_02\", \"Map_10_00\", \"Map_10_01\", \"Map_10_02\", \"Map_11_00\", \"Map_11_01\", \"Map_11_02\", \"Map_11_03\", \"Map_11_04\", \"Map_12_00\", \"Map_12_01\", \"Map_12_02\", \"Map_12_03\", \"Map_12_04\", \"Map_13_00\", \"Map_13_01\", \"Map_13_02\", \"Map_13_03\", \"Map_13_04\", \"Map_14_00\", \"Map_14_01\", \"Map_14_02\", \"Map_14_03\", \"Map_14_12\", \"Map_14_14\", \"Map_15_00\", \"Map_15_01\", \"Map_15_02\", \"Map_15_03\", \"Map_15_12\"];for(const x of n){try{window.ffUnity.SendMessage(x,'__sonda')}catch(e){}}const c=window.__dc||{};return JSON.stringify({t:performance.now()|0,d:c.d,v:c.v,f:c.f})})()",
+    "valor": "{\"t\":34724,\"d\":496083,\"v\":309716301,\"f\":1326}",
+    "aos_s": 34.7
+   },
+   {
+    "captura": "E-pouso-005",
+    "aos_s": 34.7
+   },
+   {
+    "espera": 10,
+    "aos_s": 34.9
+   },
+   {
+    "avalia": "(()=>{const n=[\"Map_00_00\", \"Map_00_01\", \"Map_00_02\", \"Map_01_00\", \"Map_01_01\", \"Map_01_02\", \"Map_02_00\", \"Map_02_01\", \"Map_02_02\", \"Map_10_00\", \"Map_10_01\", \"Map_10_02\", \"Map_11_00\", \"Map_11_01\", \"Map_11_02\", \"Map_11_03\", \"Map_11_04\", \"Map_12_00\", \"Map_12_01\", \"Map_12_02\", \"Map_12_03\", \"Map_12_04\", \"Map_13_00\", \"Map_13_01\", \"Map_13_02\", \"Map_13_03\", \"Map_13_04\", \"Map_14_00\", \"Map_14_01\", \"Map_14_02\", \"Map_14_03\", \"Map_14_12\", \"Map_14_14\", \"Map_15_00\", \"Map_15_01\", \"Map_15_02\", \"Map_15_03\", \"Map_15_12\"];for(const x of n){try{window.ffUnity.SendMessage(x,'__sonda')}catch(e){}}const c=window.__dc||{};return JSON.stringify({t:performance.now()|0,d:c.d,v:c.v,f:c.f})})()",
+    "valor": "{\"t\":44916,\"d\":850248,\"v\":539869629,\"f\":1938}",
+    "aos_s": 44.9
+   },
+   {
+    "captura": "E-pouso-015",
+    "aos_s": 44.9
+   },
+   {
+    "tecla": "w",
+    "ms": 5000,
+    "aos_s": 45.1
+   },
+   {
+    "avalia": "(()=>{const n=[\"Map_00_00\", \"Map_00_01\", \"Map_00_02\", \"Map_01_00\", \"Map_01_01\", \"Map_01_02\", \"Map_02_00\", \"Map_02_01\", \"Map_02_02\", \"Map_10_00\", \"Map_10_01\", \"Map_10_02\", \"Map_11_00\", \"Map_11_01\", \"Map_11_02\", \"Map_11_03\", \"Map_11_04\", \"Map_12_00\", \"Map_12_01\", \"Map_12_02\", \"Map_12_03\", \"Map_12_04\", \"Map_13_00\", \"Map_13_01\", \"Map_13_02\", \"Map_13_03\", \"Map_13_04\", \"Map_14_00\", \"Map_14_01\", \"Map_14_02\", \"Map_14_03\", \"Map_14_12\", \"Map_14_14\", \"Map_15_00\", \"Map_15_01\", \"Map_15_02\", \"Map_15_03\", \"Map_15_12\"];for(const x of n){try{window.ffUnity.SendMessage(x,'__sonda')}catch(e){}}const c=window.__dc||{};return JSON.stringify({t:performance.now()|0,d:c.d,v:c.v,f:c.f})})()",
+    "valor": "{\"t\":50090,\"d\":1027097,\"v\":658097769,\"f\":2248}",
+    "aos_s": 50.1
+   },
+   {
+    "captura": "E-anda-005",
+    "aos_s": 50.1
+   },
+   {
+    "tecla": "w",
+    "ms": 5000,
+    "aos_s": 50.2
+   },
+   {
+    "avalia": "(()=>{const n=[\"Map_00_00\", \"Map_00_01\", \"Map_00_02\", \"Map_01_00\", \"Map_01_01\", \"Map_01_02\", \"Map_02_00\", \"Map_02_01\", \"Map_02_02\", \"Map_10_00\", \"Map_10_01\", \"Map_10_02\", \"Map_11_00\", \"Map_11_01\", \"Map_11_02\", \"Map_11_03\", \"Map_11_04\", \"Map_12_00\", \"Map_12_01\", \"Map_12_02\", \"Map_12_03\", \"Map_12_04\", \"Map_13_00\", \"Map_13_01\", \"Map_13_02\", \"Map_13_03\", \"Map_13_04\", \"Map_14_00\", \"Map_14_01\", \"Map_14_02\", \"Map_14_03\", \"Map_14_12\", \"Map_14_14\", \"Map_15_00\", \"Map_15_01\", \"Map_15_02\", \"Map_15_03\", \"Map_15_12\"];for(const x of n){try{window.ffUnity.SendMessage(x,'__sonda')}catch(e){}}const c=window.__dc||{};return JSON.stringify({t:performance.now()|0,d:c.d,v:c.v,f:c.f})})()",
+    "valor": "{\"t\":55244,\"d\":1203821,\"v\":777123714,\"f\":2557}",
+    "aos_s": 55.2
+   },
+   {
+    "captura": "E-anda-010",
+    "aos_s": 55.2
+   },
+   {
+    "tecla": "w",
+    "ms": 5000,
+    "aos_s": 55.4
+   },
+   {
+    "avalia": "(()=>{const n=[\"Map_00_00\", \"Map_00_01\", \"Map_00_02\", \"Map_01_00\", \"Map_01_01\", \"Map_01_02\", \"Map_02_00\", \"Map_02_01\", \"Map_02_02\", \"Map_10_00\", \"Map_10_01\", \"Map_10_02\", \"Map_11_00\", \"Map_11_01\", \"Map_11_02\", \"Map_11_03\", \"Map_11_04\", \"Map_12_00\", \"Map_12_01\", \"Map_12_02\", \"Map_12_03\", \"Map_12_04\", \"Map_13_00\", \"Map_13_01\", \"Map_13_02\", \"Map_13_03\", \"Map_13_04\", \"Map_14_00\", \"Map_14_01\", \"Map_14_02\", \"Map_14_03\", \"Map_14_12\", \"Map_14_14\", \"Map_15_00\", \"Map_15_01\", \"Map_15_02\", \"Map_15_03\", \"Map_15_12\"];for(const x of n){try{window.ffUnity.SendMessage(x,'__sonda')}catch(e){}}const c=window.__dc||{};return JSON.stringify({t:performance.now()|0,d:c.d,v:c.v,f:c.f})})()",
+    "valor": "{\"t\":60386,\"d\":1378301,\"v\":892563825,\"f\":2864}",
+    "aos_s": 60.4
+   },
+   {
+    "captura": "E-anda-015",
+    "aos_s": 60.4
+   },
+   {
+    "tecla": "w",
+    "ms": 5000,
+    "aos_s": 60.5
+   },
+   {
+    "avalia": "(()=>{const n=[\"Map_00_00\", \"Map_00_01\", \"Map_00_02\", \"Map_01_00\", \"Map_01_01\", \"Map_01_02\", \"Map_02_00\", \"Map_02_01\", \"Map_02_02\", \"Map_10_00\", \"Map_10_01\", \"Map_10_02\", \"Map_11_00\", \"Map_11_01\", \"Map_11_02\", \"Map_11_03\", \"Map_11_04\", \"Map_12_00\", \"Map_12_01\", \"Map_12_02\", \"Map_12_03\", \"Map_12_04\", \"Map_13_00\", \"Map_13_01\", \"Map_13_02\", \"Map_13_03\", \"Map_13_04\", \"Map_14_00\", \"Map_14_01\", \"Map_14_02\", \"Map_14_03\", \"Map_14_12\", \"Map_14_14\", \"Map_15_00\", \"Map_15_01\", \"Map_15_02\", \"Map_15_03\", \"Map_15_12\"];for(const x of n){try{window.ffUnity.SendMessage(x,'__sonda')}catch(e){}}const c=window.__dc||{};return JSON.stringify({t:performance.now()|0,d:c.d,v:c.v,f:c.f})})()",
+    "valor": "{\"t\":65551,\"d\":1554048,\"v\":1007915715,\"f\":3174}",
+    "aos_s": 65.5
+   },
+   {
+    "captura": "E-anda-020",
+    "aos_s": 65.6
+   },
+   {
+    "espera": 5,
+    "aos_s": 65.7
+   },
+   {
+    "avalia": "(()=>{const n=[\"Map_00_00\", \"Map_00_01\", \"Map_00_02\", \"Map_01_00\", \"Map_01_01\", \"Map_01_02\", \"Map_02_00\", \"Map_02_01\", \"Map_02_02\", \"Map_10_00\", \"Map_10_01\", \"Map_10_02\", \"Map_11_00\", \"Map_11_01\", \"Map_11_02\", \"Map_11_03\", \"Map_11_04\", \"Map_12_00\", \"Map_12_01\", \"Map_12_02\", \"Map_12_03\", \"Map_12_04\", \"Map_13_00\", \"Map_13_01\", \"Map_13_02\", \"Map_13_03\", \"Map_13_04\", \"Map_14_00\", \"Map_14_01\", \"Map_14_02\", \"Map_14_03\", \"Map_14_12\", \"Map_14_14\", \"Map_15_00\", \"Map_15_01\", \"Map_15_02\", \"Map_15_03\", \"Map_15_12\"];for(const x of n){try{window.ffUnity.SendMessage(x,'__sonda')}catch(e){}}const c=window.__dc||{};return JSON.stringify({t:performance.now()|0,d:c.d,v:c.v,f:c.f})})()",
+    "valor": "{\"t\":70701,\"d\":1729247,\"v\":1122887268,\"f\":3483}",
+    "aos_s": 70.7
+   },
+   {
+    "captura": "E-parado-005",
+    "aos_s": 70.7
+   },
+   {
+    "espera": 5,
+    "aos_s": 70.9
+   },
+   {
+    "avalia": "(()=>{const n=[\"Map_00_00\", \"Map_00_01\", \"Map_00_02\", \"Map_01_00\", \"Map_01_01\", \"Map_01_02\", \"Map_02_00\", \"Map_02_01\", \"Map_02_02\", \"Map_10_00\", \"Map_10_01\", \"Map_10_02\", \"Map_11_00\", \"Map_11_01\", \"Map_11_02\", \"Map_11_03\", \"Map_11_04\", \"Map_12_00\", \"Map_12_01\", \"Map_12_02\", \"Map_12_03\", \"Map_12_04\", \"Map_13_00\", \"Map_13_01\", \"Map_13_02\", \"Map_13_03\", \"Map_13_04\", \"Map_14_00\", \"Map_14_01\", \"Map_14_02\", \"Map_14_03\", \"Map_14_12\", \"Map_14_14\", \"Map_15_00\", \"Map_15_01\", \"Map_15_02\", \"Map_15_03\", \"Map_15_12\"];for(const x of n){try{window.ffUnity.SendMessage(x,'__sonda')}catch(e){}}const c=window.__dc||{};return JSON.stringify({t:performance.now()|0,d:c.d,v:c.v,f:c.f})})()",
+    "valor": "{\"t\":75865,\"d\":1905081,\"v\":1238505624,\"f\":3793}",
+    "aos_s": 75.9
+   },
+   {
+    "captura": "E-parado-010",
+    "aos_s": 75.9
+   },
+   {
+    "espera": 10,
+    "aos_s": 76
+   },
+   {
+    "avalia": "(()=>{const n=[\"Map_00_00\", \"Map_00_01\", \"Map_00_02\", \"Map_01_00\", \"Map_01_01\", \"Map_01_02\", \"Map_02_00\", \"Map_02_01\", \"Map_02_02\", \"Map_10_00\", \"Map_10_01\", \"Map_10_02\", \"Map_11_00\", \"Map_11_01\", \"Map_11_02\", \"Map_11_03\", \"Map_11_04\", \"Map_12_00\", \"Map_12_01\", \"Map_12_02\", \"Map_12_03\", \"Map_12_04\", \"Map_13_00\", \"Map_13_01\", \"Map_13_02\", \"Map_13_03\", \"Map_13_04\", \"Map_14_00\", \"Map_14_01\", \"Map_14_02\", \"Map_14_03\", \"Map_14_12\", \"Map_14_14\", \"Map_15_00\", \"Map_15_01\", \"Map_15_02\", \"Map_15_03\", \"Map_15_12\"];for(const x of n){try{window.ffUnity.SendMessage(x,'__sonda')}catch(e){}}const c=window.__dc||{};return JSON.stringify({t:performance.now()|0,d:c.d,v:c.v,f:c.f})})()",
+    "valor": "{\"t\":86019,\"d\":2252399,\"v\":1471468347,\"f\":4402}",
+    "aos_s": 86
+   },
+   {
+    "captura": "E-parado-020",
+    "aos_s": 86
+   },
+   {
+    "espera": 10,
+    "aos_s": 86.2
+   },
+   {
+    "avalia": "(()=>{const n=[\"Map_00_00\", \"Map_00_01\", \"Map_00_02\", \"Map_01_00\", \"Map_01_01\", \"Map_01_02\", \"Map_02_00\", \"Map_02_01\", \"Map_02_02\", \"Map_10_00\", \"Map_10_01\", \"Map_10_02\", \"Map_11_00\", \"Map_11_01\", \"Map_11_02\", \"Map_11_03\", \"Map_11_04\", \"Map_12_00\", \"Map_12_01\", \"Map_12_02\", \"Map_12_03\", \"Map_12_04\", \"Map_13_00\", \"Map_13_01\", \"Map_13_02\", \"Map_13_03\", \"Map_13_04\", \"Map_14_00\", \"Map_14_01\", \"Map_14_02\", \"Map_14_03\", \"Map_14_12\", \"Map_14_14\", \"Map_15_00\", \"Map_15_01\", \"Map_15_02\", \"Map_15_03\", \"Map_15_12\"];for(const x of n){try{window.ffUnity.SendMessage(x,'__sonda')}catch(e){}}const c=window.__dc||{};return JSON.stringify({t:performance.now()|0,d:c.d,v:c.v,f:c.f})})()",
+    "valor": "{\"t\":96181,\"d\":2602575,\"v\":1709017965,\"f\":5012}",
+    "aos_s": 96.2
+   },
+   {
+    "captura": "E-parado-030",
+    "aos_s": 96.2
+   },
+   {
+    "espera": 15,
+    "aos_s": 96.3
+   },
+   {
+    "avalia": "(()=>{const n=[\"Map_00_00\", \"Map_00_01\", \"Map_00_02\", \"Map_01_00\", \"Map_01_01\", \"Map_01_02\", \"Map_02_00\", \"Map_02_01\", \"Map_02_02\", \"Map_10_00\", \"Map_10_01\", \"Map_10_02\", \"Map_11_00\", \"Map_11_01\", \"Map_11_02\", \"Map_11_03\", \"Map_11_04\", \"Map_12_00\", \"Map_12_01\", \"Map_12_02\", \"Map_12_03\", \"Map_12_04\", \"Map_13_00\", \"Map_13_01\", \"Map_13_02\", \"Map_13_03\", \"Map_13_04\", \"Map_14_00\", \"Map_14_01\", \"Map_14_02\", \"Map_14_03\", \"Map_14_12\", \"Map_14_14\", \"Map_15_00\", \"Map_15_01\", \"Map_15_02\", \"Map_15_03\", \"Map_15_12\"];for(const x of n){try{window.ffUnity.SendMessage(x,'__sonda')}catch(e){}}const c=window.__dc||{};return JSON.stringify({t:performance.now()|0,d:c.d,v:c.v,f:c.f})})()",
+    "valor": "{\"t\":111355,\"d\":3114375,\"v\":1963505637,\"f\":5891}",
+    "aos_s": 111.3
+   },
+   {
+    "captura": "E-parado-045",
+    "aos_s": 111.4
+   },
+   {
+    "espera": 15,
+    "aos_s": 111.6
+   },
+   {
+    "avalia": "(()=>{const n=[\"Map_00_00\", \"Map_00_01\", \"Map_00_02\", \"Map_01_00\", \"Map_01_01\", \"Map_01_02\", \"Map_02_00\", \"Map_02_01\", \"Map_02_02\", \"Map_10_00\", \"Map_10_01\", \"Map_10_02\", \"Map_11_00\", \"Map_11_01\", \"Map_11_02\", \"Map_11_03\", \"Map_11_04\", \"Map_12_00\", \"Map_12_01\", \"Map_12_02\", \"Map_12_03\", \"Map_12_04\", \"Map_13_00\", \"Map_13_01\", \"Map_13_02\", \"Map_13_03\", \"Map_13_04\", \"Map_14_00\", \"Map_14_01\", \"Map_14_02\", \"Map_14_03\", \"Map_14_12\", \"Map_14_14\", \"Map_15_00\", \"Map_15_01\", \"Map_15_02\", \"Map_15_03\", \"Map_15_12\"];for(const x of n){try{window.ffUnity.SendMessage(x,'__sonda')}catch(e){}}const c=window.__dc||{};return JSON.stringify({t:performance.now()|0,d:c.d,v:c.v,f:c.f})})()",
+    "valor": "{\"t\":126605,\"d\":3648370,\"v\":2224767615,\"f\":6806}",
+    "aos_s": 126.6
+   },
+   {
+    "captura": "E-parado-060",
+    "aos_s": 126.6
+   }
+  ],
+  "t_acoes_fim": 1795133751629,
+  "motivo_fim": "ações + 3 s",
+  "t_fim": 1795133755004,
+  "time_origin": 1795133624785.8,
+  "janela": [
+   1020,
+   638,
+   1
+  ],
+  "servidor_linhas_novas": 175,
+  "servidor_truncado": false,
+  "textos_distintos": 242,
+  "textos_caracteres": 17863,
+  "fechamento": {
+   "processosRestantes": [],
+   "perfilApagado": true
+  },
+  "duracao_s": 130.2,
+  "evento_aos_s": 7.1
+ },
+ "p3": {
+  "evento_alcancado": true,
+  "captura_nao_preta": true,
+  "erros_novos": null,
+  "passou": null,
+  "aviso_conta": [
+   "2 entradas no shard",
+   "2 REQ_LOGIN no servidor e 1 logins enviados pela página"
+  ]
+ },
+ "console": {
+  "totais": {
+   "erros": 0,
+   "avisos": 30,
+   "logs": 719,
+   "detalhes": 0
+  },
+  "erros": [],
+  "avisos": [
+   {
+    "mensagem": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://127.0.0.1:23310/Build/webgl-trabalho.framework.js)",
+    "pilha": "",
+    "chaveNorm": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://#.#.#.#:#/Build/webgl-trabalho.framework.js) | ",
+    "n": 15,
+    "primeiro_s": 1.6,
+    "ultimo_s": 8.3,
+    "fonte": "log:other"
+   },
+   {
+    "mensagem": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://127.0.0.1:23310/Build/webgl-trabalho.framework.js)",
+    "pilha": "",
+    "chaveNorm": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://#.#.#.#:#/Build/webgl-trabalho.framework.js) | ",
+    "n": 6,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "log:rendering"
+   },
+   {
+    "mensagem": "Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name:",
+    "pilha": "",
+    "chaveNorm": "Detected one or more triangles where the distance between any # vertices is greater than # units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name: | ",
+    "n": 6,
+    "primeiro_s": 9.2,
+    "ultimo_s": 15.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] trava do ponteiro recusada: WrongDocumentError",
+    "pilha": "(anônima)@?auto=1:10",
+    "chaveNorm": "[pagina] trava do ponteiro recusada: WrongDocumentError | (anônima)@?auto=#:#",
+    "n": 3,
+    "primeiro_s": 8.5,
+    "ultimo_s": 12.4,
+    "fonte": "console"
+   }
+  ],
+  "logs": [
+   {
+    "mensagem": "Trying to get length of sound which is not loaded yet.",
+    "pilha": "",
+    "chaveNorm": "Trying to get length of sound which is not loaded yet. | ",
+    "n": 35,
+    "primeiro_s": 7.8,
+    "ultimo_s": 98.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SendMessage: object Map_00_00 not found!",
+    "pilha": "",
+    "chaveNorm": "SendMessage: object Map_#_# not found! | ",
+    "n": 13,
+    "primeiro_s": 29.6,
+    "ultimo_s": 126.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SendMessage: object Map_00_01 not found!",
+    "pilha": "",
+    "chaveNorm": "SendMessage: object Map_#_# not found! | ",
+    "n": 13,
+    "primeiro_s": 29.6,
+    "ultimo_s": 126.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SendMessage: object Map_00_02 not found!",
+    "pilha": "",
+    "chaveNorm": "SendMessage: object Map_#_# not found! | ",
+    "n": 13,
+    "primeiro_s": 29.6,
+    "ultimo_s": 126.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SendMessage: object Map_01_00 not found!",
+    "pilha": "",
+    "chaveNorm": "SendMessage: object Map_#_# not found! | ",
+    "n": 13,
+    "primeiro_s": 29.6,
+    "ultimo_s": 126.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SendMessage: object Map_01_01 not found!",
+    "pilha": "",
+    "chaveNorm": "SendMessage: object Map_#_# not found! | ",
+    "n": 13,
+    "primeiro_s": 29.6,
+    "ultimo_s": 126.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SendMessage: object Map_01_02 not found!",
+    "pilha": "",
+    "chaveNorm": "SendMessage: object Map_#_# not found! | ",
+    "n": 13,
+    "primeiro_s": 29.6,
+    "ultimo_s": 126.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SendMessage: object Map_02_00 not found!",
+    "pilha": "",
+    "chaveNorm": "SendMessage: object Map_#_# not found! | ",
+    "n": 13,
+    "primeiro_s": 29.6,
+    "ultimo_s": 126.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SendMessage: object Map_02_01 not found!",
+    "pilha": "",
+    "chaveNorm": "SendMessage: object Map_#_# not found! | ",
+    "n": 13,
+    "primeiro_s": 29.6,
+    "ultimo_s": 126.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SendMessage: object Map_02_02 not found!",
+    "pilha": "",
+    "chaveNorm": "SendMessage: object Map_#_# not found! | ",
+    "n": 13,
+    "primeiro_s": 29.6,
+    "ultimo_s": 126.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SendMessage: object Map_10_00 not found!",
+    "pilha": "",
+    "chaveNorm": "SendMessage: object Map_#_# not found! | ",
+    "n": 13,
+    "primeiro_s": 29.6,
+    "ultimo_s": 126.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SendMessage: object Map_10_01 does not have receiver for function __sonda!",
+    "pilha": "",
+    "chaveNorm": "SendMessage: object Map_#_# does not have receiver for function __sonda! | ",
+    "n": 13,
+    "primeiro_s": 29.6,
+    "ultimo_s": 126.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SendMessage: object Map_10_02 not found!",
+    "pilha": "",
+    "chaveNorm": "SendMessage: object Map_#_# not found! | ",
+    "n": 13,
+    "primeiro_s": 29.6,
+    "ultimo_s": 126.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SendMessage: object Map_11_00 does not have receiver for function __sonda!",
+    "pilha": "",
+    "chaveNorm": "SendMessage: object Map_#_# does not have receiver for function __sonda! | ",
+    "n": 13,
+    "primeiro_s": 29.6,
+    "ultimo_s": 126.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SendMessage: object Map_11_01 does not have receiver for function __sonda!",
+    "pilha": "",
+    "chaveNorm": "SendMessage: object Map_#_# does not have receiver for function __sonda! | ",
+    "n": 13,
+    "primeiro_s": 29.6,
+    "ultimo_s": 126.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SendMessage: object Map_11_02 does not have receiver for function __sonda!",
+    "pilha": "",
+    "chaveNorm": "SendMessage: object Map_#_# does not have receiver for function __sonda! | ",
+    "n": 13,
+    "primeiro_s": 29.6,
+    "ultimo_s": 126.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SendMessage: object Map_11_03 does not have receiver for function __sonda!",
+    "pilha": "",
+    "chaveNorm": "SendMessage: object Map_#_# does not have receiver for function __sonda! | ",
+    "n": 13,
+    "primeiro_s": 29.6,
+    "ultimo_s": 126.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SendMessage: object Map_11_04 not found!",
+    "pilha": "",
+    "chaveNorm": "SendMessage: object Map_#_# not found! | ",
+    "n": 13,
+    "primeiro_s": 29.6,
+    "ultimo_s": 126.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SendMessage: object Map_12_00 not found!",
+    "pilha": "",
+    "chaveNorm": "SendMessage: object Map_#_# not found! | ",
+    "n": 13,
+    "primeiro_s": 29.6,
+    "ultimo_s": 126.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SendMessage: object Map_12_01 does not have receiver for function __sonda!",
+    "pilha": "",
+    "chaveNorm": "SendMessage: object Map_#_# does not have receiver for function __sonda! | ",
+    "n": 13,
+    "primeiro_s": 29.6,
+    "ultimo_s": 126.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SendMessage: object Map_12_02 does not have receiver for function __sonda!",
+    "pilha": "",
+    "chaveNorm": "SendMessage: object Map_#_# does not have receiver for function __sonda! | ",
+    "n": 13,
+    "primeiro_s": 29.6,
+    "ultimo_s": 126.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SendMessage: object Map_12_03 not found!",
+    "pilha": "",
+    "chaveNorm": "SendMessage: object Map_#_# not found! | ",
+    "n": 13,
+    "primeiro_s": 29.6,
+    "ultimo_s": 126.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SendMessage: object Map_12_04 not found!",
+    "pilha": "",
+    "chaveNorm": "SendMessage: object Map_#_# not found! | ",
+    "n": 13,
+    "primeiro_s": 29.6,
+    "ultimo_s": 126.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SendMessage: object Map_13_00 not found!",
+    "pilha": "",
+    "chaveNorm": "SendMessage: object Map_#_# not found! | ",
+    "n": 13,
+    "primeiro_s": 29.6,
+    "ultimo_s": 126.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SendMessage: object Map_13_01 not found!",
+    "pilha": "",
+    "chaveNorm": "SendMessage: object Map_#_# not found! | ",
+    "n": 13,
+    "primeiro_s": 29.6,
+    "ultimo_s": 126.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SendMessage: object Map_13_02 not found!",
+    "pilha": "",
+    "chaveNorm": "SendMessage: object Map_#_# not found! | ",
+    "n": 13,
+    "primeiro_s": 29.6,
+    "ultimo_s": 126.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SendMessage: object Map_13_03 not found!",
+    "pilha": "",
+    "chaveNorm": "SendMessage: object Map_#_# not found! | ",
+    "n": 13,
+    "primeiro_s": 29.6,
+    "ultimo_s": 126.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SendMessage: object Map_13_04 not found!",
+    "pilha": "",
+    "chaveNorm": "SendMessage: object Map_#_# not found! | ",
+    "n": 13,
+    "primeiro_s": 29.6,
+    "ultimo_s": 126.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SendMessage: object Map_14_00 not found!",
+    "pilha": "",
+    "chaveNorm": "SendMessage: object Map_#_# not found! | ",
+    "n": 13,
+    "primeiro_s": 29.6,
+    "ultimo_s": 126.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SendMessage: object Map_14_01 not found!",
+    "pilha": "",
+    "chaveNorm": "SendMessage: object Map_#_# not found! | ",
+    "n": 13,
+    "primeiro_s": 29.6,
+    "ultimo_s": 126.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SendMessage: object Map_14_02 not found!",
+    "pilha": "",
+    "chaveNorm": "SendMessage: object Map_#_# not found! | ",
+    "n": 13,
+    "primeiro_s": 29.6,
+    "ultimo_s": 126.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SendMessage: object Map_14_03 not found!",
+    "pilha": "",
+    "chaveNorm": "SendMessage: object Map_#_# not found! | ",
+    "n": 13,
+    "primeiro_s": 29.6,
+    "ultimo_s": 126.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SendMessage: object Map_14_12 not found!",
+    "pilha": "",
+    "chaveNorm": "SendMessage: object Map_#_# not found! | ",
+    "n": 13,
+    "primeiro_s": 29.6,
+    "ultimo_s": 126.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SendMessage: object Map_14_14 not found!",
+    "pilha": "",
+    "chaveNorm": "SendMessage: object Map_#_# not found! | ",
+    "n": 13,
+    "primeiro_s": 29.6,
+    "ultimo_s": 126.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SendMessage: object Map_15_00 not found!",
+    "pilha": "",
+    "chaveNorm": "SendMessage: object Map_#_# not found! | ",
+    "n": 13,
+    "primeiro_s": 29.6,
+    "ultimo_s": 126.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SendMessage: object Map_15_01 not found!",
+    "pilha": "",
+    "chaveNorm": "SendMessage: object Map_#_# not found! | ",
+    "n": 13,
+    "primeiro_s": 29.6,
+    "ultimo_s": 126.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SendMessage: object Map_15_02 not found!",
+    "pilha": "",
+    "chaveNorm": "SendMessage: object Map_#_# not found! | ",
+    "n": 13,
+    "primeiro_s": 29.6,
+    "ultimo_s": 126.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SendMessage: object Map_15_03 not found!",
+    "pilha": "",
+    "chaveNorm": "SendMessage: object Map_#_# not found! | ",
+    "n": 13,
+    "primeiro_s": 29.6,
+    "ultimo_s": 126.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SendMessage: object Map_15_12 not found!",
+    "pilha": "",
+    "chaveNorm": "SendMessage: object Map_#_# not found! | ",
+    "n": 13,
+    "primeiro_s": 29.6,
+    "ultimo_s": 126.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Setting resolution 1024 768 to Windowed",
+    "pilha": "",
+    "chaveNorm": "Setting resolution # # to Windowed | ",
+    "n": 3,
+    "primeiro_s": 1.6,
+    "ultimo_s": 3.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "After Setting resolution 1024 768 to Windowed False",
+    "pilha": "",
+    "chaveNorm": "After Setting resolution # # to Windowed False | ",
+    "n": 3,
+    "primeiro_s": 1.6,
+    "ultimo_s": 3.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 13 position : (5889.20, -57.16, 766.94)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 3,
+    "primeiro_s": 34.7,
+    "ultimo_s": 37.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 1 Unused Serialized files (Serialized files now loaded: 52)",
+    "pilha": "",
+    "chaveNorm": "Unloading # Unused Serialized files (Serialized files now loaded: #) | ",
+    "n": 2,
+    "primeiro_s": 7.1,
+    "ultimo_s": 7.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadPosition :(5888.00, 100.00, 768.00)",
+    "pilha": "",
+    "chaveNorm": "LoadPosition :(#.#, #.#, #.#) | ",
+    "n": 2,
+    "primeiro_s": 14.5,
+    "ultimo_s": 14.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[UnityCache] 'http://127.0.0.1:23310/Build/webgl-trabalho.data' successfully downloaded and stored in the browser cache",
+    "pilha": "",
+    "chaveNorm": "[UnityCache] 'http://#.#.#.#:#/Build/webgl-trabalho.data' successfully downloaded and stored in the browser cache | ",
+    "n": 1,
+    "primeiro_s": 0.2,
+    "ultimo_s": 0.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[UnityMemory] Configuration Parameters - Can be set up in boot.config",
+    "pilha": "",
+    "chaveNorm": "[UnityMemory] Configuration Parameters - Can be set up in boot.config | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-allocator-temp-initial-block-size-main=262144\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-allocator-temp-initial-block-size-main=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-allocator-temp-initial-block-size-worker=262144\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-allocator-temp-initial-block-size-worker=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-temp-allocator-size-audio-worker=65536\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-temp-allocator-size-audio-worker=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-remapper-allocator-initial-capacity=32768\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-remapper-allocator-initial-capacity=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-temp-allocator-size-background-worker=32768\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-temp-allocator-size-background-worker=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-bucket-allocator-granularity=16\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-bucket-allocator-granularity=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-bucket-allocator-bucket-count=8\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-bucket-allocator-bucket-count=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-bucket-allocator-block-size=4194304\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-bucket-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-bucket-allocator-block-count=1\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-bucket-allocator-block-count=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-main-allocator-block-size=16777216\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-main-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-thread-allocator-block-size=16777216\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-thread-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-gfx-main-allocator-block-size=16777216\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-gfx-main-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-gfx-thread-allocator-block-size=16777216\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-gfx-thread-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-cache-allocator-block-size=4194304\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-cache-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-typetree-allocator-block-size=2097152\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-typetree-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-bucket-allocator-granularity=16\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-bucket-allocator-granularity=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-bucket-allocator-bucket-count=8\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-bucket-allocator-bucket-count=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-bucket-allocator-block-size=4194304\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-bucket-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-bucket-allocator-block-count=1\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-bucket-allocator-block-count=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-allocator-block-size=16777216\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-profiler-editor-allocator-block-size=1048576\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-profiler-editor-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-temp-allocator-size-main=4194304\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-temp-allocator-size-main=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-job-temp-allocator-block-size=2097152\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-job-temp-allocator-block-size=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-job-temp-allocator-block-size-background=1048576\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-job-temp-allocator-block-size-background=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "\"memorysetup-job-temp-allocator-reduction-small-platforms=262144\"",
+    "pilha": "",
+    "chaveNorm": "\"memorysetup-job-temp-allocator-reduction-small-platforms=#\" | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Found NO interfaces on host .",
+    "pilha": "",
+    "chaveNorm": "Found NO interfaces on host . | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Initialized fallback backend.",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Initialized fallback backend. | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Id: 0xdecafbad",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Id: #x# | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Loading player data from data.unity3d",
+    "pilha": "",
+    "chaveNorm": "Loading player data from data.unity#d | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Initialize engine version: 6000.3.28f1 (8f082d2fe476)",
+    "pilha": "",
+    "chaveNorm": "Initialize engine version: #.#.#f# (#f#d#fe#) | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Creating WebGL 2.0 context.",
+    "pilha": "",
+    "chaveNorm": "Creating WebGL #.# context. | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Renderer: WebKit WebGL",
+    "pilha": "",
+    "chaveNorm": "Renderer: WebKit WebGL | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Vendor:   WebKit",
+    "pilha": "",
+    "chaveNorm": "Vendor:   WebKit | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Version:  OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))",
+    "pilha": "",
+    "chaveNorm": "Version:  OpenGL ES #.# (WebGL #.# (OpenGL ES #.# Chromium)) | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "GLES:     3",
+    "pilha": "",
+    "chaveNorm": "GLES:     # | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "EXT_clip_control EXT_color_buffer_float EXT_color_buffer_half_float EXT_conservative_depth EXT_depth_clamp EXT_disjoint_timer_query_webgl2 EXT_float_blend EXT_polygon_offset_clamp EXT_render_snorm EXT_texture_compression_bptc EXT_texture_compression_rgtc EXT_texture_filter_anisotropic EXT_texture_mi",
+    "pilha": "",
+    "chaveNorm": "EXT_clip_control EXT_color_buffer_float EXT_color_buffer_half_float EXT_conservative_depth EXT_depth_clamp EXT_disjoint_timer_query_webgl# EXT_float_blend EXT_polygon_offset_clamp EXT_render_snorm EXT_texture_compression_bptc EXT_texture_compression_rgtc EXT_texture_filter_anisotropic EXT_texture_mi | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "depth GL_EXT_depth_clamp GL_EXT_disjoint_timer_query_webgl2 GL_EXT_float_blend GL_EXT_polygon_offset_clamp GL_EXT_render_snorm GL_EXT_texture_compression_bptc GL_EXT_texture_compression_rgtc GL_EXT_texture_filter_anisotropic GL_EXT_texture_mirror_clamp_to_edge GL_EXT_texture_norm16 GL_KHR_parallel_s",
+    "pilha": "",
+    "chaveNorm": "depth GL_EXT_depth_clamp GL_EXT_disjoint_timer_query_webgl# GL_EXT_float_blend GL_EXT_polygon_offset_clamp GL_EXT_render_snorm GL_EXT_texture_compression_bptc GL_EXT_texture_compression_rgtc GL_EXT_texture_filter_anisotropic GL_EXT_texture_mirror_clamp_to_edge GL_EXT_texture_norm# GL_KHR_parallel_s | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "OPENGL LOG: Creating OpenGL ES 3.0 graphics device ; Context level  <OpenGL ES 3.0> ; Context handle 1",
+    "pilha": "",
+    "chaveNorm": "OPENGL LOG: Creating OpenGL ES #.# graphics device ; Context level  <OpenGL ES #.#> ; Context handle # | ",
+    "n": 1,
+    "primeiro_s": 0.3,
+    "ultimo_s": 0.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Selected backend.",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Selected backend. | ",
+    "n": 1,
+    "primeiro_s": 0.4,
+    "ultimo_s": 0.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Name: PhysX",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Name: PhysX | ",
+    "n": 1,
+    "primeiro_s": 0.4,
+    "ultimo_s": 0.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Id: 0xf2b8ea05",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Id: #x# | ",
+    "n": 1,
+    "primeiro_s": 0.4,
+    "ultimo_s": 0.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] SDK Version: 4.1.2",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] SDK Version: #.#.# | ",
+    "n": 1,
+    "primeiro_s": 0.4,
+    "ultimo_s": 0.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Integration Version: 1.0.0",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Integration Version: #.#.# | ",
+    "n": 1,
+    "primeiro_s": 0.4,
+    "ultimo_s": 0.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[Physics::Module] Threading Mode: Single-Threaded",
+    "pilha": "",
+    "chaveNorm": "[Physics::Module] Threading Mode: Single-Threaded | ",
+    "n": 1,
+    "primeiro_s": 0.4,
+    "ultimo_s": 0.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Input Manager initialize...",
+    "pilha": "",
+    "chaveNorm": "Input Manager initialize... | ",
+    "n": 1,
+    "primeiro_s": 0.4,
+    "ultimo_s": 0.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "UnloadTime: 0.500000 ms",
+    "pilha": "",
+    "chaveNorm": "UnloadTime: #.# ms | ",
+    "n": 1,
+    "primeiro_s": 0.5,
+    "ultimo_s": 0.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] MarkProgress 1",
+    "pilha": "window.<computed>@?auto=1:14",
+    "chaveNorm": "[pagina] MarkProgress # | window.<computed>@?auto=#:#",
+    "n": 1,
+    "primeiro_s": 0.5,
+    "ultimo_s": 0.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[sistema] nucleos unity=1 entregue=18 memoriaVideo=512 memoria unity=251 entregue=32768 gpu=ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
+    "pilha": "",
+    "chaveNorm": "[sistema] nucleos unity=# entregue=# memoriaVideo=# memoria unity=# entregue=# gpu=ANGLE (Apple, ANGLE Metal Renderer: Apple M# Pro, Unspecified Version) | ",
+    "n": 1,
+    "primeiro_s": 1.5,
+    "ultimo_s": 1.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SetTEGid ffteste4c1c4b",
+    "pilha": "",
+    "chaveNorm": "SetTEGid ffteste#c#c#b | ",
+    "n": 1,
+    "primeiro_s": 1.6,
+    "ultimo_s": 1.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SetAuthid [senha]",
+    "pilha": "",
+    "chaveNorm": "SetAuthid [senha] | ",
+    "n": 1,
+    "primeiro_s": 1.6,
+    "ultimo_s": 1.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] login automático enviado",
+    "pilha": "",
+    "chaveNorm": "[pagina] login automático enviado | ",
+    "n": 1,
+    "primeiro_s": 1.6,
+    "ultimo_s": 1.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "local data Local:0",
+    "pilha": "",
+    "chaveNorm": "local data Local:# | ",
+    "n": 1,
+    "primeiro_s": 4.7,
+    "ultimo_s": 4.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SetLocalState",
+    "pilha": "",
+    "chaveNorm": "SetLocalState | ",
+    "n": 1,
+    "primeiro_s": 4.7,
+    "ultimo_s": 4.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "SetLocalState: Local:0",
+    "pilha": "",
+    "chaveNorm": "SetLocalState: Local:# | ",
+    "n": 1,
+    "primeiro_s": 4.7,
+    "ultimo_s": 4.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LocalState",
+    "pilha": "",
+    "chaveNorm": "LocalState | ",
+    "n": 1,
+    "primeiro_s": 4.7,
+    "ultimo_s": 4.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Local US",
+    "pilha": "",
+    "chaveNorm": "Local US | ",
+    "n": 1,
+    "primeiro_s": 4.7,
+    "ultimo_s": 4.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Load GameTips Text : US",
+    "pilha": "",
+    "chaveNorm": "Load GameTips Text : US | ",
+    "n": 1,
+    "primeiro_s": 4.7,
+    "ultimo_s": 4.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] authDoCallback LoginMode(Clone) (UnityEngine.GameObject)",
+    "pilha": "window.<computed>@?auto=1:14",
+    "chaveNorm": "[pagina] authDoCallback LoginMode(Clone) (UnityEngine.GameObject) | window.<computed>@?auto=#:#",
+    "n": 1,
+    "primeiro_s": 4.8,
+    "ultimo_s": 4.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "English Skin",
+    "pilha": "",
+    "chaveNorm": "English Skin | ",
+    "n": 1,
+    "primeiro_s": 5.7,
+    "ultimo_s": 5.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[FFWS] abrindo ws://127.0.0.1:23200/",
+    "pilha": "",
+    "chaveNorm": "[FFWS] abrindo ws://#.#.#.#:#/ | ",
+    "n": 1,
+    "primeiro_s": 5.7,
+    "ultimo_s": 5.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "loginid : ffteste4c1c4b",
+    "pilha": "",
+    "chaveNorm": "loginid : ffteste#c#c#b | ",
+    "n": 1,
+    "primeiro_s": 5.7,
+    "ultimo_s": 5.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 5 Unused Serialized files (Serialized files now loaded: 14)",
+    "pilha": "",
+    "chaveNorm": "Unloading # Unused Serialized files (Serialized files now loaded: #) | ",
+    "n": 1,
+    "primeiro_s": 5.7,
+    "ultimo_s": 5.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 379 unused Assets / (37.7 MB). Loaded Objects now: 2550.",
+    "pilha": "Memory consumption went from 397.3 MB to 359.6 MB.",
+    "chaveNorm": "Unloading # unused Assets / (#.# MB). Loaded Objects now: #. | Memory consumption went from #.# MB to #.# MB.",
+    "n": 1,
+    "primeiro_s": 5.8,
+    "ultimo_s": 5.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 18.700000 ms (FindLiveObjects: 0.200000 ms CreateObjectMapping: 0.100001 ms MarkObjects: 17.399999 ms  DeleteObjects: 1.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 5.8,
+    "ultimo_s": 5.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_00_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.8,
+    "ultimo_s": 5.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_01_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.8,
+    "ultimo_s": 5.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_02_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.9,
+    "ultimo_s": 5.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_00_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.9,
+    "ultimo_s": 5.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_01_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 5.9,
+    "ultimo_s": 5.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_02_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6,
+    "ultimo_s": 6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_00_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6,
+    "ultimo_s": 6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] login aceito",
+    "pilha": "",
+    "chaveNorm": "[pagina] login aceito | ",
+    "n": 1,
+    "primeiro_s": 6,
+    "ultimo_s": 6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Us_sP_LS2CL_REP_LOGIN_SUCC:",
+    "pilha": "",
+    "chaveNorm": "Us_sP_LS#CL_REP_LOGIN_SUCC: | ",
+    "n": 1,
+    "primeiro_s": 6,
+    "ultimo_s": 6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_01_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 6.9,
+    "ultimo_s": 6.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] Play",
+    "pilha": "",
+    "chaveNorm": "[pagina] Play | ",
+    "n": 1,
+    "primeiro_s": 7,
+    "ultimo_s": 7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_02_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 7,
+    "ultimo_s": 7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] conexão ao shard aberta",
+    "pilha": "",
+    "chaveNorm": "[pagina] conexão ao shard aberta | ",
+    "n": 1,
+    "primeiro_s": 7.1,
+    "ultimo_s": 7.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[FFWS] abrindo ws://127.0.0.1:23201/",
+    "pilha": "",
+    "chaveNorm": "[FFWS] abrindo ws://#.#.#.#:#/ | ",
+    "n": 1,
+    "primeiro_s": 7.1,
+    "ultimo_s": 7.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 1120 unused Assets / (7.9 MB). Loaded Objects now: 5427.",
+    "pilha": "Memory consumption went from 458.9 MB to 450.9 MB.",
+    "chaveNorm": "Unloading # unused Assets / (#.# MB). Loaded Objects now: #. | Memory consumption went from #.# MB to #.# MB.",
+    "n": 1,
+    "primeiro_s": 7.2,
+    "ultimo_s": 7.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 60.700000 ms (FindLiveObjects: 0.900000 ms CreateObjectMapping: 0.200001 ms MarkObjects: 54.799999 ms  DeleteObjects: 4.800000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 7.2,
+    "ultimo_s": 7.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "[pagina] jogo entrou: Play parado",
+    "pilha": "",
+    "chaveNorm": "[pagina] jogo entrou: Play parado | ",
+    "n": 1,
+    "primeiro_s": 7.6,
+    "ultimo_s": 7.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadPosition :(6330.14, -55.04, 1651.18)",
+    "pilha": "",
+    "chaveNorm": "LoadPosition :(#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 7.6,
+    "ultimo_s": 7.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 67 unused Assets / (50.7 MB). Loaded Objects now: 6709.",
+    "pilha": "Memory consumption went from 458.6 MB to 407.9 MB.",
+    "chaveNorm": "Unloading # unused Assets / (#.# MB). Loaded Objects now: #. | Memory consumption went from #.# MB to #.# MB.",
+    "n": 1,
+    "primeiro_s": 7.7,
+    "ultimo_s": 7.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 60.699999 ms (FindLiveObjects: 0.500000 ms CreateObjectMapping: 0.099999 ms MarkObjects: 59.700000 ms  DeleteObjects: 0.400000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 7.7,
+    "ultimo_s": 7.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_12_03.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 8.1,
+    "ultimo_s": 8.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_12_03.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 8.3,
+    "ultimo_s": 8.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_12_02.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 8.4,
+    "ultimo_s": 8.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Audio context resumed after 8.194 seconds.",
+    "pilha": "",
+    "chaveNorm": "Audio context resumed after #.# seconds. | ",
+    "n": 1,
+    "primeiro_s": 8.5,
+    "ultimo_s": 8.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_12_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 8.5,
+    "ultimo_s": 8.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_11_03.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 8.6,
+    "ultimo_s": 8.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_11_03.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 8.6,
+    "ultimo_s": 8.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_11_02.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 8.6,
+    "ultimo_s": 8.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_11_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 8.7,
+    "ultimo_s": 8.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_13_03.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 8.7,
+    "ultimo_s": 8.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_13_03.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 8.7,
+    "ultimo_s": 8.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_13_02.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 8.7,
+    "ultimo_s": 8.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_13_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 8.8,
+    "ultimo_s": 8.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_12_04.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 8.9,
+    "ultimo_s": 8.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_12_04.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 8.9,
+    "ultimo_s": 8.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_11_04.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 8.9,
+    "ultimo_s": 8.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_11_04.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 9,
+    "ultimo_s": 9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_13_04.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 9,
+    "ultimo_s": 9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_13_04.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 9,
+    "ultimo_s": 9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_12_01.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 9,
+    "ultimo_s": 9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_12_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 9.2,
+    "ultimo_s": 9.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_11_01.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 9.3,
+    "ultimo_s": 9.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_11_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 9.3,
+    "ultimo_s": 9.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_13_01.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 9.4,
+    "ultimo_s": 9.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_13_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 9.4,
+    "ultimo_s": 9.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_10_02.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 9.5,
+    "ultimo_s": 9.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_10_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 9.5,
+    "ultimo_s": 9.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_03.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 9.5,
+    "ultimo_s": 9.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_03.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 9.6,
+    "ultimo_s": 9.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_02.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 9.6,
+    "ultimo_s": 9.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 9.6,
+    "ultimo_s": 9.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_10_01.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 9.7,
+    "ultimo_s": 9.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_10_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 9.7,
+    "ultimo_s": 9.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_01.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 9.8,
+    "ultimo_s": 9.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 9.9,
+    "ultimo_s": 9.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_12_00.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 9.9,
+    "ultimo_s": 9.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_12_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 9.9,
+    "ultimo_s": 9.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_11_00.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 10,
+    "ultimo_s": 10,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_11_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 10,
+    "ultimo_s": 10,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_13_00.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 10,
+    "ultimo_s": 10,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_13_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 10,
+    "ultimo_s": 10,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_10_00.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 10.1,
+    "ultimo_s": 10.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_10_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 10.1,
+    "ultimo_s": 10.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_15_03.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 10.1,
+    "ultimo_s": 10.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_15_03.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 10.1,
+    "ultimo_s": 10.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_15_02.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 10.2,
+    "ultimo_s": 10.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_15_02.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 10.2,
+    "ultimo_s": 10.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_00.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 10.2,
+    "ultimo_s": 10.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 10.2,
+    "ultimo_s": 10.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_15_01.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 10.3,
+    "ultimo_s": 10.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_15_01.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 10.3,
+    "ultimo_s": 10.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_15_00.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 10.3,
+    "ultimo_s": 10.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_15_00.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 10.3,
+    "ultimo_s": 10.3,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_12.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 10.4,
+    "ultimo_s": 10.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_12.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 10.4,
+    "ultimo_s": 10.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 3 Unused Serialized files (Serialized files now loaded: 226)",
+    "pilha": "",
+    "chaveNorm": "Unloading # Unused Serialized files (Serialized files now loaded: #) | ",
+    "n": 1,
+    "primeiro_s": 10.4,
+    "ultimo_s": 10.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 797 unused Assets / (24.4 MB). Loaded Objects now: 43110.",
+    "pilha": "Memory consumption went from 0.81 GB to 0.79 GB.",
+    "chaveNorm": "Unloading # unused Assets / (#.# MB). Loaded Objects now: #. | Memory consumption went from #.# GB to #.# GB.",
+    "n": 1,
+    "primeiro_s": 10.5,
+    "ultimo_s": 10.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 56.800001 ms (FindLiveObjects: 2.000000 ms CreateObjectMapping: 0.400000 ms MarkObjects: 52.400001 ms  DeleteObjects: 2.000000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 10.5,
+    "ultimo_s": 10.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_15_12.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 10.5,
+    "ultimo_s": 10.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_15_12.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 11.4,
+    "ultimo_s": 11.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/DongResources_14_14.resourceFile",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/DongResources_#_#.resourceFile | ",
+    "n": 1,
+    "primeiro_s": 12.5,
+    "ultimo_s": 12.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadWWW bundles/Map_14_14.unity3d",
+    "pilha": "",
+    "chaveNorm": "LoadWWW bundles/Map_#_#.unity#d | ",
+    "n": 1,
+    "primeiro_s": 12.7,
+    "ultimo_s": 12.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 3 Unused Serialized files (Serialized files now loaded: 245)",
+    "pilha": "",
+    "chaveNorm": "Unloading # Unused Serialized files (Serialized files now loaded: #) | ",
+    "n": 1,
+    "primeiro_s": 15.4,
+    "ultimo_s": 15.4,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 2381 unused Assets / (58.6 MB). Loaded Objects now: 45353.",
+    "pilha": "Memory consumption went from 0.91 GB to 0.85 GB.",
+    "chaveNorm": "Unloading # unused Assets / (#.# MB). Loaded Objects now: #. | Memory consumption went from #.# GB to #.# GB.",
+    "n": 1,
+    "primeiro_s": 15.5,
+    "ultimo_s": 15.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 59.800000 ms (FindLiveObjects: 1.100001 ms CreateObjectMapping: 0.699999 ms MarkObjects: 52.600000 ms  DeleteObjects: 5.400000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 15.5,
+    "ultimo_s": 15.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 14 position : (5885.11, -56.94, 806.07)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 33.5,
+    "ultimo_s": 33.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 14 position : (5827.27, -56.88, 718.44)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 33.5,
+    "ultimo_s": 33.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 13 position : (5872.43, -56.69, 802.48)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 34.1,
+    "ultimo_s": 34.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 13 position : (5879.31, -57.00, 729.02)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 34.1,
+    "ultimo_s": 34.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 13 position : (5886.82, -57.20, 770.72)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 34.1,
+    "ultimo_s": 34.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 13 position : (5873.20, -56.59, 804.99)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 34.5,
+    "ultimo_s": 34.5,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 13 position : (5909.40, -56.95, 789.59)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 34.6,
+    "ultimo_s": 34.6,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 13 position : (5900.56, -57.03, 758.80)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 34.7,
+    "ultimo_s": 34.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 13 position : (5882.25, -56.93, 813.54)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 34.7,
+    "ultimo_s": 34.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 13 position : (5829.09, -56.81, 720.97)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 34.7,
+    "ultimo_s": 34.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 13 position : (5820.71, -57.19, 841.18)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 34.7,
+    "ultimo_s": 34.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 13 position : (5885.11, -56.94, 806.07)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 34.8,
+    "ultimo_s": 34.8,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 14 position : (5872.43, -56.69, 802.48)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 35.7,
+    "ultimo_s": 35.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 14 position : (5879.31, -57.00, 729.02)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 35.7,
+    "ultimo_s": 35.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 14 position : (5887.26, -57.22, 768.48)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 35.7,
+    "ultimo_s": 35.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 14 position : (5886.17, -57.21, 767.53)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 35.7,
+    "ultimo_s": 35.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 14 position : (5890.86, -57.00, 726.24)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 35.7,
+    "ultimo_s": 35.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 14 position : (5823.55, -57.02, 799.97)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 35.7,
+    "ultimo_s": 35.7,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 13 position : (5888.50, -57.20, 768.77)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 37.1,
+    "ultimo_s": 37.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 13 position : (5935.69, -57.15, 699.22)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 37.1,
+    "ultimo_s": 37.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 13 position : (5888.00, -57.19, 768.00)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 37.1,
+    "ultimo_s": 37.1,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Sound Counter is Overflow !! 13 position : (5888.51, -57.19, 767.39)",
+    "pilha": "",
+    "chaveNorm": "Sound Counter is Overflow !! # position : (#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 37.2,
+    "ultimo_s": 37.2,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "LoadPosition :(5966.79, -53.00, 764.00)",
+    "pilha": "",
+    "chaveNorm": "LoadPosition :(#.#, -#.#, #.#) | ",
+    "n": 1,
+    "primeiro_s": 96.9,
+    "ultimo_s": 96.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 2 Unused Serialized files (Serialized files now loaded: 245)",
+    "pilha": "",
+    "chaveNorm": "Unloading # Unused Serialized files (Serialized files now loaded: #) | ",
+    "n": 1,
+    "primeiro_s": 96.9,
+    "ultimo_s": 96.9,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Unloading 5651 unused Assets / (56.9 MB). Loaded Objects now: 42770.",
+    "pilha": "Memory consumption went from 0.88 GB to 0.82 GB.",
+    "chaveNorm": "Unloading # unused Assets / (#.# MB). Loaded Objects now: #. | Memory consumption went from #.# GB to #.# GB.",
+    "n": 1,
+    "primeiro_s": 97,
+    "ultimo_s": 97,
+    "fonte": "console"
+   },
+   {
+    "mensagem": "Total: 67.600000 ms (FindLiveObjects: 1.100000 ms CreateObjectMapping: 0.300000 ms MarkObjects: 51.700000 ms  DeleteObjects: 14.500000 ms)",
+    "pilha": "",
+    "chaveNorm": "Total: #.# ms (FindLiveObjects: #.# ms CreateObjectMapping: #.# ms MarkObjects: #.# ms  DeleteObjects: #.# ms) | ",
+    "n": 1,
+    "primeiro_s": 97,
+    "ultimo_s": 97,
+    "fonte": "console"
+   }
+  ],
+  "detalhes": []
+ },
+ "ffLog": {
+  "log": {
+   "chaves": 221,
+   "n": 719
+  },
+  "warn": {
+   "chaves": 2,
+   "n": 9
+  }
+ },
+ "servidor": {
+  "pacotes": {
+   "P_CL2LS": {
+    "P_CL2LS_REQ_LOGIN": 2,
+    "P_CL2LS_REQ_CHAR_SELECT": 2
+   },
+   "P_CL2FE": {
+    "P_CL2FE_REQ_PC_ENTER": 2,
+    "P_CL2FE_REP_LIVE_CHECK": 3,
+    "P_CL2FE_REQ_PC_LOADING_COMPLETE": 5,
+    "P_CL2FE_REQ_PC_STOP": 7,
+    "P_CL2FE_REQ_PC_GOTO": 2,
+    "P_CL2FE_REQ_PC_JUMP": 104,
+    "P_CL2FE_REQ_PC_COMBAT_BEGIN": 1,
+    "P_CL2FE_REQ_PC_COMBAT_END": 1,
+    "P_CL2FE_GM_REQ_PC_SPECIAL_STATE_SWITCH": 1,
+    "P_CL2FE_REQ_PC_REGEN": 1
+   },
+   "outros": {}
+  },
+  "totais": {
+   "P_CL2LS": 4,
+   "P_CL2FE": 127,
+   "outros": 0
+  },
+  "eventos": {
+   "New login connection! 127.0.0.1": 2,
+   "Login Server: Login success. Welcome ffteste4c1c4b [6]": 1,
+   "Login Server: Loaded 1 character": 2,
+   "Login Server: Selected character [3]": 1,
+   "Connecting to shard server": 2,
+   "Login Server: Account [6] disconnected from login server": 1,
+   "New shard connection! 127.0.0.1": 2,
+   "(GM) Funny Benoitangel [3] has joined!": 1,
+   "2 players": 2,
+   "(GM) Prova Visualfbba [4] has left!": 2,
+   "1 players": 2,
+   "[INFO] Saving 1 players to DB...": 2,
+   "[INFO] Done.": 2,
+   "Login Server: Login success. Welcome fftesteb02563 [7]": 1,
+   "Login Server: Selected character [4]": 1,
+   "Login Server: Account [7] disconnected from login server": 1,
+   "(GM) Prova Visualfbba [4] has joined!": 1
+  },
+  "entradas": 2,
+  "playersFinal": 1,
+  "loginFalhas": 0,
+  "pedidosDeLogin": 2,
+  "contaminacao": {
+   "suspeita": true,
+   "motivos": [
+    "2 entradas no shard",
+    "2 REQ_LOGIN no servidor e 1 logins enviados pela página"
+   ],
+   "loginsDaPagina": 1
+  }
+ },
+ "fps": {
+  "janela": {
+   "de_s": 8.3,
+   "ate_s": 130.2,
+   "referencia": "depois que a página ficou estável após o evento (30 quadros seguidos abaixo de 100 ms)"
+  },
+  "travada_apos_evento_s": 1.2,
+  "na_janela": {
+   "quadros": 7154,
+   "duracao_s": 121.9,
+   "fps_medio": 58.7,
+   "fps_mediano": 59.9,
+   "quadro_p95_ms": 16.8,
+   "quadro_max_ms": 983.3,
+   "travadas": 3,
+   "tempo_travado_s": 1.8
+  },
+  "rodada_inteira": {
+   "quadros": 7401,
+   "duracao_s": 130.2,
+   "fps_medio": 56.8,
+   "fps_mediano": 59.9,
+   "quadro_p95_ms": 16.8,
+   "quadro_max_ms": 1283.3,
+   "travadas": 8,
+   "tempo_travado_s": 5.8
+  },
+  "maiores_travadas": [
+   {
+    "aos_s": 0.3,
+    "duracao_ms": 1283.3
+   },
+   {
+    "aos_s": 3.6,
+    "duracao_ms": 1200
+   },
+   {
+    "aos_s": 11.4,
+    "duracao_ms": 983.3
+   },
+   {
+    "aos_s": 6,
+    "duracao_ms": 949.9
+   },
+   {
+    "aos_s": 10.8,
+    "duracao_ms": 583.2
+   },
+   {
+    "aos_s": 7.2,
+    "duracao_ms": 533.3
+   },
+   {
+    "aos_s": 10.5,
+    "duracao_ms": 216.7
+   },
+   {
+    "aos_s": 5.4,
+    "duracao_ms": 100.1
+   }
+  ]
+ },
+ "capturas": [
+  {
+   "momento": "evento",
+   "aos_s": 8.3,
+   "pronta_s": 8.4,
+   "arquivo": "captura-01-evento.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.693,
+    "luminancia_media": 67,
+    "cores_distintas": 100000,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "E-pouso-000",
+   "aos_s": 29.6,
+   "pronta_s": 29.7,
+   "arquivo": "captura-02-E-pouso-000.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.992,
+    "luminancia_media": 100,
+    "cores_distintas": 88990,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "E-pouso-005",
+   "aos_s": 34.7,
+   "pronta_s": 34.9,
+   "arquivo": "captura-03-E-pouso-005.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.923,
+    "luminancia_media": 73,
+    "cores_distintas": 100000,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "E-pouso-015",
+   "aos_s": 44.9,
+   "pronta_s": 45,
+   "arquivo": "captura-04-E-pouso-015.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.823,
+    "luminancia_media": 34,
+    "cores_distintas": 7263,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "E-anda-005",
+   "aos_s": 50.1,
+   "pronta_s": 50.2,
+   "arquivo": "captura-05-E-anda-005.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.904,
+    "luminancia_media": 30,
+    "cores_distintas": 5701,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "E-anda-010",
+   "aos_s": 55.2,
+   "pronta_s": 55.4,
+   "arquivo": "captura-06-E-anda-010.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.929,
+    "luminancia_media": 28,
+    "cores_distintas": 5436,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "E-anda-015",
+   "aos_s": 60.4,
+   "pronta_s": 60.5,
+   "arquivo": "captura-07-E-anda-015.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.766,
+    "luminancia_media": 32,
+    "cores_distintas": 7152,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "E-anda-020",
+   "aos_s": 65.6,
+   "pronta_s": 65.7,
+   "arquivo": "captura-08-E-anda-020.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.79,
+    "luminancia_media": 33,
+    "cores_distintas": 7326,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "E-parado-005",
+   "aos_s": 70.7,
+   "pronta_s": 70.8,
+   "arquivo": "captura-09-E-parado-005.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.787,
+    "luminancia_media": 33,
+    "cores_distintas": 7482,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "E-parado-010",
+   "aos_s": 75.9,
+   "pronta_s": 76,
+   "arquivo": "captura-10-E-parado-010.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.755,
+    "luminancia_media": 31,
+    "cores_distintas": 7302,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "E-parado-020",
+   "aos_s": 86,
+   "pronta_s": 86.2,
+   "arquivo": "captura-11-E-parado-020.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.694,
+    "luminancia_media": 29,
+    "cores_distintas": 7364,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "E-parado-030",
+   "aos_s": 96.2,
+   "pronta_s": 96.3,
+   "arquivo": "captura-12-E-parado-030.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.883,
+    "luminancia_media": 38,
+    "cores_distintas": 7079,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "E-parado-045",
+   "aos_s": 111.4,
+   "pronta_s": 111.6,
+   "arquivo": "captura-13-E-parado-045.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.993,
+    "luminancia_media": 99,
+    "cores_distintas": 100000,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "E-parado-060",
+   "aos_s": 126.6,
+   "pronta_s": 126.8,
+   "arquivo": "captura-14-E-parado-060.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.993,
+    "luminancia_media": 96,
+    "cores_distintas": 100000,
+    "nao_preta": true
+   }
+  },
+  {
+   "momento": "fim",
+   "aos_s": 130.2,
+   "pronta_s": 130.4,
+   "arquivo": "captura-15-fim.png",
+   "imagem": [
+    1020,
+    638
+   ],
+   "canvas_css": {
+    "x": 85,
+    "y": 0,
+    "w": 850,
+    "h": 638
+   },
+   "estatistica": {
+    "regiao": {
+     "x": 85,
+     "y": 0,
+     "w": 850,
+     "h": 638
+    },
+    "pixels": 542300,
+    "fracao_clara": 0.994,
+    "luminancia_media": 97,
+    "cores_distintas": 100000,
+    "nao_preta": true
+   }
+  }
+ ]
+}
