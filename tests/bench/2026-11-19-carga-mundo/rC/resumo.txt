@@ -1,0 +1,57 @@
+Robô L01 — http://127.0.0.1:23310/?auto=1
+Início 2026-11-20T00:10:56.242Z  duração 123.7 s  GPU padrao (ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version))  janela 1020x638x1
+Espera: console:conexão ao shard aberta  →  alcançado aos 7 s  fim: ações + 3 s
+P3: evento=true captura_nao_preta=true erros_novos=sem base passou=sem base
+
+A página levou 1.1 s para ficar estável depois do evento.
+FPS na janela 8.1–123.7 s (depois que a página ficou estável após o evento (30 quadros seguidos abaixo de 100 ms)): 6289 quadros em 115.6 s, FPS mediano 59.9, médio 54.4, p95 33.3 ms, máx 200 ms, travadas (>100 ms) 1 somando 0.2 s
+FPS na rodada inteira: 6536 quadros em 123.7 s, FPS mediano 59.9, médio 52.8, p95 33.3 ms, máx 1316.6 ms, travadas (>100 ms) 5 somando 4.1 s
+Maiores travadas: 1316.6 ms aos 0.3 s; 1199.9 ms aos 3.6 s; 866.6 ms aos 6.1 s; 483.3 ms aos 7.1 s; 200 ms aos 10.1 s
+
+Servidor (linhas novas: 193): P_CL2LS 2, P_CL2FE 170, entradas 1, pedidos de login 1 (página enviou 1), recusas de login 0
+       1  P_CL2LS_REQ_LOGIN
+       1  P_CL2LS_REQ_CHAR_SELECT
+     104  P_CL2FE_REQ_PC_MOVE
+      50  P_CL2FE_REQ_PC_JUMP
+       6  P_CL2FE_REQ_PC_STOP
+       5  P_CL2FE_REP_LIVE_CHECK
+       2  P_CL2FE_REQ_PC_LOADING_COMPLETE
+       1  P_CL2FE_REQ_PC_ENTER
+       1  P_CL2FE_REQ_PC_GOTO
+       1  P_CL2FE_REQ_PC_EMAIL_UPDATE_CHECK
+  eventos:
+       2  [INFO] Saving 2 players to DB...
+       2  [INFO] Done.
+       1  New login connection! 127.0.0.1
+       1  Login Server: Login success. Welcome ffteste4c1c4b [6]
+       1  Login Server: Loaded 1 character
+       1  Login Server: Selected character [3]
+       1  Connecting to shard server
+       1  Login Server: Account [6] disconnected from login server
+       1  New shard connection! 127.0.0.1
+       1  (GM) Funny Benoitangel [3] has joined!
+       1  2 players
+
+Capturas:
+  evento pedida aos 8.1 s, pronta aos 8.3 s: captura-01-evento.png  canvas visível 850x638, claros 0.693, cores 100000, não preta=true
+  C-000 pedida aos 9.4 s, pronta aos 9.6 s: captura-02-C-000.png  canvas visível 850x638, claros 0.693, cores 100000, não preta=true
+  C-anda-015 pedida aos 24.6 s, pronta aos 24.8 s: captura-03-C-anda-015.png  canvas visível 850x638, claros 0.956, cores 100000, não preta=true
+  C-anda-033 pedida aos 43 s, pronta aos 43.3 s: captura-04-C-anda-033.png  canvas visível 850x638, claros 0.959, cores 100000, não preta=true
+  C-parado-005 pedida aos 48.3 s, pronta aos 48.5 s: captura-05-C-parado-005.png  canvas visível 850x638, claros 0.956, cores 100000, não preta=true
+  C-parado-010 pedida aos 53.6 s, pronta aos 53.8 s: captura-06-C-parado-010.png  canvas visível 850x638, claros 0.957, cores 100000, não preta=true
+  C-parado-020 pedida aos 63.8 s, pronta aos 64 s: captura-07-C-parado-020.png  canvas visível 850x638, claros 0.948, cores 100000, não preta=true
+  C-parado-030 pedida aos 74.1 s, pronta aos 74.3 s: captura-08-C-parado-030.png  canvas visível 850x638, claros 0.957, cores 100000, não preta=true
+  C-parado-045 pedida aos 89.4 s, pronta aos 89.7 s: captura-09-C-parado-045.png  canvas visível 850x638, claros 0.949, cores 100000, não preta=true
+  C-parado-060 pedida aos 104.9 s, pronta aos 105.2 s: captura-10-C-parado-060.png  canvas visível 850x638, claros 0.957, cores 100000, não preta=true
+  C-parado-075 pedida aos 120.3 s, pronta aos 120.5 s: captura-11-C-parado-075.png  canvas visível 850x638, claros 0.957, cores 100000, não preta=true
+  fim pedida aos 123.7 s, pronta aos 123.9 s: captura-12-fim.png  canvas visível 850x638, claros 0.96, cores 100000, não preta=true
+
+Console: 0 erros em 0 grupos, 27 avisos em 4 grupos, 546 logs em 193 grupos
+window.ffLog (contagem da página): log 546 em 193 chaves, warn 8 em 2 chaves
+ERROS (0 grupos):
+AVISOS (4 grupos):
+      13  [1.6 s] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://127.0.0.1:23310/Build/webgl-trabalho.framework.js)
+       6  [0.3 s] WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://127.0.0.1:23310/Build/webgl-trabalho.framework.js)
+       4  [8.3 s] [pagina] trava do ponteiro recusada: WrongDocumentError
+          ↳ (anônima)@?auto=1:10
+       4  [8.8 s] Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name:

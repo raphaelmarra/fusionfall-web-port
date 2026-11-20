@@ -1,0 +1,238 @@
+[
+{
+"clique": [
+600,
+250
+]
+},
+{
+"espera": 1
+},
+{
+"avalia": "(()=>{if(!window.__dc){const c={d:0,v:0,f:0};window.__dc=c;for(const P of [WebGL2RenderingContext.prototype,WebGLRenderingContext.prototype]){for(const m of ['drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced','drawRangeElements']){const o=P[m];if(!o)continue;const iv=m==='drawRangeElements'?3:1;P[m]=function(...a){c.d++;c.v+=(a[iv]|0);return o.apply(this,a)}}}const t=()=>{c.f++;requestAnimationFrame(t)};requestAnimationFrame(t)}return JSON.stringify(window.__dc)})()"
+},
+{
+"avalia": "(()=>{const n=[\"Map_00_00\", \"Map_00_01\", \"Map_00_02\", \"Map_01_00\", \"Map_01_01\", \"Map_01_02\", \"Map_02_00\", \"Map_02_01\", \"Map_02_02\", \"Map_10_00\", \"Map_10_01\", \"Map_10_02\", \"Map_11_00\", \"Map_11_01\", \"Map_11_02\", \"Map_11_03\", \"Map_11_04\", \"Map_12_00\", \"Map_12_01\", \"Map_12_02\", \"Map_12_03\", \"Map_12_04\", \"Map_13_00\", \"Map_13_01\", \"Map_13_02\", \"Map_13_03\", \"Map_13_04\", \"Map_14_00\", \"Map_14_01\", \"Map_14_02\", \"Map_14_03\", \"Map_14_12\", \"Map_14_14\", \"Map_15_00\", \"Map_15_01\", \"Map_15_02\", \"Map_15_03\", \"Map_15_12\"];for(const x of n){try{window.ffUnity.SendMessage(x,'__sonda')}catch(e){}}const c=window.__dc||{};return JSON.stringify({t:performance.now()|0,d:c.d,v:c.v,f:c.f})})()"
+},
+{
+"captura": "B-000"
+},
+{
+"tecla": "w",
+"ms": 3000
+},
+{
+"tecla": "w",
+"ms": 3000
+},
+{
+"avalia": "(()=>{const n=[\"Map_00_00\", \"Map_00_01\", \"Map_00_02\", \"Map_01_00\", \"Map_01_01\", \"Map_01_02\", \"Map_02_00\", \"Map_02_01\", \"Map_02_02\", \"Map_10_00\", \"Map_10_01\", \"Map_10_02\", \"Map_11_00\", \"Map_11_01\", \"Map_11_02\", \"Map_11_03\", \"Map_11_04\", \"Map_12_00\", \"Map_12_01\", \"Map_12_02\", \"Map_12_03\", \"Map_12_04\", \"Map_13_00\", \"Map_13_01\", \"Map_13_02\", \"Map_13_03\", \"Map_13_04\", \"Map_14_00\", \"Map_14_01\", \"Map_14_02\", \"Map_14_03\", \"Map_14_12\", \"Map_14_14\", \"Map_15_00\", \"Map_15_01\", \"Map_15_02\", \"Map_15_03\", \"Map_15_12\"];for(const x of n){try{window.ffUnity.SendMessage(x,'__sonda')}catch(e){}}const c=window.__dc||{};return JSON.stringify({t:performance.now()|0,d:c.d,v:c.v,f:c.f})})()"
+},
+{
+"captura": "B-005"
+},
+{
+"tecla": "w",
+"ms": 3000
+},
+{
+"tecla": "w",
+"ms": 3000
+},
+{
+"tecla": "d",
+"ms": 3000
+},
+{
+"tecla": "w",
+"ms": 3000
+},
+{
+"avalia": "(()=>{const n=[\"Map_00_00\", \"Map_00_01\", \"Map_00_02\", \"Map_01_00\", \"Map_01_01\", \"Map_01_02\", \"Map_02_00\", \"Map_02_01\", \"Map_02_02\", \"Map_10_00\", \"Map_10_01\", \"Map_10_02\", \"Map_11_00\", \"Map_11_01\", \"Map_11_02\", \"Map_11_03\", \"Map_11_04\", \"Map_12_00\", \"Map_12_01\", \"Map_12_02\", \"Map_12_03\", \"Map_12_04\", \"Map_13_00\", \"Map_13_01\", \"Map_13_02\", \"Map_13_03\", \"Map_13_04\", \"Map_14_00\", \"Map_14_01\", \"Map_14_02\", \"Map_14_03\", \"Map_14_12\", \"Map_14_14\", \"Map_15_00\", \"Map_15_01\", \"Map_15_02\", \"Map_15_03\", \"Map_15_12\"];for(const x of n){try{window.ffUnity.SendMessage(x,'__sonda')}catch(e){}}const c=window.__dc||{};return JSON.stringify({t:performance.now()|0,d:c.d,v:c.v,f:c.f})})()"
+},
+{
+"captura": "B-015"
+},
+{
+"tecla": "w",
+"ms": 3000
+},
+{
+"tecla": "w",
+"ms": 3000
+},
+{
+"tecla": "d",
+"ms": 3000
+},
+{
+"tecla": "w",
+"ms": 3000
+},
+{
+"tecla": "w",
+"ms": 3000
+},
+{
+"avalia": "(()=>{const n=[\"Map_00_00\", \"Map_00_01\", \"Map_00_02\", \"Map_01_00\", \"Map_01_01\", \"Map_01_02\", \"Map_02_00\", \"Map_02_01\", \"Map_02_02\", \"Map_10_00\", \"Map_10_01\", \"Map_10_02\", \"Map_11_00\", \"Map_11_01\", \"Map_11_02\", \"Map_11_03\", \"Map_11_04\", \"Map_12_00\", \"Map_12_01\", \"Map_12_02\", \"Map_12_03\", \"Map_12_04\", \"Map_13_00\", \"Map_13_01\", \"Map_13_02\", \"Map_13_03\", \"Map_13_04\", \"Map_14_00\", \"Map_14_01\", \"Map_14_02\", \"Map_14_03\", \"Map_14_12\", \"Map_14_14\", \"Map_15_00\", \"Map_15_01\", \"Map_15_02\", \"Map_15_03\", \"Map_15_12\"];for(const x of n){try{window.ffUnity.SendMessage(x,'__sonda')}catch(e){}}const c=window.__dc||{};return JSON.stringify({t:performance.now()|0,d:c.d,v:c.v,f:c.f})})()"
+},
+{
+"captura": "B-030"
+},
+{
+"tecla": "w",
+"ms": 3000
+},
+{
+"tecla": "w",
+"ms": 3000
+},
+{
+"tecla": "d",
+"ms": 3000
+},
+{
+"tecla": "w",
+"ms": 3000
+},
+{
+"tecla": "w",
+"ms": 3000
+},
+{
+"avalia": "(()=>{const n=[\"Map_00_00\", \"Map_00_01\", \"Map_00_02\", \"Map_01_00\", \"Map_01_01\", \"Map_01_02\", \"Map_02_00\", \"Map_02_01\", \"Map_02_02\", \"Map_10_00\", \"Map_10_01\", \"Map_10_02\", \"Map_11_00\", \"Map_11_01\", \"Map_11_02\", \"Map_11_03\", \"Map_11_04\", \"Map_12_00\", \"Map_12_01\", \"Map_12_02\", \"Map_12_03\", \"Map_12_04\", \"Map_13_00\", \"Map_13_01\", \"Map_13_02\", \"Map_13_03\", \"Map_13_04\", \"Map_14_00\", \"Map_14_01\", \"Map_14_02\", \"Map_14_03\", \"Map_14_12\", \"Map_14_14\", \"Map_15_00\", \"Map_15_01\", \"Map_15_02\", \"Map_15_03\", \"Map_15_12\"];for(const x of n){try{window.ffUnity.SendMessage(x,'__sonda')}catch(e){}}const c=window.__dc||{};return JSON.stringify({t:performance.now()|0,d:c.d,v:c.v,f:c.f})})()"
+},
+{
+"captura": "B-045"
+},
+{
+"tecla": "w",
+"ms": 3000
+},
+{
+"tecla": "w",
+"ms": 3000
+},
+{
+"tecla": "d",
+"ms": 3000
+},
+{
+"tecla": "w",
+"ms": 3000
+},
+{
+"tecla": "w",
+"ms": 3000
+},
+{
+"avalia": "(()=>{const n=[\"Map_00_00\", \"Map_00_01\", \"Map_00_02\", \"Map_01_00\", \"Map_01_01\", \"Map_01_02\", \"Map_02_00\", \"Map_02_01\", \"Map_02_02\", \"Map_10_00\", \"Map_10_01\", \"Map_10_02\", \"Map_11_00\", \"Map_11_01\", \"Map_11_02\", \"Map_11_03\", \"Map_11_04\", \"Map_12_00\", \"Map_12_01\", \"Map_12_02\", \"Map_12_03\", \"Map_12_04\", \"Map_13_00\", \"Map_13_01\", \"Map_13_02\", \"Map_13_03\", \"Map_13_04\", \"Map_14_00\", \"Map_14_01\", \"Map_14_02\", \"Map_14_03\", \"Map_14_12\", \"Map_14_14\", \"Map_15_00\", \"Map_15_01\", \"Map_15_02\", \"Map_15_03\", \"Map_15_12\"];for(const x of n){try{window.ffUnity.SendMessage(x,'__sonda')}catch(e){}}const c=window.__dc||{};return JSON.stringify({t:performance.now()|0,d:c.d,v:c.v,f:c.f})})()"
+},
+{
+"captura": "B-060"
+},
+{
+"tecla": "w",
+"ms": 3000
+},
+{
+"tecla": "w",
+"ms": 3000
+},
+{
+"tecla": "d",
+"ms": 3000
+},
+{
+"tecla": "w",
+"ms": 3000
+},
+{
+"tecla": "w",
+"ms": 3000
+},
+{
+"avalia": "(()=>{const n=[\"Map_00_00\", \"Map_00_01\", \"Map_00_02\", \"Map_01_00\", \"Map_01_01\", \"Map_01_02\", \"Map_02_00\", \"Map_02_01\", \"Map_02_02\", \"Map_10_00\", \"Map_10_01\", \"Map_10_02\", \"Map_11_00\", \"Map_11_01\", \"Map_11_02\", \"Map_11_03\", \"Map_11_04\", \"Map_12_00\", \"Map_12_01\", \"Map_12_02\", \"Map_12_03\", \"Map_12_04\", \"Map_13_00\", \"Map_13_01\", \"Map_13_02\", \"Map_13_03\", \"Map_13_04\", \"Map_14_00\", \"Map_14_01\", \"Map_14_02\", \"Map_14_03\", \"Map_14_12\", \"Map_14_14\", \"Map_15_00\", \"Map_15_01\", \"Map_15_02\", \"Map_15_03\", \"Map_15_12\"];for(const x of n){try{window.ffUnity.SendMessage(x,'__sonda')}catch(e){}}const c=window.__dc||{};return JSON.stringify({t:performance.now()|0,d:c.d,v:c.v,f:c.f})})()"
+},
+{
+"captura": "B-075"
+},
+{
+"tecla": "w",
+"ms": 3000
+},
+{
+"tecla": "w",
+"ms": 3000
+},
+{
+"tecla": "d",
+"ms": 3000
+},
+{
+"tecla": "w",
+"ms": 3000
+},
+{
+"tecla": "w",
+"ms": 3000
+},
+{
+"avalia": "(()=>{const n=[\"Map_00_00\", \"Map_00_01\", \"Map_00_02\", \"Map_01_00\", \"Map_01_01\", \"Map_01_02\", \"Map_02_00\", \"Map_02_01\", \"Map_02_02\", \"Map_10_00\", \"Map_10_01\", \"Map_10_02\", \"Map_11_00\", \"Map_11_01\", \"Map_11_02\", \"Map_11_03\", \"Map_11_04\", \"Map_12_00\", \"Map_12_01\", \"Map_12_02\", \"Map_12_03\", \"Map_12_04\", \"Map_13_00\", \"Map_13_01\", \"Map_13_02\", \"Map_13_03\", \"Map_13_04\", \"Map_14_00\", \"Map_14_01\", \"Map_14_02\", \"Map_14_03\", \"Map_14_12\", \"Map_14_14\", \"Map_15_00\", \"Map_15_01\", \"Map_15_02\", \"Map_15_03\", \"Map_15_12\"];for(const x of n){try{window.ffUnity.SendMessage(x,'__sonda')}catch(e){}}const c=window.__dc||{};return JSON.stringify({t:performance.now()|0,d:c.d,v:c.v,f:c.f})})()"
+},
+{
+"captura": "B-090"
+},
+{
+"tecla": "w",
+"ms": 3000
+},
+{
+"tecla": "w",
+"ms": 3000
+},
+{
+"tecla": "d",
+"ms": 3000
+},
+{
+"tecla": "w",
+"ms": 3000
+},
+{
+"tecla": "w",
+"ms": 3000
+},
+{
+"avalia": "(()=>{const n=[\"Map_00_00\", \"Map_00_01\", \"Map_00_02\", \"Map_01_00\", \"Map_01_01\", \"Map_01_02\", \"Map_02_00\", \"Map_02_01\", \"Map_02_02\", \"Map_10_00\", \"Map_10_01\", \"Map_10_02\", \"Map_11_00\", \"Map_11_01\", \"Map_11_02\", \"Map_11_03\", \"Map_11_04\", \"Map_12_00\", \"Map_12_01\", \"Map_12_02\", \"Map_12_03\", \"Map_12_04\", \"Map_13_00\", \"Map_13_01\", \"Map_13_02\", \"Map_13_03\", \"Map_13_04\", \"Map_14_00\", \"Map_14_01\", \"Map_14_02\", \"Map_14_03\", \"Map_14_12\", \"Map_14_14\", \"Map_15_00\", \"Map_15_01\", \"Map_15_02\", \"Map_15_03\", \"Map_15_12\"];for(const x of n){try{window.ffUnity.SendMessage(x,'__sonda')}catch(e){}}const c=window.__dc||{};return JSON.stringify({t:performance.now()|0,d:c.d,v:c.v,f:c.f})})()"
+},
+{
+"captura": "B-105"
+},
+{
+"tecla": "w",
+"ms": 3000
+},
+{
+"tecla": "w",
+"ms": 3000
+},
+{
+"tecla": "d",
+"ms": 3000
+},
+{
+"tecla": "w",
+"ms": 3000
+},
+{
+"tecla": "w",
+"ms": 3000
+},
+{
+"avalia": "(()=>{const n=[\"Map_00_00\", \"Map_00_01\", \"Map_00_02\", \"Map_01_00\", \"Map_01_01\", \"Map_01_02\", \"Map_02_00\", \"Map_02_01\", \"Map_02_02\", \"Map_10_00\", \"Map_10_01\", \"Map_10_02\", \"Map_11_00\", \"Map_11_01\", \"Map_11_02\", \"Map_11_03\", \"Map_11_04\", \"Map_12_00\", \"Map_12_01\", \"Map_12_02\", \"Map_12_03\", \"Map_12_04\", \"Map_13_00\", \"Map_13_01\", \"Map_13_02\", \"Map_13_03\", \"Map_13_04\", \"Map_14_00\", \"Map_14_01\", \"Map_14_02\", \"Map_14_03\", \"Map_14_12\", \"Map_14_14\", \"Map_15_00\", \"Map_15_01\", \"Map_15_02\", \"Map_15_03\", \"Map_15_12\"];for(const x of n){try{window.ffUnity.SendMessage(x,'__sonda')}catch(e){}}const c=window.__dc||{};return JSON.stringify({t:performance.now()|0,d:c.d,v:c.v,f:c.f})})()"
+},
+{
+"captura": "B-120"
+}
+]

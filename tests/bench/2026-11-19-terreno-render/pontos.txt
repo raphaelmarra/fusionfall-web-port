@@ -1,0 +1,8 @@
+rua: camada 12 pixel z=115 x=128 local x=257.0 z=231.0 mundo /goto 6913 1255  pesos 12:1.00
+calcada: sem janela 5x5
+controle4: camada 4 pixel z=146 x=146 local x=293.0 z=293.0 mundo /goto 6949 1317  pesos 0:0.02 1:0.04 4:0.94
+controle6: camada 6 pixel z=147 x=100 local x=201.0 z=295.0 mundo /goto 6857 1319  pesos 2:0.03 4:0.07 6:0.91
+controle7: camada 7 pixel z=180 x=103 local x=207.0 z=361.0 mundo /goto 6863 1385  pesos 7:1.00
+grama: camada 0 pixel z=113 x=140 local x=281.0 z=227.0 mundo /goto 6937 1251  pesos 0:0.96 4:0.04
+rua+calcada: pixel z=108 x=104 local x=209.0 z=217.0 mundo /goto 6865 1241
+centro (256,256): 0:0.54 4:0.17 8:0.29

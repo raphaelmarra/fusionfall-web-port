@@ -1,0 +1,2364 @@
+{
+ "Camera": {
+  "total": 26,
+  "sem_tipo": 0,
+  "campos": {
+   "m_GameObject": [
+    [
+     "ref",
+     26
+    ]
+   ],
+   "m_Enabled": [
+    [
+     false,
+     20
+    ],
+    [
+     true,
+     6
+    ]
+   ],
+   "m_ClearFlags": [
+    [
+     3,
+     24
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "m_BackGroundColor": [
+    [
+     "{\"a\": 0.0196, \"b\": 0.4745, \"g\": 0.302, \"r\": 0.1922}",
+     21
+    ],
+    [
+     "{\"a\": 0.0, \"b\": 0.4745, \"g\": 0.302, \"r\": 0.1922}",
+     3
+    ],
+    [
+     "{\"a\": 0.0, \"b\": 0.0, \"g\": 0.0, \"r\": 0.0}",
+     2
+    ]
+   ],
+   "m_NormalizedViewPortRect": [
+    [
+     "dict",
+     26
+    ]
+   ],
+   "near clip plane": [
+    [
+     0.3,
+     9
+    ],
+    [
+     0.2,
+     6
+    ],
+    [
+     0.001,
+     5
+    ],
+    [
+     0.01,
+     4
+    ],
+    [
+     0.15,
+     1
+    ],
+    [
+     0.1,
+     1
+    ]
+   ],
+   "far clip plane": [
+    [
+     1000.0,
+     15
+    ],
+    [
+     5.0,
+     7
+    ],
+    [
+     100.0,
+     2
+    ],
+    [
+     300.0,
+     1
+    ],
+    [
+     2.0,
+     1
+    ]
+   ],
+   "field of view": [
+    [
+     45.0,
+     25
+    ],
+    [
+     70.0,
+     1
+    ]
+   ],
+   "orthographic": [
+    [
+     false,
+     26
+    ]
+   ],
+   "orthographic size": [
+    [
+     100.0,
+     26
+    ]
+   ],
+   "m_Depth": [
+    [
+     0.0,
+     25
+    ],
+    [
+     -1.0,
+     1
+    ]
+   ],
+   "m_CullingMask": [
+    [
+     "dict",
+     26
+    ]
+   ],
+   "m_TargetTexture": [
+    [
+     "nulo",
+     25
+    ],
+    [
+     "ref",
+     1
+    ]
+   ]
+  }
+ },
+ "Light": {
+  "total": 1,
+  "sem_tipo": 0,
+  "campos": {
+   "m_GameObject": [
+    [
+     "ref",
+     1
+    ]
+   ],
+   "m_Enabled": [
+    [
+     true,
+     1
+    ]
+   ],
+   "m_Type": [
+    [
+     1,
+     1
+    ]
+   ],
+   "m_Color": [
+    [
+     "{\"a\": 1.0, \"b\": 1.0, \"g\": 1.0, \"r\": 1.0}",
+     1
+    ]
+   ],
+   "m_Attenuate": [
+    [
+     true,
+     1
+    ]
+   ],
+   "m_Intensity": [
+    [
+     1.0,
+     1
+    ]
+   ],
+   "m_Range": [
+    [
+     10.0,
+     1
+    ]
+   ],
+   "m_SpotAngle": [
+    [
+     30.0,
+     1
+    ]
+   ],
+   "m_Shadows": [
+    [
+     "dict",
+     1
+    ]
+   ],
+   "m_Cookie": [
+    [
+     "nulo",
+     1
+    ]
+   ],
+   "m_DrawHalo": [
+    [
+     false,
+     1
+    ]
+   ],
+   "m_Flare": [
+    [
+     "nulo",
+     1
+    ]
+   ],
+   "m_RenderMode": [
+    [
+     2,
+     1
+    ]
+   ],
+   "m_CullingMask": [
+    [
+     "dict",
+     1
+    ]
+   ]
+  }
+ },
+ "Rigidbody": {
+  "total": 1984,
+  "sem_tipo": 0,
+  "campos": {
+   "m_GameObject": [
+    [
+     "ref",
+     1984
+    ]
+   ],
+   "m_Mass": [
+    [
+     1.0,
+     1984
+    ]
+   ],
+   "m_Drag": [
+    [
+     0.0,
+     1984
+    ]
+   ],
+   "m_AngularDrag": [
+    [
+     0.05,
+     1984
+    ]
+   ],
+   "m_UseGravity": [
+    [
+     true,
+     1984
+    ]
+   ],
+   "m_IsKinematic": [
+    [
+     true,
+     1984
+    ]
+   ],
+   "m_Interpolate": [
+    [
+     0,
+     1984
+    ]
+   ],
+   "m_FreezeRotation": [
+    [
+     false,
+     1984
+    ]
+   ]
+  }
+ },
+ "MeshCollider": {
+  "total": 64878,
+  "sem_tipo": 0,
+  "campos": {
+   "m_GameObject": [
+    [
+     "ref",
+     64878
+    ]
+   ],
+   "m_Material": [
+    [
+     "nulo",
+     64878
+    ]
+   ],
+   "m_IsTrigger": [
+    [
+     false,
+     64878
+    ]
+   ],
+   "m_SmoothSphereCollisions": [
+    [
+     false,
+     64878
+    ]
+   ],
+   "m_Convex": [
+    [
+     false,
+     64878
+    ]
+   ],
+   "m_Mesh": [
+    [
+     "ref",
+     64878
+    ]
+   ]
+  }
+ },
+ "SphereCollider": {
+  "total": 4776,
+  "sem_tipo": 0,
+  "campos": {
+   "m_GameObject": [
+    [
+     "ref",
+     4776
+    ]
+   ],
+   "m_Material": [
+    [
+     "nulo",
+     4776
+    ]
+   ],
+   "m_IsTrigger": [
+    [
+     true,
+     4776
+    ]
+   ],
+   "m_Radius": [
+    [
+     0.38,
+     3066
+    ],
+    [
+     1.12,
+     83
+    ],
+    [
+     1.2,
+     71
+    ],
+    [
+     1.11,
+     67
+    ],
+    [
+     1.0,
+     64
+    ],
+    [
+     1.32,
+     44
+    ],
+    [
+     1.93,
+     34
+    ],
+    [
+     0.3065,
+     33
+    ],
+    [
+     1.15,
+     31
+    ],
+    [
+     2.52,
+     24
+    ],
+    [
+     1.73,
+     23
+    ],
+    [
+     2.29,
+     21
+    ]
+   ],
+   "m_Center": [
+    [
+     "{\"x\": -0.0008, \"y\": 0.95, \"z\": 0.0124}",
+     3100
+    ],
+    [
+     "{\"x\": 0.0726, \"y\": 1.7, \"z\": -0.0149}",
+     121
+    ],
+    [
+     "{\"x\": -0.0586, \"y\": 1.75, \"z\": 0.0622}",
+     97
+    ],
+    [
+     "{\"x\": -0.0506, \"y\": 1.85, \"z\": -0.0128}",
+     89
+    ],
+    [
+     "{\"x\": 0.0, \"y\": 2.55, \"z\": 0.0}",
+     82
+    ],
+    [
+     "{\"x\": -0.0514, \"y\": 1.9, \"z\": 0.0464}",
+     75
+    ],
+    [
+     "{\"x\": 0.1, \"y\": 2.45, \"z\": -0.0591}",
+     70
+    ],
+    [
+     "{\"x\": 0.0, \"y\": 2.3, \"z\": 0.0}",
+     66
+    ],
+    [
+     "{\"x\": -0.0496, \"y\": 2.5, \"z\": -0.01}",
+     55
+    ],
+    [
+     "{\"x\": -0.186, \"y\": -0.75, \"z\": 0.1028}",
+     45
+    ],
+    [
+     "{\"x\": 0.0, \"y\": 2.45, \"z\": 0.0}",
+     44
+    ],
+    [
+     "{\"x\": -0.0178, \"y\": 2.75, \"z\": 0.0896}",
+     41
+    ]
+   ]
+  }
+ },
+ "TerrainCollider": {
+  "total": 202,
+  "sem_tipo": 0,
+  "campos": {
+   "m_GameObject": [
+    [
+     "ref",
+     202
+    ]
+   ],
+   "m_Material": [
+    [
+     "nulo",
+     202
+    ]
+   ],
+   "m_IsTrigger": [
+    [
+     false,
+     202
+    ]
+   ],
+   "m_TerrainData": [
+    [
+     "ref",
+     202
+    ]
+   ],
+   "m_CreateTreeColliders": [
+    [
+     true,
+     202
+    ]
+   ]
+  }
+ },
+ "CharacterController": {
+  "total": 3,
+  "sem_tipo": 0,
+  "campos": {
+   "m_GameObject": [
+    [
+     "ref",
+     3
+    ]
+   ],
+   "m_Height": [
+    [
+     1.6,
+     2
+    ],
+    [
+     2.0,
+     1
+    ]
+   ],
+   "m_Radius": [
+    [
+     0.3,
+     3
+    ]
+   ],
+   "m_SlopeLimit": [
+    [
+     50.0,
+     2
+    ],
+    [
+     90.0,
+     1
+    ]
+   ],
+   "m_StepOffset": [
+    [
+     0.3,
+     3
+    ]
+   ],
+   "m_SkinWidth": [
+    [
+     0.03,
+     2
+    ],
+    [
+     0.08,
+     1
+    ]
+   ],
+   "m_MinMoveDistance": [
+    [
+     0.0,
+     3
+    ]
+   ],
+   "m_Center": [
+    [
+     "{\"x\": 0.0, \"y\": 0.8, \"z\": 0.0}",
+     2
+    ],
+    [
+     "{\"x\": 0.0, \"y\": 0.0, \"z\": 0.0}",
+     1
+    ]
+   ]
+  }
+ },
+ "AudioSource": {
+  "total": 7,
+  "sem_tipo": 0,
+  "campos": {
+   "m_GameObject": [
+    [
+     "ref",
+     7
+    ]
+   ],
+   "m_Enabled": [
+    [
+     true,
+     7
+    ]
+   ],
+   "m_audioClip": [
+    [
+     "nulo",
+     7
+    ]
+   ],
+   "m_PlayOnAwake": [
+    [
+     true,
+     6
+    ],
+    [
+     false,
+     1
+    ]
+   ],
+   "m_Volume": [
+    [
+     1.0,
+     7
+    ]
+   ],
+   "m_Pitch": [
+    [
+     1.0,
+     7
+    ]
+   ],
+   "m_MinVolume": [
+    [
+     0.0,
+     7
+    ]
+   ],
+   "m_MaxVolume": [
+    [
+     1.0,
+     7
+    ]
+   ],
+   "m_RolloffFactor": [
+    [
+     0.1,
+     6
+    ],
+    [
+     0.5,
+     1
+    ]
+   ],
+   "Loop": [
+    [
+     false,
+     7
+    ]
+   ]
+  }
+ },
+ "AudioListener": {
+  "total": 1,
+  "sem_tipo": 0,
+  "campos": {
+   "m_GameObject": [
+    [
+     "ref",
+     1
+    ]
+   ],
+   "m_Enabled": [
+    [
+     true,
+     1
+    ]
+   ]
+  }
+ },
+ "Animation": {
+  "total": 24169,
+  "sem_tipo": 0,
+  "campos": {
+   "m_GameObject": [
+    [
+     "ref",
+     24169
+    ]
+   ],
+   "m_Enabled": [
+    [
+     true,
+     24169
+    ]
+   ],
+   "m_Animation": [
+    [
+     "ref",
+     20032
+    ],
+    [
+     "nulo",
+     4137
+    ]
+   ],
+   "m_Animations": [
+    [
+     "lista[1]",
+     19538
+    ],
+    [
+     "lista[0]",
+     4137
+    ],
+    [
+     "lista[16]",
+     56
+    ],
+    [
+     "lista[15]",
+     45
+    ],
+    [
+     "lista[17]",
+     45
+    ],
+    [
+     "lista[18]",
+     43
+    ],
+    [
+     "lista[13]",
+     34
+    ],
+    [
+     "lista[20]",
+     34
+    ],
+    [
+     "lista[5]",
+     31
+    ],
+    [
+     "lista[2]",
+     28
+    ],
+    [
+     "lista[6]",
+     27
+    ],
+    [
+     "lista[32]",
+     24
+    ]
+   ],
+   "m_WrapMode": [
+    [
+     0,
+     24116
+    ],
+    [
+     2,
+     53
+    ]
+   ],
+   "m_PlayAutomatically": [
+    [
+     true,
+     24169
+    ]
+   ],
+   "m_AnimatePhysics": [
+    [
+     false,
+     24169
+    ]
+   ],
+   "m_AnimateIfVisible": [
+    [
+     true,
+     24169
+    ]
+   ]
+  }
+ },
+ "SkinnedMeshRenderer": {
+  "total": 8007,
+  "sem_tipo": 0,
+  "campos": {
+   "m_GameObject": [
+    [
+     "ref",
+     8007
+    ]
+   ],
+   "m_Enabled": [
+    [
+     true,
+     8007
+    ]
+   ],
+   "m_CastShadows": [
+    [
+     true,
+     8007
+    ]
+   ],
+   "m_ReceiveShadows": [
+    [
+     true,
+     8007
+    ]
+   ],
+   "m_LightmapIndex": [
+    [
+     255,
+     8007
+    ]
+   ],
+   "m_Materials": [
+    [
+     "lista[1]",
+     8007
+    ]
+   ],
+   "m_LightmapTilingOffset": [
+    [
+     "{\"w\": 0.0, \"x\": 1.0, \"y\": 1.0, \"z\": 0.0}",
+     8007
+    ]
+   ],
+   "m_Quality": [
+    [
+     0,
+     8007
+    ]
+   ],
+   "m_UpdateWhenOffscreen": [
+    [
+     false,
+     8007
+    ]
+   ],
+   "m_SkinNormals": [
+    [
+     true,
+     8007
+    ]
+   ],
+   "m_Mesh": [
+    [
+     "ref",
+     8003
+    ],
+    [
+     "nulo",
+     4
+    ]
+   ],
+   "m_Bones": [
+    [
+     "lista[9]",
+     3156
+    ],
+    [
+     "lista[16]",
+     3117
+    ],
+    [
+     "lista[6]",
+     212
+    ],
+    [
+     "lista[1]",
+     185
+    ],
+    [
+     "lista[8]",
+     128
+    ],
+    [
+     "lista[4]",
+     120
+    ],
+    [
+     "lista[7]",
+     58
+    ],
+    [
+     "lista[41]",
+     57
+    ],
+    [
+     "lista[42]",
+     45
+    ],
+    [
+     "lista[5]",
+     43
+    ],
+    [
+     "lista[23]",
+     43
+    ],
+    [
+     "lista[39]",
+     41
+    ]
+   ],
+   "m_BindPose": [
+    [
+     "lista[0]",
+     8007
+    ]
+   ]
+  }
+ },
+ "MeshRenderer": {
+  "total": 144986,
+  "sem_tipo": 0,
+  "campos": {
+   "m_GameObject": [
+    [
+     "ref",
+     144986
+    ]
+   ],
+   "m_Enabled": [
+    [
+     true,
+     144986
+    ]
+   ],
+   "m_CastShadows": [
+    [
+     true,
+     144973
+    ],
+    [
+     false,
+     13
+    ]
+   ],
+   "m_ReceiveShadows": [
+    [
+     true,
+     144973
+    ],
+    [
+     false,
+     13
+    ]
+   ],
+   "m_LightmapIndex": [
+    [
+     255,
+     144986
+    ]
+   ],
+   "m_Materials": [
+    [
+     "lista[1]",
+     144986
+    ]
+   ],
+   "m_LightmapTilingOffset": [
+    [
+     "{\"w\": 0.0, \"x\": 1.0, \"y\": 1.0, \"z\": 0.0}",
+     144986
+    ]
+   ]
+  }
+ },
+ "EllipsoidParticleEmitter": {
+  "total": 682,
+  "sem_tipo": 0,
+  "campos": {
+   "m_GameObject": [
+    [
+     "ref",
+     682
+    ]
+   ],
+   "m_Enabled": [
+    [
+     true,
+     682
+    ]
+   ],
+   "m_Emit": [
+    [
+     false,
+     682
+    ]
+   ],
+   "minSize": [
+    [
+     0.1,
+     682
+    ]
+   ],
+   "maxSize": [
+    [
+     0.1,
+     682
+    ]
+   ],
+   "minEnergy": [
+    [
+     3.0,
+     682
+    ]
+   ],
+   "maxEnergy": [
+    [
+     3.0,
+     682
+    ]
+   ],
+   "minEmission": [
+    [
+     50.0,
+     682
+    ]
+   ],
+   "maxEmission": [
+    [
+     50.0,
+     682
+    ]
+   ],
+   "worldVelocity": [
+    [
+     "{\"x\": 0.0, \"y\": 0.0, \"z\": 0.0}",
+     682
+    ]
+   ],
+   "localVelocity": [
+    [
+     "{\"x\": 0.0, \"y\": 0.0, \"z\": 0.0}",
+     682
+    ]
+   ],
+   "rndVelocity": [
+    [
+     "{\"x\": 0.0, \"y\": 0.0, \"z\": 0.0}",
+     682
+    ]
+   ],
+   "emitterVelocityScale": [
+    [
+     0.05,
+     682
+    ]
+   ],
+   "tangentVelocity": [
+    [
+     "{\"x\": 0.0, \"y\": 0.0, \"z\": 0.0}",
+     682
+    ]
+   ],
+   "Simulate in Worldspace?": [
+    [
+     true,
+     682
+    ]
+   ],
+   "m_OneShot": [
+    [
+     false,
+     682
+    ]
+   ],
+   "m_Ellipsoid": [
+    [
+     "{\"x\": 1.0, \"y\": 1.0, \"z\": 1.0}",
+     682
+    ]
+   ],
+   "m_MinEmitterRange": [
+    [
+     0.0,
+     682
+    ]
+   ]
+  }
+ },
+ "ParticleAnimator": {
+  "total": 682,
+  "sem_tipo": 0,
+  "campos": {
+   "m_GameObject": [
+    [
+     "ref",
+     682
+    ]
+   ],
+   "Does Animate Color?": [
+    [
+     true,
+     682
+    ]
+   ],
+   "colorAnimation[0]": [
+    [
+     "{\"rgba\": 4294967295}",
+     298
+    ],
+    [
+     "{\"rgba\": 4278190080}",
+     235
+    ],
+    [
+     "{\"rgba\": 4278255360}",
+     19
+    ],
+    [
+     "{\"rgba\": 4278190335}",
+     18
+    ],
+    [
+     "{\"rgba\": 4294934528}",
+     14
+    ],
+    [
+     "{\"rgba\": 4294967168}",
+     13
+    ],
+    [
+     "{\"rgba\": 4286611584}",
+     10
+    ],
+    [
+     "{\"rgba\": 4278255615}",
+     10
+    ],
+    [
+     "{\"rgba\": 4286644223}",
+     8
+    ],
+    [
+     "{\"rgba\": 4294901760}",
+     7
+    ],
+    [
+     "{\"rgba\": 4278223103}",
+     7
+    ],
+    [
+     "{\"rgba\": 4282417407}",
+     5
+    ]
+   ],
+   "colorAnimation[1]": [
+    [
+     "{\"rgba\": 4290756543}",
+     151
+    ],
+    [
+     "{\"rgba\": 4294967295}",
+     124
+    ],
+    [
+     "{\"rgba\": 4278190080}",
+     39
+    ],
+    [
+     "{\"rgba\": 4286611584}",
+     35
+    ],
+    [
+     "{\"rgba\": 4292203989}",
+     29
+    ],
+    [
+     "{\"rgba\": 4293914607}",
+     14
+    ],
+    [
+     "{\"rgba\": 4278238976}",
+     12
+    ],
+    [
+     "{\"rgba\": 4278190271}",
+     11
+    ],
+    [
+     "{\"rgba\": 4282400832}",
+     10
+    ],
+    [
+     "{\"rgba\": 4290732032}",
+     10
+    ],
+    [
+     "{\"rgba\": 4278190293}",
+     9
+    ],
+    [
+     "{\"rgba\": 4284506208}",
+     9
+    ]
+   ],
+   "colorAnimation[2]": [
+    [
+     "{\"rgba\": 4286611584}",
+     168
+    ],
+    [
+     "{\"rgba\": 4294967295}",
+     148
+    ],
+    [
+     "{\"rgba\": 4278190080}",
+     56
+    ],
+    [
+     "{\"rgba\": 4290164406}",
+     15
+    ],
+    [
+     "{\"rgba\": 4288651167}",
+     14
+    ],
+    [
+     "{\"rgba\": 4278222848}",
+     13
+    ],
+    [
+     "{\"rgba\": 4278190208}",
+     12
+    ],
+    [
+     "{\"rgba\": 4290822336}",
+     11
+    ],
+    [
+     "{\"rgba\": 4294934528}",
+     11
+    ],
+    [
+     "{\"rgba\": 4286595072}",
+     10
+    ],
+    [
+     "{\"rgba\": 4286611520}",
+     9
+    ],
+    [
+     "{\"rgba\": 4278190335}",
+     7
+    ]
+   ],
+   "colorAnimation[3]": [
+    [
+     "{\"rgba\": 4282400832}",
+     155
+    ],
+    [
+     "{\"rgba\": 4278190080}",
+     78
+    ],
+    [
+     "{\"rgba\": 4286611584}",
+     62
+    ],
+    [
+     "{\"rgba\": 4294967295}",
+     61
+    ],
+    [
+     "{\"rgba\": 4288651167}",
+     16
+    ],
+    [
+     "{\"rgba\": 4284177243}",
+     15
+    ],
+    [
+     "{\"rgba\": 4292203989}",
+     14
+    ],
+    [
+     "{\"rgba\": 4283453520}",
+     14
+    ],
+    [
+     "{\"rgba\": 4278206464}",
+     13
+    ],
+    [
+     "{\"rgba\": 4278190144}",
+     12
+    ],
+    [
+     "{\"rgba\": 4282392576}",
+     10
+    ],
+    [
+     "{\"rgba\": 4282400800}",
+     9
+    ]
+   ],
+   "colorAnimation[4]": [
+    [
+     "{\"rgba\": 4278190080}",
+     584
+    ],
+    [
+     "{\"rgba\": 4294967295}",
+     70
+    ],
+    [
+     "{\"rgba\": 4290805760}",
+     5
+    ],
+    [
+     "{\"rgba\": 4286611584}",
+     4
+    ],
+    [
+     "{\"rgba\": 4278255615}",
+     3
+    ],
+    [
+     "{\"rgba\": 4278222848}",
+     2
+    ],
+    [
+     "{\"rgba\": 4278190335}",
+     2
+    ],
+    [
+     "{\"rgba\": 4278223103}",
+     1
+    ],
+    [
+     "{\"rgba\": 4294967168}",
+     1
+    ],
+    [
+     "{\"rgba\": 4294901760}",
+     1
+    ],
+    [
+     "{\"rgba\": 4278190208}",
+     1
+    ],
+    [
+     "{\"rgba\": 4282400768}",
+     1
+    ]
+   ],
+   "worldRotationAxis": [
+    [
+     "{\"x\": 0.0, \"y\": 0.0, \"z\": 0.0}",
+     682
+    ]
+   ],
+   "localRotationAxis": [
+    [
+     "{\"x\": 0.0, \"y\": 0.0, \"z\": 0.0}",
+     682
+    ]
+   ],
+   "sizeGrow": [
+    [
+     0.0,
+     682
+    ]
+   ],
+   "rndForce": [
+    [
+     "{\"x\": 0.0, \"y\": 0.0, \"z\": 0.0}",
+     682
+    ]
+   ],
+   "force": [
+    [
+     "{\"x\": -0.0, \"y\": 0.0, \"z\": 0.0}",
+     476
+    ],
+    [
+     "{\"x\": -0.0, \"y\": 0.5, \"z\": 0.0}",
+     22
+    ],
+    [
+     "{\"x\": -0.0, \"y\": 1.0, \"z\": 0.0}",
+     19
+    ],
+    [
+     "{\"x\": -0.0, \"y\": -0.0, \"z\": 0.0}",
+     14
+    ],
+    [
+     "{\"x\": -0.0, \"y\": -1.0, \"z\": 0.0}",
+     12
+    ],
+    [
+     "{\"x\": -0.0, \"y\": 0.2, \"z\": 0.0}",
+     11
+    ],
+    [
+     "{\"x\": -0.0, \"y\": 3.0, \"z\": 0.0}",
+     10
+    ],
+    [
+     "{\"x\": -0.0, \"y\": 5.0, \"z\": 0.0}",
+     10
+    ],
+    [
+     "{\"x\": -0.0, \"y\": 0.0, \"z\": -5.0}",
+     6
+    ],
+    [
+     "{\"x\": -0.0, \"y\": 0.1, \"z\": 0.0}",
+     6
+    ],
+    [
+     "{\"x\": -0.0, \"y\": -0.5, \"z\": 0.0}",
+     5
+    ],
+    [
+     "{\"x\": -0.0, \"y\": -0.2, \"z\": 0.0}",
+     5
+    ]
+   ],
+   "damping": [
+    [
+     1.0,
+     682
+    ]
+   ],
+   "stopSimulation": [
+    [
+     false,
+     682
+    ]
+   ],
+   "autodestruct": [
+    [
+     false,
+     682
+    ]
+   ]
+  }
+ },
+ "ParticleRenderer": {
+  "total": 682,
+  "sem_tipo": 0,
+  "campos": {
+   "m_GameObject": [
+    [
+     "ref",
+     682
+    ]
+   ],
+   "m_Enabled": [
+    [
+     true,
+     682
+    ]
+   ],
+   "m_CastShadows": [
+    [
+     false,
+     682
+    ]
+   ],
+   "m_ReceiveShadows": [
+    [
+     false,
+     682
+    ]
+   ],
+   "m_LightmapIndex": [
+    [
+     255,
+     682
+    ]
+   ],
+   "m_Materials": [
+    [
+     "lista[1]",
+     682
+    ]
+   ],
+   "m_LightmapTilingOffset": [
+    [
+     "{\"w\": 0.0, \"x\": 1.0, \"y\": 1.0, \"z\": 0.0}",
+     682
+    ]
+   ],
+   "m_CameraVelocityScale": [
+    [
+     0.0,
+     682
+    ]
+   ],
+   "m_StretchParticles": [
+    [
+     0,
+     550
+    ],
+    [
+     5,
+     69
+    ],
+    [
+     4,
+     63
+    ]
+   ],
+   "m_LengthScale": [
+    [
+     2.0,
+     682
+    ]
+   ],
+   "m_VelocityScale": [
+    [
+     0.0,
+     682
+    ]
+   ],
+   "m_MaxParticleSize": [
+    [
+     10.0,
+     682
+    ]
+   ],
+   "m_HeightCurve": [
+    [
+     "dict",
+     682
+    ]
+   ],
+   "m_WidthCurve": [
+    [
+     "dict",
+     682
+    ]
+   ],
+   "m_RotationCurve": [
+    [
+     "dict",
+     682
+    ]
+   ],
+   "UV Animation": [
+    [
+     "dict",
+     682
+    ]
+   ]
+  }
+ },
+ "Skybox": {
+  "total": 1,
+  "sem_tipo": 0,
+  "campos": {
+   "m_GameObject": [
+    [
+     "ref",
+     1
+    ]
+   ],
+   "m_Enabled": [
+    [
+     true,
+     1
+    ]
+   ],
+   "m_CustomSkybox": [
+    [
+     "nulo",
+     1
+    ]
+   ]
+  }
+ },
+ "FlareLayer": {
+  "total": 1,
+  "sem_tipo": 0,
+  "campos": {
+   "m_GameObject": [
+    [
+     "ref",
+     1
+    ]
+   ],
+   "m_Enabled": [
+    [
+     true,
+     1
+    ]
+   ]
+  }
+ },
+ "Font": {
+  "total": 24,
+  "sem_tipo": 0,
+  "campos": {
+   "m_Name": [
+    [
+     "JEFFE___14",
+     2
+    ],
+    [
+     "JEFFE___40",
+     2
+    ],
+    [
+     "JEFFE___13",
+     2
+    ],
+    [
+     "JEFFE___08",
+     2
+    ],
+    [
+     "ChaletBook-Regular Small",
+     2
+    ],
+    [
+     "JEFFE___12",
+     2
+    ],
+    [
+     "JEFFE___06",
+     2
+    ],
+    [
+     "JEFFE___16",
+     2
+    ],
+    [
+     "JEFFE___24",
+     2
+    ],
+    [
+     "ChaletBook-Regular",
+     2
+    ],
+    [
+     "Comic Sans MS Bold",
+     2
+    ],
+    [
+     "ChaletBook-Regular Small 1",
+     1
+    ]
+   ],
+   "m_AsciiStartOffset": [
+    [
+     0,
+     24
+    ]
+   ],
+   "m_FontCountX": [
+    [
+     16,
+     24
+    ]
+   ],
+   "m_FontCountY": [
+    [
+     16,
+     24
+    ]
+   ],
+   "m_Kerning": [
+    [
+     1.0,
+     24
+    ]
+   ],
+   "m_LineSpacing": [
+    [
+     13.56,
+     3
+    ],
+    [
+     13.71,
+     1
+    ],
+    [
+     45.2,
+     1
+    ],
+    [
+     11.3,
+     1
+    ],
+    [
+     17.823,
+     1
+    ],
+    [
+     10.968,
+     1
+    ],
+    [
+     12.339,
+     1
+    ],
+    [
+     6.78,
+     1
+    ],
+    [
+     16.452,
+     1
+    ],
+    [
+     12.072,
+     1
+    ],
+    [
+     32.904,
+     1
+    ],
+    [
+     8.226,
+     1
+    ]
+   ],
+   "m_ConvertCase": [
+    [
+     0,
+     22
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "m_DefaultMaterial": [
+    [
+     "ref",
+     24
+    ]
+   ],
+   "m_Texture": [
+    [
+     "ref",
+     24
+    ]
+   ],
+   "m_GridFont": [
+    [
+     false,
+     24
+    ]
+   ]
+  }
+ },
+ "RenderSettings": {
+  "total": 203,
+  "sem_tipo": 0,
+  "campos": {
+   "m_Fog": [
+    [
+     false,
+     203
+    ]
+   ],
+   "m_FogColor": [
+    [
+     "{\"a\": 1.0, \"b\": 0.5, \"g\": 0.5, \"r\": 0.5}",
+     203
+    ]
+   ],
+   "m_FogDensity": [
+    [
+     0.01,
+     203
+    ]
+   ],
+   "m_AmbientLight": [
+    [
+     "{\"a\": 1.0, \"b\": 0.2, \"g\": 0.2, \"r\": 0.2}",
+     203
+    ]
+   ],
+   "m_SkyboxMaterial": [
+    [
+     "nulo",
+     203
+    ]
+   ],
+   "m_HaloStrength": [
+    [
+     0.5,
+     203
+    ]
+   ],
+   "m_FlareStrength": [
+    [
+     1.0,
+     203
+    ]
+   ],
+   "m_HaloTexture": [
+    [
+     "nulo",
+     203
+    ]
+   ],
+   "m_SpotCookie": [
+    [
+     "nulo",
+     203
+    ]
+   ]
+  }
+ },
+ "GUILayer": {
+  "total": 1,
+  "sem_tipo": 0,
+  "campos": {
+   "m_GameObject": [
+    [
+     "ref",
+     1
+    ]
+   ],
+   "m_Enabled": [
+    [
+     true,
+     1
+    ]
+   ]
+  }
+ },
+ "RenderTexture": {
+  "total": 1,
+  "sem_tipo": 0,
+  "campos": {
+   "m_Name": [
+    [
+     "Dexter_Hologram",
+     1
+    ]
+   ],
+   "m_Width": [
+    [
+     512,
+     1
+    ]
+   ],
+   "m_Height": [
+    [
+     512,
+     1
+    ]
+   ],
+   "m_DepthFormat": [
+    [
+     2,
+     1
+    ]
+   ],
+   "m_ColorFormat": [
+    [
+     0,
+     1
+    ]
+   ],
+   "m_IsPowerOfTwo": [
+    [
+     true,
+     1
+    ]
+   ],
+   "m_IsCubemap": [
+    [
+     false,
+     1
+    ]
+   ],
+   "m_MipMap": [
+    [
+     false,
+     1
+    ]
+   ],
+   "m_TextureSettings": [
+    [
+     "dict",
+     1
+    ]
+   ]
+  }
+ },
+ "AudioClip": {
+  "total": 12716,
+  "sem_tipo": 0,
+  "campos": {
+   "m_Name": [
+    [
+     "M_KNDOp1_NiceJob01",
+     6
+    ],
+    [
+     "M_KNDOp1_Armor_Greeting01",
+     6
+    ],
+    [
+     "M_KNDOp1_Wep_Greeting01",
+     6
+    ],
+    [
+     "M_KNDOp1_Gear_Greeting01",
+     6
+    ],
+    [
+     "M_KNDOp1_Wep_Greeting02",
+     6
+    ],
+    [
+     "M_KNDOp1_Goodluck02",
+     6
+    ],
+    [
+     "M_KNDOp1_Goodluck01",
+     6
+    ],
+    [
+     "M_KNDOp1_NiceJob03",
+     6
+    ],
+    [
+     "M_KNDOp1_Farewell01",
+     6
+    ],
+    [
+     "M_KNDOp1_NiceJob02",
+     6
+    ],
+    [
+     "M_KNDOp1_Armor_Greeting02",
+     6
+    ],
+    [
+     "M_KNDOp1_Gear_Greeting02",
+     6
+    ]
+   ],
+   "m_Format": [
+    [
+     5,
+     12716
+    ]
+   ],
+   "m_Length": [
+    [
+     0.8,
+     284
+    ],
+    [
+     0.6667,
+     274
+    ],
+    [
+     1.0667,
+     259
+    ],
+    [
+     1.0,
+     253
+    ],
+    [
+     1.6,
+     220
+    ],
+    [
+     0.8667,
+     127
+    ],
+    [
+     1.0334,
+     121
+    ],
+    [
+     0.9317,
+     117
+    ],
+    [
+     2.0,
+     114
+    ],
+    [
+     1.2,
+     110
+    ],
+    [
+     1.3317,
+     104
+    ],
+    [
+     1.1,
+     92
+    ]
+   ],
+   "m_Frequency": [
+    [
+     44100,
+     12716
+    ]
+   ],
+   "m_Size": [
+    [
+     6932,
+     26
+    ],
+    [
+     6953,
+     24
+    ],
+    [
+     7075,
+     23
+    ],
+    [
+     9755,
+     23
+    ],
+    [
+     7641,
+     20
+    ],
+    [
+     8432,
+     19
+    ],
+    [
+     7962,
+     19
+    ],
+    [
+     10282,
+     19
+    ],
+    [
+     7222,
+     18
+    ],
+    [
+     6761,
+     18
+    ],
+    [
+     6942,
+     18
+    ],
+    [
+     8048,
+     18
+    ]
+   ],
+   "m_DecompressOnLoad": [
+    [
+     true,
+     12624
+    ],
+    [
+     false,
+     92
+    ]
+   ]
+  }
+ },
+ "TerrainData": {
+  "total": 170,
+  "sem_tipo": 0,
+  "campos": {
+   "m_Lightmap": [
+    [
+     "ref",
+     170
+    ]
+   ]
+  }
+ },
+ "AnimationClip": {
+  "total": 8291,
+  "sem_tipo": 0,
+  "campos": {
+   "m_Name": [
+    [
+     "nif-default",
+     906
+    ],
+    [
+     "stand1",
+     483
+    ],
+    [
+     "stand2",
+     451
+    ],
+    [
+     "stand3",
+     447
+    ],
+    [
+     "walk",
+     394
+    ],
+    [
+     "run",
+     384
+    ],
+    [
+     "melee1",
+     335
+    ],
+    [
+     "ready",
+     333
+    ],
+    [
+     "death",
+     327
+    ],
+    [
+     "corruptak",
+     302
+    ],
+    [
+     "skill0",
+     291
+    ],
+    [
+     "wound",
+     283
+    ]
+   ],
+   "m_UseCompression": [
+    [
+     true,
+     8291
+    ]
+   ],
+   "m_SampleRate": [
+    [
+     30.0,
+     8291
+    ]
+   ]
+  }
+ },
+ "Material": {
+  "total": 9090,
+  "sem_tipo": 0,
+  "campos": {
+   "m_Name": [
+    [
+     "font material",
+     24
+    ],
+    [
+     "dt_sdmv_astronomical_telescope_01-dt_sdm",
+     14
+    ],
+    [
+     "sb_sbpg_playground_b_01-poke_playground_",
+     12
+    ],
+    [
+     "wd_jugw_rare_organism_01d-wd_jugw_rare_o",
+     12
+    ],
+    [
+     "wd_jugw_rare_organism_01-wd_jugw_rare_or",
+     12
+    ],
+    [
+     "sb_sbpg_pokeyoaks_a_01-sb_sbpg_pokeyoaks",
+     10
+    ],
+    [
+     "dt_obwh_platform_skatiboard_02-standard_",
+     9
+    ],
+    [
+     "dt_sdde_darkengine_01-dt_sdde_darkengine",
+     9
+    ],
+    [
+     "wd_etc_wd_launchers_a_01-02 - default-wd",
+     9
+    ],
+    [
+     "etc_sb_launchers_a_01-02 - default-sb_et",
+     9
+    ],
+    [
+     "dt_obwh_halfpipe_02-dt_obwh_halfpipe_02_",
+     8
+    ],
+    [
+     "sb_sbcu_skeleton_tent_a1-material #2-sb_",
+     8
+    ]
+   ],
+   "m_Shader": [
+    [
+     "ref",
+     9090
+    ]
+   ],
+   "m_SavedProperties": [
+    [
+     "dict",
+     9090
+    ]
+   ]
+  }
+ },
+ "extra": {
+  "eventos_por_funcao": [
+   [
+    "end",
+    7385
+   ],
+   [
+    "sound",
+    4746
+   ],
+   [
+    "particle",
+    318
+   ],
+   [
+    " -GlobalRatio 100 -GlobalCompressFloats true -GlobalDontCompress false",
+    199
+   ],
+   [
+    "tag_p",
+    127
+   ],
+   [
+    "attacksound",
+    21
+   ],
+   [
+    "emote_face_on",
+    16
+   ],
+   [
+    "emote_face_off",
+    15
+   ]
+  ],
+  "attr_float": [
+   [
+    "_Emission.r",
+    2126
+   ],
+   [
+    "_Emission.g",
+    2126
+   ],
+   [
+    "_Emission.b",
+    2126
+   ],
+   [
+    "_Color.r",
+    2103
+   ],
+   [
+    "_Color.g",
+    2103
+   ],
+   [
+    "_Color.b",
+    2103
+   ],
+   [
+    "_AmbColor.r",
+    1600
+   ],
+   [
+    "_AmbColor.g",
+    1600
+   ],
+   [
+    "_AmbColor.b",
+    1600
+   ],
+   [
+    "_SpecColor.r",
+    1317
+   ],
+   [
+    "_SpecColor.g",
+    1317
+   ],
+   [
+    "_SpecColor.b",
+    1317
+   ],
+   [
+    "_MainTex.offset.x",
+    444
+   ],
+   [
+    "_MainTex.offset.y",
+    432
+   ],
+   [
+    "_MainTex.rotation",
+    166
+   ],
+   [
+    "_MainTex.scale.y",
+    5
+   ],
+   [
+    "[0]._FatFactor",
+    4
+   ],
+   [
+    "[1]._FatFactor",
+    4
+   ],
+   [
+    "[2]._FatFactor",
+    4
+   ],
+   [
+    "[3]._FatFactor",
+    4
+   ],
+   [
+    "[4]._FatFactor",
+    4
+   ],
+   [
+    "[5]._FatFactor",
+    4
+   ],
+   [
+    "[6]._FatFactor",
+    4
+   ],
+   [
+    "[7]._FatFactor",
+    4
+   ],
+   [
+    "[8]._FatFactor",
+    4
+   ],
+   [
+    "[9]._FatFactor",
+    4
+   ],
+   [
+    "_MainTex.scale.x",
+    4
+   ]
+  ],
+  "terreno": [
+   [
+    "terrenos",
+    170
+   ],
+   [
+    "arvores_inst",
+    0
+   ]
+  ]
+ }
+}

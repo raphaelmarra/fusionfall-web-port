@@ -1,0 +1,504 @@
+[
+ {
+  "avalia": "// Numa imagem: para cada desenho de terreno, o sampler ligado em cada unidade dos _Splat e do _Control, com os\n// parâmetros do sampler e da textura, e o tamanho real (textureSize no mip 0) de cada textura.\n(async () => {\n  const F = window.__ff; const gl = F.gl; const ext = gl.getExtension('EXT_texture_filter_anisotropic');\n  const ANI = ext ? ext.TEXTURE_MAX_ANISOTROPY_EXT : 0x84FE;\n  const vistos = {}; const O = {};\n  const pega = () => {\n    const p = gl.getParameter(gl.CURRENT_PROGRAM); if (!p) return; const i = F.info(p); if (!i.terreno) return;\n    const blend = gl.isEnabled(gl.BLEND); const at = gl.getParameter(gl.ACTIVE_TEXTURE);\n    for (const s of ['_Control', '_Splat0', '_Splat1', '_Splat2', '_Splat3', '_LightMap']) {\n      if (!i.loc[s]) continue; const un = gl.getUniform(p, i.loc[s]); gl.activeTexture(gl.TEXTURE0 + un);\n      const t = gl.getParameter(gl.TEXTURE_BINDING_2D); const sm = gl.getParameter(gl.SAMPLER_BINDING);\n      const k = (blend ? 'add ' : 'first ') + s + ' tex' + F.id(t) + ' smp' + F.id(sm);\n      if (!vistos[k]) {\n        const r = { tex: F.id(t) };\n        r.texMin = gl.getTexParameter(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER); r.texMag = gl.getTexParameter(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER);\n        r.texBase = gl.getTexParameter(gl.TEXTURE_2D, gl.TEXTURE_BASE_LEVEL); r.texMaxLevel = gl.getTexParameter(gl.TEXTURE_2D, gl.TEXTURE_MAX_LEVEL);\n        r.texAniso = ext ? gl.getTexParameter(gl.TEXTURE_2D, ANI) : null; r.texImutavel = gl.getTexParameter(gl.TEXTURE_2D, gl.TEXTURE_IMMUTABLE_LEVELS);\n        if (sm) { r.smpMin = gl.getSamplerParameter(sm, gl.TEXTURE_MIN_FILTER); r.smpMag = gl.getSamplerParameter(sm, gl.TEXTURE_MAG_FILTER); r.smpMinLod = gl.getSamplerParameter(sm, gl.TEXTURE_MIN_LOD); r.smpMaxLod = gl.getSamplerParameter(sm, gl.TEXTURE_MAX_LOD); r.smpAniso = ext ? gl.getSamplerParameter(sm, ANI) : null; }\n        vistos[k] = r;\n      }\n    }\n    gl.activeTexture(at);\n  };\n  for (const f of F.DRAWS) { O[f] = gl[f]; gl[f] = function (...a) { try { pega(); } catch (e) { vistos.erro = String(e); } return O[f].apply(this, a); }; }\n  await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)));\n  for (const f of F.DRAWS) delete gl[f];\n  // tamanho real por textureSize\n  if (!F.prTam) {\n    const vs = '#version 300 es\\nvoid main(){ vec2 p = vec2(float((gl_VertexID<<1)&2), float(gl_VertexID&2)); gl_Position = vec4(p*2.0-1.0,0.0,1.0); }';\n    const fs = '#version 300 es\\nprecision highp float; uniform highp sampler2D t; out vec4 o; void main(){ ivec2 s = textureSize(t, 0); o = vec4(float(s.x/256)/255.0, float(s.x%256)/255.0, float(s.y/256)/255.0, float(s.y%256)/255.0); }';\n    const sh = (tp, src) => { const s = gl.createShader(tp); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };\n    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); F.prTam = pr;\n  }\n  const tam = (tex) => {\n    const s = { fbD: gl.getParameter(gl.DRAW_FRAMEBUFFER_BINDING), fbR: gl.getParameter(gl.READ_FRAMEBUFFER_BINDING), vp: gl.getParameter(gl.VIEWPORT), prog: gl.getParameter(gl.CURRENT_PROGRAM), vao: gl.getParameter(gl.VERTEX_ARRAY_BINDING), cm: gl.getParameter(gl.COLOR_WRITEMASK), pbo: gl.getParameter(gl.PIXEL_PACK_BUFFER_BINDING), at: gl.getParameter(gl.ACTIVE_TEXTURE) };\n    gl.activeTexture(gl.TEXTURE0); const t0 = gl.getParameter(gl.TEXTURE_BINDING_2D); const s0 = gl.getParameter(gl.SAMPLER_BINDING);\n    const en = {}; for (const k of ['BLEND', 'DEPTH_TEST', 'SCISSOR_TEST', 'CULL_FACE', 'STENCIL_TEST', 'RASTERIZER_DISCARD']) { en[k] = gl.isEnabled(gl[k]); gl.disable(gl[k]); }\n    try {\n      if (!F.rtTam) { F.rtTam = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, F.rtTam); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, 1, 1); F.fbTam = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, F.fbTam); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, F.rtTam, 0); F.vaoTam = gl.createVertexArray(); }\n      gl.bindFramebuffer(gl.FRAMEBUFFER, F.fbTam); gl.viewport(0, 0, 1, 1); gl.colorMask(true, true, true, true); gl.useProgram(F.prTam); gl.bindVertexArray(F.vaoTam);\n      gl.bindTexture(gl.TEXTURE_2D, tex); gl.bindSampler(0, null); gl.uniform1i(gl.getUniformLocation(F.prTam, 't'), 0); gl.drawArrays(gl.TRIANGLES, 0, 3);\n      gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null); const px = new Uint8Array(4); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);\n      return (px[0] * 256 + px[1]) + 'x' + (px[2] * 256 + px[3]);\n    } finally {\n      gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, s.fbD); gl.bindFramebuffer(gl.READ_FRAMEBUFFER, s.fbR); gl.viewport(s.vp[0], s.vp[1], s.vp[2], s.vp[3]); gl.useProgram(s.prog); gl.bindVertexArray(s.vao);\n      gl.colorMask(s.cm[0], s.cm[1], s.cm[2], s.cm[3]); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, s.pbo); for (const k in en) if (en[k]) gl.enable(gl[k]);\n      gl.bindTexture(gl.TEXTURE_2D, t0); gl.bindSampler(0, s0); gl.activeTexture(s.at);\n    }\n  };\n  for (const r of Object.values(vistos)) if (r && r.tex) { try { r.tamanho = tam(F.objs.get(r.tex)); } catch (e) { r.tamanho = 'erro ' + e; } }\n  const sistema = Object.values(window.ffLog || {}).map((v) => String(v.texto)).filter((t) => /\\[sistema\\]|qualidade|Detail|quality/i.test(t)).slice(0, 5);\n  return { maxAnisoGpu: ext ? gl.getParameter(ext.MAX_TEXTURE_MAX_ANISOTROPY_EXT) : 'sem extensão', vistos, sistema };\n})()",
+  "valor": {
+   "maxAnisoGpu": 16,
+   "vistos": {
+    "first _Control tex4 smp0": {
+     "tex": 4,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 8,
+     "texAniso": 1,
+     "texImutavel": 9,
+     "tamanho": "256x256"
+    },
+    "first _Splat0 tex5 smp0": {
+     "tex": 5,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 8,
+     "texAniso": 1,
+     "texImutavel": 9,
+     "tamanho": "256x256"
+    },
+    "first _Splat1 tex6 smp0": {
+     "tex": 6,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 8,
+     "texAniso": 1,
+     "texImutavel": 9,
+     "tamanho": "256x256"
+    },
+    "first _Splat2 tex7 smp0": {
+     "tex": 7,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 8,
+     "texAniso": 1,
+     "texImutavel": 9,
+     "tamanho": "256x256"
+    },
+    "first _Splat3 tex8 smp0": {
+     "tex": 8,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 8,
+     "texAniso": 1,
+     "texImutavel": 9,
+     "tamanho": "256x256"
+    },
+    "first _LightMap tex9 smp0": {
+     "tex": 9,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 10,
+     "texAniso": 1,
+     "texImutavel": 11,
+     "tamanho": "1024x1024"
+    },
+    "first _Control tex388 smp0": {
+     "tex": 388,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 8,
+     "texAniso": 1,
+     "texImutavel": 9,
+     "tamanho": "256x256"
+    },
+    "first _Splat1 tex22 smp0": {
+     "tex": 22,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 8,
+     "texAniso": 1,
+     "texImutavel": 9,
+     "tamanho": "256x256"
+    },
+    "first _Splat2 tex6 smp0": {
+     "tex": 6,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 8,
+     "texAniso": 1,
+     "texImutavel": 9,
+     "tamanho": "256x256"
+    },
+    "first _Splat3 tex389 smp0": {
+     "tex": 389,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 8,
+     "texAniso": 1,
+     "texImutavel": 9,
+     "tamanho": "256x256"
+    },
+    "first _LightMap tex390 smp0": {
+     "tex": 390,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 10,
+     "texAniso": 1,
+     "texImutavel": 11,
+     "tamanho": "1024x1024"
+    },
+    "first _Control tex391 smp0": {
+     "tex": 391,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 8,
+     "texAniso": 1,
+     "texImutavel": 9,
+     "tamanho": "256x256"
+    },
+    "first _Splat1 tex7 smp0": {
+     "tex": 7,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 8,
+     "texAniso": 1,
+     "texImutavel": 9,
+     "tamanho": "256x256"
+    },
+    "first _LightMap tex392 smp0": {
+     "tex": 392,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 10,
+     "texAniso": 1,
+     "texImutavel": 11,
+     "tamanho": "1024x1024"
+    },
+    "add _Control tex18 smp0": {
+     "tex": 18,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 8,
+     "texAniso": 1,
+     "texImutavel": 9,
+     "tamanho": "256x256"
+    },
+    "add _Splat0 tex19 smp0": {
+     "tex": 19,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 8,
+     "texAniso": 1,
+     "texImutavel": 9,
+     "tamanho": "256x256"
+    },
+    "add _Splat1 tex20 smp0": {
+     "tex": 20,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 8,
+     "texAniso": 1,
+     "texImutavel": 9,
+     "tamanho": "256x256"
+    },
+    "add _Splat2 tex21 smp0": {
+     "tex": 21,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 8,
+     "texAniso": 1,
+     "texImutavel": 9,
+     "tamanho": "256x256"
+    },
+    "add _Splat3 tex22 smp0": {
+     "tex": 22,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 8,
+     "texAniso": 1,
+     "texImutavel": 9,
+     "tamanho": "256x256"
+    },
+    "add _LightMap tex9 smp0": {
+     "tex": 9,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 10,
+     "texAniso": 1,
+     "texImutavel": 11,
+     "tamanho": "1024x1024"
+    },
+    "add _Control tex393 smp0": {
+     "tex": 393,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 8,
+     "texAniso": 1,
+     "texImutavel": 9,
+     "tamanho": "256x256"
+    },
+    "add _Splat0 tex394 smp0": {
+     "tex": 394,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 8,
+     "texAniso": 1,
+     "texImutavel": 9,
+     "tamanho": "256x256"
+    },
+    "add _Splat1 tex395 smp0": {
+     "tex": 395,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 8,
+     "texAniso": 1,
+     "texImutavel": 9,
+     "tamanho": "256x256"
+    },
+    "add _Splat2 tex396 smp0": {
+     "tex": 396,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 8,
+     "texAniso": 1,
+     "texImutavel": 9,
+     "tamanho": "256x256"
+    },
+    "add _Splat3 tex28 smp0": {
+     "tex": 28,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 1000,
+     "texAniso": 1,
+     "texImutavel": 0,
+     "tamanho": "4x4"
+    },
+    "add _LightMap tex390 smp0": {
+     "tex": 390,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 10,
+     "texAniso": 1,
+     "texImutavel": 11,
+     "tamanho": "1024x1024"
+    },
+    "add _Control tex397 smp0": {
+     "tex": 397,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 8,
+     "texAniso": 1,
+     "texImutavel": 9,
+     "tamanho": "256x256"
+    },
+    "add _Splat0 tex21 smp0": {
+     "tex": 21,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 8,
+     "texAniso": 1,
+     "texImutavel": 9,
+     "tamanho": "256x256"
+    },
+    "add _Splat1 tex27 smp0": {
+     "tex": 27,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 8,
+     "texAniso": 1,
+     "texImutavel": 9,
+     "tamanho": "256x256"
+    },
+    "add _Splat2 tex398 smp0": {
+     "tex": 398,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 8,
+     "texAniso": 1,
+     "texImutavel": 9,
+     "tamanho": "256x256"
+    },
+    "add _Splat3 tex399 smp0": {
+     "tex": 399,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 8,
+     "texAniso": 1,
+     "texImutavel": 9,
+     "tamanho": "256x256"
+    },
+    "add _LightMap tex392 smp0": {
+     "tex": 392,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 10,
+     "texAniso": 1,
+     "texImutavel": 11,
+     "tamanho": "1024x1024"
+    },
+    "add _Control tex26 smp0": {
+     "tex": 26,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 8,
+     "texAniso": 1,
+     "texImutavel": 9,
+     "tamanho": "256x256"
+    },
+    "add _Splat0 tex27 smp0": {
+     "tex": 27,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 8,
+     "texAniso": 1,
+     "texImutavel": 9,
+     "tamanho": "256x256"
+    },
+    "add _Splat1 tex28 smp0": {
+     "tex": 28,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 1000,
+     "texAniso": 1,
+     "texImutavel": 0,
+     "tamanho": "4x4"
+    },
+    "add _Splat2 tex28 smp0": {
+     "tex": 28,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 1000,
+     "texAniso": 1,
+     "texImutavel": 0,
+     "tamanho": "4x4"
+    },
+    "add _Control tex400 smp0": {
+     "tex": 400,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 8,
+     "texAniso": 1,
+     "texImutavel": 9,
+     "tamanho": "256x256"
+    },
+    "add _Splat0 tex33 smp0": {
+     "tex": 33,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 8,
+     "texAniso": 1,
+     "texImutavel": 9,
+     "tamanho": "256x256"
+    },
+    "add _Splat1 tex31 smp0": {
+     "tex": 31,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 8,
+     "texAniso": 1,
+     "texImutavel": 9,
+     "tamanho": "256x256"
+    },
+    "add _Splat2 tex32 smp0": {
+     "tex": 32,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 8,
+     "texAniso": 1,
+     "texImutavel": 9,
+     "tamanho": "256x256"
+    },
+    "add _Splat3 tex401 smp0": {
+     "tex": 401,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 8,
+     "texAniso": 1,
+     "texImutavel": 9,
+     "tamanho": "256x256"
+    },
+    "add _Control tex402 smp0": {
+     "tex": 402,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 8,
+     "texAniso": 1,
+     "texImutavel": 9,
+     "tamanho": "256x256"
+    },
+    "add _Splat3 tex32 smp0": {
+     "tex": 32,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 8,
+     "texAniso": 1,
+     "texImutavel": 9,
+     "tamanho": "256x256"
+    },
+    "add _Control tex34 smp0": {
+     "tex": 34,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 8,
+     "texAniso": 1,
+     "texImutavel": 9,
+     "tamanho": "256x256"
+    },
+    "add _Splat3 tex35 smp0": {
+     "tex": 35,
+     "texMin": 9729,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 0,
+     "texAniso": 1,
+     "texImutavel": 1,
+     "tamanho": "4x4"
+    },
+    "add _Control tex403 smp0": {
+     "tex": 403,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 8,
+     "texAniso": 1,
+     "texImutavel": 9,
+     "tamanho": "256x256"
+    },
+    "add _Splat0 tex404 smp0": {
+     "tex": 404,
+     "texMin": 9985,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 8,
+     "texAniso": 1,
+     "texImutavel": 9,
+     "tamanho": "256x256"
+    },
+    "add _Splat1 tex35 smp0": {
+     "tex": 35,
+     "texMin": 9729,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 0,
+     "texAniso": 1,
+     "texImutavel": 1,
+     "tamanho": "4x4"
+    },
+    "add _Splat2 tex35 smp0": {
+     "tex": 35,
+     "texMin": 9729,
+     "texMag": 9729,
+     "texBase": 0,
+     "texMaxLevel": 0,
+     "texAniso": 1,
+     "texImutavel": 1,
+     "tamanho": "4x4"
+    }
+   },
+   "sistema": [
+    "[sistema] nucleos unity=1 entregue=18 memoriaVideo=512 memoria unity=251 entregue=32768 gpu=ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)\n"
+   ]
+  },
+  "aos_s": 236.8
+ }
+]

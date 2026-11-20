@@ -1,0 +1,129 @@
+[     0 s] navegando para http://127.0.0.1:23310/?auto=1 (Chrome Chrome/157.0.8103.79, ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)); espera console:conexão ao shard aberta até 400 s
+[robô] autologin.json respondido com a credencial de fusionfall-teste2.env
+[   7.5 s] evento alcançado: console:conexão ao shard aberta; esperando a página ficar estável
+[   8.1 s] página estável 1.1 s depois do evento; medindo 3 s
+[   8.3 s] captura evento (pedida aos 8.1 s): captura-01-evento.png (não preta=true, cores 100000)
+[   8.3 s] ação {"clique":[510,319]}
+[   8.3 s] ação {"clique":[600,250]}
+[   9.3 s] ação {"espera":1}
+[   9.4 s] ação {"avalia":"(()=>{if(!window.__dc){const c={d:0,v:0,f:0};window.__dc=c;for(const P of [WebGL2RenderingContext.prototype,WebGLRenderingContext.prototype]){for(const m of ['drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced','drawRangeElements']){const o=P[m];if(!o)continue;const iv=m==='drawRangeElements'?3:1;P[m]=function(...a){c.d++;c.v+=(a[iv]|0);return o.apply(this,a)}}}const t=()=>{c.f++;requestAnimationFrame(t)};requestAnimationFrame(t)}return JSON.stringify(window.__dc)})()","valor":"{\"d\":0,\"v\":0,\"f\":0}"}
+[   9.4 s] ação {"avalia":"(()=>{const n=[\"Map_00_00\", \"Map_00_01\", \"Map_00_02\", \"Map_01_00\", \"Map_01_01\", \"Map_01_02\", \"Map_02_00\", \"Map_02_01\", \"Map_02_02\", \"Map_10_00\", \"Map_10_01\", \"Map_10_02\", \"Map_11_00\", \"Map_11_01\", \"Map_11_02\", \"Map_11_03\", \"Map_11_04\", \"Map_12_00\", \"Map_12_01\", \"Map_12_02\", \"Map_12_03\", \"Map_12_04\", \"Map_13_00\", \"Map_13_01\", \"Map_13_02\", \"Map_13_03\", \"Map_13_04\", \"Map_14_00\", \"Map_14_01\", \"Map_14_02\", \"Map_14_03\", \"Map_14_12\", \"Map_14_14\", \"Map_15_00\", \"Map_15_01\", \"Map_15_02\", \"Map_15_03\", \"Map_15_12\"];for(const x of n){try{window.ffUnity.SendMessage(x,'__sonda')}catch(e){}}const c=window.__dc||{};return JSON.stringify({t:performance.now()|0,d:c.d,v:c.v,f:c.f})})()","valor":"{\"t\":9370,\"d\":22,\"v\":1116,\"f\":1}"}
+[   9.6 s] captura C-000 (pedida aos 9.4 s): captura-02-C-000.png (não preta=true, cores 100000)
+[   9.6 s] ação {"captura":"C-000"}
+[  10.0 s] console: 213 mensagens (202 textos distintos), 0 erros; servidor: 13 linhas novas
+[  12.6 s] ação {"tecla":"s","ms":3000}
+[  15.6 s] ação {"tecla":"s","ms":3000}
+[  18.6 s] ação {"tecla":"s","ms":3000}
+[  20.0 s] console: 230 mensagens (211 textos distintos), 0 erros; servidor: 49 linhas novas
+[  21.6 s] ação {"tecla":"s","ms":3000}
+[  24.6 s] ação {"tecla":"s","ms":3000}
+[  24.6 s] ação {"avalia":"(()=>{const n=[\"Map_00_00\", \"Map_00_01\", \"Map_00_02\", \"Map_01_00\", \"Map_01_01\", \"Map_01_02\", \"Map_02_00\", \"Map_02_01\", \"Map_02_02\", \"Map_10_00\", \"Map_10_01\", \"Map_10_02\", \"Map_11_00\", \"Map_11_01\", \"Map_11_02\", \"Map_11_03\", \"Map_11_04\", \"Map_12_00\", \"Map_12_01\", \"Map_12_02\", \"Map_12_03\", \"Map_12_04\", \"Map_13_00\", \"Map_13_01\", \"Map_13_02\", \"Map_13_03\", \"Map_13_04\", \"Map_14_00\", \"Map_14_01\", \"Map_14_02\", \"Map_14_03\", \"Map_14_12\", \"Map_14_14\", \"Map_15_00\", \"Map_15_01\", \"Map_15_02\", \"Map_15_03\", \"Map_15_12\"];for(const x of n){try{window.ffUnity.SendMessage(x,'__sonda')}catch(e){}}const c=window.__dc||{};return JSON.stringify({t:performance.now()|0,d:c.d,v:c.v,f:c.f})})()","valor":"{\"t\":24614,\"d\":838077,\"v\":617414343,\"f\":890}"}
+[  24.8 s] captura C-anda-015 (pedida aos 24.6 s): captura-03-C-anda-015.png (não preta=true, cores 100000)
+[  24.8 s] ação {"captura":"C-anda-015"}
+[  27.8 s] ação {"tecla":"s","ms":3000}
+[  30.1 s] console: 269 mensagens (214 textos distintos), 0 erros; servidor: 82 linhas novas
+[  30.8 s] ação {"tecla":"s","ms":3000}
+[  33.8 s] ação {"tecla":"s","ms":3000}
+[  36.9 s] ação {"tecla":"s","ms":3000}
+[  39.9 s] ação {"tecla":"s","ms":3000}
+[  40.1 s] console: 269 mensagens (214 textos distintos), 0 erros; servidor: 143 linhas novas
+[  42.9 s] ação {"tecla":"s","ms":3000}
+[  43.0 s] ação {"avalia":"(()=>{const n=[\"Map_00_00\", \"Map_00_01\", \"Map_00_02\", \"Map_01_00\", \"Map_01_01\", \"Map_01_02\", \"Map_02_00\", \"Map_02_01\", \"Map_02_02\", \"Map_10_00\", \"Map_10_01\", \"Map_10_02\", \"Map_11_00\", \"Map_11_01\", \"Map_11_02\", \"Map_11_03\", \"Map_11_04\", \"Map_12_00\", \"Map_12_01\", \"Map_12_02\", \"Map_12_03\", \"Map_12_04\", \"Map_13_00\", \"Map_13_01\", \"Map_13_02\", \"Map_13_03\", \"Map_13_04\", \"Map_14_00\", \"Map_14_01\", \"Map_14_02\", \"Map_14_03\", \"Map_14_12\", \"Map_14_14\", \"Map_15_00\", \"Map_15_01\", \"Map_15_02\", \"Map_15_03\", \"Map_15_12\"];for(const x of n){try{window.ffUnity.SendMessage(x,'__sonda')}catch(e){}}const c=window.__dc||{};return JSON.stringify({t:performance.now()|0,d:c.d,v:c.v,f:c.f})})()","valor":"{\"t\":42956,\"d\":1863863,\"v\":1380999948,\"f\":1937}"}
+[  43.3 s] captura C-anda-033 (pedida aos 43 s): captura-04-C-anda-033.png (não preta=true, cores 100000)
+[  43.3 s] ação {"captura":"C-anda-033"}
+[  48.3 s] ação {"espera":5}
+[  48.3 s] ação {"avalia":"(()=>{const n=[\"Map_00_00\", \"Map_00_01\", \"Map_00_02\", \"Map_01_00\", \"Map_01_01\", \"Map_01_02\", \"Map_02_00\", \"Map_02_01\", \"Map_02_02\", \"Map_10_00\", \"Map_10_01\", \"Map_10_02\", \"Map_11_00\", \"Map_11_01\", \"Map_11_02\", \"Map_11_03\", \"Map_11_04\", \"Map_12_00\", \"Map_12_01\", \"Map_12_02\", \"Map_12_03\", \"Map_12_04\", \"Map_13_00\", \"Map_13_01\", \"Map_13_02\", \"Map_13_03\", \"Map_13_04\", \"Map_14_00\", \"Map_14_01\", \"Map_14_02\", \"Map_14_03\", \"Map_14_12\", \"Map_14_14\", \"Map_15_00\", \"Map_15_01\", \"Map_15_02\", \"Map_15_03\", \"Map_15_12\"];for(const x of n){try{window.ffUnity.SendMessage(x,'__sonda')}catch(e){}}const c=window.__dc||{};return JSON.stringify({t:performance.now()|0,d:c.d,v:c.v,f:c.f})})()","valor":"{\"t\":48334,\"d\":2175550,\"v\":1612511115,\"f\":2256}"}
+[  48.5 s] captura C-parado-005 (pedida aos 48.3 s): captura-05-C-parado-005.png (não preta=true, cores 100000)
+[  48.5 s] ação {"captura":"C-parado-005"}
+[  50.1 s] console: 345 mensagens (214 textos distintos), 0 erros; servidor: 187 linhas novas
+[  53.5 s] ação {"espera":5}
+[  53.6 s] ação {"avalia":"(()=>{const n=[\"Map_00_00\", \"Map_00_01\", \"Map_00_02\", \"Map_01_00\", \"Map_01_01\", \"Map_01_02\", \"Map_02_00\", \"Map_02_01\", \"Map_02_02\", \"Map_10_00\", \"Map_10_01\", \"Map_10_02\", \"Map_11_00\", \"Map_11_01\", \"Map_11_02\", \"Map_11_03\", \"Map_11_04\", \"Map_12_00\", \"Map_12_01\", \"Map_12_02\", \"Map_12_03\", \"Map_12_04\", \"Map_13_00\", \"Map_13_01\", \"Map_13_02\", \"Map_13_03\", \"Map_13_04\", \"Map_14_00\", \"Map_14_01\", \"Map_14_02\", \"Map_14_03\", \"Map_14_12\", \"Map_14_14\", \"Map_15_00\", \"Map_15_01\", \"Map_15_02\", \"Map_15_03\", \"Map_15_12\"];for(const x of n){try{window.ffUnity.SendMessage(x,'__sonda')}catch(e){}}const c=window.__dc||{};return JSON.stringify({t:performance.now()|0,d:c.d,v:c.v,f:c.f})})()","valor":"{\"t\":53562,\"d\":2482032,\"v\":1840187733,\"f\":2570}"}
+[  53.8 s] captura C-parado-010 (pedida aos 53.6 s): captura-06-C-parado-010.png (não preta=true, cores 100000)
+[  53.8 s] ação {"captura":"C-parado-010"}
+[  60.1 s] console: 383 mensagens (214 textos distintos), 0 erros; servidor: 187 linhas novas
+[  63.8 s] ação {"espera":10}
+[  63.8 s] ação {"avalia":"(()=>{const n=[\"Map_00_00\", \"Map_00_01\", \"Map_00_02\", \"Map_01_00\", \"Map_01_01\", \"Map_01_02\", \"Map_02_00\", \"Map_02_01\", \"Map_02_02\", \"Map_10_00\", \"Map_10_01\", \"Map_10_02\", \"Map_11_00\", \"Map_11_01\", \"Map_11_02\", \"Map_11_03\", \"Map_11_04\", \"Map_12_00\", \"Map_12_01\", \"Map_12_02\", \"Map_12_03\", \"Map_12_04\", \"Map_13_00\", \"Map_13_01\", \"Map_13_02\", \"Map_13_03\", \"Map_13_04\", \"Map_14_00\", \"Map_14_01\", \"Map_14_02\", \"Map_14_03\", \"Map_14_12\", \"Map_14_14\", \"Map_15_00\", \"Map_15_01\", \"Map_15_02\", \"Map_15_03\", \"Map_15_12\"];for(const x of n){try{window.ffUnity.SendMessage(x,'__sonda')}catch(e){}}const c=window.__dc||{};return JSON.stringify({t:performance.now()|0,d:c.d,v:c.v,f:c.f})})()","valor":"{\"t\":63796,\"d\":3082313,\"v\":2285510649,\"f\":3184}"}
+[    64 s] captura C-parado-020 (pedida aos 63.8 s): captura-07-C-parado-020.png (não preta=true, cores 100000)
+[  64.0 s] ação {"captura":"C-parado-020"}
+[  70.1 s] console: 421 mensagens (214 textos distintos), 0 erros; servidor: 188 linhas novas
+[  74.0 s] ação {"espera":10}
+[  74.1 s] ação {"avalia":"(()=>{const n=[\"Map_00_00\", \"Map_00_01\", \"Map_00_02\", \"Map_01_00\", \"Map_01_01\", \"Map_01_02\", \"Map_02_00\", \"Map_02_01\", \"Map_02_02\", \"Map_10_00\", \"Map_10_01\", \"Map_10_02\", \"Map_11_00\", \"Map_11_01\", \"Map_11_02\", \"Map_11_03\", \"Map_11_04\", \"Map_12_00\", \"Map_12_01\", \"Map_12_02\", \"Map_12_03\", \"Map_12_04\", \"Map_13_00\", \"Map_13_01\", \"Map_13_02\", \"Map_13_03\", \"Map_13_04\", \"Map_14_00\", \"Map_14_01\", \"Map_14_02\", \"Map_14_03\", \"Map_14_12\", \"Map_14_14\", \"Map_15_00\", \"Map_15_01\", \"Map_15_02\", \"Map_15_03\", \"Map_15_12\"];for(const x of n){try{window.ffUnity.SendMessage(x,'__sonda')}catch(e){}}const c=window.__dc||{};return JSON.stringify({t:performance.now()|0,d:c.d,v:c.v,f:c.f})})()","valor":"{\"t\":74051,\"d\":3675154,\"v\":2725690593,\"f\":3790}"}
+[  74.3 s] captura C-parado-030 (pedida aos 74.1 s): captura-08-C-parado-030.png (não preta=true, cores 100000)
+[  74.3 s] ação {"captura":"C-parado-030"}
+[  80.1 s] console: 459 mensagens (214 textos distintos), 0 erros; servidor: 188 linhas novas
+[  89.3 s] ação {"espera":15}
+[  89.4 s] ação {"avalia":"(()=>{const n=[\"Map_00_00\", \"Map_00_01\", \"Map_00_02\", \"Map_01_00\", \"Map_01_01\", \"Map_01_02\", \"Map_02_00\", \"Map_02_01\", \"Map_02_02\", \"Map_10_00\", \"Map_10_01\", \"Map_10_02\", \"Map_11_00\", \"Map_11_01\", \"Map_11_02\", \"Map_11_03\", \"Map_11_04\", \"Map_12_00\", \"Map_12_01\", \"Map_12_02\", \"Map_12_03\", \"Map_12_04\", \"Map_13_00\", \"Map_13_01\", \"Map_13_02\", \"Map_13_03\", \"Map_13_04\", \"Map_14_00\", \"Map_14_01\", \"Map_14_02\", \"Map_14_03\", \"Map_14_12\", \"Map_14_14\", \"Map_15_00\", \"Map_15_01\", \"Map_15_02\", \"Map_15_03\", \"Map_15_12\"];for(const x of n){try{window.ffUnity.SendMessage(x,'__sonda')}catch(e){}}const c=window.__dc||{};return JSON.stringify({t:performance.now()|0,d:c.d,v:c.v,f:c.f})})()","valor":"{\"t\":89367,\"d\":4442155,\"v\":3295108293,\"f\":4574}"}
+[  89.7 s] captura C-parado-045 (pedida aos 89.4 s): captura-09-C-parado-045.png (não preta=true, cores 100000)
+[  89.8 s] ação {"captura":"C-parado-045"}
+[  90.2 s] console: 497 mensagens (214 textos distintos), 0 erros; servidor: 189 linhas novas
+[ 100.2 s] console: 497 mensagens (214 textos distintos), 0 erros; servidor: 189 linhas novas
+[ 104.8 s] ação {"espera":15}
+[ 104.9 s] ação {"avalia":"(()=>{const n=[\"Map_00_00\", \"Map_00_01\", \"Map_00_02\", \"Map_01_00\", \"Map_01_01\", \"Map_01_02\", \"Map_02_00\", \"Map_02_01\", \"Map_02_02\", \"Map_10_00\", \"Map_10_01\", \"Map_10_02\", \"Map_11_00\", \"Map_11_01\", \"Map_11_02\", \"Map_11_03\", \"Map_11_04\", \"Map_12_00\", \"Map_12_01\", \"Map_12_02\", \"Map_12_03\", \"Map_12_04\", \"Map_13_00\", \"Map_13_01\", \"Map_13_02\", \"Map_13_03\", \"Map_13_04\", \"Map_14_00\", \"Map_14_01\", \"Map_14_02\", \"Map_14_03\", \"Map_14_12\", \"Map_14_14\", \"Map_15_00\", \"Map_15_01\", \"Map_15_02\", \"Map_15_03\", \"Map_15_12\"];for(const x of n){try{window.ffUnity.SendMessage(x,'__sonda')}catch(e){}}const c=window.__dc||{};return JSON.stringify({t:performance.now()|0,d:c.d,v:c.v,f:c.f})})()","valor":"{\"t\":104851,\"d\":5077547,\"v\":3766369374,\"f\":5223}"}
+[ 105.2 s] captura C-parado-060 (pedida aos 104.9 s): captura-10-C-parado-060.png (não preta=true, cores 100000)
+[ 105.3 s] ação {"captura":"C-parado-060"}
+[ 110.2 s] console: 535 mensagens (214 textos distintos), 0 erros; servidor: 192 linhas novas
+[ 120.2 s] console: 535 mensagens (214 textos distintos), 0 erros; servidor: 193 linhas novas
+[ 120.3 s] ação {"espera":15}
+[ 120.3 s] ação {"avalia":"(()=>{const n=[\"Map_00_00\", \"Map_00_01\", \"Map_00_02\", \"Map_01_00\", \"Map_01_01\", \"Map_01_02\", \"Map_02_00\", \"Map_02_01\", \"Map_02_02\", \"Map_10_00\", \"Map_10_01\", \"Map_10_02\", \"Map_11_00\", \"Map_11_01\", \"Map_11_02\", \"Map_11_03\", \"Map_11_04\", \"Map_12_00\", \"Map_12_01\", \"Map_12_02\", \"Map_12_03\", \"Map_12_04\", \"Map_13_00\", \"Map_13_01\", \"Map_13_02\", \"Map_13_03\", \"Map_13_04\", \"Map_14_00\", \"Map_14_01\", \"Map_14_02\", \"Map_14_03\", \"Map_14_12\", \"Map_14_14\", \"Map_15_00\", \"Map_15_01\", \"Map_15_02\", \"Map_15_03\", \"Map_15_12\"];for(const x of n){try{window.ffUnity.SendMessage(x,'__sonda')}catch(e){}}const c=window.__dc||{};return JSON.stringify({t:performance.now()|0,d:c.d,v:c.v,f:c.f})})()","valor":"{\"t\":120279,\"d\":5851175,\"v\":4340860593,\"f\":6014}"}
+[ 120.5 s] captura C-parado-075 (pedida aos 120.3 s): captura-11-C-parado-075.png (não preta=true, cores 100000)
+[ 120.5 s] ação {"captura":"C-parado-075"}
+[ 123.9 s] captura fim (pedida aos 123.7 s): captura-12-fim.png (não preta=true, cores 100000)
+Robô L01 — http://127.0.0.1:23310/?auto=1
+Início 2026-11-20T00:10:56.242Z  duração 123.7 s  GPU padrao (ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version))  janela 1020x638x1
+Espera: console:conexão ao shard aberta  →  alcançado aos 7 s  fim: ações + 3 s
+P3: evento=true captura_nao_preta=true erros_novos=sem base passou=sem base
+
+A página levou 1.1 s para ficar estável depois do evento.
+FPS na janela 8.1–123.7 s (depois que a página ficou estável após o evento (30 quadros seguidos abaixo de 100 ms)): 6289 quadros em 115.6 s, FPS mediano 59.9, médio 54.4, p95 33.3 ms, máx 200 ms, travadas (>100 ms) 1 somando 0.2 s
+FPS na rodada inteira: 6536 quadros em 123.7 s, FPS mediano 59.9, médio 52.8, p95 33.3 ms, máx 1316.6 ms, travadas (>100 ms) 5 somando 4.1 s
+Maiores travadas: 1316.6 ms aos 0.3 s; 1199.9 ms aos 3.6 s; 866.6 ms aos 6.1 s; 483.3 ms aos 7.1 s; 200 ms aos 10.1 s
+
+Servidor (linhas novas: 193): P_CL2LS 2, P_CL2FE 170, entradas 1, pedidos de login 1 (página enviou 1), recusas de login 0
+       1  P_CL2LS_REQ_LOGIN
+       1  P_CL2LS_REQ_CHAR_SELECT
+     104  P_CL2FE_REQ_PC_MOVE
+      50  P_CL2FE_REQ_PC_JUMP
+       6  P_CL2FE_REQ_PC_STOP
+       5  P_CL2FE_REP_LIVE_CHECK
+       2  P_CL2FE_REQ_PC_LOADING_COMPLETE
+       1  P_CL2FE_REQ_PC_ENTER
+       1  P_CL2FE_REQ_PC_GOTO
+       1  P_CL2FE_REQ_PC_EMAIL_UPDATE_CHECK
+  eventos:
+       2  [INFO] Saving 2 players to DB...
+       2  [INFO] Done.
+       1  New login connection! 127.0.0.1
+       1  Login Server: Login success. Welcome ffteste4c1c4b [6]
+       1  Login Server: Loaded 1 character
+       1  Login Server: Selected character [3]
+       1  Connecting to shard server
+       1  Login Server: Account [6] disconnected from login server
+       1  New shard connection! 127.0.0.1
+       1  (GM) Funny Benoitangel [3] has joined!
+       1  2 players
+
+Capturas:
+  evento pedida aos 8.1 s, pronta aos 8.3 s: captura-01-evento.png  canvas visível 850x638, claros 0.693, cores 100000, não preta=true
+  C-000 pedida aos 9.4 s, pronta aos 9.6 s: captura-02-C-000.png  canvas visível 850x638, claros 0.693, cores 100000, não preta=true
+  C-anda-015 pedida aos 24.6 s, pronta aos 24.8 s: captura-03-C-anda-015.png  canvas visível 850x638, claros 0.956, cores 100000, não preta=true
+  C-anda-033 pedida aos 43 s, pronta aos 43.3 s: captura-04-C-anda-033.png  canvas visível 850x638, claros 0.959, cores 100000, não preta=true
+  C-parado-005 pedida aos 48.3 s, pronta aos 48.5 s: captura-05-C-parado-005.png  canvas visível 850x638, claros 0.956, cores 100000, não preta=true
+  C-parado-010 pedida aos 53.6 s, pronta aos 53.8 s: captura-06-C-parado-010.png  canvas visível 850x638, claros 0.957, cores 100000, não preta=true
+  C-parado-020 pedida aos 63.8 s, pronta aos 64 s: captura-07-C-parado-020.png  canvas visível 850x638, claros 0.948, cores 100000, não preta=true
+  C-parado-030 pedida aos 74.1 s, pronta aos 74.3 s: captura-08-C-parado-030.png  canvas visível 850x638, claros 0.957, cores 100000, não preta=true
+  C-parado-045 pedida aos 89.4 s, pronta aos 89.7 s: captura-09-C-parado-045.png  canvas visível 850x638, claros 0.949, cores 100000, não preta=true
+  C-parado-060 pedida aos 104.9 s, pronta aos 105.2 s: captura-10-C-parado-060.png  canvas visível 850x638, claros 0.957, cores 100000, não preta=true
+  C-parado-075 pedida aos 120.3 s, pronta aos 120.5 s: captura-11-C-parado-075.png  canvas visível 850x638, claros 0.957, cores 100000, não preta=true
+  fim pedida aos 123.7 s, pronta aos 123.9 s: captura-12-fim.png  canvas visível 850x638, claros 0.96, cores 100000, não preta=true
+
+Console: 0 erros em 0 grupos, 27 avisos em 4 grupos, 546 logs em 193 grupos
+window.ffLog (contagem da página): log 546 em 193 chaves, warn 8 em 2 chaves
+ERROS (0 grupos):
+AVISOS (4 grupos):
+      13  [1.6 s] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://127.0.0.1:23310/Build/webgl-trabalho.framework.js)
+       6  [0.3 s] WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://127.0.0.1:23310/Build/webgl-trabalho.framework.js)
+       4  [8.3 s] [pagina] trava do ponteiro recusada: WrongDocumentError
+          ↳ (anônima)@?auto=1:10
+       4  [8.8 s] Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name:
+
+Chrome fechado: processos restantes do perfil 0, perfil apagado true

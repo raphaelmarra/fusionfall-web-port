@@ -1,0 +1,74 @@
+[
+ {
+  "move": {
+   "de": [
+    510,
+    250
+   ],
+   "para": [
+    510,
+    420
+   ],
+   "botao": "right",
+   "passos": 20,
+   "ms": 20
+  },
+  "aos_s": 92.7
+ },
+ {
+  "espera": 1,
+  "aos_s": 93.4
+ },
+ {
+  "captura": "olha-baixo",
+  "aos_s": 94.4
+ },
+ {
+  "move": {
+   "de": [
+    400,
+    300
+   ],
+   "para": [
+    700,
+    300
+   ],
+   "botao": "right",
+   "passos": 20,
+   "ms": 20
+  },
+  "aos_s": 94.8
+ },
+ {
+  "espera": 1,
+  "aos_s": 95.5
+ },
+ {
+  "captura": "olha-girado",
+  "aos_s": 96.5
+ },
+ {
+  "move": {
+   "de": [
+    400,
+    300
+   ],
+   "para": [
+    700,
+    300
+   ],
+   "botao": "right",
+   "passos": 20,
+   "ms": 20
+  },
+  "aos_s": 96.9
+ },
+ {
+  "espera": 1,
+  "aos_s": 97.6
+ },
+ {
+  "captura": "olha-girado2",
+  "aos_s": 98.6
+ }
+]

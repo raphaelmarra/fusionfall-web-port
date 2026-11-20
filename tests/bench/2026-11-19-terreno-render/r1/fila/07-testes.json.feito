@@ -1,0 +1,76 @@
+[
+ {
+  "move": {
+   "de": [
+    510,
+    420
+   ],
+   "para": [
+    510,
+    250
+   ],
+   "botao": "right",
+   "passos": 20,
+   "ms": 20
+  },
+  "aos_s": 368.5
+ },
+ {
+  "espera": 1.5,
+  "aos_s": 369.2
+ },
+ {
+  "captura": "A-normal",
+  "aos_s": 370.7
+ },
+ {
+  "avalia": "(// Gancho persistente nos desenhos de terreno com blend (AddPass). MODO: pula | magenta | semprof | pulaprimeiro | nada.\n// window.__ffTira() remove. Opcional: window.__ffSoControle = <id da textura de controle> limita ao grupo.\n((MODO) => {\n  const F = window.__ff; const gl = F.gl;\n  if (window.__ffTira) window.__ffTira();\n  let mag = window.__ffMagenta;\n  if (!mag) { const u = salva(); mag = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, mag); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([255, 0, 255, 255])); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST); restaura(u); window.__ffMagenta = mag; }\n  function salva() { const at = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE0); const t = gl.getParameter(gl.TEXTURE_BINDING_2D); gl.activeTexture(at); return { at, t }; }\n  function restaura(u) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, u.t); gl.activeTexture(u.at); }\n  const O = {}; const cont = { alvo: 0, outros: 0 };\n  for (const f of F.DRAWS) {\n    O[f] = gl[f];\n    gl[f] = function (...a) {\n      const p = gl.getParameter(gl.CURRENT_PROGRAM); const i = p && F.info(p);\n      if (!i || !i.terreno) return O[f].apply(this, a);\n      const blend = gl.isEnabled(gl.BLEND);\n      const ctl = F.id(F.tex2d(gl.getUniform(p, i.loc._Control)));\n      const ehAdd = blend && (window.__ffSoControle == null || window.__ffSoControle === ctl);\n      if (MODO === 'pulaprimeiro') { if (!blend) { cont.alvo++; return; } cont.outros++; return O[f].apply(this, a); }\n      if (!ehAdd) { cont.outros++; return O[f].apply(this, a); }\n      cont.alvo++;\n      if (MODO === 'pula') return;\n      if (MODO === 'semprof') { const dt = gl.isEnabled(gl.DEPTH_TEST); gl.disable(gl.DEPTH_TEST); const r = O[f].apply(this, a); if (dt) gl.enable(gl.DEPTH_TEST); return r; }\n      if (MODO === 'magenta') {\n        const at = gl.getParameter(gl.ACTIVE_TEXTURE); const antes = [];\n        for (const s of ['_Splat0', '_Splat1', '_Splat2', '_Splat3']) if (i.loc[s]) { const un = gl.getUniform(p, i.loc[s]); gl.activeTexture(gl.TEXTURE0 + un); antes.push([un, gl.getParameter(gl.TEXTURE_BINDING_2D)]); gl.bindTexture(gl.TEXTURE_2D, mag); }\n        const r = O[f].apply(this, a);\n        for (const [un, t] of antes) { gl.activeTexture(gl.TEXTURE0 + un); gl.bindTexture(gl.TEXTURE_2D, t); }\n        gl.activeTexture(at); return r;\n      }\n      return O[f].apply(this, a);\n    };\n  }\n  window.__ffCont = cont;\n  window.__ffTira = () => { for (const f of F.DRAWS) delete gl[f]; window.__ffTira = null; return cont; };\n  return 'gancho ' + MODO;\n}))(\"pula\")",
+  "valor": "gancho pula",
+  "aos_s": 370.9
+ },
+ {
+  "espera": 1,
+  "aos_s": 370.9
+ },
+ {
+  "captura": "A-sem-addpass",
+  "aos_s": 371.9
+ },
+ {
+  "avalia": "window.__ffTira()",
+  "valor": {
+   "alvo": 7830,
+   "outros": 2668
+  },
+  "aos_s": 372.1
+ },
+ {
+  "avalia": "(// Gancho persistente nos desenhos de terreno com blend (AddPass). MODO: pula | magenta | semprof | pulaprimeiro | nada.\n// window.__ffTira() remove. Opcional: window.__ffSoControle = <id da textura de controle> limita ao grupo.\n((MODO) => {\n  const F = window.__ff; const gl = F.gl;\n  if (window.__ffTira) window.__ffTira();\n  let mag = window.__ffMagenta;\n  if (!mag) { const u = salva(); mag = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, mag); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([255, 0, 255, 255])); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST); restaura(u); window.__ffMagenta = mag; }\n  function salva() { const at = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE0); const t = gl.getParameter(gl.TEXTURE_BINDING_2D); gl.activeTexture(at); return { at, t }; }\n  function restaura(u) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, u.t); gl.activeTexture(u.at); }\n  const O = {}; const cont = { alvo: 0, outros: 0 };\n  for (const f of F.DRAWS) {\n    O[f] = gl[f];\n    gl[f] = function (...a) {\n      const p = gl.getParameter(gl.CURRENT_PROGRAM); const i = p && F.info(p);\n      if (!i || !i.terreno) return O[f].apply(this, a);\n      const blend = gl.isEnabled(gl.BLEND);\n      const ctl = F.id(F.tex2d(gl.getUniform(p, i.loc._Control)));\n      const ehAdd = blend && (window.__ffSoControle == null || window.__ffSoControle === ctl);\n      if (MODO === 'pulaprimeiro') { if (!blend) { cont.alvo++; return; } cont.outros++; return O[f].apply(this, a); }\n      if (!ehAdd) { cont.outros++; return O[f].apply(this, a); }\n      cont.alvo++;\n      if (MODO === 'pula') return;\n      if (MODO === 'semprof') { const dt = gl.isEnabled(gl.DEPTH_TEST); gl.disable(gl.DEPTH_TEST); const r = O[f].apply(this, a); if (dt) gl.enable(gl.DEPTH_TEST); return r; }\n      if (MODO === 'magenta') {\n        const at = gl.getParameter(gl.ACTIVE_TEXTURE); const antes = [];\n        for (const s of ['_Splat0', '_Splat1', '_Splat2', '_Splat3']) if (i.loc[s]) { const un = gl.getUniform(p, i.loc[s]); gl.activeTexture(gl.TEXTURE0 + un); antes.push([un, gl.getParameter(gl.TEXTURE_BINDING_2D)]); gl.bindTexture(gl.TEXTURE_2D, mag); }\n        const r = O[f].apply(this, a);\n        for (const [un, t] of antes) { gl.activeTexture(gl.TEXTURE0 + un); gl.bindTexture(gl.TEXTURE_2D, t); }\n        gl.activeTexture(at); return r;\n      }\n      return O[f].apply(this, a);\n    };\n  }\n  window.__ffCont = cont;\n  window.__ffTira = () => { for (const f of F.DRAWS) delete gl[f]; window.__ffTira = null; return cont; };\n  return 'gancho ' + MODO;\n}))(\"magenta\")",
+  "valor": "gancho magenta",
+  "aos_s": 372.1
+ },
+ {
+  "espera": 1,
+  "aos_s": 372.1
+ },
+ {
+  "captura": "A-addpass-magenta",
+  "aos_s": 373.1
+ },
+ {
+  "avalia": "window.__ffTira()",
+  "valor": {
+   "alvo": 4185,
+   "outros": 1426
+  },
+  "aos_s": 373.3
+ },
+ {
+  "espera": 1,
+  "aos_s": 373.3
+ },
+ {
+  "captura": "A-normal2",
+  "aos_s": 374.3
+ }
+]

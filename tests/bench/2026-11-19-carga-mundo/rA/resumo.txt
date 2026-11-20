@@ -1,0 +1,54 @@
+Robô L01 — http://127.0.0.1:23310/?auto=1
+Início 2026-11-20T00:04:14.023Z  duração 134.9 s  GPU padrao (ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version))  janela 1020x638x1
+Espera: console:conexão ao shard aberta  →  alcançado aos 7 s  fim: ações + 3 s
+P3: evento=true captura_nao_preta=true erros_novos=sem base passou=sem base
+
+A página levou 1.1 s para ficar estável depois do evento.
+FPS na janela 8.1–134.9 s (depois que a página ficou estável após o evento (30 quadros seguidos abaixo de 100 ms)): 7579 quadros em 126.7 s, FPS mediano 59.9, médio 59.8, p95 16.7 ms, máx 216.7 ms, travadas (>100 ms) 1 somando 0.2 s
+FPS na rodada inteira: 7827 quadros em 134.8 s, FPS mediano 59.9, médio 58, p95 16.7 ms, máx 1316.7 ms, travadas (>100 ms) 5 somando 4.1 s
+Maiores travadas: 1316.7 ms aos 0.3 s; 1183.2 ms aos 3.6 s; 866.6 ms aos 6.1 s; 483.4 ms aos 7.1 s; 216.7 ms aos 10.1 s
+
+Servidor (linhas novas: 24): P_CL2LS 2, P_CL2FE 7, entradas 1, pedidos de login 1 (página enviou 1), recusas de login 0
+       1  P_CL2LS_REQ_LOGIN
+       1  P_CL2LS_REQ_CHAR_SELECT
+       3  P_CL2FE_REP_LIVE_CHECK
+       1  P_CL2FE_REQ_PC_ENTER
+       1  P_CL2FE_REQ_PC_LOADING_COMPLETE
+       1  P_CL2FE_REQ_PC_STOP
+       1  P_CL2FE_REQ_PC_EMAIL_UPDATE_CHECK
+  eventos:
+       2  [INFO] Saving 1 players to DB...
+       2  [INFO] Done.
+       1  New login connection! 127.0.0.1
+       1  Login Server: Login success. Welcome ffteste4c1c4b [6]
+       1  Login Server: Loaded 1 character
+       1  Login Server: Selected character [3]
+       1  Connecting to shard server
+       1  Login Server: Account [6] disconnected from login server
+       1  New shard connection! 127.0.0.1
+       1  (GM) Funny Benoitangel [3] has joined!
+       1  1 players
+
+Capturas:
+  evento pedida aos 8.1 s, pronta aos 8.3 s: captura-01-evento.png  canvas visível 850x638, claros 0.693, cores 100000, não preta=true
+  A-000 pedida aos 9.4 s, pronta aos 9.5 s: captura-02-A-000.png  canvas visível 850x638, claros 0.693, cores 100000, não preta=true
+  A-005 pedida aos 14.6 s, pronta aos 14.7 s: captura-03-A-005.png  canvas visível 850x638, claros 0.918, cores 100000, não preta=true
+  A-015 pedida aos 24.8 s, pronta aos 25 s: captura-04-A-015.png  canvas visível 850x638, claros 0.941, cores 100000, não preta=true
+  A-030 pedida aos 40 s, pronta aos 40.2 s: captura-05-A-030.png  canvas visível 850x638, claros 0.939, cores 100000, não preta=true
+  A-045 pedida aos 55.2 s, pronta aos 55.4 s: captura-06-A-045.png  canvas visível 850x638, claros 0.94, cores 100000, não preta=true
+  A-060 pedida aos 70.4 s, pronta aos 70.6 s: captura-07-A-060.png  canvas visível 850x638, claros 0.938, cores 100000, não preta=true
+  A-075 pedida aos 85.6 s, pronta aos 85.8 s: captura-08-A-075.png  canvas visível 850x638, claros 0.939, cores 100000, não preta=true
+  A-090 pedida aos 100.8 s, pronta aos 101 s: captura-09-A-090.png  canvas visível 850x638, claros 0.939, cores 100000, não preta=true
+  A-105 pedida aos 116 s, pronta aos 116.2 s: captura-10-A-105.png  canvas visível 850x638, claros 0.939, cores 100000, não preta=true
+  A-120 pedida aos 131.2 s, pronta aos 131.4 s: captura-11-A-120.png  canvas visível 850x638, claros 0.941, cores 100000, não preta=true
+  fim pedida aos 134.9 s, pronta aos 135 s: captura-12-fim.png  canvas visível 850x638, claros 0.941, cores 100000, não preta=true
+
+Console: 0 erros em 0 grupos, 25 avisos em 4 grupos, 546 logs em 192 grupos
+window.ffLog (contagem da página): log 546 em 192 chaves, warn 6 em 2 chaves
+ERROS (0 grupos):
+AVISOS (4 grupos):
+      13  [1.6 s] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio (http://127.0.0.1:23310/Build/webgl-trabalho.framework.js)
+       6  [0.4 s] WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat (http://127.0.0.1:23310/Build/webgl-trabalho.framework.js)
+       4  [8.8 s] Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name:
+       2  [8.3 s] [pagina] trava do ponteiro recusada: WrongDocumentError
+          ↳ (anônima)@?auto=1:10

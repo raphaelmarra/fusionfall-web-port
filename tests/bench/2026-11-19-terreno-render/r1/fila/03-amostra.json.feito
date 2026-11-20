@@ -1,0 +1,413 @@
+[
+ {
+  "avalia": "// Amostra o conteúdo (mip 0) de cada textura ligada aos desenhos de terreno do último censo.\n(() => {\n  const F = window.__ff; const C = window.__ffCenso; const vistos = {};\n  for (const r of C.regs) if (r.terreno) for (const [s, t] of Object.entries(r.tex)) { const k = t; if (!vistos[k]) vistos[k] = { usos: new Set() }; vistos[k].usos.add(s); }\n  const out = {};\n  for (const [t, v] of Object.entries(vistos)) { try { out[t] = { usos: [...v.usos].join(','), ...F.amostra(F.objs.get(+t), 0) }; } catch (e) { out[t] = { erro: String(e) }; } }\n  return out;\n})()",
+  "valor": {
+   "4": {
+    "usos": "_Control",
+    "media": [
+     43.4,
+     27.3,
+     22.4,
+     3.4
+    ],
+    "desvio": [
+     67.3,
+     50.9,
+     51.2,
+     22.1
+    ]
+   },
+   "5": {
+    "usos": "_Splat0,_Splat1",
+    "media": [
+     115.1,
+     130.2,
+     59.6,
+     255
+    ],
+    "desvio": [
+     20.2,
+     18.1,
+     10.5,
+     0
+    ]
+   },
+   "6": {
+    "usos": "_Splat1,_Splat2",
+    "media": [
+     203.4,
+     159.4,
+     83.6,
+     255
+    ],
+    "desvio": [
+     6.6,
+     6.6,
+     6.2,
+     0
+    ]
+   },
+   "7": {
+    "usos": "_Splat2,_Splat0,_Splat3",
+    "media": [
+     112.1,
+     73.8,
+     39,
+     255
+    ],
+    "desvio": [
+     14.1,
+     11.9,
+     7.7,
+     0
+    ]
+   },
+   "8": {
+    "usos": "_Splat3",
+    "media": [
+     128.7,
+     126.5,
+     89.6,
+     255
+    ],
+    "desvio": [
+     20.3,
+     17.4,
+     22.6,
+     0
+    ]
+   },
+   "9": {
+    "usos": "_LightMap",
+    "media": [
+     152.5,
+     146.9,
+     150.8,
+     255
+    ],
+    "desvio": [
+     84.7,
+     83.2,
+     85,
+     0
+    ]
+   },
+   "13": {
+    "usos": "_Control",
+    "media": [
+     28.2,
+     44.9,
+     10,
+     20.5
+    ],
+    "desvio": [
+     55.9,
+     69,
+     30.3,
+     43.3
+    ]
+   },
+   "14": {
+    "usos": "_Splat3",
+    "media": [
+     71.5,
+     68,
+     9.8,
+     255
+    ],
+    "desvio": [
+     13.9,
+     16.2,
+     7.8,
+     0
+    ]
+   },
+   "15": {
+    "usos": "_LightMap",
+    "media": [
+     150.3,
+     147.7,
+     148.5,
+     255
+    ],
+    "desvio": [
+     83.8,
+     82.7,
+     85.8,
+     0
+    ]
+   },
+   "18": {
+    "usos": "_Control",
+    "media": [
+     43.7,
+     0.7,
+     45.8,
+     39.1
+    ],
+    "desvio": [
+     59.8,
+     11,
+     75.9,
+     70.2
+    ]
+   },
+   "19": {
+    "usos": "_Splat0",
+    "media": [
+     103.7,
+     95.7,
+     37.9,
+     255
+    ],
+    "desvio": [
+     18.6,
+     16.8,
+     9.2,
+     0
+    ]
+   },
+   "20": {
+    "usos": "_Splat1",
+    "media": [
+     62.7,
+     63.3,
+     64.2,
+     255
+    ],
+    "desvio": [
+     38.5,
+     38.3,
+     38.7,
+     0
+    ]
+   },
+   "21": {
+    "usos": "_Splat2",
+    "media": [
+     91.8,
+     89.9,
+     52,
+     255
+    ],
+    "desvio": [
+     13.9,
+     12.4,
+     12.3,
+     0
+    ]
+   },
+   "22": {
+    "usos": "_Splat3,_Splat2",
+    "media": [
+     22.9,
+     86.4,
+     6.6,
+     255
+    ],
+    "desvio": [
+     19.9,
+     29.5,
+     9.6,
+     0
+    ]
+   },
+   "23": {
+    "usos": "_Control",
+    "media": [
+     76.1,
+     12.7,
+     20.9,
+     26
+    ],
+    "desvio": [
+     94.4,
+     31.6,
+     44.5,
+     49.8
+    ]
+   },
+   "24": {
+    "usos": "_Splat0",
+    "media": [
+     67.4,
+     46.3,
+     32.8,
+     255
+    ],
+    "desvio": [
+     15.5,
+     13.3,
+     11.6,
+     0
+    ]
+   },
+   "25": {
+    "usos": "_Splat1",
+    "media": [
+     136.4,
+     120.7,
+     82.4,
+     255
+    ],
+    "desvio": [
+     12.3,
+     11.8,
+     10.7,
+     0
+    ]
+   },
+   "26": {
+    "usos": "_Control",
+    "media": [
+     6.8,
+     0,
+     0,
+     0
+    ],
+    "desvio": [
+     26.7,
+     0,
+     0,
+     0
+    ]
+   },
+   "27": {
+    "usos": "_Splat0",
+    "media": [
+     77.4,
+     86.3,
+     42.9,
+     255
+    ],
+    "desvio": [
+     16.4,
+     15.8,
+     9.6,
+     0
+    ]
+   },
+   "28": {
+    "usos": "_Splat1,_Splat2,_Splat3",
+    "media": [
+     0,
+     0,
+     0,
+     54.6
+    ],
+    "desvio": [
+     0,
+     0,
+     0,
+     49.9
+    ]
+   },
+   "29": {
+    "usos": "_Control",
+    "media": [
+     2.7,
+     6.6,
+     0.6,
+     6.1
+    ],
+    "desvio": [
+     23.9,
+     30.5,
+     6.3,
+     31.9
+    ]
+   },
+   "30": {
+    "usos": "_Splat0",
+    "media": [
+     152.1,
+     187.9,
+     192,
+     255
+    ],
+    "desvio": [
+     28.6,
+     35.9,
+     29.5,
+     0
+    ]
+   },
+   "31": {
+    "usos": "_Splat1",
+    "media": [
+     157.7,
+     135.3,
+     100.7,
+     255
+    ],
+    "desvio": [
+     23.9,
+     27.9,
+     27,
+     0
+    ]
+   },
+   "32": {
+    "usos": "_Splat2",
+    "media": [
+     153,
+     129.1,
+     94.2,
+     255
+    ],
+    "desvio": [
+     26.5,
+     30,
+     28.2,
+     0
+    ]
+   },
+   "33": {
+    "usos": "_Splat3,_Splat0",
+    "media": [
+     60.8,
+     57.7,
+     57.8,
+     255
+    ],
+    "desvio": [
+     4.1,
+     4,
+     4.5,
+     0
+    ]
+   },
+   "34": {
+    "usos": "_Control",
+    "media": [
+     13.6,
+     7,
+     2,
+     0
+    ],
+    "desvio": [
+     52,
+     27.8,
+     13.9,
+     0
+    ]
+   },
+   "35": {
+    "usos": "_Splat3",
+    "media": [
+     255,
+     255,
+     255,
+     255
+    ],
+    "desvio": [
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "aos_s": 64.3
+ }
+]

@@ -1,0 +1,269 @@
+[
+ {
+  "aperta": "Enter",
+  "aos_s": 22.9
+ },
+ {
+  "espera": 1,
+  "aos_s": 22.9
+ },
+ {
+  "texto": "/invulnerable",
+  "aos_s": 23.9
+ },
+ {
+  "espera": 0.5,
+  "aos_s": 24.4
+ },
+ {
+  "clique": [
+   307,
+   625
+  ],
+  "aos_s": 24.9
+ },
+ {
+  "espera": 2,
+  "aos_s": 25
+ },
+ {
+  "aperta": "Enter",
+  "aos_s": 27
+ },
+ {
+  "espera": 1,
+  "aos_s": 27
+ },
+ {
+  "texto": "/goto 6913 1255",
+  "aos_s": 28
+ },
+ {
+  "espera": 0.5,
+  "aos_s": 28.6
+ },
+ {
+  "clique": [
+   307,
+   625
+  ],
+  "aos_s": 29.1
+ },
+ {
+  "espera": 12,
+  "aos_s": 29.2
+ },
+ {
+  "clique": [
+   912,
+   137
+  ],
+  "aos_s": 41.2
+ },
+ {
+  "espera": 2,
+  "aos_s": 41.2
+ },
+ {
+  "captura": "rua",
+  "aos_s": 43.2
+ },
+ {
+  "avalia": "// Censo de 2 imagens: desenhos de terreno (programa com _Control e _Splat0) agrupados por FBO, viewport, programa,\n// textura de controle e blend; candidatos a basemap = desenhos sem _Control que usam o buffer de índices do terreno.\n(async () => {\n  const F = window.__ff; const gl = F.gl; const regs = []; const erros = [];\n  const reg = (f, a) => {\n    const p = gl.getParameter(gl.CURRENT_PROGRAM); if (!p) return; const i = F.info(p);\n    const r = { prog: F.id(p), fb: F.id(gl.getParameter(gl.DRAW_FRAMEBUFFER_BINDING)), vp: Array.from(gl.getParameter(gl.VIEWPORT)).join('x'), eb: F.id(gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING)), n: F.contagem(f, a), terreno: i.terreno };\n    if (i.terreno) {\n      r.blend = gl.isEnabled(gl.BLEND) ? gl.getParameter(gl.BLEND_SRC_RGB) + '/' + gl.getParameter(gl.BLEND_DST_RGB) : 'off';\n      r.zw = gl.getParameter(gl.DEPTH_WRITEMASK); r.zt = gl.isEnabled(gl.DEPTH_TEST) ? gl.getParameter(gl.DEPTH_FUNC) : 'off';\n      r.tex = {}; for (const s of ['_Control', '_Splat0', '_Splat1', '_Splat2', '_Splat3', '_LightMap']) if (i.loc[s]) r.tex[s] = F.id(F.tex2d(gl.getUniform(p, i.loc[s])));\n      r.st = []; for (const s of ['_Splat0_ST', '_Splat1_ST', '_Splat2_ST', '_Splat3_ST']) r.st.push(i.loc[s] ? Array.from(gl.getUniform(p, i.loc[s])).map((x) => +x.toFixed(2)).join(',') : '-');\n    }\n    regs.push(r);\n  };\n  const O = {};\n  for (const f of F.DRAWS) { O[f] = gl[f]; gl[f] = function (...a) { try { reg(f, a); } catch (e) { erros.push(String(e)); } return O[f].apply(this, a); }; }\n  let quadros = 0;\n  await new Promise((ok) => { const g = () => { if (++quadros >= 3) ok(); else requestAnimationFrame(g); }; requestAnimationFrame(g); });\n  for (const f of F.DRAWS) delete gl[f];\n  const grupos = {}; const ebT = new Set(); const progsT = {};\n  for (const r of regs) if (r.terreno) {\n    ebT.add(r.eb);\n    const k = [r.fb, r.vp, r.prog, r.tex._Control, r.blend].join(' ');\n    const g = grupos[k] || (grupos[k] = { fb: r.fb, vp: r.vp, prog: r.prog, control: r.tex._Control, blend: r.blend, zw: r.zw, zt: r.zt, desenhos: 0, indices: 0, splats: {}, st: {}, lm: {}, eb: {} });\n    g.desenhos++; g.indices += r.n;\n    const sp = [r.tex._Splat0, r.tex._Splat1, r.tex._Splat2, r.tex._Splat3].join(','); g.splats[sp] = (g.splats[sp] || 0) + 1;\n    const st = r.st.join(' | '); g.st[st] = (g.st[st] || 0) + 1; g.lm[r.tex._LightMap] = (g.lm[r.tex._LightMap] || 0) + 1; g.eb[r.eb] = (g.eb[r.eb] || 0) + 1;\n  }\n  for (const r of regs) if (r.terreno && !progsT[r.prog]) { const p = F.objs.get(r.prog); progsT[r.prog] = F.info(p).nomes.join(','); }\n  const base = {};\n  for (const r of regs) if (!r.terreno && ebT.has(r.eb)) { const p = F.objs.get(r.prog); const k = r.fb + ' ' + r.vp + ' prog' + r.prog + ' ' + F.info(p).assinatura.slice(0, 160); base[k] = (base[k] || 0) + 1; }\n  const porFb = {}; for (const r of regs) { const k = r.fb + ' ' + r.vp; porFb[k] = (porFb[k] || 0) + 1; }\n  window.__ffCenso = { regs, grupos };\n  return { quadros: quadros - 1, desenhos: regs.length, terreno: regs.filter((r) => r.terreno).length, porFb, grupos: Object.values(grupos), programasTerreno: progsT, basemapCandidatos: base, erros: erros.slice(0, 5) };\n})()",
+  "valor": {
+   "quadros": 2,
+   "desenhos": 1425,
+   "terreno": 267,
+   "porFb": {
+    "2 0x0x1024x768": 1197,
+    "190 0x0x256x192": 8,
+    "193 0x0x256x192": 7,
+    "0 0x0x1024x768": 159,
+    "255 0x0x50x60": 3,
+    "258 0x0x50x60": 48,
+    "0 7x708x50x60": 3
+   },
+   "grupos": [
+    {
+     "fb": 2,
+     "vp": "0x0x1024x768",
+     "prog": 1,
+     "control": 4,
+     "blend": "off",
+     "zw": true,
+     "zt": 515,
+     "desenhos": 51,
+     "indices": 78024,
+     "splats": {
+      "5,6,7,8": 51
+     },
+     "st": {
+      "128,128,0,0 | 128,128,0,0 | 64,64,0,0 | 256,256,0,0": 51
+     },
+     "lm": {
+      "9": 51
+     },
+     "eb": {
+      "3": 8,
+      "10": 5,
+      "11": 38
+     }
+    },
+    {
+     "fb": 2,
+     "vp": "0x0x1024x768",
+     "prog": 1,
+     "control": 13,
+     "blend": "off",
+     "zw": true,
+     "zt": 515,
+     "desenhos": 21,
+     "indices": 32184,
+     "splats": {
+      "7,5,6,14": 21
+     },
+     "st": {
+      "128,128,0,0 | 128,128,0,0 | 64,64,0,0 | 64,64,0,0": 21
+     },
+     "lm": {
+      "15": 21
+     },
+     "eb": {
+      "12": 18,
+      "16": 3
+     }
+    },
+    {
+     "fb": 2,
+     "vp": "0x0x1024x768",
+     "prog": 17,
+     "control": 18,
+     "blend": "1/1",
+     "zw": false,
+     "zt": 515,
+     "desenhos": 51,
+     "indices": 78024,
+     "splats": {
+      "19,20,21,22": 51
+     },
+     "st": {
+      "128,128,0,0 | 32,32,0,0 | 25.6,25.6,0,0 | 32,32,0,0": 51
+     },
+     "lm": {
+      "9": 51
+     },
+     "eb": {
+      "3": 8,
+      "10": 5,
+      "11": 38
+     }
+    },
+    {
+     "fb": 2,
+     "vp": "0x0x1024x768",
+     "prog": 17,
+     "control": 23,
+     "blend": "1/1",
+     "zw": false,
+     "zt": 515,
+     "desenhos": 21,
+     "indices": 32184,
+     "splats": {
+      "24,25,22,7": 21
+     },
+     "st": {
+      "64,64,0,0 | 64,64,0,0 | 64,64,0,0 | 32,32,0,0": 21
+     },
+     "lm": {
+      "15": 21
+     },
+     "eb": {
+      "12": 18,
+      "16": 3
+     }
+    },
+    {
+     "fb": 2,
+     "vp": "0x0x1024x768",
+     "prog": 17,
+     "control": 26,
+     "blend": "1/1",
+     "zw": false,
+     "zt": 515,
+     "desenhos": 51,
+     "indices": 78024,
+     "splats": {
+      "27,28,28,28": 51
+     },
+     "st": {
+      "64,64,0,0 | 128,128,0,0 | 128,128,0,0 | 128,128,0,0": 51
+     },
+     "lm": {
+      "9": 51
+     },
+     "eb": {
+      "3": 8,
+      "10": 5,
+      "11": 38
+     }
+    },
+    {
+     "fb": 2,
+     "vp": "0x0x1024x768",
+     "prog": 17,
+     "control": 29,
+     "blend": "1/1",
+     "zw": false,
+     "zt": 515,
+     "desenhos": 21,
+     "indices": 32184,
+     "splats": {
+      "30,31,32,33": 21
+     },
+     "st": {
+      "256,256,0,0 | 128,128,0,0 | 128,128,0,0 | 64,64,0,0": 21
+     },
+     "lm": {
+      "15": 21
+     },
+     "eb": {
+      "12": 18,
+      "16": 3
+     }
+    },
+    {
+     "fb": 2,
+     "vp": "0x0x1024x768",
+     "prog": 17,
+     "control": 34,
+     "blend": "1/1",
+     "zw": false,
+     "zt": 515,
+     "desenhos": 51,
+     "indices": 78024,
+     "splats": {
+      "33,31,32,35": 51
+     },
+     "st": {
+      "128,128,0,0 | 128,128,0,0 | 128,128,0,0 | 256,256,0,0": 51
+     },
+     "lm": {
+      "9": 51
+     },
+     "eb": {
+      "3": 8,
+      "10": 5,
+      "11": 38
+     }
+    }
+   ],
+   "programasTerreno": {
+    "1": "hlslcc_mtx4x4unity_ObjectToWorld[0],hlslcc_mtx4x4unity_MatrixVP[0],unity_FogParams,_Splat0_ST,_Splat1_ST,_Splat2_ST,_Splat3_ST,unity_FogColor,_Control,_Splat0,_Splat1,_LightMap,_Splat3,_Splat2",
+    "17": "hlslcc_mtx4x4unity_ObjectToWorld[0],hlslcc_mtx4x4unity_MatrixVP[0],unity_FogParams,_Splat0_ST,_Splat1_ST,_Splat2_ST,_Splat3_ST,_Control,_Splat0,_Splat1,_LightMap,_Splat3,_Splat2"
+   },
+   "basemapCandidatos": {},
+   "erros": []
+  },
+  "aos_s": 43.4
+ }
+]
