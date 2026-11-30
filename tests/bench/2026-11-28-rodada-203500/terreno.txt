@@ -1,0 +1,174 @@
+Map_00_00	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_00_01	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_00_02	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_00_09	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_01_00	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_01_01	passa	ok	ok	ok	ok	ok
+Map_01_02	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_01_03	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_01_04	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_01_11	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_01_12	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_01_13	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_01_14	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_02_00	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_02_01	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_02_02	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_02_03	passa	ok	ok	ok	ok	ok
+Map_02_04	passa	ok	ok	ok	ok	ok
+Map_02_05	passa	ok	ok	ok	ok	ok
+Map_02_11	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_02_12	passa	ok	ok	ok	ok	ok
+Map_02_13	passa	ok	ok	ok	ok	ok
+Map_02_14	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_03_01	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_03_02	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_03_03	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_03_04	passa	ok	ok	ok	ok	ok
+Map_03_05	passa	ok	ok	ok	ok	ok
+Map_03_06	passa	ok	ok	ok	ok	ok
+Map_03_11	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_03_12	passa	ok	ok	ok	ok	ok
+Map_03_13	passa	ok	ok	ok	ok	ok
+Map_03_14	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_04_01	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_04_02	passa	ok	ok	ok	ok	ok
+Map_04_03	passa	ok	ok	ok	ok	ok
+Map_04_04	passa	ok	ok	ok	ok	ok
+Map_04_05	passa	ok	ok	ok	ok	ok
+Map_04_06	passa	ok	ok	ok	ok	ok
+Map_04_07	passa	ok	ok	ok	ok	ok
+Map_04_08	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_04_09	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_04_10	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_04_11	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_04_12	passa	ok	ok	ok	ok	ok
+Map_04_13	passa	ok	ok	ok	ok	ok
+Map_04_14	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_05_01	passa	ok	ok	ok	ok	ok
+Map_05_02	passa	ok	ok	ok	ok	ok
+Map_05_03	passa	ok	ok	ok	ok	ok
+Map_05_04	passa	ok	ok	ok	ok	ok
+Map_05_05	passa	ok	ok	ok	ok	ok
+Map_05_06	passa	ok	ok	ok	ok	ok
+Map_05_07	passa	ok	ok	ok	ok	ok
+Map_05_09	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_05_10	passa	ok	ok	ok	ok	ok
+Map_05_11	passa	ok	ok	ok	ok	ok
+Map_05_12	passa	ok	ok	ok	ok	ok
+Map_05_13	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_05_14	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_06_01	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_06_02	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_06_03	passa	ok	ok	ok	ok	ok
+Map_06_04	passa	ok	ok	ok	ok	ok
+Map_06_05	passa	ok	ok	ok	ok	ok
+Map_06_06	passa	ok	ok	ok	ok	ok
+Map_06_09	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_06_10	passa	ok	ok	ok	ok	ok
+Map_06_11	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_06_12	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_06_13	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_06_14	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_07_03	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_07_04	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_07_05	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_07_06	passa	ok	ok	ok	ok	ok
+Map_07_07	passa	ok	ok	ok	ok	ok
+Map_07_08	passa	ok	ok	ok	ok	ok
+Map_07_09	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_07_10	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_07_13	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_07_14	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_08_05	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_08_06	passa	ok	ok	ok	ok	ok
+Map_08_07	passa	ok	ok	ok	ok	ok
+Map_08_08	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_08_09	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_08_10	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_08_11	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_08_12	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_08_13	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_08_14	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_09_06	passa	ok	ok	ok	ok	ok
+Map_09_07	passa	ok	ok	ok	ok	ok
+Map_09_08	passa	ok	ok	ok	ok	ok
+Map_09_09	passa	ok	ok	ok	ok	ok
+Map_09_10	passa	ok	ok	ok	ok	ok
+Map_09_11	passa	ok	ok	ok	ok	ok
+Map_09_12	passa	ok	ok	ok	ok	ok
+Map_09_13	passa	ok	ok	ok	ok	ok
+Map_09_14	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_10_00	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_10_01	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_10_02	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_10_07	passa	ok	ok	ok	ok	ok
+Map_10_08	passa	ok	ok	ok	ok	ok
+Map_10_09	passa	ok	ok	ok	ok	ok
+Map_10_10	passa	ok	ok	ok	ok	ok
+Map_10_11	passa	ok	ok	ok	ok	ok
+Map_10_12	passa	ok	ok	ok	ok	ok
+Map_10_13	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_10_14	passa	ok	ok	ok	ok	ok
+Map_11_00	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_11_01	passa	ok	ok	ok	ok	ok
+Map_11_02	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_11_03	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_11_04	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_11_06	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_11_07	passa	ok	ok	ok	ok	ok
+Map_11_08	passa	ok	ok	ok	ok	ok
+Map_11_09	passa	ok	ok	ok	ok	ok
+Map_11_10	passa	ok	ok	ok	ok	ok
+Map_11_11	passa	ok	ok	ok	ok	ok
+Map_11_12	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_12_00	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_12_01	passa	ok	ok	ok	ok	ok
+Map_12_02	passa	ok	ok	ok	ok	ok
+Map_12_03	passa	ok	ok	ok	ok	ok
+Map_12_04	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_12_07	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_12_08	passa	ok	ok	ok	ok	ok
+Map_12_09	passa	ok	ok	ok	ok	ok
+Map_12_10	passa	ok	ok	ok	ok	ok
+Map_12_11	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_12_12	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_12_13	passa	ok	ok	ok	ok	ok
+Map_12_14	passa	ok	ok	ok	ok	ok
+Map_12_15	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_13_00	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_13_01	passa	ok	ok	ok	ok	ok
+Map_13_02	passa	ok	ok	ok	ok	ok
+Map_13_03	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_13_04	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_13_08	passa	ok	ok	ok	ok	ok
+Map_13_09	passa	ok	ok	ok	ok	ok
+Map_13_10	passa	ok	ok	ok	ok	ok
+Map_13_11	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_13_13	passa	ok	ok	ok	ok	ok
+Map_13_14	passa	ok	ok	ok	ok	ok
+Map_13_15	passa	ok	ok	ok	ok	ok
+Map_14_00	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_14_01	passa	ok	ok	ok	ok	ok
+Map_14_02	passa	ok	ok	ok	ok	ok
+Map_14_03	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_14_07	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_14_12	passa	ok	ok	ok	ok	ok
+Map_14_13	passa	ok	ok	ok	ok	ok
+Map_14_14	passa	ok	ok	ok	ok	ok
+Map_14_15	passa	ok	ok	ok	ok	ok
+Map_15_00	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_15_01	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_15_02	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_15_03	passa	ok	ok	ok	ok (totais; grade diferente)	ok
+Map_15_09	passa	ok	ok	ok	ok	ok
+Map_15_10	passa	ok	ok	ok	ok	ok
+Map_15_11	passa	ok	ok	ok	ok	ok
+Map_15_12	passa	ok	ok	ok	ok	ok
+Map_15_13	passa	ok	ok	ok	ok	ok
+Map_15_14	passa	ok	ok	ok	ok	ok
+Map_15_15	passa	ok	ok	ok	ok	ok
+terreno: perfil completo; bundles /Users/rm/Projects/fusionfall/derived/webgl-trabalho/bundles
+tiles no perfil 170; conferidos 170; passam 170; divergem 0; erros de leitura 0
+tiles que divergem por campo: alturas 0, camadas 0, alfa 0, grama 0, ajustes 0
+tabela: /Users/rm/Projects/fusionfall/tests/bench/2026-11-28-rodada-203500/terreno.tsv; detalhe por tile: /Users/rm/Projects/fusionfall/tests/bench/2026-11-28-rodada-203500/terreno/

@@ -1,0 +1,31 @@
+cena: maindata; transforms: 5; raízes: 3
+GUILayer descartado (não existe no Unity 6): 1
+malha dos recursos padrão (Unity 6, mesmo ID): 1
+malhas renderizadas: 1
+material não resolvido: 2
+nativo AudioListener: 1
+nativo Camera: 1
+nativo FlareLayer: 1
+nativo Light: 1
+nativo Skybox: 1
+scripts: 8
+scripts ligados: 8
+shader portado: Hidden/Glow Downsample: 1
+shader portado: Hidden/Grayscale Effect: 1
+shaders: 
+ligação de scripts (classe: componentes, campos salvos, campos preenchidos); referências de cena pendentes: 20
+  GlobalManager: 1, 21, 1
+  SlangChecker: 1, 0, 0
+  ConfigurableInput: 1, 0, 0
+  SoundUtil: 1, 0, 0
+  cnPlayerCamera: 1, 11, 11
+  GlowEffect: 1, 6, 6
+  GrayscaleEffect: 1, 3, 3
+  FusionStar: 1, 0, 0
+tipos emprestados: 0; scripts sem doador: 0
+arquivos externos faltando: unity default resources
+
+referências: ligadas 118, nulas no original 141, sem alvo 0
+hierarquias criadas como prefab: 69; assets gravados: 758; Resources: 3
+  ScriptableObject soltos: 5
+  áudio não resolvido: 7

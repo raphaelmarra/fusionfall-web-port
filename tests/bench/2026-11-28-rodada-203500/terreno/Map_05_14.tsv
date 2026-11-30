@@ -1,0 +1,17 @@
+campo	detalhe
+nomes	TerrainData_05_14 -> Map_05_14_terreno
+alturas	hash original 24711d635117	hash convertido 24711d635117	diferença máxima 0
+alturas	escala original (4.0, 600.0, 4.0)	convertida (4.0, 600.0, 4.0)
+camada 0	ok	modo 0	textura tile_04 -> tile_04	tileSize (4.0, 4.0) -> (4.0, 4.0)
+camada 1	ok	modo 0	textura Monkey_stone -> Monkey_stone	tileSize (16.0, 16.0) -> (16.0, 16.0)
+alfa camada 0	modo 0	média esperada 245.33	média convertida 245.33	pixels acima de 1/255 0	diferença máxima 0.0
+alfa camada 1	modo 0	média esperada 9.67	média convertida 9.67	pixels acima de 1/255 0	diferença máxima 0.0
+grama	protótipos 0 -> 0	tufos 0 -> 0	grade 64x8 -> 0x32
+ajuste m_SplatMapDistance	150.0 -> 150.0
+ajuste m_HeightmapPixelError	20.0 -> 20.0
+ajuste m_DetailObjectDistance	80.0 -> 80.0
+ajuste m_TreeDistance	5000.0 -> 5000.0
+ajuste m_TreeBillboardDistance	50.0 -> 50.0
+ajuste m_TreeCrossFadeLength	5.0 -> 5.0
+ajuste m_TreeMaximumFullLODCount	50 -> 50
+ajuste m_HeightmapMaximumLOD	0 -> 0

@@ -42,7 +42,8 @@ grava() { printf 'fase\tsegundos\tresultado\n%s' "$LINHAS" > "$TSV"; }
 pior() { [ "$1" -gt "$CODIGO" ] && CODIGO=$1; }
 unity() {
   rm -f "$TSV"
-  FF_FASES="$1" caffeinate -i "$UNITY" -batchmode -projectPath "$RAIZ/client" -executeMethod Migracao.Rodada -logFile "$2" -quit
+WORKERS=$(( $(sysctl -n hw.ncpu) / 2 ))
+  FF_FASES="$1" caffeinate -i "$UNITY" -batchmode -job-worker-count "$WORKERS" -projectPath "$RAIZ/client" -executeMethod Migracao.Rodada -logFile "$2" -quit
   local c=$?; junta; pior $c; return $c
 }
 for f in ${FASES//,/ }; do

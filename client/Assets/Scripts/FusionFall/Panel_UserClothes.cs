@@ -738,7 +738,7 @@ public class Panel_UserClothes : MonoBehaviour
 		{
 			GUI.enabled = false;
 		}
-		GUI.depth = 9;
+		GUI.depth = 10;
 		GUISkin skin = GUI.skin;
 		GUI.skin = mInventoryManagerScript.FFGuiSkin;
 		Rect position = new Rect((Screen.width - 1920) / 2, (Screen.height - 1440) / 2, 1920f, 1440f);
