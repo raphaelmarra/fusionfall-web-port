@@ -83,6 +83,10 @@ public class ResourceLocator
 		AssetBundle assetBundle7 = (AssetBundle)AssetLoader.m_LoadWWWClasses["NpcTexture.resourceFile"];
 		AssetBundle assetBundle8 = (AssetBundle)AssetLoader.m_LoadWWWClasses["FutureNano.resourceFile"];
 		resourceName = input;
+		if (input.StartsWith("TutorialAssets/", StringComparison.OrdinalIgnoreCase))
+		{
+			resourceName = input.ToLowerInvariant();
+		}
 		if (resourceName.StartsWith("bgm/"))
 		{
 			AssetBundle assetBundle9 = (AssetBundle)AssetLoader.m_LoadWWWClasses["LobbyMusic.resourceFile"];
