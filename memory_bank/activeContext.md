@@ -90,3 +90,10 @@ Riscos registrados: aproximações do Compat (M5); prévia do Melhorado mostrou 
 ## Bloqueios / dúvidas abertas
 
 Licença do Unity e servidor antigo nas portas 23000/23001 (`docs/PENDENCIAS.md`).
+
+## Última atualização (2026-11-30)
+- Rodada completa concluída (2026-11-29-rodada-235024): todas as fases ok.
+- Build publicado em derived/webgl-rm; servidor em http://127.0.0.1:23311/.
+- PR #1 aberto: https://github.com/raphaelmarra/fusionfall-web-port/pull/1
+- FILA: 9 provados, 3/8/9 em andamento, 11-32 pendentes.
+- Bloqueios: verificação visual por navegador para fechar 3,8,9,11-32.
