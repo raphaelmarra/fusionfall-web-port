@@ -1,0 +1,125 @@
+permitidas calculadas do original (42 bundles): /Users/rm/Projects/fusionfall/derived/webgl-trabalho/bundles/bundles-permitidas.tsv não existia
+incremental: 206 bundles na lista; BuildAssetBundles em 54 s
+bundle charactercreation.resourcefile: 31998 KB; dependências: 
+bundle characterselection.resourcefile: 7424 KB; dependências: 
+bundle chartexture.resourcefile: 28389 KB; dependências: 
+bundle dongresources_10_00.resourcefile: 476 KB; dependências: 
+bundle dongresources_10_01.resourcefile: 243 KB; dependências: 
+bundle dongresources_10_02.resourcefile: 274 KB; dependências: 
+bundle dongresources_11_00.resourcefile: 274 KB; dependências: 
+bundle dongresources_11_01.resourcefile: 18471 KB; dependências: 
+bundle dongresources_11_02.resourcefile: 519 KB; dependências: 
+bundle dongresources_11_03.resourcefile: 264 KB; dependências: 
+bundle dongresources_11_04.resourcefile: 263 KB; dependências: 
+bundle dongresources_12_00.resourcefile: 539 KB; dependências: 
+bundle dongresources_12_01.resourcefile: 13278 KB; dependências: 
+bundle dongresources_12_02.resourcefile: 19626 KB; dependências: 
+bundle dongresources_12_03.resourcefile: 22837 KB; dependências: 
+bundle dongresources_12_04.resourcefile: 264 KB; dependências: 
+bundle dongresources_13_00.resourcefile: 322 KB; dependências: 
+bundle dongresources_13_01.resourcefile: 12967 KB; dependências: 
+bundle dongresources_13_02.resourcefile: 26493 KB; dependências: 
+bundle dongresources_13_03.resourcefile: 478 KB; dependências: 
+bundle dongresources_13_04.resourcefile: 263 KB; dependências: 
+bundle dongresources_14_00.resourcefile: 511 KB; dependências: 
+bundle dongresources_14_01.resourcefile: 15481 KB; dependências: 
+bundle dongresources_14_02.resourcefile: 16084 KB; dependências: 
+bundle dongresources_14_03.resourcefile: 521 KB; dependências: 
+bundle dongresources_14_12.resourcefile: 2561 KB; dependências: 
+bundle dongresources_14_14.resourcefile: 12571 KB; dependências: 
+bundle dongresources_15_00.resourcefile: 274 KB; dependências: 
+bundle dongresources_15_01.resourcefile: 274 KB; dependências: 
+bundle dongresources_15_02.resourcefile: 538 KB; dependências: 
+bundle dongresources_15_03.resourcefile: 264 KB; dependências: 
+bundle dongresources_15_12.resourcefile: 14160 KB; dependências: 
+bundle effects.resourcefile: 842 KB; dependências: 
+bundle freearea_shared.resourcefile: 34914 KB; dependências: 
+bundle fusound.resourcefile: 13669 KB; dependências: 
+bundle futuremusic.resourcefile: 28360 KB; dependências: 
+bundle futurenano.resourcefile: 7075 KB; dependências: 
+bundle icons.resourcefile: 11973 KB; dependências: 
+bundle lobbymusic.resourcefile: 3822 KB; dependências: 
+bundle map_00_00.unity3d: 158 KB; dependências: mundo/buildplayer-map_00_00, mundo/customassetbundle-b4f543c102ded400fbc6f1da25d9679a, mundo/map_00_00, shaders
+bundle map_00_01.unity3d: 161 KB; dependências: mundo/buildplayer-map_00_01, mundo/customassetbundle-b4f543c102ded400fbc6f1da25d9679a, mundo/map_00_01, shaders
+bundle map_00_02.unity3d: 158 KB; dependências: mundo/buildplayer-map_00_02, mundo/customassetbundle-b4f543c102ded400fbc6f1da25d9679a, mundo/map_00_02, shaders
+bundle map_01_00.unity3d: 160 KB; dependências: mundo/buildplayer-map_01_00, mundo/customassetbundle-b4f543c102ded400fbc6f1da25d9679a, mundo/map_01_00, shaders
+bundle map_01_01.unity3d: 335 KB; dependências: mundo/buildplayer-map_01_01, mundo/customassetbundle-b4f543c102ded400fbc6f1da25d9679a, mundo/map_01_01, shaders
+bundle map_01_02.unity3d: 158 KB; dependências: mundo/buildplayer-map_01_02, mundo/customassetbundle-b4f543c102ded400fbc6f1da25d9679a, mundo/map_01_02, shaders
+bundle map_02_00.unity3d: 158 KB; dependências: mundo/buildplayer-map_02_00, mundo/customassetbundle-b4f543c102ded400fbc6f1da25d9679a, mundo/map_02_00, shaders
+bundle map_02_01.unity3d: 191 KB; dependências: mundo/buildplayer-map_02_01, mundo/customassetbundle-b4f543c102ded400fbc6f1da25d9679a, mundo/map_02_01, shaders
+bundle map_02_02.unity3d: 158 KB; dependências: mundo/buildplayer-map_02_02, mundo/customassetbundle-b4f543c102ded400fbc6f1da25d9679a, mundo/map_02_02, shaders
+bundle map_10_00.unity3d: 160 KB; dependências: mundo/buildplayer-map_10_00, mundo/customassetbundle-74b5d4666b65a47518510d30c66283ee, mundo/customassetbundle-9f7eb2f8f657749ddb539ae81c9e6b5b, mundo/customassetbundle-b4f543c102ded400fbc6f1da25d9679a, mundo/customassetbundle-ce09c4c9be8a046ca92e0044f22d1b99, mundo/customassetbundle-fa9dbcf4604f64024b06ff1d5e375918, mundo/map_10_00, shaders
+bundle map_10_01.unity3d: 159 KB; dependências: mundo/buildplayer-map_10_01, mundo/customassetbundle-28f0dac5d1bdc4842a58e85b34e29a0a, mundo/customassetbundle-74b5d4666b65a47518510d30c66283ee, mundo/customassetbundle-b4f543c102ded400fbc6f1da25d9679a, mundo/customassetbundle-ce09c4c9be8a046ca92e0044f22d1b99, mundo/customassetbundle-fa9dbcf4604f64024b06ff1d5e375918, mundo/map_10_01, shaders
+bundle map_10_02.unity3d: 160 KB; dependências: mundo/buildplayer-map_10_02, mundo/customassetbundle-56e913499eb7742c8a1d9471663ed17a, mundo/customassetbundle-74b5d4666b65a47518510d30c66283ee, mundo/customassetbundle-b4f543c102ded400fbc6f1da25d9679a, mundo/customassetbundle-ce09c4c9be8a046ca92e0044f22d1b99, mundo/customassetbundle-fa9dbcf4604f64024b06ff1d5e375918, mundo/map_10_02, shaders
+bundle map_11_00.unity3d: 160 KB; dependências: mundo/buildplayer-map_11_00, mundo/customassetbundle-74b5d4666b65a47518510d30c66283ee, mundo/customassetbundle-b4f543c102ded400fbc6f1da25d9679a, mundo/customassetbundle-ce09c4c9be8a046ca92e0044f22d1b99, mundo/customassetbundle-d6a532cdd6ead4f3585209db4931a951, mundo/customassetbundle-fa9dbcf4604f64024b06ff1d5e375918, mundo/map_11_00, shaders
+bundle map_11_01.unity3d: 553 KB; dependências: mundo/buildplayer-map_11_01, mundo/customassetbundle-74b5d4666b65a47518510d30c66283ee, mundo/customassetbundle-b4f543c102ded400fbc6f1da25d9679a, mundo/customassetbundle-ce09c4c9be8a046ca92e0044f22d1b99, mundo/customassetbundle-db510aa3fb3684e8ab3f717f711bdf23, mundo/customassetbundle-fa9dbcf4604f64024b06ff1d5e375918, mundo/map_11_01, shaders
+bundle map_11_02.unity3d: 160 KB; dependências: mundo/buildplayer-map_11_02, mundo/customassetbundle-74b5d4666b65a47518510d30c66283ee, mundo/customassetbundle-b4f543c102ded400fbc6f1da25d9679a, mundo/customassetbundle-ce09c4c9be8a046ca92e0044f22d1b99, mundo/customassetbundle-e1c691ceee8bd4fa094126bb2e97efb5, mundo/customassetbundle-fa9dbcf4604f64024b06ff1d5e375918, mundo/map_11_02, shaders
+bundle map_11_03.unity3d: 160 KB; dependências: mundo/buildplayer-map_11_03, mundo/customassetbundle-5cfa9e97295134120b6e121c7d729cb6, mundo/customassetbundle-74b5d4666b65a47518510d30c66283ee, mundo/customassetbundle-b4f543c102ded400fbc6f1da25d9679a, mundo/customassetbundle-ce09c4c9be8a046ca92e0044f22d1b99, mundo/customassetbundle-fa9dbcf4604f64024b06ff1d5e375918, mundo/map_11_03, shaders
+bundle map_11_04.unity3d: 160 KB; dependências: mundo/buildplayer-map_11_04, mundo/customassetbundle-74b5d4666b65a47518510d30c66283ee, mundo/customassetbundle-7f51484894a4d41ce8eb03ec458247c4, mundo/customassetbundle-b4f543c102ded400fbc6f1da25d9679a, mundo/customassetbundle-ce09c4c9be8a046ca92e0044f22d1b99, mundo/customassetbundle-fa9dbcf4604f64024b06ff1d5e375918, mundo/map_11_04, shaders
+bundle map_12_00.unity3d: 160 KB; dependências: mundo/buildplayer-map_12_00, mundo/customassetbundle-1e1a04e06080c4cd0a03318982914120, mundo/customassetbundle-74b5d4666b65a47518510d30c66283ee, mundo/customassetbundle-b4f543c102ded400fbc6f1da25d9679a, mundo/customassetbundle-ce09c4c9be8a046ca92e0044f22d1b99, mundo/customassetbundle-fa9dbcf4604f64024b06ff1d5e375918, mundo/map_12_00, shaders
+bundle map_12_01.unity3d: 411 KB; dependências: mundo/buildplayer-map_12_01, mundo/customassetbundle-02d66e9453fa04a7699bc34b313202c5, mundo/customassetbundle-74b5d4666b65a47518510d30c66283ee, mundo/customassetbundle-b4f543c102ded400fbc6f1da25d9679a, mundo/customassetbundle-ce09c4c9be8a046ca92e0044f22d1b99, mundo/customassetbundle-fa9dbcf4604f64024b06ff1d5e375918, mundo/map_12_01, shaders
+bundle map_12_02.unity3d: 517 KB; dependências: mundo/buildplayer-map_12_02, mundo/customassetbundle-74b5d4666b65a47518510d30c66283ee, mundo/customassetbundle-7ef56dc5aaefa4218a03735b28443763, mundo/customassetbundle-b4f543c102ded400fbc6f1da25d9679a, mundo/customassetbundle-ce09c4c9be8a046ca92e0044f22d1b99, mundo/customassetbundle-fa9dbcf4604f64024b06ff1d5e375918, mundo/map_12_02, shaders
+bundle map_12_03.unity3d: 494 KB; dependências: mundo/buildplayer-map_12_03, mundo/customassetbundle-74b5d4666b65a47518510d30c66283ee, mundo/customassetbundle-b4f543c102ded400fbc6f1da25d9679a, mundo/customassetbundle-ce09c4c9be8a046ca92e0044f22d1b99, mundo/customassetbundle-fa9dbcf4604f64024b06ff1d5e375918, mundo/customassetbundle-fc9af42706a3447f4b73cdf66ec2b9a9, mundo/map_12_03, shaders
+bundle map_12_04.unity3d: 160 KB; dependências: mundo/buildplayer-map_12_04, mundo/customassetbundle-74b5d4666b65a47518510d30c66283ee, mundo/customassetbundle-873dfab4a62cb4d12a19f3c0ce747ab2, mundo/customassetbundle-b4f543c102ded400fbc6f1da25d9679a, mundo/customassetbundle-ce09c4c9be8a046ca92e0044f22d1b99, mundo/customassetbundle-fa9dbcf4604f64024b06ff1d5e375918, mundo/map_12_04, shaders
+bundle map_13_00.unity3d: 160 KB; dependências: mundo/buildplayer-map_13_00, mundo/customassetbundle-74b5d4666b65a47518510d30c66283ee, mundo/customassetbundle-b4f543c102ded400fbc6f1da25d9679a, mundo/customassetbundle-ce09c4c9be8a046ca92e0044f22d1b99, mundo/customassetbundle-f86263d258f294e44993766e1a473d78, mundo/customassetbundle-fa9dbcf4604f64024b06ff1d5e375918, mundo/map_13_00, shaders
+bundle map_13_01.unity3d: 340 KB; dependências: mundo/buildplayer-map_13_01, mundo/customassetbundle-74b5d4666b65a47518510d30c66283ee, mundo/customassetbundle-b4f543c102ded400fbc6f1da25d9679a, mundo/customassetbundle-ce09c4c9be8a046ca92e0044f22d1b99, mundo/customassetbundle-e5fec702bbecd49f1ba4ef5028e433ac, mundo/customassetbundle-fa9dbcf4604f64024b06ff1d5e375918, mundo/map_13_01, shaders
+bundle map_13_02.unity3d: 443 KB; dependências: mundo/buildplayer-map_13_02, mundo/customassetbundle-66ed84502173e4d27848427bb707a255, mundo/customassetbundle-74b5d4666b65a47518510d30c66283ee, mundo/customassetbundle-b4f543c102ded400fbc6f1da25d9679a, mundo/customassetbundle-ce09c4c9be8a046ca92e0044f22d1b99, mundo/customassetbundle-fa9dbcf4604f64024b06ff1d5e375918, mundo/map_13_02, shaders
+bundle map_13_03.unity3d: 160 KB; dependências: mundo/buildplayer-map_13_03, mundo/customassetbundle-69e539ac29cf741dbb826fa1ceccaf6b, mundo/customassetbundle-74b5d4666b65a47518510d30c66283ee, mundo/customassetbundle-b4f543c102ded400fbc6f1da25d9679a, mundo/customassetbundle-ce09c4c9be8a046ca92e0044f22d1b99, mundo/customassetbundle-fa9dbcf4604f64024b06ff1d5e375918, mundo/map_13_03, shaders
+bundle map_13_04.unity3d: 160 KB; dependências: mundo/buildplayer-map_13_04, mundo/customassetbundle-74b5d4666b65a47518510d30c66283ee, mundo/customassetbundle-b4f543c102ded400fbc6f1da25d9679a, mundo/customassetbundle-ce09c4c9be8a046ca92e0044f22d1b99, mundo/customassetbundle-e239c18eadae94c71b839eb9cc53347b, mundo/customassetbundle-fa9dbcf4604f64024b06ff1d5e375918, mundo/map_13_04, shaders
+bundle map_14_00.unity3d: 160 KB; dependências: mundo/buildplayer-map_14_00, mundo/customassetbundle-74b5d4666b65a47518510d30c66283ee, mundo/customassetbundle-b4f543c102ded400fbc6f1da25d9679a, mundo/customassetbundle-ce09c4c9be8a046ca92e0044f22d1b99, mundo/customassetbundle-fa9dbcf4604f64024b06ff1d5e375918, mundo/customassetbundle-ff43af5ab5c9a43e38562215c5f8f019, mundo/map_14_00, shaders
+bundle map_14_01.unity3d: 550 KB; dependências: mundo/buildplayer-map_14_01, mundo/customassetbundle-6d5a14b9e5aac468aa7771902eafa473, mundo/customassetbundle-74b5d4666b65a47518510d30c66283ee, mundo/customassetbundle-b4f543c102ded400fbc6f1da25d9679a, mundo/customassetbundle-ce09c4c9be8a046ca92e0044f22d1b99, mundo/customassetbundle-fa9dbcf4604f64024b06ff1d5e375918, mundo/map_14_01, shaders
+bundle map_14_02.unity3d: 526 KB; dependências: mundo/buildplayer-map_14_02, mundo/customassetbundle-04c66302f9b384392a2e8befe713193d, mundo/customassetbundle-74b5d4666b65a47518510d30c66283ee, mundo/customassetbundle-b4f543c102ded400fbc6f1da25d9679a, mundo/customassetbundle-ce09c4c9be8a046ca92e0044f22d1b99, mundo/customassetbundle-fa9dbcf4604f64024b06ff1d5e375918, mundo/map_14_02, shaders
+bundle map_14_03.unity3d: 160 KB; dependências: mundo/buildplayer-map_14_03, mundo/customassetbundle-42670397e4b284b779fdd606e799410c, mundo/customassetbundle-74b5d4666b65a47518510d30c66283ee, mundo/customassetbundle-b4f543c102ded400fbc6f1da25d9679a, mundo/customassetbundle-ce09c4c9be8a046ca92e0044f22d1b99, mundo/customassetbundle-fa9dbcf4604f64024b06ff1d5e375918, mundo/map_14_03, shaders
+bundle map_14_12.unity3d: 293 KB; dependências: mundo/buildplayer-map_14_12, mundo/customassetbundle-74b5d4666b65a47518510d30c66283ee, mundo/customassetbundle-9b31020480c41401aa755ede04a64864, mundo/customassetbundle-b4f543c102ded400fbc6f1da25d9679a, mundo/customassetbundle-ce09c4c9be8a046ca92e0044f22d1b99, mundo/customassetbundle-fa9dbcf4604f64024b06ff1d5e375918, mundo/map_14_12, shaders
+bundle map_14_14.unity3d: 267 KB; dependências: mundo/buildplayer-map_14_14, mundo/customassetbundle-74b5d4666b65a47518510d30c66283ee, mundo/customassetbundle-b4f543c102ded400fbc6f1da25d9679a, mundo/customassetbundle-ce09c4c9be8a046ca92e0044f22d1b99, mundo/customassetbundle-e70c859b14adb4cbeb715636db8e5a9c, mundo/customassetbundle-fa9dbcf4604f64024b06ff1d5e375918, mundo/map_14_14, shaders
+bundle map_15_00.unity3d: 160 KB; dependências: mundo/buildplayer-map_15_00, mundo/customassetbundle-50e64ff5e78fb44c983323229c7a52d5, mundo/customassetbundle-74b5d4666b65a47518510d30c66283ee, mundo/customassetbundle-b4f543c102ded400fbc6f1da25d9679a, mundo/customassetbundle-ce09c4c9be8a046ca92e0044f22d1b99, mundo/customassetbundle-fa9dbcf4604f64024b06ff1d5e375918, mundo/map_15_00, shaders
+bundle map_15_01.unity3d: 160 KB; dependências: mundo/buildplayer-map_15_01, mundo/customassetbundle-74b5d4666b65a47518510d30c66283ee, mundo/customassetbundle-966bac11c7a1445a4a71f2f07c73cbbe, mundo/customassetbundle-b4f543c102ded400fbc6f1da25d9679a, mundo/customassetbundle-ce09c4c9be8a046ca92e0044f22d1b99, mundo/customassetbundle-fa9dbcf4604f64024b06ff1d5e375918, mundo/map_15_01, shaders
+bundle map_15_02.unity3d: 160 KB; dependências: mundo/buildplayer-map_15_02, mundo/customassetbundle-1f7781529694542a6af7ee7b17234dbf, mundo/customassetbundle-74b5d4666b65a47518510d30c66283ee, mundo/customassetbundle-b4f543c102ded400fbc6f1da25d9679a, mundo/customassetbundle-ce09c4c9be8a046ca92e0044f22d1b99, mundo/customassetbundle-fa9dbcf4604f64024b06ff1d5e375918, mundo/map_15_02, shaders
+bundle map_15_03.unity3d: 160 KB; dependências: mundo/buildplayer-map_15_03, mundo/customassetbundle-74b5d4666b65a47518510d30c66283ee, mundo/customassetbundle-b4f543c102ded400fbc6f1da25d9679a, mundo/customassetbundle-c5b2b9033ca13463f8009f95ad0eb215, mundo/customassetbundle-ce09c4c9be8a046ca92e0044f22d1b99, mundo/customassetbundle-fa9dbcf4604f64024b06ff1d5e375918, mundo/map_15_03, shaders
+bundle map_15_12.unity3d: 580 KB; dependências: mundo/buildplayer-map_15_12, mundo/customassetbundle-38e84128471c24a7d8de2ccdcae93ad7, mundo/customassetbundle-74b5d4666b65a47518510d30c66283ee, mundo/customassetbundle-b4f543c102ded400fbc6f1da25d9679a, mundo/customassetbundle-ce09c4c9be8a046ca92e0044f22d1b99, mundo/customassetbundle-fa9dbcf4604f64024b06ff1d5e375918, mundo/map_15_12, shaders
+bundle npctexture.resourcefile: 12306 KB; dependências: 
+bundle shaders: 449 KB; dependências: 
+bundle tutorial.resourcefile: 56791 KB; dependências: 
+fecho charactercreation.resourcefile: 0 bundles, 31 MB
+fecho characterselection.resourcefile: 0 bundles, 7 MB
+fecho chartexture.resourcefile: 0 bundles, 27 MB
+fecho dongresources_10_00.resourcefile: 0 bundles, 0 MB
+fecho dongresources_10_01.resourcefile: 0 bundles, 0 MB
+fecho dongresources_10_02.resourcefile: 0 bundles, 0 MB
+fecho dongresources_11_00.resourcefile: 0 bundles, 0 MB
+fecho dongresources_11_01.resourcefile: 0 bundles, 18 MB
+fecho dongresources_11_02.resourcefile: 0 bundles, 0 MB
+fecho dongresources_11_03.resourcefile: 0 bundles, 0 MB
+fecho dongresources_11_04.resourcefile: 0 bundles, 0 MB
+fecho dongresources_12_00.resourcefile: 0 bundles, 0 MB
+fecho dongresources_12_01.resourcefile: 0 bundles, 12 MB
+fecho dongresources_12_02.resourcefile: 0 bundles, 19 MB
+fecho dongresources_12_03.resourcefile: 0 bundles, 22 MB
+fecho dongresources_12_04.resourcefile: 0 bundles, 0 MB
+fecho dongresources_13_00.resourcefile: 0 bundles, 0 MB
+fecho dongresources_13_01.resourcefile: 0 bundles, 12 MB
+fecho dongresources_13_02.resourcefile: 0 bundles, 25 MB
+fecho dongresources_13_03.resourcefile: 0 bundles, 0 MB
+fecho dongresources_13_04.resourcefile: 0 bundles, 0 MB
+fecho dongresources_14_00.resourcefile: 0 bundles, 0 MB
+fecho dongresources_14_01.resourcefile: 0 bundles, 15 MB
+fecho dongresources_14_02.resourcefile: 0 bundles, 15 MB
+fecho dongresources_14_03.resourcefile: 0 bundles, 0 MB
+fecho dongresources_14_12.resourcefile: 0 bundles, 2 MB
+fecho dongresources_14_14.resourcefile: 0 bundles, 12 MB
+fecho dongresources_15_00.resourcefile: 0 bundles, 0 MB
+fecho dongresources_15_01.resourcefile: 0 bundles, 0 MB
+fecho dongresources_15_02.resourcefile: 0 bundles, 0 MB
+fecho dongresources_15_03.resourcefile: 0 bundles, 0 MB
+fecho dongresources_15_12.resourcefile: 0 bundles, 13 MB
+fecho effects.resourcefile: 0 bundles, 0 MB
+fecho freearea_shared.resourcefile: 0 bundles, 34 MB
+fecho fusound.resourcefile: 0 bundles, 13 MB
+fecho futuremusic.resourcefile: 0 bundles, 27 MB
+fecho futurenano.resourcefile: 0 bundles, 6 MB
+fecho icons.resourcefile: 0 bundles, 11 MB
+fecho lobbymusic.resourcefile: 0 bundles, 3 MB
+fecho npctexture.resourcefile: 0 bundles, 12 MB
+fecho tutorial.resourcefile: 0 bundles, 55 MB
+dependências fora do original: 0
+bundles: 189; total 550 MB

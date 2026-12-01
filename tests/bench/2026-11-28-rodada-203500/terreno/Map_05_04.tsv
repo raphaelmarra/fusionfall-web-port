@@ -1,0 +1,49 @@
+campo	detalhe
+nomes	TerrainData_05_04 -> Map_05_04_terreno
+alturas	hash original a9987398be54	hash convertido a9987398be54	diferença máxima 0
+alturas	escala original (4.0, 600.0, 4.0)	convertida (4.0, 600.0, 4.0)
+camada 0	ok	modo 0	textura WD_natureTile_08 -> WD_natureTile_08	tileSize (4.0, 4.0) -> (4.0, 4.0)
+camada 1	ok	modo 0	textura WD_natureTile_05 -> WD_natureTile_05	tileSize (8.0, 8.0) -> (8.0, 8.0)
+camada 2	ok	modo 0	textura Tile_Ground_01 -> Tile_Ground_01	tileSize (16.0, 16.0) -> (16.0, 16.0)
+camada 3	ok	modo 0	textura Monkey_stone -> Monkey_stone	tileSize (20.0, 20.0) -> (20.0, 20.0)
+camada 4	ok	modo 0	textura DT_SDTS_tile_01 -> DT_SDTS_tile_01	tileSize (16.0, 16.0) -> (16.0, 16.0)
+camada 5	ok	modo 0	textura tile_07 -> tile_07	tileSize (20.0, 20.0) -> (20.0, 20.0)
+camada 6	ok	modo 0	textura SharedPlaceholderSplatMap -> SharedPlaceholderSplatMap	tileSize (4.0, 4.0) -> (4.0, 4.0)
+camada 7	ok	modo 0	textura SharedPlaceholderSplatMap -> SharedPlaceholderSplatMap	tileSize (4.0, 4.0) -> (4.0, 4.0)
+camada 8	ok	modo 1	textura tile_dt_11 -> tile_dt_11	tileSize (4.0, 4.0) -> (4.0, 4.0)
+camada 9	ok	modo 1	textura DT_tile_02 -> DT_tile_02	tileSize (2.0, 2.0) -> (2.0, 2.0)
+camada 10	ok	modo 1	textura Tile_Road_Basic_02 -> Tile_Road_Basic_02	tileSize (4.0, 4.0) -> (4.0, 4.0)
+camada 11	ok	modo 1	textura Surface_f_05D -> Surface_f_05D	tileSize (2.0, 2.0) -> (2.0, 2.0)
+camada 12	ok	modo 1	textura Tile_Road_dt_2D -> Tile_Road_dt_2D	tileSize (4.0, 4.0) -> (4.0, 4.0)
+alfa camada 0	modo 0	média esperada 46.46	média convertida 46.46	pixels acima de 1/255 0	diferença máxima 0.5
+alfa camada 1	modo 0	média esperada 23.38	média convertida 23.38	pixels acima de 1/255 0	diferença máxima 0.5
+alfa camada 2	modo 0	média esperada 13.84	média convertida 13.84	pixels acima de 1/255 0	diferença máxima 0.5
+alfa camada 3	modo 0	média esperada 10.56	média convertida 10.56	pixels acima de 1/255 0	diferença máxima 0.5
+alfa camada 4	modo 0	média esperada 4.06	média convertida 4.06	pixels acima de 1/255 0	diferença máxima 0.0
+alfa camada 5	modo 0	média esperada 14.42	média convertida 14.42	pixels acima de 1/255 0	diferença máxima 0.5
+alfa camada 6	modo 0	média esperada 0.00	média convertida 0.00	pixels acima de 1/255 0	diferença máxima 0.0
+alfa camada 7	modo 0	média esperada 0.00	média convertida 0.00	pixels acima de 1/255 0	diferença máxima 0.0
+alfa camada 8	modo 1	média esperada 59.16	média convertida 59.16	pixels acima de 1/255 0	diferença máxima 0.5
+alfa camada 9	modo 1	média esperada 24.55	média convertida 24.55	pixels acima de 1/255 0	diferença máxima 0.5
+alfa camada 10	modo 1	média esperada 21.15	média convertida 21.15	pixels acima de 1/255 0	diferença máxima 0.5
+alfa camada 11	modo 1	média esperada 32.45	média convertida 32.45	pixels acima de 1/255 0	diferença máxima 0.0
+alfa camada 12	modo 1	média esperada 4.97	média convertida 4.97	pixels acima de 1/255 0	diferença máxima 0.0
+grama	protótipos 16 -> 16	tufos 14333 -> 14333	grade 64x8 -> 64x8
+grama protótipo 0	7420 -> 7420
+grama protótipo 1	438 -> 438
+grama protótipo 4	2589 -> 2589
+grama protótipo 5	101 -> 101
+grama protótipo 8	263 -> 263
+grama protótipo 9	100 -> 100
+grama protótipo 10	26 -> 26
+grama protótipo 12	1482 -> 1482
+grama protótipo 13	1727 -> 1727
+grama protótipo 14	187 -> 187
+ajuste m_SplatMapDistance	150.0 -> 150.0
+ajuste m_HeightmapPixelError	20.0 -> 20.0
+ajuste m_DetailObjectDistance	80.0 -> 80.0
+ajuste m_TreeDistance	5000.0 -> 5000.0
+ajuste m_TreeBillboardDistance	50.0 -> 50.0
+ajuste m_TreeCrossFadeLength	5.0 -> 5.0
+ajuste m_TreeMaximumFullLODCount	50 -> 50
+ajuste m_HeightmapMaximumLOD	0 -> 0

@@ -1,0 +1,9 @@
+Hash canônico (P1b): 112508 assets; veredito PASSOU; divergentes ou ausentes 0
+tipo	total	iguais	divergem	ausentes
+clipe	8750	8750	0	0
+malha	61054	61054	0	0
+material	14965	14965	0	0
+som	12716	12716	0	0
+textura	15023	15023	0	0
+
+motivos (amostra até 3000):

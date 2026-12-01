@@ -1,0 +1,57 @@
+campo	detalhe
+nomes	TerrainData_08_07 -> Map_08_07_terreno
+alturas	hash original fb9acdf08d1e	hash convertido fb9acdf08d1e	diferença máxima 0
+alturas	escala original (4.0, 600.0, 4.0)	convertida (4.0, 600.0, 4.0)
+camada 0	ok	modo 0	textura Tile_grass_01 -> Tile_grass_01	tileSize (4.0, 4.0) -> (4.0, 4.0)
+camada 1	ok	modo 0	textura Tile_Ground_01 -> Tile_Ground_01	tileSize (4.0, 4.0) -> (4.0, 4.0)
+camada 2	ok	modo 0	textura tile_05 -> tile_05	tileSize (16.0, 16.0) -> (16.0, 16.0)
+camada 3	ok	modo 0	textura Tile_Grass_Stone_01 -> Tile_Grass_Stone_01	tileSize (2.0, 2.0) -> (2.0, 2.0)
+camada 4	ok	modo 0	textura DT_SDAT_arboretum_tile_06 -> DT_SDAT_arboretum_tile_06	tileSize (16.0, 16.0) -> (16.0, 16.0)
+camada 5	ok	modo 0	textura tile_09 -> tile_09	tileSize (16.0, 16.0) -> (16.0, 16.0)
+camada 6	ok	modo 0	textura WD_land_C01 -> WD_land_C01	tileSize (8.0, 8.0) -> (8.0, 8.0)
+camada 7	ok	modo 0	textura WD_tile_13-1 -> WD_tile_13-1	tileSize (16.0, 16.0) -> (16.0, 16.0)
+camada 8	ok	modo 0	textura WD_TTop_01 -> WD_TTop_01	tileSize (8.0, 8.0) -> (8.0, 8.0)
+camada 9	ok	modo 0	textura SharedPlaceholderSplatMap -> SharedPlaceholderSplatMap	tileSize (4.0, 4.0) -> (4.0, 4.0)
+camada 10	ok	modo 0	textura SharedPlaceholderSplatMap -> SharedPlaceholderSplatMap	tileSize (4.0, 4.0) -> (4.0, 4.0)
+camada 11	ok	modo 0	textura SharedPlaceholderSplatMap -> SharedPlaceholderSplatMap	tileSize (4.0, 4.0) -> (4.0, 4.0)
+camada 12	ok	modo 1	textura Tile_block_stone6_01 -> Tile_block_stone6_01	tileSize (2.0, 2.0) -> (2.0, 2.0)
+camada 13	ok	modo 1	textura Tile_Road_Basic_02 -> Tile_Road_Basic_02	tileSize (4.0, 4.0) -> (4.0, 4.0)
+alfa camada 0	modo 0	média esperada 60.55	média convertida 60.55	pixels acima de 1/255 0	diferença máxima 0.5
+alfa camada 1	modo 0	média esperada 36.02	média convertida 36.02	pixels acima de 1/255 0	diferença máxima 0.5
+alfa camada 2	modo 0	média esperada 30.45	média convertida 30.45	pixels acima de 1/255 0	diferença máxima 0.5
+alfa camada 3	modo 0	média esperada 3.40	média convertida 3.40	pixels acima de 1/255 0	diferença máxima 0.5
+alfa camada 4	modo 0	média esperada 44.55	média convertida 44.55	pixels acima de 1/255 0	diferença máxima 0.5
+alfa camada 5	modo 0	média esperada 0.48	média convertida 0.48	pixels acima de 1/255 0	diferença máxima 0.0
+alfa camada 6	modo 0	média esperada 0.53	média convertida 0.53	pixels acima de 1/255 0	diferença máxima 0.5
+alfa camada 7	modo 0	média esperada 12.77	média convertida 12.77	pixels acima de 1/255 0	diferença máxima 0.4
+alfa camada 8	modo 0	média esperada 42.13	média convertida 42.13	pixels acima de 1/255 0	diferença máxima 0.5
+alfa camada 9	modo 0	média esperada 0.00	média convertida 0.00	pixels acima de 1/255 0	diferença máxima 0.0
+alfa camada 10	modo 0	média esperada 0.00	média convertida 0.00	pixels acima de 1/255 0	diferença máxima 0.0
+alfa camada 11	modo 0	média esperada 0.00	média convertida 0.00	pixels acima de 1/255 0	diferença máxima 0.0
+alfa camada 12	modo 1	média esperada 9.93	média convertida 9.93	pixels acima de 1/255 0	diferença máxima 0.5
+alfa camada 13	modo 1	média esperada 14.18	média convertida 14.18	pixels acima de 1/255 0	diferença máxima 0.5
+grama	protótipos 24 -> 24	tufos 14946 -> 14946	grade 64x8 -> 64x8
+grama protótipo 0	3132 -> 3132
+grama protótipo 1	809 -> 809
+grama protótipo 2	263 -> 263
+grama protótipo 4	709 -> 709
+grama protótipo 5	1256 -> 1256
+grama protótipo 6	644 -> 644
+grama protótipo 8	709 -> 709
+grama protótipo 9	739 -> 739
+grama protótipo 10	385 -> 385
+grama protótipo 12	1563 -> 1563
+grama protótipo 13	124 -> 124
+grama protótipo 14	62 -> 62
+grama protótipo 16	3710 -> 3710
+grama protótipo 17	39 -> 39
+grama protótipo 20	744 -> 744
+grama protótipo 21	58 -> 58
+ajuste m_SplatMapDistance	150.0 -> 150.0
+ajuste m_HeightmapPixelError	20.0 -> 20.0
+ajuste m_DetailObjectDistance	80.0 -> 80.0
+ajuste m_TreeDistance	5000.0 -> 5000.0
+ajuste m_TreeBillboardDistance	50.0 -> 50.0
+ajuste m_TreeCrossFadeLength	5.0 -> 5.0
+ajuste m_TreeMaximumFullLODCount	50 -> 50
+ajuste m_HeightmapMaximumLOD	0 -> 0
